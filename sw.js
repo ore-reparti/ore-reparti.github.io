@@ -1,6 +1,6 @@
-// Conserva la pagina sul telefono: si apre subito con la copia salvata e intanto scarica quella nuova,
-// che si vede dall'apertura successiva. I dati arrivano sempre dal server, mai dalla copia.
-var CACHE = 'ld-montaggi-939c9d8410';
+// La pagina si prende sempre fresca dal sito (così si vede subito l'ultima versione); la copia salvata
+// serve solo se manca la rete o il sito non risponde entro 4 secondi. I dati arrivano sempre dal server.
+var CACHE = 'ld-montaggi-8369e94eae';
 var FILE = ['./index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png', './icona-maskable.png'];
 
 self.addEventListener('install', function (e) {
@@ -19,6 +19,19 @@ self.addEventListener('fetch', function (e) {
   var pagina = req.mode === 'navigate';
   if (pagina && !/\/(index\.html)?$/.test(new URL(req.url).pathname)) return;
   var chiave = pagina ? './index.html' : req;
+  if (pagina) {
+    e.respondWith(caches.open(CACHE).then(function (c) {
+      var rete = fetch(req, { cache: 'no-cache' }).then(function (r) {
+        if (r.ok) c.put(chiave, r.clone());
+        return r;
+      });
+      var attesa = new Promise(function (ok) { setTimeout(ok, 4000); }).then(function () { return c.match(chiave); });
+      return Promise.race([rete, attesa.then(function (s) { return s || rete; })]).catch(function () {
+        return c.match(chiave).then(function (s) { return s || rete; });
+      });
+    }));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(chiave, { ignoreSearch: pagina }).then(function (salvata) {
       var rete = fetch(req).then(function (r) {
