@@ -1127,7 +1127,10 @@
   html body #squadra .sq-com-testa { border-radius: 16px !important; }
   html body input:not(#_):not(#__):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),
   html body select:not(#_):not(#__) { border-radius: 999px !important; }
-  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=number]), select { padding-left: 16px !important; padding-right: 14px !important; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=number]) { padding-left: 16px !important; padding-right: 14px !important; }
+  /* Menu a tendina: spazio a destra per la freccetta, che sta un po' più dentro per la forma a pillola. */
+  html body select:not(#_):not(#__) { padding-left: 16px !important; padding-right: 40px !important; text-overflow: ellipsis;
+    background-position: calc(100% - 24px) 50%, calc(100% - 19px) 50% !important; }
   html body textarea:not(#_):not(#__) { border-radius: 18px !important; padding-left: 14px !important; padding-right: 14px !important; }
   .spunta, .abb-capo, .avviso, .lav-cassa, .persona-box, .lav-card, .sq-card { border-radius: 18px !important; }
   .cal-giorno { border-radius: 12px !important; }
@@ -3147,7 +3150,8 @@ function saluto(chi) {
     // Anche dentro Avanzamenti tutto arrotondato, come nel resto dell'app.
     'html body button { border-radius: 999px !important; }',
     'html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), html body select { border-radius: 999px !important; }',
-    'html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=number]), html body select { padding-left: 16px !important; padding-right: 14px !important; }',
+    'html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=number]) { padding-left: 16px !important; padding-right: 14px !important; }',
+    'html body select { padding-left: 16px !important; padding-right: 40px !important; text-overflow: ellipsis; background-position: calc(100% - 24px) 50%, calc(100% - 19px) 50% !important; }',
     'html body textarea { border-radius: 18px !important; }',
     // Gli stessi colori dell'app: petrolio al posto del blu.
     'html:root { --primario: #2c7a7b !important; }',
