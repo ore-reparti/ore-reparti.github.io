@@ -97,6 +97,7 @@
   .spunta.assente-oggi { background: #fff4e5; border-color: #ff9f0a; }
   .spunta > span:not(.dove) { flex: 1; min-width: 0; }
   button.mini { min-height: 32px; padding: 0 10px; font-size: 13px; flex: none; width: auto; }
+  button.mini.tondo { width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; font-size: 18px; line-height: 1; }
   .elenco-persone { list-style: none; padding: 0; margin: 0; }
   .elenco-persone li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: .5px solid var(--linea, #d1d1d6); margin: 0; }
   .elenco-persone li:first-child { border-top: 0; }
@@ -500,7 +501,7 @@
   .abb-capo input.abb-altro { text-align: left; }
   .abb-capo select.abb-taglia { width: 100%; min-width: 0; padding: 8px 22px 8px 8px; font-size: 14px; border-radius: 10px; background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%; }
   .abb-qta { display: flex; align-items: center; gap: 4px; }
-  .abb-qta button { width: 34px; height: 36px; padding: 0; font-size: 18px; font-weight: 600; border-radius: 10px; border: 0; background: #eef0f3; color: var(--primario); }
+  .abb-qta button { width: 36px; height: 36px; min-height: 36px; padding: 0; font-size: 18px; font-weight: 600; border-radius: 10px; border: 0; background: #eef0f3; color: var(--primario); }
   .abb-capo.scelto .abb-qta button { background: #ffe2d3; }
   .abb-qta span { min-width: 20px; text-align: center; font-weight: 700; font-size: 16px; }
   .abb-etic-nota { display: block; margin-top: 12px; font-size: 13px; font-weight: 600; }
@@ -981,7 +982,7 @@
   .guida-corpo ol { margin: 0; padding-left: 22px; }
   .guida-corpo li { margin: 0 0 10px; }
   .guida-corpo p { margin: 0 0 6px; }
-  .guida-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #eef1f3; font-size: 20px; line-height: 1; padding: 0; cursor: pointer; }
+  .guida-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; min-height: 34px; max-height: 34px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 0; background: #eef1f3; font-size: 20px; line-height: 1; padding: 0; cursor: pointer; }
   .guida-piede { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
   .guida-piede .guida-ok { margin-left: auto; width: auto; padding: 10px 22px; }
   .guida-link { border: 0; background: none; color: #2c7a7b; font-weight: 600; padding: 8px 4px; cursor: pointer; }
@@ -4236,14 +4237,14 @@ function saluto(chi) {
       nuovo('h2', '', 'Lavori del giorno', testa);
       var nav = nuovo('div', 'lav-giorno', null, testa);
       var spost = function (n) { var d = new Date(giorno + 'T12:00'); d.setDate(d.getDate() + n); if (iso(d) <= oggi()) { giorno = iso(d); carica(); } };
-      var prima = bottone(nav, '‹', 'mini', function () { spost(-1); });
+      var prima = bottone(nav, '‹', 'mini tondo', function () { spost(-1); });
       prima.setAttribute('aria-label', 'Giorno prima');
       var inp = document.createElement('input');
       inp.type = 'date'; inp.value = giorno; inp.max = oggi();
       inp.setAttribute('aria-label', 'Giorno');
       inp.addEventListener('change', function () { if (inp.value) { giorno = inp.value; carica(); } });
       nav.appendChild(inp);
-      var dopo = bottone(nav, '›', 'mini', function () { spost(1); });
+      var dopo = bottone(nav, '›', 'mini tondo', function () { spost(1); });
       dopo.setAttribute('aria-label', 'Giorno dopo');
       dopo.disabled = giorno >= oggi();
       if (!datiGiorno) { nuovo('p', 'spiega', 'Carico…', boxO); return; }
@@ -4746,9 +4747,9 @@ function saluto(chi) {
       nuovo('h2', '', 'Scheda Autocontrollo (Mod. 25)', t);
       var nav = nuovo('div', 'lav-giorno', null, t);
       var sposta = function (n) { var x = new Date((D ? D.lunedi : giorno) + 'T12:00'); x.setDate(x.getDate() + 7 * n); if (iso(x) <= oggi()) { giorno = iso(x); carica(); } };
-      bottone(nav, '‹', 'mini', function () { sposta(-1); }).setAttribute('aria-label', 'Settimana prima');
+      bottone(nav, '‹', 'mini tondo', function () { sposta(-1); }).setAttribute('aria-label', 'Settimana prima');
       nuovo('span', 'm25-sett', D ? 'Sett. ' + D.numero + ' · ' + dataIt(D.lunedi).slice(0, 5) + '–' + dataIt(D.sabato).slice(0, 5) : '…', nav);
-      var dopo = bottone(nav, '›', 'mini', function () { sposta(1); });
+      var dopo = bottone(nav, '›', 'mini tondo', function () { sposta(1); });
       dopo.setAttribute('aria-label', 'Settimana dopo');
       dopo.disabled = !D || D.sabato >= oggi();
       nuovo('p', 'spiega', 'Una scheda a settimana per ogni operatore, compilata da sola con quello che ha inviato (firmato con il suo PIN): orari dal turno delle 16:00, casse e treni, lavorazioni, ambito operativo. ' +
@@ -8192,7 +8193,7 @@ function saluto(chi) {
     // Se l'app è già aperta dall'icona nella Home, il passo per metterla lì non serve.
     var giaInHome = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
     var passi = VISITA[ruolo].filter(function (p) { return !(giaInHome && /Home/.test(p[0])); }), i = 0;
-    try { localStorage.setItem(chiaveVisita(ruolo), '1'); } catch (e) {}
+    try { localStorage.setItem(chiaveVisita(ruolo), '1'); localStorage.setItem('ld-visita|' + ruolo, '1'); } catch (e) {}
     finestraGuida(passi[0][0], passi[0][1], function (p, chiudi, box) {
       var punti = nuovo('div', 'guida-punti', null, p);
       passi.forEach(function () { nuovo('span', '', null, punti); });
@@ -8212,7 +8213,7 @@ function saluto(chi) {
       mostra();
     });
   }
-  // Il "?" nella testata e la visita al primo accesso (una volta per persona, su questo telefono).
+  // Il "?" nella testata e la visita al primo accesso (una volta sola su questo telefono).
   (function () {
     var t = document.querySelector('header .testata');
     if (!t) return;
@@ -8226,9 +8227,12 @@ function saluto(chi) {
       if (vista || document.querySelector('.guida-velo')) return;
       var r = ruoloVisita();
       if (!r) return;
+      // Il nome del dipendente arriva un attimo dopo: senza, la chiave cambierebbe e la visita ricomparirebbe.
+      if (r === 'op' && !($('nome-operatore') && $('nome-operatore').textContent)) return;
       vista = true;
       var gia = null;
-      try { gia = localStorage.getItem(chiaveVisita(r)); } catch (e) { gia = '1'; }
+      // Basta averla vista una volta su questo telefono (per i dipendenti o per i capi): non ricompare più.
+      try { gia = localStorage.getItem('ld-visita|' + r) || localStorage.getItem(chiaveVisita(r)); } catch (e) { gia = '1'; }
       if (!gia) setTimeout(function () { visitaGuidata(r); }, 800);
     }, 1500);
   })();
