@@ -217,7 +217,9 @@
   /* Avanzamenti Carpenteria: a tutto schermo sopra la pagina */
   /* Avanzamenti: dentro la scheda, come le altre parti della pagina. */
   #avanzamenti-carp { padding: 0; overflow: hidden; }
-  #cornice-avanzamenti { display: block; width: 100%; height: calc(100vh - 24px); height: calc(100dvh - 24px); min-height: 480px; border: 0; background: #f2f2f7; }
+  #cornice-avanzamenti { display: block; width: 100%; height: calc(100vh - 24px); height: calc(100dvh - 24px); min-height: 480px; border: 0; background: transparent; color-scheme: normal; }
+  /* Avanzamenti senza riquadro: sta direttamente sullo sfondo, come le altre schede. */
+  html body main section#avanzamenti-carp.scheda { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   #per-persona > summary { cursor: pointer; margin: 0; }
   #riepilogo-assegna .numero-assegnati { font-size: 14px; vertical-align: middle; }
   /* Squadra di oggi: una sola schermata per assegnare, spostare e mandare in aiuto. */
@@ -916,13 +918,14 @@
   /* Sfondo dell'app "Petrolio" in stile Liquid Glass, versione moderna: macchie di colore morbide (petrolio scuro in alto
      a sinistra, riflesso acqua in alto a destra, luce chiara in basso) su un gradiente diagonale; schede di vetro smerigliato. Senza backdrop-filter le schede restano quasi bianche. */
   html body {
-    background-color: #2f6f72;
+    /* Petrolio in alto che sfuma nella sabbia in basso. */
+    background-color: #6f8f84;
     background-image: radial-gradient(60% 45% at 0% 0%, rgba(10, 38, 44, .95) 0%, transparent 70%),
-      radial-gradient(50% 40% at 100% 8%, rgba(56, 163, 165, .55) 0%, transparent 70%),
-      radial-gradient(45% 35% at 20% 55%, rgba(44, 122, 123, .6) 0%, transparent 70%),
-      radial-gradient(70% 55% at 90% 100%, rgba(186, 232, 222, .9) 0%, transparent 70%),
-      radial-gradient(50% 45% at 0% 100%, rgba(98, 170, 165, .85) 0%, transparent 70%),
-      linear-gradient(165deg, #133a40 0%, #245e62 32%, #4d9592 66%, #bfe3dc 100%);
+      radial-gradient(50% 40% at 100% 8%, rgba(44, 122, 123, .55) 0%, transparent 70%),
+      radial-gradient(45% 35% at 20% 50%, rgba(36, 94, 98, .55) 0%, transparent 70%),
+      radial-gradient(70% 55% at 90% 100%, rgba(243, 220, 192, .95) 0%, transparent 70%),
+      radial-gradient(50% 45% at 0% 100%, rgba(214, 190, 150, .85) 0%, transparent 70%),
+      linear-gradient(165deg, #133a40 0%, #2c6e6f 45%, #c9b38f 78%, #f3dcc0 100%);
     background-attachment: fixed;
     min-height: 100vh;
   }
@@ -1357,7 +1360,7 @@
 
   <section class="scheda" id="avanzamenti-carp" hidden>
     <div id="avviso-avanzamenti" class="avviso" role="alert" hidden></div>
-    <iframe id="cornice-avanzamenti" title="Avanzamenti"></iframe>
+    <iframe id="cornice-avanzamenti" title="Avanzamenti" allowtransparency="true"></iframe>
   </section>
   <form id="assegna" novalidate hidden>
     <div id="avviso-assegna" class="avviso" role="alert" hidden></div>
@@ -2977,6 +2980,18 @@ function saluto(chi) {
 
   /* ----- Avanzamenti Carpenteria: l'app degli avanzamenti in una cornice, con lo stesso PIN ----- */
 
+  // Dentro l'app LD gli Avanzamenti prendono l'aspetto delle altre schede: sfondo dell'app (trasparente),
+  // niente testata, schede a pillole come la barra dell'app, contenuto su tutta la larghezza.
+  var STILE_AV_DENTRO = [
+    'html, html body { background: transparent !important; background-image: none !important; }',
+    'header { position: sticky; top: 0; padding: 6px 2px 4px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }',
+    'header .testata { display: none !important; }',
+    'nav#schede { max-width: none; margin: 0; flex-wrap: nowrap; overflow-x: auto; gap: 8px !important; padding: 8px !important; border-radius: 999px !important; scrollbar-width: none; }',
+    'nav#schede::-webkit-scrollbar { display: none; }',
+    'nav#schede button { flex: 0 0 auto !important; min-height: 40px; padding: 0 16px; border-radius: 999px !important; font-size: 14.5px; }',
+    'main, main.stretto { max-width: none; padding: 14px 2px 120px; }',
+    '.barra > div { max-width: none; }'
+  ].join('\n');
   function avviaAvanzamenti(cred) {
     $('avanzamenti-carp').hidden = false;
     var caricata = false;
@@ -3014,7 +3029,7 @@ function saluto(chi) {
       html.then(function (html) {
         // La pagina sa già chi è entrato: niente PIN da riscrivere, e la sua intestazione non serve.
         var dati = '<script>window.AV_CRED = ' + JSON.stringify({ ld: cred }).replace(/</g, '\\u003c') + ';<\/script>' +
-          '<style>header .testata { display: none; } header { padding-top: 4px; } nav.schede { margin-top: 4px; }</style>';
+          '<style>' + STILE_AV_DENTRO + '</style>';
         cornice.srcdoc = html.replace(/<head>/i, '<head>' + dati);
       }, function (err) {
         caricata = false;
