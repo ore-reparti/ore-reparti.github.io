@@ -1179,6 +1179,32 @@
     -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
   html body .banda-reparto.reparto-carpenteria:not(#_) { --rgb: 107, 63, 160; }
   html body .banda-reparto.reparto-redolone:not(#_) { --rgb: 217, 84, 30; }
+  /* ===== Testata petrolio sfumato: scura in alto, sfuma nello sfondo senza linea; nome bianco, data in arancio chiaro. ===== */
+  html body header:not(#_) { background: linear-gradient(180deg, #0f3036 0%, #113a40 74%, rgba(17, 58, 64, .7) 86%, rgba(17, 58, 64, 0) 100%) !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    padding-top: 12px !important; padding-bottom: 22px !important; margin-bottom: -10px; }
+  html body header h1:not(#_) { color: #fff !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .25); }
+  html body header .sottotitolo:not(#_) { color: #f3c9a6 !important; font-weight: 600; }
+  html body header .logo-ld:not(#_) { border: 1px solid rgba(255, 255, 255, .6); box-shadow: 0 4px 16px rgba(0, 0, 0, .28); }
+  /* La piastrina del logo: angoli ben arrotondati, non a pillola (anche nella schermata di accesso). */
+  html body .logo-ld:not(#_) { border-radius: 22px !important; overflow: hidden; }
+  html body header .aiuto:not(#_) { box-shadow: 0 3px 12px rgba(0, 0, 0, .35); }
+  /* La squadra / il reparto: velo del suo colore che scende sotto la testata e sfuma nello sfondo, con il nome spaziato. */
+  html body .banda-reparto:not(#_) { --c: 90, 162, 240; --t: #e6f1ff;
+    background: linear-gradient(180deg, rgba(var(--c), .55) 0%, rgba(var(--c), .22) 55%, rgba(var(--c), 0) 100%) !important;
+    color: var(--t); border: 0; padding: 7px 16px 16px; margin-top: 10px; text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, .35); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html body .banda-reparto.reparto-carpenteria:not(#_) { --c: 194, 155, 240; --t: #f3e9ff; }
+  html body .banda-reparto.reparto-redolone:not(#_) { --c: 246, 162, 107; --t: #fff0e4; }
+  /* Testata con il nome: LD Montaggi piccolo sopra, il nome grande in bianco, la data sotto in arancio chiaro. */
+  html body header.con-nome h1:not(#_) { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: rgba(255, 255, 255, .72) !important; text-shadow: none; }
+  html body header.con-nome .sottotitolo:not(#_) { margin-top: 0; }
+  html body header .saluto-nome { display: block; color: #fff; font-size: 21px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; text-shadow: 0 1px 8px rgba(0, 0, 0, .25); }
+  html body header .saluto-data { display: block; color: #f3c9a6; font-size: 13px; font-weight: 600; margin-top: 2px; }
+  html body header .saluto-data::first-letter { text-transform: uppercase; }
+  /* Il nome c'è già nella testata: nella scheda restano solo Cambia PIN ed Esci. */
+  html body #operatore-attivo #nome-operatore { display: none; }
+  html body #operatore-attivo { justify-content: flex-end; }
   /* ===== Computer (schermo largo, da 900 px): si attiva da sola. Sul telefono non cambia niente. ===== */
   @media (min-width: 900px) {
     header .testata, header h1 { max-width: 1680px; }
@@ -1732,7 +1758,12 @@ function saluto(chi) {
   var nome = String(chi);
   if (nome === nome.toUpperCase()) nome = nome.toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); });
   var oggi = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-  el.textContent = nome + ' · ' + oggi;
+  // Il nome grande, la data piccola sotto (la testata diventa "con nome": LD Montaggi passa piccolo sopra).
+  el.textContent = '';
+  var n = document.createElement('span'); n.className = 'saluto-nome'; n.textContent = nome;
+  var d = document.createElement('span'); d.className = 'saluto-data'; d.textContent = oggi;
+  el.appendChild(n); el.appendChild(d);
+  var h = document.querySelector('header'); if (h) h.classList.add('con-nome');
 }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -8252,6 +8283,7 @@ function saluto(chi) {
     if (!banda) {
       banda = document.createElement('div');
       banda.id = 'banda-squadra';
+      // La squadra: velo del suo colore che scende subito sotto la testata.
       document.querySelector('header').insertAdjacentElement('afterend', banda);
     }
     banda.className = 'banda-reparto banda-squadra reparto-' + sq.toLowerCase();
