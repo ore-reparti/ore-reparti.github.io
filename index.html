@@ -2056,13 +2056,13 @@ function saluto(chi) {
           lavoroDaRicaricare = true;
           if (dopoSalva) { var f1 = dopoSalva; dopoSalva = null; f1(null); } else mostraAvviso('avviso-assegna', 'Assegnazioni salvate.', true);
           // Se nel frattempo il capo è passato a Il mio lavoro, le attività si ricaricano subito.
-          if (schedaAttiva === 'lavoro') caricaLavoroCapo();
+          if (schedaConLavoro) caricaLavoroCapo();
         })
         .withFailureHandler(function (err) {
           fine();
           if (dopoSalva) { var f2 = dopoSalva; dopoSalva = null; f2(err); }
           mostraAvviso('avviso-assegna', 'Salvataggio non riuscito, riprova. Dettaglio: ' + err.message);
-          if (schedaAttiva === 'lavoro') {
+          if (schedaConLavoro) {
             messaggio('');
             mostraAvviso('avviso', 'Assegnazioni non salvate: torna in Assegnazioni. ' + err.message);
           }
@@ -4287,7 +4287,7 @@ function saluto(chi) {
           window.paginaCapoCantiere = true;
           saluto('Capo cantiere');
           avviaLavoroCapo(pin);
-          avviaSchede(true, null, { cred: cred, ordine: dati.ordineSchede, testoLavoro: 'Le mie ferie' });
+          avviaSchede(true, null, { cred: cred, ordine: dati.ordineSchede, testoLavoro: 'Le mie ferie', lavoroIn: 'ferie' });
         })
         .withFailureHandler(ko)
         .accediGestione(pin);
@@ -8091,6 +8091,7 @@ function saluto(chi) {
   document.querySelectorAll('.icona-scheda[data-icona]').forEach(function (sp) { sp.innerHTML = svgIcona(sp.getAttribute('data-icona')); });
   var ICONE_SCHEDE = TRATTI_ICONE;
   var schedaAttiva = null;
+  var schedaConLavoro = false;
   // Elementi nascosti dalle sottoschede: si rimettono tutti prima di cambiare scheda.
   var nascostiSotto = [];
   function avviaSchede(conLavoro, elencoSchede, opzioni) {
@@ -8099,7 +8100,18 @@ function saluto(chi) {
     var nav = $('viste-capo');
     nav.textContent = '';
     var presenti = SCHEDE_PAGINA.filter(function (x) { return x.sezioni.some(function (id) { return $(id) && !$(id).hidden; }); });
-    if (conLavoro) presenti.push({ id: 'lavoro', testo: opzioni.testoLavoro || 'Il mio lavoro', icona: opzioni.testoLavoro ? 'ferie' : '', sezioni: [], lavoro: true });
+    // Le proprie ferie possono stare dentro una scheda esistente (es. Ferie e permessi) come sottoscheda, invece che da sole.
+    var dentro = conLavoro && opzioni.lavoroIn && presenti.filter(function (x) { return x.id === opzioni.lavoroIn; })[0];
+    if (dentro) {
+      presenti = presenti.map(function (x) {
+        if (x !== dentro) return x;
+        var c = {};
+        for (var k in x) c[k] = x[k];
+        c.lavoro = true;
+        c.sotto = (x.sotto || []).concat([{ id: 'mie', testo: opzioni.testoLavoro || 'Le mie', el: ['modulo', 'esito'], sempre: true }]);
+        return c;
+      });
+    } else if (conLavoro) presenti.push({ id: 'lavoro', testo: opzioni.testoLavoro || 'Il mio lavoro', icona: opzioni.testoLavoro ? 'ferie' : '', sezioni: [], lavoro: true });
     var iniziale = presenti.map(function (x) { return x.id; });
     var tutte = [];
     SCHEDE_PAGINA.forEach(function (x) { tutte = tutte.concat(x.sezioni); });
@@ -8175,8 +8187,9 @@ function saluto(chi) {
       var x = presenti.filter(function (y) { return y.id === id; })[0] || presenti[0];
       // Un secondo tocco sulla scheda già aperta non cambia nulla.
       if (!iniziale && schedaAttiva === x.id) return;
-      if (schedaAttiva === 'lavoro') mostraEsitoLavoro = !$('esito').hidden;
+      if (schedaConLavoro) mostraEsitoLavoro = !$('esito').hidden;
       schedaAttiva = x.id;
+      schedaConLavoro = !!x.lavoro;
       presenti.forEach(function (y) { $('vista-' + y.id).setAttribute('aria-pressed', y.id === x.id ? 'true' : 'false'); });
       // La pillola scelta si porta al centro della barra.
       var scelta = $('vista-' + x.id);
@@ -8192,7 +8205,7 @@ function saluto(chi) {
         $('modulo').hidden = !lavoro || mostraEsitoLavoro;
         $('esito').hidden = !lavoro || !mostraEsitoLavoro;
         // Spunte non ancora salvate: si salvano da sole, poi Il mio lavoro si aggiorna.
-        if (lavoro && assegnazioniDaSalvare && !mostraEsitoLavoro) {
+        if (lavoro && x.id === 'lavoro' && assegnazioniDaSalvare && !mostraEsitoLavoro) {
           messaggio('Salvo le assegnazioni e carico le tue attività…');
           $('assegna').requestSubmit();
         } else if (lavoro && lavoroDaRicaricare && !mostraEsitoLavoro) {
@@ -8212,7 +8225,7 @@ function saluto(chi) {
       var nav = $('sotto-schede');
       nav.textContent = '';
       sottoAttiva = null;
-      var parti = (x.sotto || []).filter(function (s) { var e = $(s.el[0]); return e && !e.hidden; });
+      var parti = (x.sotto || []).filter(function (s) { var e = $(s.el[0]); return s.sempre || (e && !e.hidden); });
       if (parti.length < 2) { nav.hidden = true; return; }
       parti.forEach(function (s) {
         var b = nuovo('button', '', null, nav);
@@ -8481,7 +8494,7 @@ function saluto(chi) {
     var premuto = function (nav) { var b = nav && nav.querySelector('button[aria-pressed=true]'); return b ? b.id.replace(/^vista-/, '') : ''; };
     if (visibile(capo)) {
       var k = premuto(capo);
-      if (k === 'lavoro' && visibile(op)) return premuto(op) || 'mio-lavoro';
+      if ((k === 'lavoro' || k === 'ferie') && visibile(op)) return premuto(op) || 'mio-lavoro';
       return GUIDA[k] ? k : 'generale';
     }
     if (visibile(op)) return premuto(op) || 'mio-lavoro';
