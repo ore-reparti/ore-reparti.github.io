@@ -951,6 +951,26 @@
   }
   header { background: rgba(255, 255, 255, .9) !important; border: 0 !important; box-shadow: 0 1px 0 rgba(19, 58, 64, .08), 0 6px 20px rgba(10, 38, 44, .18) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+  /* Guida: il "?" nella testata e la finestra con i passaggi (o la visita guidata). */
+  .aiuto { flex: none; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(19, 58, 64, .25); background: #fff; color: #133a40;
+    font-size: 18px; font-weight: 800; line-height: 1; padding: 0; box-shadow: 0 2px 8px rgba(16, 41, 44, .15); cursor: pointer; }
+  .guida-velo { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 30, 34, .45); display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  @media (min-width: 600px) { .guida-velo { align-items: center; } }
+  .guida-box { position: relative; width: 100%; max-width: 520px; max-height: 85vh; overflow: auto; background: #fff; border-radius: 22px; padding: 20px 20px 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .3); color: #17242d; }
+  .guida-box h2 { margin: 0 34px 10px 0; font-size: 20px; color: #133a40; }
+  .guida-corpo { font-size: 16px; line-height: 1.45; }
+  .guida-corpo ol { margin: 0; padding-left: 22px; }
+  .guida-corpo li { margin: 0 0 10px; }
+  .guida-corpo p { margin: 0 0 6px; }
+  .guida-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #eef1f3; font-size: 20px; line-height: 1; padding: 0; cursor: pointer; }
+  .guida-piede { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .guida-piede .guida-ok { margin-left: auto; width: auto; padding: 10px 22px; }
+  .guida-link { border: 0; background: none; color: #2c7a7b; font-weight: 600; padding: 8px 4px; cursor: pointer; }
+  .guida-punti { display: flex; gap: 6px; }
+  .guida-punti span { width: 8px; height: 8px; border-radius: 50%; background: #c7d3d6; }
+  .guida-punti span.attivo { background: #2c7a7b; }
   header h1 { color: #133a40; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
   header .sottotitolo { color: #4a6a6d; font-size: 13px; font-weight: 500; }
 
@@ -7918,6 +7938,189 @@ var CONFIG = (function () {
       window.scrollTo(0, 0);
     });
   }
+
+  // ----- Guida: il "?" in alto spiega la schermata aperta; al primo accesso parte una breve visita guidata -----
+  // Ognuno vede solo la sua parte: il dipendente le sue schede, i capi anche le loro.
+  var GUIDA = {
+    "accesso": { t: "Come entrare", p: [
+      "Scrivi il tuo <b>PIN personale</b> e premi <b>Entra</b>. Il PIN te lo dà il capo cantiere: non darlo a nessuno.",
+      "Se lo sbagli troppe volte l'app si blocca per qualche minuto: aspetta e riprova.",
+      "Metti l'icona sul telefono. iPhone (Safari): <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b>."] },
+    "mio-lavoro": { t: "Lavoro: scrivi il tuo turno", p: [
+      "Controlla la <b>Data del turno</b> e lo <b>Stabilimento</b> (Pistoia o Serravalle).",
+      "Sotto trovi le attività che ti ha dato il capo. Per ognuna scrivi la <b>lavorazione eseguita</b>, il <b>seriale della cassa</b> o il <b>numero del treno</b> e le <b>ore</b>.",
+      "Più casse? <b>+ Aggiungi cassa / treno</b>. Una riga sbagliata? La <b>×</b> la toglie.",
+      "Hai finito la cassa? Spunta <b>Cassa finita</b> (c'è solo sulle lavorazioni che si seguono a cassa).",
+      "Premi <b>Invia</b> in basso e aspetta la conferma.",
+      "<b>Ispezioni del cliente</b>: sotto l'attività trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata."] },
+    "mie-richieste": { t: "Ferie e permessi", p: [
+      "Scegli <b>Ferie</b> o <b>Permesso</b> e la sede.",
+      "Scrivi le date <b>Dal</b> e <b>Al</b> (per il permesso anche gli orari) e il motivo se serve.",
+      "Premi <b>Chiedi</b>: la richiesta parte con il tuo PIN, senza firma.",
+      "In <b>Le tue richieste</b> vedi se è in attesa, approvata o rifiutata. È valida solo quando il capo reparto la approva."] },
+    "mia-malattia": { t: "Malattia", p: [
+      "Comunicala <b>il primo giorno</b>: scrivi <b>Dal</b> e <b>Al (presunto)</b> e premi <b>Comunica la malattia</b>.",
+      "Il certificato va dato entro il secondo giorno lavorativo: scrivi il <b>numero di protocollo</b> oppure fai una <b>foto</b> o allega il PDF. Puoi farlo anche dopo.",
+      "Lo vede solo il capo del personale."] },
+    "miei-attrezzi": { t: "Attrezzi e DPI", p: [
+      "Qui trovi gli attrezzi e i DPI che ti hanno consegnato.",
+      "Quando ricevi qualcosa, controlla e premi <b>Ricevuto</b> (o <b>Ricevuto tutto</b>).",
+      "Se manca qualcosa o è sbagliato, dillo al tuo responsabile prima di confermare."] },
+    "mio-abb": { t: "Abbigliamento da lavoro", p: [
+      "Premi <b>+</b> sui capi che ti servono e scegli la <b>taglia</b>.",
+      "Invia la richiesta: la firmi con il PIN e il modulo PDF si crea subito.",
+      "Chi te li consegna firma alla consegna; in fondo vedi le tue richieste."] },
+    "assegna": { t: "Assegnazioni", p: [
+      "<b>Chi fa cosa</b>: le attività di oggi con chi ci lavora, e in alto <b>Da assegnare</b> chi è ancora libero, diviso per squadra.",
+      "<b>Tocca un nome</b> per spostarlo su un'altra attività, aggiungerlo anche altrove, mandarlo <b>in aiuto solo per oggi</b> o toglierlo.",
+      "Nello stesso menu, in <b>Ispezioni da fare</b>, dai al dipendente un'ispezione: tutta, <b>solo una carrozza</b> o <b>solo un lato</b>.",
+      "Sotto il nome vedi a che punto è, per esempio «🔍 Esterno cassa T112 · 5/18».",
+      "Le modifiche si salvano subito; se sbagli premi <b>Annulla</b> nel messaggio in basso."] },
+    "ferie": { t: "Ferie e permessi dei dipendenti", p: [
+      "<b>Richieste</b>: quelle da approvare hanno il numerino rosso. Aprile e premi <b>Approva</b> o <b>Rifiuta</b>.",
+      "<b>Promemoria</b>: chi è assente nei prossimi giorni.",
+      "<b>Registra assenze</b>: per segnare a mano un'assenza o vedere il mese."] },
+    "report": { t: "Ispezioni del cliente", p: [
+      "<b>Carica un report</b>: scegli l'attività e il PDF del cliente; l'app legge treno, ispezione e note. Spunta quelle da lavorare e premi <b>Salva e manda ai dipendenti</b>.",
+      "<b>Treni</b>: per ogni treno le ispezioni e quanti punti sono fatti. Con <b>Assegna in blocco</b> dai tutti i punti, una carrozza o un lato a una persona.",
+      "I punti in <b>arancione</b> hanno un problema segnalato dal dipendente, con il motivo: quando è sistemato premi <b>Risolto</b>.",
+      "<b>Da caricare sul MOM</b>: le note fatte; caricale sul MOM del cliente e premi <b>Caricata</b>.",
+      "A lavoro finito premi <b>Chiudi il report</b>: sparisce ai dipendenti."] },
+    "ore": { t: "Lavori", p: [
+      "<b>Oggi</b>: le ore scritte dai dipendenti nel turno, attività per attività.",
+      "<b>Storico</b>: i giorni passati, da controllare o correggere.",
+      "<b>Treni</b>: le ore di ogni treno. Quando un treno è finito premi <b>✅ Treno finito</b>: va in archivio e negli avanzamenti diventa da avanzare. Se ha ancora punti di ispezione aperti l'app te lo dice prima.",
+      "<b>Mod. 25</b> ed <b>Excel e attestati</b>: i moduli e i riepiloghi da scaricare."] },
+    "avanzamenti": { t: "Avanzamenti", p: [
+      "Le lavorazioni registrate, da avanzare, con ordini e statini.",
+      "<b>Ordini</b>: carica il file di Hitachi quando arriva; N° ordine, ordine di produzione e posizione si scrivono da soli sulle casse.",
+      "Il file resta valido finché non ne arriva uno nuovo; gli ordini arrivati in mezzo al mese si inseriscono come sempre."] },
+    "attrezzi": { t: "Attrezzature", p: [
+      "<b>Chi ha cosa</b>: gli attrezzi in carico a ogni dipendente.",
+      "<b>Consegna</b>: scegli il dipendente e cosa gli dai; lui conferma con <b>Ricevuto</b> dalla sua pagina.",
+      "<b>Elenco</b> e <b>Storico</b>: tutti gli attrezzi e i movimenti. <b>Abbigliamento</b>: le richieste da consegnare."] },
+    "dipendenti": { t: "Dipendenti e PIN", p: [
+      "Aggiungi un dipendente con <b>Nuovo dipendente</b>.",
+      "Crea o cambia i PIN: il PIN è personale, consegnalo a mano."] },
+    "generale": { t: "Guida", p: [
+      "In alto trovi le schede: toccale per cambiare argomento.",
+      "Il numerino rosso su una scheda indica qualcosa da fare.",
+      "Tocca <b>?</b> in qualsiasi momento per la spiegazione della schermata che stai guardando."] }
+  };
+  var VISITA = {
+    op: [
+      ["👋 Benvenuto", "Qui scrivi ogni giorno il tuo lavoro e trovi ferie, malattia, attrezzi e abbigliamento."],
+      ["🛠 Lavoro", "Ogni giorno: controlla la data, scrivi seriale cassa o treno e ore, spunta <b>Cassa finita</b> se l'hai finita e premi <b>Invia</b>."],
+      ["🔍 Ispezioni", "Sotto l'attività trovi i punti del cliente: <b>Fatto</b> quando è fatto (con foto), <b>Problema</b> se non si può fare."],
+      ["🗓 Ferie e malattia", "Ferie e permessi li chiedi dalla loro scheda. La malattia la comunichi il primo giorno, poi il certificato."],
+      ["❓ Serve aiuto?", "Tocca <b>?</b> in alto in qualsiasi momento: ti spiega la schermata che stai guardando."]
+    ],
+    capo: [
+      ["👋 Benvenuto", "Questa è la tua pagina: le schede in alto sono gli argomenti, il numerino rosso indica cosa c'è da fare."],
+      ["👥 Assegnazioni", "<b>Tocca un nome</b> per spostarlo, mandarlo in aiuto o dargli un'ispezione (tutta, una carrozza o un lato)."],
+      ["🔍 Ispezioni", "Carichi il PDF del cliente, mandi le note ai dipendenti e vedi a che punto è ogni treno. I punti arancioni hanno un problema."],
+      ["📋 Lavori", "Le ore di oggi e dei giorni passati. Quando un treno è finito premi <b>Treno finito</b>."],
+      ["❓ Serve aiuto?", "Tocca <b>?</b> in alto in qualsiasi momento: ti spiega la schermata che stai guardando."]
+    ]
+  };
+  function visibile(el) { return !!(el && !el.hidden && el.offsetParent); }
+  // La schermata aperta: la scheda premuta (e la sottoscheda), o l'accesso se non si è ancora entrati.
+  function chiaveGuida() {
+    var capo = $('viste-capo') || document.querySelector('.viste-capo.schede-capo'), op = $('viste-operatore');
+    var premuto = function (nav) { var b = nav && nav.querySelector('button[aria-pressed=true]'); return b ? b.id.replace(/^vista-/, '') : ''; };
+    if (visibile(capo)) {
+      var k = premuto(capo);
+      if (k === 'lavoro' && visibile(op)) return premuto(op) || 'mio-lavoro';
+      return GUIDA[k] ? k : 'generale';
+    }
+    if (visibile(op)) return premuto(op) || 'mio-lavoro';
+    return 'accesso';
+  }
+  function finestraGuida(titolo, corpo, piede) {
+    var velo = nuovo('div', 'guida-velo', null, document.body);
+    var box = nuovo('div', 'guida-box', null, velo);
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    var x = nuovo('button', 'guida-x', '×', box);
+    x.type = 'button'; x.setAttribute('aria-label', 'Chiudi');
+    nuovo('h2', '', titolo, box);
+    var dentro = nuovo('div', 'guida-corpo', null, box);
+    dentro.innerHTML = corpo;
+    var p = nuovo('div', 'guida-piede', null, box);
+    var chiudi = function () { velo.remove(); document.removeEventListener('keydown', esc); };
+    var esc = function (e) { if (e.key === 'Escape') chiudi(); };
+    document.addEventListener('keydown', esc);
+    x.addEventListener('click', chiudi);
+    velo.addEventListener('click', function (e) { if (e.target === velo) chiudi(); });
+    if (piede) piede(p, chiudi, box);
+    x.focus();
+    return chiudi;
+  }
+  function apriGuida() {
+    var g = GUIDA[chiaveGuida()] || GUIDA.generale;
+    finestraGuida(g.t, '<ol>' + g.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>', function (p, chiudi) {
+      var ruolo = ruoloVisita();
+      if (ruolo) {
+        var r = nuovo('button', 'guida-link', 'Rivedi la visita guidata', p);
+        r.type = 'button';
+        r.addEventListener('click', function () { chiudi(); visitaGuidata(ruolo); });
+      }
+      var ok = nuovo('button', 'invia guida-ok', 'Ho capito', p);
+      ok.type = 'button';
+      ok.addEventListener('click', chiudi);
+    });
+  }
+  function ruoloVisita() {
+    if (visibile($('viste-capo') || document.querySelector('.viste-capo.schede-capo'))) return 'capo';
+    if (visibile($('viste-operatore'))) return 'op';
+    return '';
+  }
+  function chiaveVisita(ruolo) {
+    var chi = ruolo === 'op' ? ($('nome-operatore') ? $('nome-operatore').textContent : '') : (CONFIG.vista || '') + '|' + (CONFIG.sezione && CONFIG.sezione.id || '');
+    return 'ld-visita|' + ruolo + '|' + chi;
+  }
+  function visitaGuidata(ruolo) {
+    var passi = VISITA[ruolo], i = 0;
+    try { localStorage.setItem(chiaveVisita(ruolo), '1'); } catch (e) {}
+    finestraGuida(passi[0][0], passi[0][1], function (p, chiudi, box) {
+      var punti = nuovo('div', 'guida-punti', null, p);
+      passi.forEach(function () { nuovo('span', '', null, punti); });
+      var salta = nuovo('button', 'guida-link', 'Salta', p);
+      salta.type = 'button';
+      var avanti = nuovo('button', 'invia guida-ok', 'Avanti', p);
+      avanti.type = 'button';
+      var mostra = function () {
+        box.querySelector('h2').textContent = passi[i][0];
+        box.querySelector('.guida-corpo').innerHTML = '<p>' + passi[i][1] + '</p>';
+        Array.prototype.forEach.call(punti.children, function (s, k) { s.classList.toggle('attivo', k === i); });
+        avanti.textContent = i === passi.length - 1 ? 'Inizia' : 'Avanti';
+        salta.hidden = i === passi.length - 1;
+      };
+      salta.addEventListener('click', chiudi);
+      avanti.addEventListener('click', function () { if (i === passi.length - 1) { chiudi(); return; } i++; mostra(); });
+      mostra();
+    });
+  }
+  // Il "?" nella testata e la visita al primo accesso (una volta per persona, su questo telefono).
+  (function () {
+    var t = document.querySelector('header .testata');
+    if (!t) return;
+    var b = nuovo('button', 'aiuto', '?', t);
+    b.type = 'button';
+    b.id = 'aiuto';
+    b.setAttribute('aria-label', 'Guida: come si usa questa schermata');
+    b.addEventListener('click', apriGuida);
+    var vista = false;
+    setInterval(function () {
+      if (vista || document.querySelector('.guida-velo')) return;
+      var r = ruoloVisita();
+      if (!r) return;
+      vista = true;
+      var gia = null;
+      try { gia = localStorage.getItem(chiaveVisita(r)); } catch (e) { gia = '1'; }
+      if (!gia) setTimeout(function () { visitaGuidata(r); }, 800);
+    }, 1500);
+  })();
 
   // Sulla pagina del capo, sotto l'intestazione, il nome del reparto nel suo colore.
   if (CONFIG.sezione && CONFIG.sezione.reparto) {
