@@ -1047,6 +1047,11 @@
     background: linear-gradient(135deg, #1b444a, #2c7a7b); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 4px 14px rgba(27, 68, 74, .25); }
   button.parla.ascolta { background: #d9541e; animation: voce-pulsa 1.2s ease-out infinite; }
   @keyframes voce-pulsa { 0% { box-shadow: 0 0 0 0 rgba(217, 84, 30, .55); } 100% { box-shadow: 0 0 0 16px rgba(217, 84, 30, 0); } }
+  .voce-riquadro textarea { width: 100%; font-size: 16px; border: 2px solid #f08a4b; border-radius: 12px; padding: 10px 12px; background: rgba(255, 255, 255, .9); }
+  .voce-pulsanti { display: flex; gap: 8px; margin-top: 8px; }
+  .voce-pulsanti button { min-height: 44px; max-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+  .voce-compila { flex: 1; border: 0; background: linear-gradient(135deg, #1b444a, #2c7a7b); color: #fff; }
+  .voce-annulla { border: 1px solid rgba(27, 68, 74, .3); background: rgba(255, 255, 255, .7); color: #1b444a; }
   .voce-testo { margin: 6px 2px 0; font-size: 14px; color: var(--inchiostro); line-height: 1.35; }
   .voce-testo small { font-size: 12.5px; color: #5a6b76; }
   .da-voce { outline: 2.5px solid #f08a4b !important; outline-offset: 1px; border-radius: 8px; }
@@ -7485,8 +7490,11 @@ function saluto(chi) {
     modificato();
   }
 
+  // Su iPhone il riconoscimento dentro l'app non è affidabile: si usa il microfono della tastiera (dettatura), che funziona bene.
+  var VOCE_TASTIERA = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || !RiconoscimentoVoce;
+
   function tastoVoce(scheda, attivita) {
-    if (!RiconoscimentoVoce) return;
+    var conTastiera = VOCE_TASTIERA;
     var box = document.createElement('div');
     box.className = 'voce-box';
     var tasto = document.createElement('button');
@@ -7496,7 +7504,29 @@ function saluto(chi) {
     var info = document.createElement('p');
     info.className = 'voce-testo';
     info.innerHTML = '<small>Es.: «Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</small>';
+    var riq = document.createElement('div');
+    riq.className = 'voce-riquadro';
+    riq.hidden = true;
+    var area = document.createElement('textarea');
+    area.rows = 3;
+    area.maxLength = 500;
+    area.placeholder = 'Premi il 🎤 della tastiera e parla…';
+    var pulsanti = document.createElement('div');
+    pulsanti.className = 'voce-pulsanti';
+    var fai = document.createElement('button');
+    fai.type = 'button';
+    fai.className = 'voce-compila';
+    fai.textContent = '✓ Compila i campi';
+    var annulla = document.createElement('button');
+    annulla.type = 'button';
+    annulla.className = 'voce-annulla';
+    annulla.textContent = 'Annulla';
+    pulsanti.appendChild(fai);
+    pulsanti.appendChild(annulla);
+    riq.appendChild(area);
+    riq.appendChild(pulsanti);
     box.appendChild(tasto);
+    box.appendChild(riq);
     box.appendChild(info);
     scheda.appendChild(box);
     var mostra = function (testo, piccolo) {
@@ -7505,7 +7535,34 @@ function saluto(chi) {
       el.textContent = testo;
       info.appendChild(el);
     };
+    var applica = function (detto) {
+      var cap = capisciVoce(detto);
+      if (!cap.lavorazione && !cap.righe.length) { mostra('Ho sentito «' + detto + '» ma non ho capito. Riprova o scrivi a mano.', true); return false; }
+      compilaDaVoce(scheda, attivita, cap);
+      mostra('Ho capito «' + detto + '». Controlla i campi in arancione e premi Invia.', true);
+      return true;
+    };
+    fai.addEventListener('click', function () {
+      var detto = area.value.trim();
+      if (!detto) { mostra('Non c\'è niente: premi il 🎤 della tastiera e parla.', true); area.focus(); return; }
+      if (applica(detto)) { riq.hidden = true; tasto.hidden = false; area.blur(); }
+    });
+    annulla.addEventListener('click', function () {
+      riq.hidden = true;
+      tasto.hidden = false;
+      area.blur();
+      mostra('Es.: «Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»', true);
+    });
     tasto.addEventListener('click', function () {
+      if (conTastiera) {
+        // La tastiera si apre solo se il campo prende il fuoco subito, dentro il tocco.
+        area.value = '';
+        riq.hidden = false;
+        tasto.hidden = true;
+        area.focus();
+        mostra('Premi il 🎤 in basso sulla tastiera, di\' tutto in una frase, poi premi «Compila i campi».', true);
+        return;
+      }
       if (voceAttiva) { voceAttiva.stop(); return; }
       var r = new RiconoscimentoVoce();
       r.lang = 'it-IT';
@@ -7527,16 +7584,15 @@ function saluto(chi) {
           : e.error === 'no-speech' ? 'Non ho sentito niente: premi di nuovo e parla.'
           : e.error === 'network' ? 'Serve internet per capire la voce.'
           : e.error === 'aborted' ? '' : 'La voce non ha funzionato: riprova o usa il 🎤 della tastiera.';
+        // Se il riconoscimento non va, il tocco dopo apre la dettatura della tastiera.
+        if (e.error !== 'no-speech' && e.error !== 'aborted') { conTastiera = true; errore += ' Premi di nuovo il tasto: userai il 🎤 della tastiera.'; }
       };
       r.onend = function () {
         voceAttiva = null;
         tasto.classList.remove('ascolta');
         tasto.textContent = '🎤 Dillo a voce';
         if (!detto.trim()) { mostra(errore || 'Non ho sentito niente: premi di nuovo e parla.', true); return; }
-        var cap = capisciVoce(detto);
-        if (!cap.lavorazione && !cap.righe.length) { mostra('Ho sentito «' + detto + '» ma non ho capito. Riprova o scrivi a mano.', true); return; }
-        compilaDaVoce(scheda, attivita, cap);
-        mostra('Ho capito «' + detto + '». Controlla i campi in arancione e premi Invia.', true);
+        applica(detto);
       };
       try { r.start(); } catch (err) { r.onend(); }
     });
@@ -8341,7 +8397,7 @@ function saluto(chi) {
       "Controlla la <b>Data del turno</b> e lo <b>Stabilimento</b> (Pistoia o Serravalle).",
       "Sotto trovi le attività che ti ha dato il capo. Per ognuna scrivi la <b>lavorazione eseguita</b>, il <b>seriale della cassa</b> o il <b>numero del treno</b> e le <b>ore</b>.",
       "Più casse? <b>+ Aggiungi cassa / treno</b>. Una riga sbagliata? La <b>×</b> la toglie.",
-      "<b>🎤 Dillo a voce</b>: premi il tasto e di' tutto in una frase, per esempio <i>«Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</i>. L'app riempie i campi (in arancione): controlla e premi <b>Invia</b>.",
+      "<b>🎤 Dillo a voce</b>: premi il tasto (su iPhone poi premi il 🎤 della tastiera) e di' tutto in una frase, per esempio <i>«Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</i>. L'app riempie i campi (in arancione): controlla e premi <b>Invia</b>.",
       "Hai finito la cassa? Spunta <b>Cassa finita</b> (c'è solo sulle lavorazioni che si seguono a cassa).",
       "Premi <b>Invia</b> in basso e aspetta la conferma.",
       "<b>Ispezioni del cliente</b>: sotto l'attività trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
