@@ -1041,6 +1041,15 @@
   #av-schede button[aria-pressed=true] { color: #fff; font-weight: 700; background: linear-gradient(135deg, rgba(44, 122, 123, .92) 0%, rgba(56, 163, 165, .92) 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 14px rgba(20, 70, 75, .35); }
   #av-schede .conta { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 12px; line-height: 20px; }
+  /* ===== Dillo a voce ===== */
+  .voce-box { margin: 2px 0 12px; }
+  button.parla { display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 44px; max-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #1b444a, #2c7a7b); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 4px 14px rgba(27, 68, 74, .25); }
+  button.parla.ascolta { background: #d9541e; animation: voce-pulsa 1.2s ease-out infinite; }
+  @keyframes voce-pulsa { 0% { box-shadow: 0 0 0 0 rgba(217, 84, 30, .55); } 100% { box-shadow: 0 0 0 16px rgba(217, 84, 30, 0); } }
+  .voce-testo { margin: 6px 2px 0; font-size: 14px; color: var(--inchiostro); line-height: 1.35; }
+  .voce-testo small { font-size: 12.5px; color: #5a6b76; }
+  .da-voce { outline: 2.5px solid #f08a4b !important; outline-offset: 1px; border-radius: 8px; }
   /* ===== Assegnazioni in liquid glass: schede di vetro smerigliato sullo sfondo, colori dei reparti velati. ===== */
   #squadra .sq-viste, #squadra .sq-seg { background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; padding: 4px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
@@ -7359,6 +7368,180 @@ function saluto(chi) {
     $('barra-modulo').hidden = true;
   }
 
+  // ===== Dillo a voce: il dipendente parla e l'app compila lavorazione, casse/treni, ore e "Cassa finita". Non invia mai da sola. =====
+  var RiconoscimentoVoce = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var voceAttiva = null;
+  var NUMERI_VOCE = { zero: 0, un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
+    undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19,
+    venti: 20, ventuno: 21, ventidue: 22, ventitre: 23, 'ventitré': 23, ventiquattro: 24 };
+
+  function capisciVoce(testo) {
+    var t = ' ' + String(testo).toLowerCase().replace(/[’`]/g, "'").replace(/[;:!?]/g, ',') + ' ';
+    var parole = Object.keys(NUMERI_VOCE).sort(function (a, b) { return b.length - a.length; }).join('|');
+    var N = '(\\d+(?:[.,]\\d+)?|' + parole + ')';
+    var FR = '(mezz[ao]|un quarto|tre quarti|\\d{1,2}(?: minuti)?)';
+    var reOre = new RegExp('(?:\\b' + N + '(?:\\s+e\\s+' + FR + ')?\\s+or[ae]\\b(?:\\s+e\\s+' + FR + ')?|\\b(un|mezz)\'?\\s?ora\\b)', 'g');
+    var num = function (x) { return /\d/.test(x) ? parseFloat(x.replace(',', '.')) : NUMERI_VOCE[x]; };
+    var fraz = function (x) {
+      if (!x) return 0;
+      if (/^mezz/.test(x)) return .5;
+      if (x === 'un quarto') return .25;
+      if (x === 'tre quarti') return .75;
+      var m = parseInt(x, 10);
+      return m < 60 ? m / 60 : 0;
+    };
+    var ore = [];
+    t = t.replace(/\bcass[ae]\s+(?:è\s+|e\s+)?(?:finit|terminat|chius|complet)[ao]\b/g, ' §F ')
+      .replace(/\b(?:ho\s+)?(?:finit|terminat|chius|complet)[ao]\b/g, ' §F ')
+      .replace(reOre, function (m, n, f1, f2, u) {
+        ore.push(u ? (u === 'un' ? 1 : .5) : num(n) + fraz(f1 || f2));
+        return ' §O' + (ore.length - 1) + ' ';
+      });
+    var reChiave = /\b(cass[ae]|tren[oi]|seriale|seriali|matricola|lavorazione)\b(?:\s+(?:numero|n\.?|nr\.?|n°))?/g;
+    var pezzi = [], ultimo = 0, chiave = 'lav', m;
+    while ((m = reChiave.exec(t))) {
+      pezzi.push({ chiave: chiave, testo: t.slice(ultimo, m.index) });
+      chiave = m[1] === 'lavorazione' ? 'lav' : 'ser';
+      ultimo = reChiave.lastIndex;
+    }
+    pezzi.push({ chiave: chiave, testo: t.slice(ultimo) });
+
+    var lav = [], righe = [], oreLibere = null, finitaLibera = false;
+    var segni = function (x, riga) {
+      return x.replace(/§O(\d+)/g, function (_, i) {
+        if (riga && riga.ore == null) riga.ore = ore[+i]; else if (oreLibere == null) oreLibere = ore[+i];
+        return ' ';
+      }).replace(/§F/g, function () { if (riga) riga.finita = true; else finitaLibera = true; return ' '; });
+    };
+    pezzi.forEach(function (p) {
+      if (p.chiave === 'lav') { lav.push(segni(p.testo, null)); return; }
+      // Seriale/i: le prime parole con cifre (o sigle corte), separate da "e" o virgola se sono più casse.
+      var parole = p.testo.replace(/,/g, ' , ').split(/\s+/).filter(Boolean);
+      var mie = [], cur = [], i = 0;
+      var chiudi = function () { if (cur.length) { mie.push({ seriale: cur.join('').toUpperCase(), ore: null, finita: false }); cur = []; } };
+      for (; i < parole.length; i++) {
+        var w = parole[i].replace(/\.$/, '');
+        if (/^§/.test(w)) break;
+        if (/\d/.test(w) || (cur.length || /\d/.test(parole[i + 1] || '')) && /^[a-z]{1,3}$/.test(w) && w !== 'e' && w !== 'ore') { cur.push(w.replace(/[.\-\/]/g, '')); continue; }
+        if (NUMERI_VOCE[w] != null && w !== 'un' && w !== 'una') { cur.push(String(NUMERI_VOCE[w])); continue; }
+        if ((w === 'e' || w === ',') && cur.length && /\d|^[a-z]{1,3}$/.test(parole[i + 1] || '')) { chiudi(); continue; }
+        break;
+      }
+      chiudi();
+      if (!mie.length) mie.push({ seriale: '', ore: null, finita: false });
+      var resto = parole.slice(i).join(' ').replace(/ , /g, ', ');
+      // Ore e "finita" detti dopo il seriale valgono per l'ultima cassa nominata.
+      var ultima = mie[mie.length - 1];
+      lav.push(segni(resto, ultima));
+      if (/\b(ciascun[ao]|ognun[ao]|a testa|per cassa)\b/.test(resto) && ultima.ore != null) mie.forEach(function (r) { if (r.ore == null) r.ore = ultima.ore; });
+      righe = righe.concat(mie);
+    });
+    if (oreLibere != null) {
+      var senza = righe.filter(function (r) { return r.ore == null; });
+      if (!righe.length) righe.push({ seriale: '', ore: oreLibere, finita: false });
+      else if (senza.length === 1 || /ciascun|ognun|per cassa|a testa/.test(t)) senza.forEach(function (r) { r.ore = oreLibere; });
+      else if (senza.length) senza[0].ore = oreLibere;
+    }
+    if (finitaLibera) {
+      if (!righe.length) righe.push({ seriale: '', ore: null, finita: true });
+      else righe[righe.length - 1].finita = true;
+    }
+    var pulisci = function (x) {
+      x = ' ' + x.replace(/\b(ciascun[ao]|ognun[ao]|a testa|per cassa)\b/g, ' ').replace(/\s+/g, ' ') + ' ';
+      var prima;
+      do {
+        prima = x;
+        x = x.replace(/^[\s,.]*(?:(?:e|ed|di|per|ho fatto|fatto|ho|oggi|il|lo|la|le|gli|i|del|della|dei|delle|sul|sulla)(?:\s+|$)|l')/, ' ')
+          .replace(/(?:\s+|^)(?:e|ed|di|per|il|la|con)[\s,.]*$/, ' ').replace(/^[\s,.]+|[\s,.]+$/g, '');
+      } while (x !== prima);
+      return x.trim();
+    };
+    var lavorazione = lav.map(pulisci).filter(function (x) { return x.length >= 3; }).join(', ');
+    if (lavorazione) lavorazione = lavorazione.charAt(0).toUpperCase() + lavorazione.slice(1);
+    return { lavorazione: lavorazione, righe: righe };
+  }
+
+  function compilaDaVoce(scheda, attivita, cap) {
+    var segna = function (el) {
+      el.classList.add('da-voce');
+      el.addEventListener('input', function () { el.classList.remove('da-voce'); }, { once: true });
+    };
+    var lav = scheda.querySelector('.lavorazione');
+    if (cap.lavorazione) {
+      lav.value = lav.value.trim() ? lav.value.trim() + ' · ' + cap.lavorazione : cap.lavorazione;
+      segna(lav);
+    }
+    var righe = scheda.querySelector('.righe');
+    cap.righe.forEach(function (x) {
+      var riga = Array.prototype.filter.call(righe.children, function (r) {
+        var o = r.querySelector('.ore');
+        return !r.querySelector('.seriale').value.trim() && !(o && o.value.trim());
+      })[0] || creaRiga(righe, attivita.ore, attivita.cassaFinita);
+      var s = riga.querySelector('.seriale'), o = riga.querySelector('.ore'), f = riga.querySelector('.finita');
+      if (x.seriale) { s.value = x.seriale; segna(s); }
+      if (o && x.ore > 0 && x.ore <= 24) { o.value = formatta(x.ore); segna(o); }
+      if (f && x.finita) { f.checked = true; segna(f.parentNode); }
+    });
+    modificato();
+  }
+
+  function tastoVoce(scheda, attivita) {
+    if (!RiconoscimentoVoce) return;
+    var box = document.createElement('div');
+    box.className = 'voce-box';
+    var tasto = document.createElement('button');
+    tasto.type = 'button';
+    tasto.className = 'parla';
+    tasto.textContent = '🎤 Dillo a voce';
+    var info = document.createElement('p');
+    info.className = 'voce-testo';
+    info.innerHTML = '<small>Es.: «Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</small>';
+    box.appendChild(tasto);
+    box.appendChild(info);
+    scheda.appendChild(box);
+    var mostra = function (testo, piccolo) {
+      info.textContent = '';
+      var el = document.createElement(piccolo ? 'small' : 'span');
+      el.textContent = testo;
+      info.appendChild(el);
+    };
+    tasto.addEventListener('click', function () {
+      if (voceAttiva) { voceAttiva.stop(); return; }
+      var r = new RiconoscimentoVoce();
+      r.lang = 'it-IT';
+      r.interimResults = true;
+      r.continuous = false;
+      r.maxAlternatives = 1;
+      var detto = '', errore = '';
+      voceAttiva = r;
+      tasto.classList.add('ascolta');
+      tasto.textContent = '■ Ho finito';
+      mostra('Ti ascolto… parla adesso.', true);
+      r.onresult = function (e) {
+        detto = Array.prototype.map.call(e.results, function (x) { return x[0].transcript; }).join(' ');
+        mostra('«' + detto + '»', false);
+      };
+      r.onerror = function (e) {
+        errore = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+          ? 'Il microfono non è permesso. Consentilo per questo sito, oppure usa il 🎤 della tastiera.'
+          : e.error === 'no-speech' ? 'Non ho sentito niente: premi di nuovo e parla.'
+          : e.error === 'network' ? 'Serve internet per capire la voce.'
+          : e.error === 'aborted' ? '' : 'La voce non ha funzionato: riprova o usa il 🎤 della tastiera.';
+      };
+      r.onend = function () {
+        voceAttiva = null;
+        tasto.classList.remove('ascolta');
+        tasto.textContent = '🎤 Dillo a voce';
+        if (!detto.trim()) { mostra(errore || 'Non ho sentito niente: premi di nuovo e parla.', true); return; }
+        var cap = capisciVoce(detto);
+        if (!cap.lavorazione && !cap.righe.length) { mostra('Ho sentito «' + detto + '» ma non ho capito. Riprova o scrivi a mano.', true); return; }
+        compilaDaVoce(scheda, attivita, cap);
+        mostra('Ho capito «' + detto + '». Controlla i campi in arancione e premi Invia.', true);
+      };
+      try { r.start(); } catch (err) { r.onend(); }
+    });
+  }
+
   function disegnaAttivita(elenco) {
     messaggio(elenco.length ? '' : window.squadraMia === 'Redolone'
       ? 'Sei nella squadra Redolone (stabilimento di Serravalle): per ora non devi indicare le attività.'
@@ -7406,6 +7589,8 @@ function saluto(chi) {
       }
 
       if (attivita.report && attivita.report.length) disegnaReportOperatore(scheda, attivita.report);
+
+      tastoVoce(scheda, attivita);
 
       var lavorazione = document.createElement('textarea');
       lavorazione.className = 'lavorazione';
@@ -8156,6 +8341,7 @@ function saluto(chi) {
       "Controlla la <b>Data del turno</b> e lo <b>Stabilimento</b> (Pistoia o Serravalle).",
       "Sotto trovi le attività che ti ha dato il capo. Per ognuna scrivi la <b>lavorazione eseguita</b>, il <b>seriale della cassa</b> o il <b>numero del treno</b> e le <b>ore</b>.",
       "Più casse? <b>+ Aggiungi cassa / treno</b>. Una riga sbagliata? La <b>×</b> la toglie.",
+      "<b>🎤 Dillo a voce</b>: premi il tasto e di' tutto in una frase, per esempio <i>«Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</i>. L'app riempie i campi (in arancione): controlla e premi <b>Invia</b>.",
       "Hai finito la cassa? Spunta <b>Cassa finita</b> (c'è solo sulle lavorazioni che si seguono a cassa).",
       "Premi <b>Invia</b> in basso e aspetta la conferma.",
       "<b>Ispezioni del cliente</b>: sotto l'attività trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
