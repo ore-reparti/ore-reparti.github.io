@@ -1029,8 +1029,8 @@
 
   /* ===== Computer (schermo largo, da 900 px): si attiva da sola. Sul telefono non cambia niente. ===== */
   @media (min-width: 900px) {
-    header .testata, header h1 { max-width: 1360px; }
-    main { max-width: 1360px; padding: 24px 28px 80px; }
+    header .testata, header h1 { max-width: 1680px; }
+    main { max-width: 1680px; padding: 24px 32px 80px; }
     /* Pagine dei capi: schede in una colonna a sinistra, contenuto largo a destra. */
     main:has(> #viste-capo:not([hidden])) { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 28px; align-items: start; grid-auto-flow: row dense; }
     main:has(> #viste-capo:not([hidden])) > * { grid-column: 2; }
