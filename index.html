@@ -631,8 +631,8 @@
     --tenue: #6e6e73;
     --bordo: #d1d1d6;
     --linea: #e5e5ea;
-    --primario: #007aff;
-    --accento: #007aff;
+    --primario: #2c7a7b;
+    --accento: #2c7a7b;
     --errore: #ff3b30;
     --errore-sfondo: #fff0ef;
     --ok: #248a3d;
@@ -666,18 +666,18 @@
     min-height: 44px; border: 0; border-radius: 10px; background: #f2f2f7; color: var(--inchiostro); font-size: 17px;
     transition: box-shadow .15s, background .15s;
   }
-  input:focus, select:focus, textarea:focus { outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(0, 122, 255, .35); }
+  input:focus, select:focus, textarea:focus { outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(44, 122, 123, .35); }
   .invalido { background: var(--errore-sfondo); box-shadow: 0 0 0 2px rgba(255, 59, 48, .45); }
   button { border-radius: 12px; font-weight: 600; transition: opacity .15s, transform .08s, background .15s; }
   button:active:not(:disabled) { transform: scale(.98); opacity: .85; }
-  button:focus-visible { outline: 3px solid rgba(0, 122, 255, .4); outline-offset: 2px; }
+  button:focus-visible { outline: 3px solid rgba(44, 122, 123, .4); outline-offset: 2px; }
   .invia { background: var(--primario); color: #fff; border: 0; border-radius: 12px; font-size: 17px; box-shadow: none; min-height: 50px; }
   .invia:disabled { opacity: .45; }
   .azione {
-    min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0, 122, 255, .1);
+    min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(44, 122, 123, .1);
     color: var(--primario); font-size: 15px; font-weight: 600;
   }
-  .azione:hover { background: rgba(0, 122, 255, .16); }
+  .azione:hover { background: rgba(44, 122, 123, .16); }
   .azione.pericolo { background: rgba(255, 59, 48, .1); color: var(--errore); }
   .azione.conferma { background: var(--errore); color: #fff; }
   .aggiungi { border: 0; border-radius: 12px; background: rgba(255, 255, 255, .7); color: var(--primario); }
@@ -760,7 +760,7 @@
   .chip[aria-pressed=true].chip-malattia, .chip.piccolo.chip-malattia { background: rgba(255, 59, 48, .14); color: #d70015; border: 0; }
   .chip[aria-pressed=true].chip-ferie, .chip.piccolo.chip-ferie { background: rgba(52, 199, 89, .16); color: #248a3d; border: 0; }
   .chip[aria-pressed=true].chip-permesso, .chip.piccolo.chip-permesso { background: rgba(255, 159, 10, .18); color: #c93400; border: 0; }
-  .lavorate { background: #007aff; }
+  .lavorate { background: #2c7a7b; }
   .straordinario { background: #af52de; }
   .permessi { background: #ff9f0a; }
   .ferie { background: #34c759; }
@@ -833,7 +833,7 @@
   .torta-legenda { list-style: none; margin: 0; padding: 0; font-size: 14px; flex: 1; min-width: 180px; }
   .torta-legenda li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
   .torta-legenda .valore { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--tenue); }
-  .presenza { background: #007aff; }
+  .presenza { background: #2c7a7b; }
   .ingiustificate { background: #8e8e93; }
   .tabella-riepilogo { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
   .tabella-riepilogo th, .tabella-riepilogo td { padding: 6px 4px; text-align: right; border-bottom: .5px solid var(--linea); }
@@ -844,7 +844,7 @@
   .cal-giorno.st-malattia { background: rgba(255, 59, 48, .2); }
   .cal-giorno.st-permesso { background: rgba(255, 159, 10, .25); }
   .cal-giorno.st-ingiustificata { background: rgba(142, 142, 147, .35); }
-  .cal-giorno.st-presente { background: rgba(0, 122, 255, .1); }
+  .cal-giorno.st-presente { background: rgba(44, 122, 123, .1); }
   .cal-etichetta { font-size: 10px; color: var(--inchiostro); }
   .chip.piccolo.chip-ingiustificata, .chip[aria-pressed=true].chip-ingiustificata { background: rgba(99, 99, 102, .3); color: #1c1c1e; border-color: transparent; }
   .stato.in-ritardo { background: rgba(255, 59, 48, .12); color: #d70015; }
@@ -898,7 +898,7 @@
     background-color: #ececf1; border: 1px solid #c7c7cc; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .04);
   }
   input:not([type=checkbox]):not([type=radio]):hover, select:hover, textarea:hover { border-color: #aeaeb2; }
-  input:focus, select:focus, textarea:focus { background-color: #fff; border-color: var(--primario); box-shadow: 0 0 0 3px rgba(0, 122, 255, .25); }
+  input:focus, select:focus, textarea:focus { background-color: #fff; border-color: var(--primario); box-shadow: 0 0 0 3px rgba(44, 122, 123, .25); }
   input::placeholder, textarea::placeholder { color: #8e8e93; }
   select {
     -webkit-appearance: none; appearance: none; padding-right: 34px;
@@ -912,7 +912,7 @@
   .chip[aria-pressed=true] { border-color: transparent; }
   .firma-pad canvas { border: 1.5px dashed #aeaeb2; background: #fafafa; }
   .viste-capo { background: #e3e3e8; }
-  .azione { border: 1px solid rgba(0, 122, 255, .25); }
+  .azione { border: 1px solid rgba(44, 122, 123, .25); }
   .azione.pericolo { border-color: rgba(255, 59, 48, .3); }
   [hidden] { display: none !important; }
 
@@ -1066,12 +1066,18 @@
   .lav-vista button { min-height: 36px; max-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #1b444a; font-weight: 600; font-size: 14px; }
   .lav-vista button[aria-pressed=true] { background: linear-gradient(135deg, #1b444a, #2c7a7b); color: #fff; }
   .lav-cerca-giorno { width: 100%; margin: 0 0 10px; border-radius: 999px; padding: 10px 16px; }
-  .lav-reparti { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0 0 12px; }
-  .lav-reparti button { --rep: #8a8a8e; min-height: 48px; max-height: 48px; border-radius: 14px; border: 2px solid var(--rep); background: rgba(255, 255, 255, .7);
-    color: var(--rep); font-weight: 800; font-size: 16px; }
-  .lav-reparti button.reparto-verniciatura { --rep: #1d5fa8; }
-  .lav-reparti button.reparto-carpenteria { --rep: #6b3fa0; }
-  .lav-reparti button[aria-pressed=true] { background: var(--rep); color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .15); }
+  /* Pulsanti dei reparti: vetro come le altre barre, ma con il colore del reparto (pallino e scelta). */
+  .lav-reparti { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin: 0 0 12px; padding: 5px; border-radius: 999px;
+    background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10);
+    -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%); }
+  .lav-reparti button { --rep: #8a8a8e; --rep2: #b0b0b4; min-height: 42px; max-height: 42px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .4);
+    color: #17383c; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+  .lav-reparti button::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--rep); box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); }
+  .lav-reparti button.reparto-verniciatura { --rep: #1d5fa8; --rep2: #3f8fd8; }
+  .lav-reparti button.reparto-carpenteria { --rep: #6b3fa0; --rep2: #9a6fd0; }
+  .lav-reparti button[aria-pressed=true] { background: linear-gradient(135deg, var(--rep) 0%, var(--rep2) 100%); color: #fff; border-color: rgba(255, 255, 255, .7);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px rgba(20, 40, 70, .3); }
+  .lav-reparti button[aria-pressed=true]::before { background: #fff; box-shadow: none; }
   .elenco-reparto { margin: 8px 0 18px; }
   .elenco-reparto .elenco-persona { margin: 0 0 10px; }
   .elenco-reparto h3.reparto { text-transform: none; letter-spacing: .02em; }
@@ -1115,6 +1121,61 @@
   #squadra .sq-chip.sq-carpenteria { background: rgba(239, 230, 250, .75); border-color: rgba(107, 63, 160, .7); }
   #squadra .sq-chip.piu { background: rgba(255, 255, 255, .25); border-color: rgba(23, 56, 60, .3); }
   #squadra .sq-card h2 .n { background: rgba(255, 255, 255, .7); }
+  /* ===== Tutto arrotondato (capo cantiere: niente angoli squadrati) =====
+     Pulsanti e campi a pillola, testi lunghi e riquadri con angoli morbidi. Restano a parte solo le testate delle commesse. */
+  html body button:not(#_):not(#__):not(.sq-com-testa) { border-radius: 999px !important; }
+  html body #squadra .sq-com-testa { border-radius: 16px !important; }
+  html body input:not(#_):not(#__):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),
+  html body select:not(#_):not(#__) { border-radius: 999px !important; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=number]), select { padding-left: 16px !important; padding-right: 14px !important; }
+  html body textarea:not(#_):not(#__) { border-radius: 18px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  .spunta, .abb-capo, .avviso, .lav-cassa, .persona-box, .lav-card, .sq-card { border-radius: 18px !important; }
+  .cal-giorno { border-radius: 12px !important; }
+  .cal-voce { border-radius: 999px !important; }
+  /* ===== Stile unico: tutte le barre di pulsanti come la barra delle sottoschede (vetro, pillole, scelta in petrolio) ===== */
+  html body #viste-operatore, html body .lav-vista, html body #squadra .sq-viste, html body #squadra .sq-seg, html body #av-schede {
+    background: rgba(255, 255, 255, .55) !important; border: 1px solid rgba(255, 255, 255, .6) !important; border-radius: 999px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10) !important; padding: 5px !important; gap: 6px !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%); }
+  html body .att-filtri button[aria-pressed]:not(#_), html body .segmenti button:not(#_),
+  html body #viste-operatore button:not(#_), html body .lav-vista button:not(#_), html body #squadra .sq-viste button:not(#_),
+  html body #squadra .sq-seg button:not(#_), html body #av-schede button:not(#_) {
+    background: rgba(255, 255, 255, .4) !important; border: 1px solid rgba(255, 255, 255, .55) !important; color: #17383c !important;
+    font-weight: 600; box-shadow: none !important; }
+  html body .att-filtri button[aria-pressed=true]:not(#_), html body .segmenti button[aria-pressed=true]:not(#_),
+  html body #viste-operatore button[aria-pressed=true]:not(#_), html body .lav-vista button[aria-pressed=true]:not(#_),
+  html body #squadra .sq-viste button[aria-pressed=true]:not(#_), html body #squadra .sq-seg button[aria-pressed=true]:not(#_),
+  html body #av-schede button[aria-pressed=true]:not(#_) {
+    background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%) !important; color: #fff !important; border-color: rgba(255, 255, 255, .7) !important;
+    font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px rgba(20, 70, 75, .35) !important; }
+  html body #viste-operatore button[aria-pressed=true] *, html body .lav-vista button[aria-pressed=true] * { color: #fff !important; }
+  /* Le scelte a pillola (Ferie / Permesso / Malattia…): vetro, e la scelta in petrolio come nelle barre. Le etichette piccole restano colorate. */
+  html body .chip-tipi { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; padding: 5px; gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10); }
+  html body .chip:not(.piccolo):not(#_) { background: rgba(255, 255, 255, .4) !important; border: 1px solid rgba(255, 255, 255, .55) !important; color: #17383c !important; font-weight: 600; box-shadow: none !important; }
+  html body .chip:not(.piccolo)[aria-pressed=true]:not(#_) { background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%) !important; color: #fff !important;
+    border-color: rgba(255, 255, 255, .7) !important; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px rgba(20, 70, 75, .35) !important; }
+  /* Tutti i campi di ricerca uguali agli altri campi: chiari, con il bordo bianco. */
+  html body input[type=search]:not(#_), html body #squadra .sq-cerca:not(#_) { background: rgba(255, 255, 255, .72) !important; border: 1px solid rgba(255, 255, 255, .6) !important; color: #17383c !important; }
+  /* «Ordina le schede» sta sullo sfondo scuro: chiaro, non petrolio. */
+  html body #apri-ordina-schede:not(#_) { color: rgba(255, 255, 255, .92) !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); background: transparent !important; }
+  /* Pulsanti principali (Entra, Invia, Dillo a voce, Compila…): lo stesso petrolio della scelta, niente più blu. */
+  html body .invia:not(#_):not(:disabled), html body button.parla:not(#_):not(.ascolta), html body .voce-compila:not(#_), html body button[type=submit]:not(#_):not(.mini):not(:disabled) {
+    background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%) !important; color: #fff !important; border: 0 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 4px 14px rgba(20, 70, 75, .3) !important; }
+  /* I riquadri dei reparti (attività del dipendente, elenco lavorazioni): vetro velato del colore del reparto, testata sfumata. */
+  html body .gruppo-reparto:not(#_) { border: 1px solid rgba(255, 255, 255, .6) !important; background: color-mix(in srgb, var(--rep) 12%, rgba(255, 255, 255, .45)) !important;
+    border-radius: 22px !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 26px rgba(20, 40, 70, .14);
+    -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+  html body .gruppo-reparto h3.reparto:not(#_) { background: linear-gradient(135deg, var(--rep) 0%, color-mix(in srgb, var(--rep) 68%, #fff) 100%) !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+  /* La fascia della squadra sotto la testata: sfumata ai lati come lo sfondo, vetro, colore del reparto. */
+  html body .banda-reparto:not(#_) { --rgb: 29, 95, 168;
+    background: linear-gradient(90deg, rgba(var(--rgb), 0) 0%, rgba(var(--rgb), .72) 20%, rgba(var(--rgb), .82) 50%, rgba(var(--rgb), .72) 80%, rgba(var(--rgb), 0) 100%) !important;
+    color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .35); border: 0; padding: 8px 16px; font-size: 12.5px; font-weight: 700; letter-spacing: .18em;
+    -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+  html body .banda-reparto.reparto-carpenteria:not(#_) { --rgb: 107, 63, 160; }
+  html body .banda-reparto.reparto-redolone:not(#_) { --rgb: 217, 84, 30; }
   /* ===== Computer (schermo largo, da 900 px): si attiva da sola. Sul telefono non cambia niente. ===== */
   @media (min-width: 900px) {
     header .testata, header h1 { max-width: 1680px; }
@@ -3014,7 +3075,7 @@ function saluto(chi) {
       [['Aperta', 'Da consegnare'], ['Consegnata', 'Consegnate'], ['Respinta', 'Respinte'], ['', 'Tutte']].forEach(function (x) {
         var b = bottone(fil, x[1] + ' (' + (x[0] ? conta[x[0]] || 0 : abb.richieste.length) + ')', 'mini', function () { filtroAbb = x[0]; disegnaAbb(); });
         b.setAttribute('aria-pressed', filtroAbb === x[0] ? 'true' : 'false');
-        if (filtroAbb === x[0]) { b.style.background = '#1f3a4d'; b.style.color = '#fff'; }
+        if (filtroAbb === x[0]) { b.style.background = 'linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%)'; b.style.color = '#fff'; }
       });
       var ce = document.createElement('input');
       ce.type = 'search'; ce.placeholder = 'Cerca dipendente o capo'; ce.value = cercaAbb; ce.style.width = '100%'; ce.style.marginBottom = '8px';
@@ -3048,7 +3109,7 @@ function saluto(chi) {
               google.script.run.withSuccessHandler(function (r) { abb = r; disegnaAbb(); avviso('Bump cap consegnato a ' + a.nome + ' e firmato.', true); })
                 .withFailureHandler(function (e) { bc.disabled = false; avviso(e.message); }).consegnaBumpCap(cred, a.id);
             });
-            bc.style.background = '#1f3a4d'; bc.style.color = '#fff';
+            bc.style.background = 'linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%)'; bc.style.color = '#fff';
           }
           if (a.pdf) {
             var sc = bottone(az, 'Modulo PDF', 'mini', function () {
@@ -3082,7 +3143,29 @@ function saluto(chi) {
     'html body > header { display: none !important; }',
     'html body main { max-width: none; padding: 2px 2px 120px; }',
     'html body main.stretto { max-width: 820px; margin: 0; }',
-    'html body .barra > div { max-width: none; }'
+    'html body .barra > div { max-width: none; }',
+    // Anche dentro Avanzamenti tutto arrotondato, come nel resto dell'app.
+    'html body button { border-radius: 999px !important; }',
+    'html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), html body select { border-radius: 999px !important; }',
+    'html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=number]), html body select { padding-left: 16px !important; padding-right: 14px !important; }',
+    'html body textarea { border-radius: 18px !important; }',
+    // Gli stessi colori dell'app: petrolio al posto del blu.
+    'html:root { --primario: #2c7a7b !important; }',
+    'html body input:focus, html body select:focus, html body textarea:focus { box-shadow: 0 0 0 3px rgba(44, 122, 123, .25) !important; }',
+    'html body .elenco-att button[aria-pressed=true], html body .scelta.attiva { box-shadow: 0 0 0 2px rgba(44, 122, 123, .3) !important; }',
+    'html body .et-avanza { background: rgba(44, 122, 123, .14) !important; color: #1b5e5f !important; }',
+    'html body .storia-riga.questa { background: rgba(44, 122, 123, .1) !important; }',
+    // Le commesse: vetro come le barre dell'app, ognuna con il suo colore (pallino; scelta piena e sfumata).
+    'html body .commesse { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .6); border-radius: 26px; padding: 5px;' +
+      ' box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10); }',
+    'html body .commesse button { background: rgba(255, 255, 255, .45) !important; border: 1px solid rgba(255, 255, 255, .6) !important; color: #17383c !important;' +
+      ' min-height: 42px !important; box-shadow: none !important; font-weight: 700; }',
+    'html body .commesse button::before { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85) !important; }',
+    'html body .commesse button[aria-pressed=true]::before { box-shadow: none !important; background: none !important; }',
+    'html body .commesse button { white-space: nowrap; font-size: 14px !important; padding: 0 12px !important; }',
+    'html body .commesse button[aria-pressed=true] { background: linear-gradient(135deg, var(--com, #2c7a7b) 0%, color-mix(in srgb, var(--com, #38a3a5) 65%, #fff) 100%) !important;' +
+      ' color: color-mix(in srgb, var(--com, #333) 22%, #000) !important; border-color: rgba(255, 255, 255, .75) !important;' +
+      ' box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 4px 14px rgba(20, 40, 70, .25) !important; }'
   ].join('\n');
   // Le schede di Avanzamenti (Inserisci, Casse aperte…) le mostra l'app, sopra la cornice, come pillole sue:
   // toccarne una preme quella vera dentro Avanzamenti; numerini e scheda scelta si aggiornano da soli.
@@ -6701,7 +6784,7 @@ function saluto(chi) {
 
   /* ----- Pagina del capo del personale ----- */
 
-  var COLORI_TORTA = [['presenza', 'Presenze', '#007aff'], ['ferie', 'Ferie', '#34c759'], ['permessi', 'Permessi', '#ff9f0a'],
+  var COLORI_TORTA = [['presenza', 'Presenze', '#2c7a7b'], ['ferie', 'Ferie', '#34c759'], ['permessi', 'Permessi', '#ff9f0a'],
     ['malattia', 'Malattia', '#ff3b30'], ['ingiustificate', 'Non giustificate', '#8e8e93']];
 
   function disegnaTorta(tot) {
@@ -8664,8 +8747,8 @@ function saluto(chi) {
 
   function avviaOperatore(perCapo) {
     if (!perCapo) $('modulo').hidden = false;
-    // Per il dipendente le schede sono riquadri con l'icona, come nelle pagine dei capi.
-    if (!perCapo) $('viste-operatore').classList.add('schede-capo');
+    // Le schede personali (Lavoro, Ferie, Malattia, DPI…) hanno la stessa barra a pillole del resto dell'app, anche per i capi.
+    $('viste-operatore').classList.add('schede-capo');
 
     $('data').value = dataTurno();
     $('data').max = oggi();
