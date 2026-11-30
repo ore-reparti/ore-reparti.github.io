@@ -945,6 +945,10 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10) !important;
   }
   header { border-width: 0 0 1px 0 !important; border-radius: 0 !important; }
+  /* La barra delle sottoschede: a pillola come quella delle schede, senza angoli. */
+  #sotto-schede { border-radius: 999px !important; padding: 5px !important; gap: 6px; scrollbar-width: none; }
+  #sotto-schede::-webkit-scrollbar { display: none; }
+  #sotto-schede button { border-radius: 999px !important; }
   .viste-capo.schede-capo button, #sotto-schede button, .segmenti button { background: rgba(255, 255, 255, .4) !important; border: 1px solid rgba(255, 255, 255, .55) !important; border-radius: 16px !important; }
   /* La scheda scelta: petrolio pieno, testo bianco */
   .viste-capo.schede-capo button[aria-pressed=true], #sotto-schede button[aria-pressed=true], .segmenti button[aria-pressed=true],
@@ -1056,6 +1060,41 @@
   .voce-testo { margin: 6px 2px 0; font-size: 14px; color: var(--inchiostro); line-height: 1.35; }
   .voce-testo small { font-size: 12.5px; color: #5a6b76; }
   .da-voce { outline: 2.5px solid #f08a4b !important; outline-offset: 1px; border-radius: 8px; }
+  /* ===== Lavori del giorno: vista elenco ===== */
+  .lav-vista { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 12px; border-radius: 999px; background: rgba(255, 255, 255, .5);
+    border: 1px solid rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .lav-vista button { min-height: 36px; max-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #1b444a; font-weight: 600; font-size: 14px; }
+  .lav-vista button[aria-pressed=true] { background: linear-gradient(135deg, #1b444a, #2c7a7b); color: #fff; }
+  .lav-cerca-giorno { width: 100%; margin: 0 0 10px; border-radius: 999px; padding: 10px 16px; }
+  .lav-reparti { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0 0 12px; }
+  .lav-reparti button { --rep: #8a8a8e; min-height: 48px; max-height: 48px; border-radius: 14px; border: 2px solid var(--rep); background: rgba(255, 255, 255, .7);
+    color: var(--rep); font-weight: 800; font-size: 16px; }
+  .lav-reparti button.reparto-verniciatura { --rep: #1d5fa8; }
+  .lav-reparti button.reparto-carpenteria { --rep: #6b3fa0; }
+  .lav-reparti button[aria-pressed=true] { background: var(--rep); color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .15); }
+  .elenco-reparto { margin: 8px 0 18px; }
+  .elenco-reparto .elenco-persona { margin: 0 0 10px; }
+  .elenco-reparto h3.reparto { text-transform: none; letter-spacing: .02em; }
+  .elenco-riga { border-left: 4px solid rgba(44, 122, 123, .5); padding: 6px 0 6px 10px; margin-top: 8px; }
+  .elenco-su { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .elenco-att { flex: 1; min-width: 140px; font-size: 13px; color: #5a6b76; }
+  .elenco-lav { margin-top: 3px; font-size: 14.5px; color: var(--inchiostro); line-height: 1.35; }
+  /* ===== Scheda dipendente ===== */
+  #cerca-persona { width: 100%; margin: 4px 0 12px; border-radius: 999px; padding: 10px 16px; }
+  .persone-elenco { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.persona-nome { min-height: 40px; max-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(27, 68, 74, .18);
+    background: rgba(255, 255, 255, .7); color: #1b444a; font-weight: 600; font-size: 14px; }
+  button.persona-torna { min-height: 38px; max-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: rgba(27, 68, 74, .1); color: #1b444a; font-weight: 700; margin-bottom: 10px; }
+  .persona-titolo { margin: 0 0 6px; font-size: 22px; color: var(--inchiostro); }
+  .persona-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .persona-chip { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(44, 122, 123, .14); color: #1b444a; }
+  .persona-chip.no { background: rgba(217, 84, 30, .14); color: #a8401a; }
+  .persona-box { margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .7); }
+  .persona-box .titoletto { margin-top: 0; }
+  .persona-sotto { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5a6b76; }
+  .persona-giorno { margin-top: 10px; }
+  .persona-data { font-weight: 700; font-size: 13.5px; color: #1b444a; margin-bottom: 4px; }
+  .persona-att { flex: 1; font-size: 13px; color: var(--inchiostro); margin-left: 8px; }
   /* ===== Assegnazioni in liquid glass: schede di vetro smerigliato sullo sfondo, colori dei reparti velati. ===== */
   #squadra .sq-viste, #squadra .sq-seg { background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; padding: 4px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 6px 24px rgba(20, 40, 70, .10); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
@@ -1469,6 +1508,14 @@
     <section class="scheda" id="att-storico"></section>
     <section class="scheda" id="att-abb"></section>
   </section>
+  <section id="scheda-persona" class="scheda" hidden>
+    <h2>Scheda dipendente</h2>
+    <p class="spiega" id="spiega-persona">Scegli un dipendente: vedi in un posto solo dove lavora, cosa ha fatto, ferie, permessi, malattie, attrezzi, DPI e abbigliamento.</p>
+    <input type="search" id="cerca-persona" placeholder="Cerca un nome…" autocomplete="off" aria-label="Cerca un dipendente">
+    <div id="elenco-persone" class="persone-elenco"></div>
+    <div id="avviso-persona" class="avviso" role="alert" hidden></div>
+    <div id="contenuto-persona"></div>
+  </section>
   <details id="gestione" class="scheda" hidden>
     <summary id="gestione-titolo"></summary>
     <div id="avviso-gestione" class="avviso" role="alert" hidden></div>
@@ -1516,7 +1563,7 @@
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2011,6 +2058,7 @@ function saluto(chi) {
     });
     ricalcola();
     avviaPrestiti(dati, cred, ricalcola);
+    if (dati.puoGestire) avviaSchedaPersona(cred, dati.dipendenti);
     // I capi reparto senza gestione vedono soltanto le assegnazioni.
     var aggiornaElenco = !dati.puoGestire ? function () {} : avviaGestione(cred, dati.dipendenti, !cred.sezioneId, function () {
       // Le spunte non ancora salvate restano come sono.
@@ -4338,6 +4386,163 @@ function saluto(chi) {
     nuovo('small', '', 'Inserita dal dipendente → finita (spunta "Cassa finita" o treno chiuso) → avanzata dagli addetti agli avanzamenti → inserita a MOM.', l);
   }
 
+  // ===== Scheda dipendente: si sceglie una persona e si vede tutto (lavori, assegnazioni, ferie, assenze, attrezzi, abbigliamento) =====
+  function avviaSchedaPersona(cred, dipendenti) {
+    $('scheda-persona').hidden = false;
+    var dataIt = function (d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
+    var dataBreveIt = function (d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) : ''; };
+    var giornoNome = function (d) { return ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'][new Date(d + 'T12:00').getDay()]; };
+    var ore = function (n) { return String(Math.round(n * 100) / 100).replace('.', ',') + ' h'; };
+    var bello = function (n) { return String(n).toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
+    var periodo = function (dal, al) { return al && al !== dal ? dataIt(dal) + ' → ' + dataIt(al) : dataIt(dal); };
+    var nomi = dipendenti.filter(function (x) { return x.gestibile; }).map(function (x) { return x.nome; }).sort();
+    var elenco = $('elenco-persone'), box = $('contenuto-persona'), cerca = $('cerca-persona');
+    var aperto = null;
+    var disegnaElenco = function () {
+      elenco.textContent = '';
+      var t = cerca.value.trim().toLowerCase();
+      var vis = nomi.filter(function (n) { return !t || n.toLowerCase().indexOf(t) !== -1; });
+      if (!vis.length) nuovo('p', 'spiega', 'Nessun dipendente con questo nome.', elenco);
+      vis.forEach(function (n) {
+        var b = nuovo('button', 'persona-nome', bello(n), elenco);
+        b.type = 'button';
+        b.addEventListener('click', function () { apri(n); });
+      });
+    };
+    cerca.addEventListener('input', disegnaElenco);
+    var mostraElenco = function (si) {
+      elenco.hidden = !si; cerca.hidden = !si; $('spiega-persona').hidden = !si;
+      if (si) { aperto = null; box.textContent = ''; $('avviso-persona').hidden = true; }
+    };
+    var riquadro = function (titolo, padre) {
+      var r = nuovo('div', 'persona-box', null, padre);
+      nuovo('h3', 'titoletto', titolo, r);
+      return r;
+    };
+    var etichetta = function (testo, tipo, padre) { return nuovo('span', 'att-etichetta' + (tipo ? ' ' + tipo : ''), testo, padre); };
+    var riga = function (padre, testo, sotto, eti, tipoEti) {
+      var r = nuovo('div', 'att-riga', null, padre);
+      var t = nuovo('div', 'att-testo', testo, r);
+      if (sotto) nuovo('small', '', sotto, t);
+      if (eti) etichetta(eti, tipoEti, nuovo('div', 'att-azioni', null, r));
+      return r;
+    };
+    function disegna(d) {
+      box.textContent = '';
+      var torna = nuovo('button', 'persona-torna', '‹ Tutti i dipendenti', box);
+      torna.type = 'button';
+      torna.addEventListener('click', function () { mostraElenco(true); window.scrollTo(0, 0); });
+      var testa = nuovo('div', 'persona-testa', null, box);
+      nuovo('h3', 'persona-titolo', bello(d.nome), testa);
+      var chips = nuovo('div', 'persona-chips', null, testa);
+      (d.reparti.length ? d.reparti : ['Senza reparto']).forEach(function (r) { nuovo('span', 'persona-chip', r, chips); });
+      if (d.squadra && d.reparti.indexOf(d.squadra) === -1) nuovo('span', 'persona-chip', 'Squadra ' + d.squadra, chips);
+      nuovo('span', 'persona-chip' + (d.pinAttivo ? '' : ' no'), d.pinAttivo ? 'PIN attivo' : 'PIN non attivo', chips);
+      if (d.approvatori) nuovo('p', 'spiega piccola', 'Ferie e permessi li approva: ' + d.approvatori + '.', testa);
+
+      // Dove lavora
+      var dove = riquadro('Assegnato a', box);
+      if (!d.assegnato.length && !d.aiuti.length) nuovo('p', 'spiega', 'Nessuna attività assegnata.', dove);
+      d.assegnato.forEach(function (x) { riga(dove, x.commessa + ' – ' + x.attivita, x.reparto || ''); });
+      d.aiuti.forEach(function (x) { riga(dove, x.commessa + ' – ' + x.attivita, 'In aiuto ' + (x.dal === x.al ? 'il ' + dataIt(x.dal) : 'dal ' + dataIt(x.dal) + ' al ' + dataIt(x.al)), 'Aiuto', 'attesa'); });
+
+      // Lavori fatti
+      var lav = riquadro('Lavori fatti (ultimi 60 giorni)', box);
+      var tot = nuovo('div', 'lav-riassunto', null, lav);
+      nuovo('span', 'lav-num ok', null, tot).innerHTML = '<b>' + ore(d.totali.oreMese) + '</b> questo mese · ' + d.totali.giorniMese + ' gg';
+      nuovo('span', 'lav-num', null, tot).innerHTML = '<b>' + ore(d.totali.oreMesePrima) + '</b> mese scorso · ' + d.totali.giorniMesePrima + ' gg';
+      if (!d.lavori.length) nuovo('p', 'spiega', 'Nessun lavoro inviato negli ultimi 60 giorni.', lav);
+      var perGiorno = [], idx = {};
+      d.lavori.forEach(function (x) {
+        if (!(x.data in idx)) { idx[x.data] = perGiorno.length; perGiorno.push({ data: x.data, righe: [] }); }
+        perGiorno[idx[x.data]].righe.push(x);
+      });
+      var quanti = 7;
+      var zonaLav = nuovo('div', '', null, lav);
+      var disegnaLavori = function () {
+        zonaLav.textContent = '';
+        perGiorno.slice(0, quanti).forEach(function (g) {
+          var oreG = g.righe.reduce(function (s, x) { return s + (x.ore || 0); }, 0);
+          var gb = nuovo('div', 'persona-giorno', null, zonaLav);
+          nuovo('div', 'persona-data', giornoNome(g.data) + ' ' + dataBreveIt(g.data) + (oreG ? ' · ' + ore(oreG) : ''), gb);
+          g.righe.forEach(function (x) {
+            var det = nuovo('details', 'lav-cassa', null, gb);
+            var sm = nuovo('summary', '', null, det);
+            nuovo('span', 'lav-ser', x.seriale || '—', sm);
+            nuovo('span', 'persona-att', x.commessa + ' – ' + x.attivita, sm);
+            if (x.ore) nuovo('span', 'lav-ore', ore(x.ore), sm);
+            nuovo('div', 'lav-lavorazione', (x.lavorazione || 'Lavorazione non scritta') + (x.note ? ' · Note: ' + x.note : ''), det);
+          });
+        });
+        if (perGiorno.length > quanti) {
+          var altri = nuovo('button', 'aggiungi', 'Mostra altri giorni (' + (perGiorno.length - quanti) + ')', zonaLav);
+          altri.type = 'button';
+          altri.addEventListener('click', function () { quanti += 14; disegnaLavori(); });
+        }
+      };
+      disegnaLavori();
+
+      // Ferie, permessi e malattie
+      var fer = riquadro('Ferie, permessi e malattia (' + d.oggi.slice(0, 4) + ')', box);
+      var conta = nuovo('div', 'lav-riassunto', null, fer);
+      ['Ferie', 'Permesso', 'Malattia', 'Ingiustificata'].forEach(function (t) {
+        var c = d.contaAnno[t];
+        if (!c && t === 'Ingiustificata') return;
+        var testo = !c ? '0 gg' : [c.giorni ? c.giorni + ' gg' : '', c.ore ? ore(c.ore) : ''].filter(Boolean).join(' + ') || '0 gg';
+        nuovo('span', 'lav-num' + (t === 'Malattia' && c ? ' no' : ''), null, conta).innerHTML = '<b>' + testo + '</b> ' + (t === 'Permesso' ? 'permessi' : t.toLowerCase());
+      });
+      nuovo('h4', 'persona-sotto', 'Richieste', fer);
+      if (!d.richieste.length) nuovo('p', 'spiega', 'Nessuna richiesta.', fer);
+      d.richieste.slice(0, 10).forEach(function (r) {
+        var st = String(r.stato || '');
+        var tipoEti = /approv/i.test(st) ? 'ok' : /respint|annull/i.test(st) ? 'no' : 'attesa';
+        riga(fer, r.tipo + ' · ' + periodo(r.dal, r.al) + (r.dalle ? ' · ' + r.dalle + '–' + r.alle : ''), (r.motivo ? r.motivo + ' · ' : '') + 'chiesta il ' + dataIt(String(r.il || '').slice(0, 10)), st, tipoEti);
+      });
+      nuovo('h4', 'persona-sotto', 'Assenze registrate', fer);
+      if (!d.assenze.length) nuovo('p', 'spiega', 'Nessuna assenza registrata.', fer);
+      d.assenze.slice(0, 12).forEach(function (a) {
+        var quanto = a.ore ? ore(a.ore) : a.giorni + (a.giorni === 1 ? ' giorno' : ' giorni');
+        riga(fer, a.tipo + ' · ' + periodo(a.dal, a.al), quanto,
+          a.tipo === 'Malattia' ? (a.certificato === 'consegnato' ? 'Certificato ok' : 'Certificato mancante') : '',
+          a.certificato === 'consegnato' ? 'ok' : 'no');
+      });
+
+      // Attrezzi e DPI
+      var att = riquadro('Attrezzi e DPI', box);
+      nuovo('h4', 'persona-sotto', 'Attrezzi in carico (' + d.attrezzi.inCarico.length + ')', att);
+      if (!d.attrezzi.inCarico.length) nuovo('p', 'spiega', 'Nessun attrezzo in carico.', att);
+      d.attrezzi.inCarico.forEach(function (a) {
+        riga(att, a.descrizione + (a.serie ? ' · ' + a.serie : ''), [a.marca, 'dal ' + dataIt(a.dal)].filter(Boolean).join(' · '), a.ricevuto ? 'Ricevuto' : 'Da confermare', a.ricevuto ? 'ok' : 'attesa');
+      });
+      nuovo('h4', 'persona-sotto', 'DPI consegnati', att);
+      if (!d.attrezzi.dpi.length) nuovo('p', 'spiega', 'Nessun DPI consegnato.', att);
+      d.attrezzi.dpi.slice(0, 10).forEach(function (m) {
+        riga(att, m.descrizione + ' ×' + m.qta, dataIt(m.data), m.ricevuto ? 'Ricevuto' : 'Da confermare', m.ricevuto ? 'ok' : 'attesa');
+      });
+
+      // Abbigliamento
+      var ab = riquadro('Abbigliamento', box);
+      if (!d.abbigliamento.length) nuovo('p', 'spiega', 'Nessuna richiesta di abbigliamento.', ab);
+      d.abbigliamento.slice(0, 8).forEach(function (a) {
+        var capi = (a.consegnato && a.consegnato.length ? a.consegnato : a.richiesto || []).map(function (x) { return x.capo + (x.taglia ? ' ' + x.taglia : '') + ' ×' + x.qta; }).join(', ');
+        riga(ab, capi || 'Richiesta', 'Chiesta il ' + dataIt(String(a.data || '').slice(0, 10)), a.stato, a.stato === 'Consegnata' ? 'ok' : a.stato === 'Respinta' ? 'no' : 'attesa');
+      });
+    }
+    function apri(n) {
+      aperto = n;
+      mostraElenco(false);
+      $('avviso-persona').hidden = true;
+      box.textContent = '';
+      nuovo('p', 'spiega', 'Carico la scheda di ' + bello(n) + '…', box);
+      window.scrollTo(0, 0);
+      google.script.run
+        .withSuccessHandler(function (d) { if (aperto === n) disegna(d); })
+        .withFailureHandler(function (e) { if (aperto !== n) return; mostraElenco(true); mostraAvviso('avviso-persona', e.message); })
+        .schedaDipendente(cred, n);
+    }
+    disegnaElenco();
+  }
+
   function avviaLavori(cred, conConferma) {
     // "Da confermare" non c'è più: le casse le chiude il dipendente con la spunta "Cassa finita".
     conConferma = false;
@@ -4352,6 +4557,97 @@ function saluto(chi) {
     var turno = new Date();
     if (turno.getHours() < 16) turno.setDate(turno.getDate() - 1);   // il turno finisce a mezzanotte: prima delle 16 si guarda ieri
     var giorno = iso(turno), soloMancano = false, datiGiorno = null;
+    // Vista del giorno: per attività (chi ha inviato e chi manca) o elenco di tutte le lavorazioni, per dipendente.
+    var vistaGiorno = 'attivita', cercaGiorno = '', repGiorno = '';
+    try { repGiorno = localStorage.getItem('lavori-reparto') || ''; } catch (e) { /* niente memoria */ }
+    try { vistaGiorno = localStorage.getItem('lavori-vista') === 'elenco' ? 'elenco' : 'attivita'; } catch (e) { /* niente memoria */ }
+    var bello = function (n) { return String(n).toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
+    var disegnaElencoGiorno = function (r) {
+      var righe = [];
+      r.attivita.forEach(function (v) {
+        v.persone.forEach(function (p) {
+          (p.righe || []).forEach(function (x) {
+            righe.push({ nome: p.nome, reparto: v.reparto || '', commessa: v.commessa, attivita: v.nome, colore: v.colore, conOre: v.conOre,
+              seriale: x.seriale, ore: x.ore, lavorazione: x.lavorazione, note: x.note, passo: x.passo });
+          });
+        });
+      });
+      // Un pulsante per reparto: si vede un reparto alla volta.
+      var ordRep = function (r) { return r === 'Verniciatura' ? 0 : r === 'Carpenteria' ? 1 : r ? 2 : 3; };
+      var repPresenti = [];
+      r.attivita.forEach(function (v) { var x = v.reparto || ''; if (repPresenti.indexOf(x) === -1) repPresenti.push(x); });
+      righe.forEach(function (x) { if (repPresenti.indexOf(x.reparto) === -1) repPresenti.push(x.reparto); });
+      repPresenti.sort(function (a, b) { return ordRep(a) - ordRep(b) || a.localeCompare(b); });
+      if (repPresenti.indexOf(repGiorno) === -1) repGiorno = repPresenti[0];
+      var pulsRep = nuovo('div', 'lav-reparti', null, boxO);
+      pulsRep.hidden = repPresenti.length < 2;
+      var disegnaPulsRep = function () {
+        pulsRep.textContent = '';
+        repPresenti.forEach(function (r) {
+          var n = righe.filter(function (x) { return x.reparto === r; }).length;
+          var b = nuovo('button', 'reparto-' + (r || 'altro').toLowerCase(), (r || 'Altre') + ' (' + n + ')', pulsRep);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', r === repGiorno ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            repGiorno = r;
+            try { localStorage.setItem('lavori-reparto', r); } catch (e) { /* niente memoria */ }
+            disegnaPulsRep(); lista();
+          });
+        });
+      };
+      disegnaPulsRep();
+      var cerca = document.createElement('input');
+      cerca.type = 'search';
+      cerca.className = 'lav-cerca-giorno';
+      cerca.placeholder = 'Cerca nome, cassa o lavorazione…';
+      cerca.value = cercaGiorno;
+      boxO.appendChild(cerca);
+      var zona = nuovo('div', '', null, boxO);
+      var lista = function () {
+        zona.textContent = '';
+        var t = cercaGiorno.trim().toLowerCase();
+        var vis = righe.filter(function (x) {
+          return x.reparto === repGiorno && (!t || (x.nome + ' ' + x.commessa + ' ' + x.attivita + ' ' + x.seriale + ' ' + x.lavorazione + ' ' + (x.note || '')).toLowerCase().indexOf(t) !== -1);
+        });
+        if (!righe.filter(function (x) { return x.reparto === repGiorno; }).length) { nuovo('p', 'lav-vuoto', 'Nessuna lavorazione ' + (repGiorno ? 'della ' + repGiorno + ' ' : '') + 'in questo giorno.', zona); return; }
+        if (!vis.length) { nuovo('p', 'spiega', 'Niente con questa ricerca.', zona); return; }
+        var nPers = {};
+        vis.forEach(function (x) { nPers[x.nome] = true; });
+        nuovo('p', 'spiega piccola', vis.length + (vis.length === 1 ? ' lavorazione' : ' lavorazioni') + ' di ' + Object.keys(nPers).length + (Object.keys(nPers).length === 1 ? ' dipendente' : ' dipendenti') + '.', zona);
+        // Separate per reparto: prima Verniciatura, poi Carpenteria, poi il resto.
+        var reparti = {};
+        vis.forEach(function (x) { (reparti[x.reparto] = reparti[x.reparto] || []).push(x); });
+        var ordine = Object.keys(reparti);
+        ordine.forEach(function (rep) {
+        var delRep = reparti[rep];
+        var oreRep = delRep.reduce(function (s, x) { return s + (x.conOre && x.ore ? x.ore : 0); }, 0);
+        var g = nuovo('div', 'gruppo-reparto elenco-reparto reparto-' + (rep || 'altro').toLowerCase(), null, zona);
+        nuovo('h3', 'reparto', (rep ? 'Reparto ' + rep : 'Altre attività') + ' · ' + delRep.length + (delRep.length === 1 ? ' lavorazione' : ' lavorazioni') + (oreRep ? ' · ' + ore(oreRep) : ''), g);
+        var persone = {};
+        delRep.forEach(function (x) { (persone[x.nome] = persone[x.nome] || []).push(x); });
+        Object.keys(persone).sort().forEach(function (n) {
+          var sue = persone[n];
+          var tot = sue.reduce(function (s, x) { return s + (x.conOre && x.ore ? x.ore : 0); }, 0);
+          var card = nuovo('div', 'lav-card elenco-persona', null, g);
+          var testa = nuovo('div', 'lav-card-testa', null, card);
+          nuovo('strong', '', bello(n), testa);
+          if (tot) nuovo('span', 'lav-conta ok', ore(tot), testa);
+          sue.forEach(function (x) {
+            var rr = nuovo('div', 'elenco-riga', null, card);
+            if (x.colore) rr.style.borderLeftColor = x.colore;
+            var su = nuovo('div', 'elenco-su', null, rr);
+            nuovo('span', 'lav-ser', x.seriale || '—', su);
+            nuovo('span', 'elenco-att', x.commessa + ' – ' + x.attivita, su);
+            if (x.conOre && x.ore) nuovo('span', 'lav-ore', ore(x.ore), su);
+            passoLavoro(x.passo, su);
+            nuovo('div', 'elenco-lav', (x.lavorazione || 'Lavorazione non scritta') + (x.note ? ' · Note: ' + x.note : ''), rr);
+          });
+        });
+        });
+      };
+      cerca.addEventListener('input', function () { cercaGiorno = cerca.value; lista(); });
+      lista();
+    };
     var boxO = $('lavori-oggi');
     var disegnaOggi = function () {
       boxO.textContent = '';
@@ -4379,7 +4675,20 @@ function saluto(chi) {
       m.disabled = !r.conta.manca && !soloMancano;
       m.addEventListener('click', function () { soloMancano = !soloMancano; disegnaOggi(); });
       if (r.conta.assente) nuovo('span', 'lav-num', null, rias).innerHTML = '<b>' + r.conta.assente + '</b> assenti';
-      nuovo('p', 'spiega piccola', giornoNome(r.data) + ' ' + dataIt(r.data) + (r.data === r.oggi ? ' (oggi)' : '') + '. Tocca una cassa per vedere la lavorazione.', boxO);
+      nuovo('p', 'spiega piccola', giornoNome(r.data) + ' ' + dataIt(r.data) + (r.data === r.oggi ? ' (oggi)' : '') + (vistaGiorno === 'elenco' ? '.' : '. Tocca una cassa per vedere la lavorazione.'), boxO);
+      var seg = nuovo('div', 'lav-vista', null, boxO);
+      [['attivita', 'Per attività'], ['elenco', 'Elenco lavorazioni']].forEach(function (o) {
+        var b = nuovo('button', '', o[1], seg);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', vistaGiorno === o[0] ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          if (vistaGiorno === o[0]) return;
+          vistaGiorno = o[0];
+          try { localStorage.setItem('lavori-vista', o[0]); } catch (e) { /* niente memoria */ }
+          disegnaOggi();
+        });
+      });
+      if (vistaGiorno === 'elenco') { disegnaElencoGiorno(r); return; }
       var att = r.attivita.filter(function (v) { return !soloMancano || v.persone.some(function (p) { return p.stato === 'manca'; }); });
       if (!att.length) nuovo('p', 'spiega', soloMancano ? 'Non manca nessuno.' : 'Nessuna attività assegnata in questo giorno.', boxO);
       att.forEach(function (v) {
@@ -8072,6 +8381,7 @@ function saluto(chi) {
       { id: 'elenco', testo: 'Elenco', el: ['att-elenco'] },
       { id: 'abbigliamento', testo: 'Abbigliamento', el: ['att-abb'] }
     ] },
+    { id: 'persona', testo: 'Scheda dipendente', sezioni: ['scheda-persona'] },
     { id: 'dipendenti', testo: 'Dipendenti e PIN', sezioni: ['gestione'] }
   ];
   // Le schede della pagina del capo del personale.
@@ -8102,6 +8412,7 @@ function saluto(chi) {
     dipendenti: '<rect x="4" y="3.5" width="16" height="17" rx="2.2"/><circle cx="12" cy="10" r="2.6"/><path d="M8 17c.6-2 2.1-3 4-3s3.4 1 4 3"/>',
     lavoro: '<path d="M3.5 18.5h17v-1.5a8.5 8.5 0 0 0-17 0z"/><path d="M10 9.5V6.8a2 2 0 0 1 4 0v2.7M8.5 18.5v2M15.5 18.5v2"/>',
     malattie: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    persona: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
     dpi: '<path d="M3 17.5h18v2H3z"/><path d="M5 17.5a7 7 0 0 1 14 0"/><path d="M10 7v4M14 7v4"/>',
     assenze: '<rect x="4" y="5" width="16" height="16" rx="2.2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
     riepilogo: '<path d="M4 20h16M7 20v-6M12 20V8M17 20V11"/>',
@@ -8472,6 +8783,13 @@ function saluto(chi) {
       "Comunicala <b>il primo giorno</b>: scrivi <b>Dal</b> e <b>Al (presunto)</b> e premi <b>Comunica la malattia</b>.",
       "Il certificato va dato entro il secondo giorno lavorativo: scrivi il <b>numero di protocollo</b> oppure fai una <b>foto</b> o allega il PDF. Puoi farlo anche dopo.",
       "Lo vede solo il capo del personale."] },
+    "persona": { t: "Scheda dipendente", p: [
+      "Tocca un nome (o cercalo): si apre la sua scheda con tutto quello che lo riguarda.",
+      "<b>Assegnato a</b>: le attività su cui è oggi e gli aiuti temporanei.",
+      "<b>Lavori fatti</b>: le ore di questo mese e del mese scorso e i lavori degli ultimi 60 giorni; tocca una cassa per leggere la lavorazione.",
+      "<b>Ferie, permessi e malattia</b>: i giorni dell'anno, le richieste e le assenze registrate. Della malattia si vede solo se il certificato c'è, non il certificato.",
+      "<b>Attrezzi e DPI</b> e <b>Abbigliamento</b>: cosa ha in carico e cosa ha chiesto.",
+      "I capi reparto vedono solo i loro dipendenti."] },
     "miei-dpi": { t: "DPI", p: [
       "Qui trovi i DPI che ti hanno consegnato (guanti, occhiali, scarpe…).",
       "Quando ricevi qualcosa, controlla e premi <b>Ricevuto</b> (o <b>Ricevuto tutto</b>).",
@@ -8501,7 +8819,7 @@ function saluto(chi) {
       "<b>Da caricare sul MOM</b>: le note fatte; caricale sul MOM del cliente e premi <b>Caricata</b>.",
       "A lavoro finito premi <b>Chiudi il report</b>: sparisce ai dipendenti."] },
     "ore": { t: "Lavori", p: [
-      "<b>Oggi</b>: le ore scritte dai dipendenti nel turno, attività per attività.",
+      "<b>Oggi</b>: scegli il giorno dal calendario (o con ‹ ›). <b>Per attività</b> vedi chi ha inviato e chi manca; <b>Elenco lavorazioni</b> mostra tutte le lavorazioni del giorno, dipendente per dipendente, con la ricerca.",
       "<b>Storico</b>: i giorni passati, da controllare o correggere.",
       "<b>Treni</b>: le ore di ogni treno. Quando un treno è finito premi <b>✅ Treno finito</b>: va in archivio e negli avanzamenti diventa da avanzare. Se ha ancora punti di ispezione aperti l'app te lo dice prima.",
       "<b>Mod. 25</b> ed <b>Excel e attestati</b>: i moduli e i riepiloghi da scaricare."] },
