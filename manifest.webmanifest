@@ -2,7 +2,7 @@
   "name": "LD Montaggi",
   "short_name": "LD Montaggi",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#133a40",
   "theme_color": "#ffffff",
   "lang": "it",
   "icons": [
@@ -17,7 +17,7 @@
       "type": "image/png"
     },
     {
-      "src": "icona-512.png",
+      "src": "icona-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
