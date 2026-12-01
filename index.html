@@ -1951,6 +1951,7 @@ function saluto(chi) {
     var generale = dati.generale;
     var dopoSalva = null; // Squadra di oggi: cosa fare quando il salvataggio finisce
     CONFIG.operatori = dati.dipendenti.map(function (x) { return x.nome; });
+    CONFIG.nonSelezionabili = dati.dipendenti.filter(function (x) { return x.selezionabile === false; }).map(function (x) { return x.nome; });
     CONFIG.assenti = dati.assenti || null;
     $('assegna').hidden = false;
     $('titolo-assegna').textContent = titoloPagina;
@@ -3357,7 +3358,8 @@ function saluto(chi) {
     // Chi: tutti i dipendenti. Dove: tutte le attività, divise per reparto.
     $('prestito-chi').textContent = '';
     nuovo('option', '', 'Scegli il dipendente', $('prestito-chi')).value = '';
-    CONFIG.operatori.forEach(function (n) { nuovo('option', '', n, $('prestito-chi')).value = n; });
+    CONFIG.operatori.filter(function (n) { return (CONFIG.nonSelezionabili || []).indexOf(n) === -1; })
+      .forEach(function (n) { nuovo('option', '', n, $('prestito-chi')).value = n; });
     $('prestito-dove').textContent = '';
     nuovo('option', '', 'Scegli l\'attività', $('prestito-dove')).value = '';
     var gruppi = {};
@@ -4548,7 +4550,7 @@ function saluto(chi) {
     var ore = function (n) { return String(Math.round(n * 100) / 100).replace('.', ',') + ' h'; };
     var bello = function (n) { return String(n).toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
     var periodo = function (dal, al) { return al && al !== dal ? dataIt(dal) + ' → ' + dataIt(al) : dataIt(dal); };
-    var nomi = dipendenti.filter(function (x) { return x.gestibile; }).map(function (x) { return x.nome; }).sort();
+    var nomi = dipendenti.filter(function (x) { return x.gestibile && x.selezionabile !== false; }).map(function (x) { return x.nome; }).sort();
     var elenco = $('elenco-persone'), box = $('contenuto-persona'), cerca = $('cerca-persona');
     var aperto = null;
     var disegnaElenco = function () {
@@ -5839,7 +5841,7 @@ function saluto(chi) {
       $('titolo-registra-assenza').hidden = !gestisco.length;
       if (!moduloPronto && gestisco.length) {
         moduloPronto = true;
-        moduloAssenza($('modulo-assenza-capo'), gestisco, function (nome, dati, fine) {
+        moduloAssenza($('modulo-assenza-capo'), gestisco.filter(function (n) { return (CONFIG.nonSelezionabili || []).indexOf(n) === -1; }), function (nome, dati, fine) {
           $('avviso-assenze').hidden = true;
           if (!nome) {
             avviso('Scegli il dipendente.');
