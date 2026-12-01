@@ -1269,6 +1269,15 @@
   html body label > input[type=date]:not(#_), html body .campo > input[type=date]:not(#_) { width: 100%; }
   html body .due-colonne:not(#_) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   html body .due-colonne > *:not(#_) { min-width: 0; }
+  /* Pillola d'azione in basso al centro (compare solo quando c'è qualcosa da confermare). */
+  html body #pillola-azione:not(#_):not(#__) { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 30;
+    width: auto !important; max-width: calc(100% - 32px); min-height: 50px; max-height: 50px; padding: 0 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: linear-gradient(135deg, #123a3f 0%, #1e5257 100%) !important; color: #fff !important; font-size: 16px; font-weight: 800;
+    border: 2.5px solid #f08a4b !important;
+    box-shadow: 0 8px 22px rgba(10, 30, 34, .4), inset 0 1px 0 rgba(255, 255, 255, .18) !important; animation: pillola-entra .18s ease-out; }
+  #pillola-azione[hidden] { display: none !important; }
+  #pillola-azione:disabled { opacity: .75; }
+  @keyframes pillola-entra { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
   /* ===== Computer (schermo largo, da 900 px): si attiva da sola. Sul telefono non cambia niente. ===== */
   @media (min-width: 900px) {
     header .testata, header h1 { max-width: 1680px; }
@@ -3257,6 +3266,8 @@ function saluto(chi) {
     'html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=number]) { padding-left: 16px !important; padding-right: 14px !important; }',
     'html body select { padding-left: 16px !important; padding-right: 40px !important; text-overflow: ellipsis; background-position: calc(100% - 24px) 50%, calc(100% - 19px) 50% !important; }',
     'html body textarea { border-radius: 18px !important; }',
+    // Quando l'app mostra il suo pulsante tondo «Registra», la barra di Avanzamenti in fondo non serve.
+    'html.registra-fuori #barra { display: none !important; }',
     // Gli stessi colori dell'app: petrolio al posto del blu.
     'html:root { --primario: #2c7a7b !important; }',
     'html body input:focus, html body select:focus, html body textarea:focus { box-shadow: 0 0 0 3px rgba(44, 122, 123, .25) !important; }',
@@ -3277,6 +3288,113 @@ function saluto(chi) {
   ].join('\n');
   // Le schede di Avanzamenti (Inserisci, Casse aperte…) le mostra l'app, sopra la cornice, come pillole sue:
   // toccarne una preme quella vera dentro Avanzamenti; numerini e scheda scelta si aggiornano da soli.
+  // ===== Pillola d'azione: «✓ Registra 2 attività» in basso al centro dello schermo. Compare solo quando c'è
+  // davvero qualcosa da confermare e il pulsante vero non è già sullo schermo; toccarla preme il pulsante vero. =====
+  var PILLOLE = [];
+  var pillolaInAttesa = false;
+  function pillolaAzione() {
+    var p = $('pillola-azione');
+    if (!p) {
+      p = document.createElement('button');
+      p.type = 'button';
+      p.id = 'pillola-azione';
+      p.hidden = true;
+      document.body.appendChild(p);
+      p.addEventListener('click', function () { if (p._azione && !p.disabled) p._azione(); });
+    }
+    return p;
+  }
+  function aSchermo(el) {
+    if (!el || !el.offsetParent) return false;
+    var r = el.getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= window.innerHeight - 70;
+  }
+  function aggiornaPillola() {
+    var p = pillolaAzione(), st = null;
+    for (var i = 0; i < PILLOLE.length && !st; i++) { try { st = PILLOLE[i](); } catch (e) { st = null; } }
+    p.hidden = !st;
+    p._azione = st ? st.azione : null;
+    if (!st) return;
+    p.textContent = '✓ ' + st.testo;
+    p.disabled = !!st.occupato;
+  }
+  function pillolaPresto() {
+    if (pillolaInAttesa) return;
+    pillolaInAttesa = true;
+    setTimeout(function () { pillolaInAttesa = false; aggiornaPillola(); }, 60);
+  }
+  ['input', 'change', 'click'].forEach(function (t) { document.addEventListener(t, pillolaPresto, true); });
+  window.addEventListener('scroll', pillolaPresto, { passive: true });
+  window.addEventListener('resize', pillolaPresto);
+  function numero(n, uno, tanti) { return n + ' ' + (n === 1 ? uno : tanti); }
+  // Ispezioni › Carica un report: le note spuntate.
+  PILLOLE.push(function () {
+    var box = $('carica-report'), b = $('salva-report');
+    if (!box || box.hidden || !box.offsetParent || !b || aSchermo(b)) return null;
+    var n = box.querySelectorAll('input.p-scelto:checked').length;
+    if (!n) return null;
+    return { testo: b.disabled ? 'Salvo…' : 'Manda ' + numero(n, 'nota', 'note'), occupato: b.disabled, azione: function () { b.click(); } };
+  });
+  // Attrezzature › Consegna: attrezzi spuntati e DPI con la quantità.
+  PILLOLE.push(function () {
+    var box = $('att-consegna');
+    if (!box || !box.offsetParent) return null;
+    var b = Array.prototype.filter.call(box.querySelectorAll('button.invia'), function (x) { return /Consegna/.test(x.textContent); })[0];
+    if (!b || aSchermo(b)) return null;
+    var n = box.querySelectorAll('input[type=checkbox]:checked').length;
+    Array.prototype.forEach.call(box.querySelectorAll('input[type=number]'), function (x) { if (Number(x.value) > 0) n++; });
+    if (!n) return null;
+    return { testo: 'Consegna ' + numero(n, 'pezzo', 'pezzi'), occupato: b.disabled, azione: function () { b.click(); } };
+  });
+  // Abbigliamento: i capi scelti nella propria richiesta.
+  PILLOLE.push(function () {
+    var b = Array.prototype.filter.call(document.querySelectorAll('button.invia'), function (x) { return x.offsetParent && /Firma e invia/.test(x.textContent); })[0];
+    if (!b || aSchermo(b)) return null;
+    var radice = b.closest('details, section') || document;
+    var n = radice.querySelectorAll('.abb-capo.scelto').length;
+    if (!n) return null;
+    return { testo: 'Firma e invia ' + numero(n, 'capo', 'capi'), occupato: b.disabled, azione: function () { b.click(); } };
+  });
+  // Avanzamenti (dentro la cornice): Inserisci › Registra, e le liste Da avanzare / Inserimento a MOM.
+  var inviatoAv = false;
+  PILLOLE.push(function () {
+    var f = $('cornice-avanzamenti');
+    if (!f || !f.offsetParent || !f.contentDocument) return null;
+    var d = f.contentDocument, barra = d.getElementById('barra');
+    if (!barra || barra.classList.contains('nascosto')) return null;
+    var inv = d.getElementById('invia');
+    if (inv) {
+      var c = d.getElementById('conteggio'), n = c ? parseInt(c.textContent, 10) || 0 : 0;
+      if (!n && !inv.disabled) return null;
+      return { testo: inv.disabled ? 'Invio…' : 'Registra ' + numero(n, 'attività', 'attività'), occupato: inv.disabled,
+        azione: function () { inviatoAv = true; inv.click(); } };
+    }
+    var bs = d.getElementById('b-sposta');
+    if (bs) {
+      var st = barra.querySelector('.info strong'), k = st ? parseInt(st.textContent, 10) || 0 : 0;
+      if (!k) return null;
+      return { testo: bs.textContent + ' (' + k + ')', occupato: bs.disabled, azione: function () { bs.click(); } };
+    }
+    return null;
+  });
+  function collegaRegistraAv(cornice) {
+    var doc = cornice.contentDocument;
+    if (!doc || !doc.body) return;
+    new MutationObserver(function () {
+      var inv = doc.getElementById('invia');
+      // Con la pillola, la barra di Avanzamenti in fondo (Inserisci) non serve più.
+      doc.documentElement.classList.toggle('registra-fuori', !!inv);
+      if (inviatoAv && inv && !inv.disabled) {
+        inviatoAv = false;
+        var r = cornice.getBoundingClientRect();
+        window.scrollTo(0, Math.max(0, r.top + window.scrollY - 120));
+      }
+      pillolaPresto();
+    }).observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'disabled'] });
+    doc.documentElement.classList.toggle('registra-fuori', !!doc.getElementById('invia'));
+    pillolaPresto();
+  }
+
   function collegaSchedeAv(cornice) {
     var doc = cornice.contentDocument;
     var nav = doc && doc.getElementById('schede');
@@ -3344,7 +3462,7 @@ function saluto(chi) {
         // La pagina sa già chi è entrato: niente PIN da riscrivere, e la sua intestazione non serve.
         var dati = '<script>window.AV_CRED = ' + JSON.stringify({ ld: cred }).replace(/</g, '\\u003c') + ';<\/script>' +
           '<style>' + STILE_AV_DENTRO + '</style>';
-        cornice.onload = function () { collegaSchedeAv(cornice); };
+        cornice.onload = function () { collegaSchedeAv(cornice); collegaRegistraAv(cornice); };
         cornice.srcdoc = html.replace(/<head>/i, '<head>' + dati);
       }, function (err) {
         caricata = false;
