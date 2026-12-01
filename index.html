@@ -783,6 +783,9 @@
   /* ----- Ferie e permessi: richieste e modulo ----- */
   #richieste-mie { display: none; }
   #modulo.in-richieste #richieste-mie { display: block; }
+  #assenze-scelta { display: none; margin: 0 0 12px; border-radius: 999px !important; padding: 5px !important; gap: 6px; }
+  #assenze-scelta button { flex: 1; }
+  #modulo.in-richieste #assenze-scelta, #modulo.in-malattia #assenze-scelta { display: flex; }
   #malattia-mia { display: none; }
   #modulo.in-malattia #malattia-mia { display: block; }
   #modulo.in-malattia #attivita, #modulo.in-malattia #scheda-note, #modulo.in-malattia #barra-modulo,
@@ -1257,6 +1260,15 @@
   html body header .banda-reparto.reparto-carpenteria:not(#_):not(#__):not(#___):not(#____):not(#_____) { --linea: #6fdcae; }
   html body header .banda-reparto.reparto-redolone:not(#_):not(#__):not(#___):not(#____):not(#_____) { --linea: #f6a26b; }
   .banda-parola { white-space: pre; }
+  /* ===== Spiegazioni corte: in cima alle schede si vedono due righe con "…"; un tocco le apre tutte, un altro le richiude. ===== */
+  html body main p.spiega:not(.piccola):not(.aperta):not(:has(a, button, input, select, strong.numero)) {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; cursor: pointer; }
+  html body main p.spiega.aperta { cursor: pointer; }
+  /* I campi data non escono mai dal loro riquadro (sul telefono due date affiancate stavano strette). */
+  html body input[type=date]:not(#_) { min-width: 0; max-width: 100%; box-sizing: border-box; padding-right: 10px !important; }
+  html body label > input[type=date]:not(#_), html body .campo > input[type=date]:not(#_) { width: 100%; }
+  html body .due-colonne:not(#_) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  html body .due-colonne > *:not(#_) { min-width: 0; }
   /* ===== Computer (schermo largo, da 900 px): si attiva da sola. Sul telefono non cambia niente. ===== */
   @media (min-width: 900px) {
     header .testata, header h1 { max-width: 1680px; }
@@ -1309,7 +1321,7 @@
   <details id="richieste" class="scheda" hidden>
     <summary><span class="titolo-compilazioni">Richieste ferie e permessi</span> <span id="riassunto-richieste"></span></summary>
     <div id="avviso-richieste" class="avviso" role="alert" hidden></div>
-    <p class="spiega piccola" id="spiega-richieste">Il dipendente ha inviato la richiesta dall'app con il suo PIN. Premi Approva e poi Conferma: la richiesta diventa valida e viene registrata tra le assenze. Approvata o respinta, il dipendente lo vede al suo prossimo accesso. Verniciatura: approvano il capo cantiere, i responsabili della Verniciatura o il capo del personale. Foratura: il responsabile della Foratura, il capo cantiere o il responsabile della Carpenteria. Resto della Carpenteria: il capo cantiere o il responsabile della Carpenteria.</p>
+    <p class="spiega piccola" id="spiega-richieste">Apri una richiesta e premi Approva: diventa valida e va tra le assenze.</p>
     <ul class="elenco-assenze" id="elenco-richieste"></ul>
   </details>
 
@@ -1428,7 +1440,7 @@
     </section>
     <section class="scheda" id="malattia-mia">
       <h2>Comunica la malattia</h2>
-      <p class="spiega">Comunicala il primo giorno. Il certificato (numero di protocollo o foto/PDF) va dato <strong>entro il secondo giorno lavorativo</strong> di malattia: puoi allegarlo adesso o dopo. Lo vede solo il capo del personale.</p>
+      <p class="spiega">Comunicala il primo giorno; il certificato <strong>entro il secondo giorno lavorativo</strong>.</p>
       <div id="avviso-malattia-mia" class="avviso" role="alert" hidden></div>
       <div id="modulo-malattia"></div>
       <h3 class="titoletto">Le tue malattie</h3>
@@ -1436,7 +1448,7 @@
     </section>
     <section class="scheda" id="richieste-mie">
       <h2>Chiedi ferie o un permesso</h2>
-      <p class="spiega">La richiesta compila il modulo Mod. 34 e parte con il tuo PIN, senza firma. È valida quando il capo reparto la approva.</p>
+      <p class="spiega">Parte con il tuo PIN; vale quando il capo reparto la approva.</p>
       <div id="avviso-richieste-mie" class="avviso" role="alert" hidden></div>
       <div id="modulo-richiesta"></div>
       <h3 class="titoletto">Le tue richieste</h3>
@@ -1488,7 +1500,7 @@
   <details id="attestati" class="scheda" hidden>
     <summary>Attestati mensili</summary>
     <div id="avviso-attestati" class="avviso" role="alert" hidden></div>
-    <p class="spiega" id="spiega-attestati">Per ogni operatore, un PDF con le attività svolte nel mese, le ore, lo straordinario e le assenze. Il primo di ogni mese quelli del mese appena chiuso vengono salvati da soli su Drive.</p>
+    <p class="spiega" id="spiega-attestati">Un PDF al mese per operatore; il primo del mese si salvano da soli su Drive.</p>
     <label for="mese-attestati">Mese</label>
     <select id="mese-attestati"></select>
     <div class="azioni-gestione" id="azioni-attestati" hidden>
@@ -1509,7 +1521,7 @@
     <h3>Ore del mese</h3>
     <p class="spiega piccola">Valori in ore.</p>
     <div class="legenda"><span class="punto lavorate"></span>Ordinarie <span class="punto straordinario"></span>Straordinario <span class="punto permessi"></span>Permesso</div>
-    <p class="spiega piccola">Straordinario: tutte le ore di sabato e domenica e, negli altri giorni, quelle oltre le 8. Permesso: ore di uscita anticipata o entrata posticipata.</p>
+    <p class="spiega piccola">Straordinario: sabato, domenica e le ore oltre le 8.</p>
     <div class="grafico" id="grafico-ore"></div>
     <h3>Ferie e malattia, in giorni</h3>
     <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto malattia"></span>Malattia</div>
@@ -1523,13 +1535,13 @@
   <details id="registro" class="scheda" hidden>
     <summary>Registro dei dati</summary>
     <div id="avviso-registro" class="avviso" role="alert" hidden></div>
-    <p class="spiega">Tutte le compilazioni sono nel foglio Google "Registro". Lì puoi correggere o cancellare righe: i resoconti Excel che chiedi dopo usano i dati corretti.</p>
+    <p class="spiega">Tutte le compilazioni, nel foglio Google "Registro": lì le puoi correggere.</p>
     <div class="azioni-gestione">
       <a class="azione link-azione" id="apri-registro" target="_blank" rel="noopener">Apri il registro</a>
       <a class="azione link-azione" id="apri-archivio" target="_blank" rel="noopener" hidden>Moduli firmati su Drive</a>
     </div>
     <h3>Azzera prima dell'avvio</h3>
-    <p class="spiega">Cancella tutte le compilazioni, comprese quelle di prova. Dipendenti, PIN e assegnazioni restano. Prima dell'azzeramento viene salvata una copia del registro sul tuo Google Drive.</p>
+    <p class="spiega">Cancella tutte le compilazioni (prima ne salva una copia su Drive).</p>
     <div class="riga-aggiungi">
       <input id="conferma-azzera" type="text" autocomplete="off" placeholder="Scrivi AZZERA" aria-label="Scrivi AZZERA per confermare">
       <button class="azione pericolo" id="azzera-registro" type="button">Azzera le compilazioni</button>
@@ -1539,7 +1551,7 @@
   <details id="report-cliente" class="scheda" hidden>
     <summary><span class="titolo-compilazioni">Ispezioni del cliente</span> <span id="riassunto-report"></span></summary>
     <div id="avviso-report" class="avviso" role="alert" hidden></div>
-    <p class="spiega piccola">Carica il report del cliente di un treno, uno per ogni ispezione (esterno cassa, interno, sottocassa…). L'app legge le note dal PDF: scegli quali vanno lavorate, a chi mandarle e salvi. I dipendenti assegnati a quell'attività le vedono in Il mio lavoro, le segnano come fatte e possono allegare una foto. Qui vedi a che punto è ogni treno.</p>
+    <p class="spiega piccola">Carica il PDF del cliente, uno per ispezione: l'app ne legge le note.</p>
     <button class="azione" id="nuovo-report" type="button">Carica un report</button>
     <div id="carica-report" class="carica-report" hidden>
       <label class="campo-report">Attività <select id="report-attivita"></select></label>
@@ -1572,7 +1584,7 @@
     </div>
     <section id="coda-mom" class="coda-mom" hidden>
       <p class="titolo-sezione">Da caricare sul MOM <span class="numero-assegnati" id="numero-mom">0</span></p>
-      <p class="spiega piccola">Le note lavorate dai dipendenti. Caricale sul MOM del cliente, poi premi <strong>Caricata</strong> (o <strong>Tutte caricate</strong> per un report intero): spariscono da qui e restano tra le già caricate.</p>
+      <p class="spiega piccola">Caricale sul MOM del cliente, poi premi <strong>Caricata</strong>.</p>
       <div id="elenco-mom"></div>
       <details id="mom-fatte" hidden>
         <summary>Già caricate sul MOM <span class="numero-assegnati" id="numero-mom-fatte">0</span></summary>
@@ -1652,7 +1664,7 @@
   </section>
   <section id="scheda-persona" class="scheda" hidden>
     <h2>Scheda dipendente</h2>
-    <p class="spiega" id="spiega-persona">Scegli un dipendente: vedi in un posto solo dove lavora, cosa ha fatto, ferie, permessi, malattie, attrezzi, DPI e abbigliamento.</p>
+    <p class="spiega" id="spiega-persona">Tocca un nome per vedere tutto di quella persona.</p>
     <input type="search" id="cerca-persona" placeholder="Cerca un nome…" autocomplete="off" aria-label="Cerca un dipendente">
     <div id="elenco-persone" class="persone-elenco"></div>
     <div id="avviso-persona" class="avviso" role="alert" hidden></div>
@@ -1804,6 +1816,13 @@ var CONFIG = (function () {
   return { vista: 'operatore' };
 })();
 // Sotto "LD Montaggi": chi è entrato e la data di oggi (prima dell'accesso solo "Entra con il tuo PIN").
+// Un tocco su una spiegazione accorciata la apre per intero (e la richiude).
+document.addEventListener('click', function (e) {
+  var p = e.target.closest && e.target.closest('main p.spiega');
+  if (!p || p.classList.contains('piccola') || e.target.closest('a, button, input, select')) return;
+  if (!p.classList.contains('aperta') && p.scrollHeight <= p.clientHeight + 2) return;
+  p.classList.toggle('aperta');
+});
 function saluto(chi) {
   var el = document.getElementById('saluto');
   if (!el || !chi) return;
@@ -2276,7 +2295,7 @@ function saluto(chi) {
     ['riepilogo-assegna', 'attivita-assegna'].forEach(function (id) { $(id).hidden = true; });
     $('salva').closest('.barra').hidden = true;
     $('prestiti').hidden = true;
-    $('spiega-assegna').textContent = 'Ogni dipendente sta nella squadra di Verniciatura o di Carpenteria e si assegna alle attività della sua squadra. Tocca un nome per spostarlo, aggiungerlo su un\'altra attività o toglierlo; per uno scambio di qualche giorno con l\'altra squadra usa "In aiuto". Ogni scelta si salva subito; per qualche secondo puoi premere Annulla. In grigio, con il bordo tratteggiato, chi è in ferie, in permesso o assente.';
+    $('spiega-assegna').textContent = 'Tocca un nome per spostarlo, aggiungerlo o toglierlo: si salva subito.';
     var nonAss = dati.nonDaAssegnare || [];
     var squadre = dati.squadre || {};
     var squadraDi = function (n) { return (squadre[n] || {}).r || ''; };
@@ -2819,7 +2838,7 @@ function saluto(chi) {
 
     function disegnaChi() {
       var box = $('att-chi');
-      titolo(box, 'Chi ha cosa', 'Gli attrezzi in carico a ogni dipendente. In arancione quelli che il dipendente non ha ancora confermato con "Ricevuto". Tocca un attrezzo per farlo rientrare.');
+      titolo(box, 'Chi ha cosa', 'In arancione quelli non ancora confermati. Tocca un attrezzo per farlo rientrare.');
       var per = {};
       D.attrezzi.forEach(function (a) { if (a.a) (per[a.a] = per[a.a] || []).push(a); });
       var dpiDi = {};
@@ -2864,7 +2883,7 @@ function saluto(chi) {
 
     function disegnaConsegna() {
       var box = $('att-consegna');
-      titolo(box, 'Consegna', 'Scegli il dipendente, spunta gli attrezzi e scrivi quanti DPI gli dai. Il dipendente conferma con "Ricevuto" dalla sua pagina.');
+      titolo(box, 'Consegna', 'Scegli il dipendente e cosa gli dai: lui conferma con "Ricevuto".');
       var f = nuovo('div', 'att-form', null, box);
       var sel = nuovo('select', '', null, nuovo('label', '', 'Dipendente', f));
       nuovo('option', '', 'Scegli il dipendente', sel).value = '';
@@ -2942,7 +2961,7 @@ function saluto(chi) {
 
     function disegnaElenco() {
       var box = $('att-elenco');
-      titolo(box, 'Elenco attrezzi e DPI', 'Gli attrezzi si registrano uno per uno (con il numero di serie). L\'elenco dei DPI, con le taglie e le quantità in magazzino, lo tengono gli addetti agli avanzamenti dalla loro scheda DPI' + (D.puoDpi ? ' (da qui puoi correggerlo anche tu).' : '.'));
+      titolo(box, 'Elenco attrezzi e DPI', 'Ogni attrezzo con il suo numero di serie; i DPI con taglie e quantità.');
       var f = nuovo('div', 'att-form', null, box);
       var x = modifica || { tipo: 'Attrezzo', stato: 'Disponibile', qta: 0 };
       nuovo('h3', 'titoletto', modifica ? 'Modifica: ' + nomeAtt(modifica) : 'Aggiungi', f);
@@ -2976,7 +2995,7 @@ function saluto(chi) {
       if (D.puoDpi) {
         var imp = nuovo('div', 'att-form', null, box);
         nuovo('h3', 'titoletto', 'Importa l\'inventario dall\'Excel', imp);
-        nuovo('p', 'spiega piccola', 'Il file dell\'attrezzatura (es. rev.27): ogni foglio diventa una categoria. Le voci nuove si aggiungono, quelle già presenti (stesso CODICE) si aggiornano tenendo consegne e stato.', imp);
+        nuovo('p', 'spiega piccola', 'Il file dell\'attrezzatura: le voci nuove si aggiungono, le altre si aggiornano.', imp);
         var lab = nuovo('label', 'azione', 'Scegli il file Excel', imp);
         lab.style.cursor = 'pointer'; lab.style.justifySelf = 'start';
         var file = nuovo('input', '', null, lab); file.type = 'file'; file.accept = '.xlsx,.xls'; file.style.display = 'none'; file.id = 'file-inventario';
@@ -3072,7 +3091,7 @@ function saluto(chi) {
     var filtro = { nome: '', tipo: '', dal: '', al: '', q: '' };
     function disegnaStorico() {
       var box = $('att-storico');
-      titolo(box, 'Storico consegne', 'Cosa è stato consegnato (o è rientrato), a chi, quando e da chi. In arancione le consegne che il dipendente non ha ancora confermato.');
+      titolo(box, 'Storico consegne', 'Consegne e rientri; in arancione quelle non ancora confermate.');
       var f = nuovo('div', 'att-form', null, box);
       var due = nuovo('div', 'att-due', null, f);
       var sn = nuovo('select', '', null, nuovo('label', '', 'Dipendente', due));
@@ -3140,8 +3159,7 @@ function saluto(chi) {
     var abb = null, filtroAbb = 'Aperta', cercaAbb = '', abbMiaAperta = false;
     function disegnaAbb() {
       var box = $('att-abb');
-      titolo(box, 'Abbigliamento', 'Le richieste dei dipendenti' + (abb && abb.reparto ? ' della tua squadra' : '') +
-        ' con il modulo firmato con il PIN. Le consegnano gli addetti agli avanzamenti: quelle degli altri qui si possono solo vedere.');
+      titolo(box, 'Abbigliamento', 'Le richieste dei dipendenti' + (abb && abb.reparto ? ' della tua squadra' : '') + '; le consegnano gli addetti agli avanzamenti.');
       if (!abb) { nuovo('p', 'spiega', 'Carico…', box); return; }
       // La propria richiesta (anche i responsabili e il capo cantiere chiedono il loro abbigliamento).
       var mia = nuovo('details', 'abb-mia', null, box);
@@ -5058,7 +5076,7 @@ function saluto(chi) {
     var formOre = function (padre) {
       var box = nuovo('details', 'tr-ore-ordine', null, padre);
       nuovo('summary', '', '⚙️ Ore dell\'ordine per treno', box);
-      nuovo('p', 'spiega piccola', 'Le ore che ogni ordine paga per treno (verniciatura; targhette e attrezzi di corredo insieme). Valgono per tutti i treni della commessa: quando le ore fatte le superano, la differenza è da farsi pagare. Le scrivono il capo cantiere e, dagli Avanzamenti (scheda Ordini), chi segue gli ordini.', box);
+      nuovo('p', 'spiega piccola', 'Le ore che l\'ordine paga per ogni treno della commessa.', box);
       var campi = {}, perC = {};
       (datiTreni.attivitaTreno || []).forEach(function (a) { (perC[a.commessa] = perC[a.commessa] || []).push(a); });
       Object.keys(perC).sort().forEach(function (cm) {
@@ -5135,9 +5153,9 @@ function saluto(chi) {
     var disegnaTreni = function () {
       boxT.textContent = '';
       var t = nuovo('div', 'lav-testa', null, boxT);
-      nuovo('h2', '', 'Treni Verniciatura', t);
+      nuovo('h2', '', 'Ore per treno', t);
       if (treni) bottone(t, 'Aggiorna', 'mini', caricaTreni);
-      nuovo('p', 'spiega', 'Le ore di ogni treno, per attività (solo quelle pagate a treno), confrontate con le ore dell\'ordine: quelle in più, in rosso, sono da farsi pagare. I lavori extra chiesti dal cliente restano a parte, in giallo. Quando un treno è finito premi Treno finito: va in Archivio.', boxT);
+      nuovo('p', 'spiega', 'In rosso le ore oltre l\'ordine, da farsi pagare. A treno finito premi Treno finito.', boxT);
       if (!treni) { nuovo('p', 'spiega', 'Carico…', boxT); return; }
       if (datiTreni.avviso) { nuovo('p', 'avviso', datiTreni.avviso, boxT); datiTreni.avviso = ''; }
       // In lavorazione / Archivio (i treni chiusi).
@@ -5358,8 +5376,7 @@ function saluto(chi) {
       var dopo = bottone(nav, '›', 'mini tondo', function () { sposta(1); });
       dopo.setAttribute('aria-label', 'Settimana dopo');
       dopo.disabled = !D || D.sabato >= oggi();
-      nuovo('p', 'spiega', 'Una scheda a settimana per ogni operatore, compilata da sola con quello che ha inviato (firmato con il suo PIN): orari dal turno delle 16:00, casse e treni, lavorazioni, ambito operativo. ' +
-        'Il capo cantiere la firma con il suo PIN; poi si scarica in PDF.', box);
+      nuovo('p', 'spiega', 'Una scheda a settimana per operatore, compilata da sola: firmala con il PIN e scaricala.', box);
       if (msg) { var a = nuovo('div', 'avviso conferma', msg, box); a.style.display = 'block'; }
       if (!D) { nuovo('p', 'spiega', 'Carico…', box); return; }
       var firmate = D.schede.filter(function (s) { return s.firma; }).length, daFirmare = D.schede.length - firmate;
@@ -7450,8 +7467,7 @@ function saluto(chi) {
     $('spiega-gestione').textContent = (dipendentiIniziali.every(function (x) { return x.gestibile; })
       ? 'Puoi creare o sostituire il PIN di tutti. '
       : 'Puoi creare o sostituire il PIN dei dipendenti assegnati a te. ') +
-      'Un PIN si vede solo nel momento in cui viene creato o scritto a mano (da 4 a 8 cifre, diverso da quello degli altri): annotalo e consegnalo. ' +
-      'Chi viene eliminato sparisce da elenchi e assegnazioni; le compilazioni già inviate restano.';
+      'Il PIN si vede solo quando lo crei.';
 
     var mostraErrore = function (testo) {
       $('avviso-gestione').textContent = testo;
@@ -8509,12 +8525,15 @@ function saluto(chi) {
         $('viste-operatore').hidden = false;
         $('vista-mie-richieste').textContent = 'Mie ferie e permessi';
         $('vista-mia-malattia').textContent = 'Mia malattia';
+        // Per i capi: il proprio abbigliamento si distingue dalle richieste di tutti (in Attrezzature).
+        var tAbb = $('vista-mio-abb').querySelector('span:not(.icona-scheda)');
+        if (tAbb) tAbb.textContent = 'Il mio abbigliamento';
         mostraEsiti(r.esiti || []);
         // Il capo cantiere non compila le ore: niente "Lavoro", si apre su ferie e permessi.
         if (window.paginaCapoCantiere) {
           $('vista-mio-lavoro').hidden = true;
           var sp = $('richieste-mie').querySelector('.spiega');
-          if (sp) sp.textContent = 'La richiesta compila il modulo Mod. 34 e parte con il tuo PIN, senza firma. È valida quando la approva il capo del personale.';
+          if (sp) sp.textContent = 'Parte con il tuo PIN; vale quando la approva il capo del personale.';
           if (!$('modulo').classList.contains('in-malattia') && !$('modulo').classList.contains('in-attrezzi') && !$('modulo').classList.contains('in-abb')) mostraRichiesteMie(true);
           return;
         }
@@ -8532,7 +8551,7 @@ function saluto(chi) {
   // Le schede della pagina dei responsabili e del capo cantiere: ogni argomento per conto suo.
   // "sotto" = le sottoschede: ognuna mostra solo i suoi elementi (il primo decide se c'è).
   var SOTTO_REPORT = [
-    { id: 'treni', testo: 'Treni', el: ['elenco-report', 'archivio-report'] },
+    { id: 'treni', testo: 'Ispezioni per treno', el: ['elenco-report', 'archivio-report'] },
     { id: 'mom', testo: 'Da caricare sul MOM', el: ['coda-mom'] },
     { id: 'carica', testo: 'Carica un report', el: ['nuovo-report', 'carica-report'] }
   ];
@@ -8548,12 +8567,12 @@ function saluto(chi) {
       { id: 'registra', testo: 'Registra assenze', el: ['assenze'] }
     ] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT },
-    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-conferma', 'lavori-storico', 'lavori-treni', 'mod25', 'resoconti', 'attestati', 'registro'], sotto: [
+    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-conferma', 'lavori-storico', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
       { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi'] },
       { id: 'storico-lav', testo: 'Storico', el: ['lavori-storico'] },
-      { id: 'treni-vern', testo: 'Treni Verniciatura', el: ['lavori-treni'] },
-      { id: 'mod25', testo: 'Mod. 25', el: ['mod25'] },
-      { id: 'excel', testo: 'Excel e attestati', el: ['resoconti', 'attestati', 'registro'] }
+      { id: 'treni-vern', testo: 'Ore per treno', el: ['lavori-treni'] },
+      // Mod. 25, resoconti Excel e attestati: tutti i documenti in una sottoscheda.
+      { id: 'documenti', testo: 'Documenti', el: ['resoconti', 'attestati', 'mod25'] }
     ] },
     { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
     { id: 'attrezzi', testo: 'Attrezzature', sezioni: ['attrezzature'], sotto: [
@@ -8561,10 +8580,14 @@ function saluto(chi) {
       { id: 'consegna', testo: 'Consegna', el: ['att-consegna'] },
       { id: 'storico-att', testo: 'Storico', el: ['att-storico'] },
       { id: 'elenco', testo: 'Elenco', el: ['att-elenco'] },
-      { id: 'abbigliamento', testo: 'Abbigliamento', el: ['att-abb'] }
+      { id: 'abbigliamento', testo: 'Richieste abbigliamento', el: ['att-abb'] }
     ] },
-    { id: 'persona', testo: 'Scheda dipendente', sezioni: ['scheda-persona'] },
-    { id: 'dipendenti', testo: 'Dipendenti e PIN', sezioni: ['gestione'] }
+    // Tutto sulle persone in una scheda: la scheda di ognuno e la gestione dei PIN.
+    { id: 'dipendenti', testo: 'Dipendenti', sezioni: ['scheda-persona', 'gestione', 'registro'], sotto: [
+      { id: 'schede', testo: 'Schede', el: ['scheda-persona'] },
+      // Il registro dei dati (con l'azzeramento) sta qui in fondo, lontano dal lavoro di tutti i giorni.
+      { id: 'pin', testo: 'PIN e gestione', el: ['gestione', 'registro'] }
+    ] }
   ];
   // Le schede della pagina del capo del personale.
   var SCHEDE_PERSONALE = [
@@ -8844,8 +8867,33 @@ function saluto(chi) {
     avviaOperatore(true);
   }
 
+  // Per il dipendente ferie, permessi e malattia sono un solo pulsante «Assenze», con la scelta dentro.
+  function uniscoAssenze() {
+    var sopra = $('vista-mie-richieste'), mal = $('vista-mia-malattia');
+    var t = sopra.querySelector('span:not(.icona-scheda)');
+    if (t) t.textContent = 'Assenze';
+    mal.hidden = true;
+    var nav = document.createElement('div');
+    nav.id = 'assenze-scelta';
+    nav.className = 'segmenti assenze-scelta';
+    var bF = nuovo('button', '', 'Ferie e permessi', nav);
+    var bM = nuovo('button', '', 'Malattia', nav);
+    bF.type = bM.type = 'button';
+    $('malattia-mia').parentNode.insertBefore(nav, $('malattia-mia'));
+    var segna = function () {
+      var m = $('modulo').classList.contains('in-malattia');
+      bF.setAttribute('aria-pressed', m ? 'false' : 'true');
+      bM.setAttribute('aria-pressed', m ? 'true' : 'false');
+      if (m) sopra.setAttribute('aria-pressed', 'true');
+    };
+    bF.addEventListener('click', function () { mostraRichiesteMie(true); segna(); });
+    bM.addEventListener('click', function () { mostraMalattiaMia(true); segna(); });
+    sopra.addEventListener('click', function () { setTimeout(segna, 0); });
+  }
+
   function avviaOperatore(perCapo) {
     if (!perCapo) $('modulo').hidden = false;
+    if (!perCapo) uniscoAssenze();
     // Le schede personali (Lavoro, Ferie, Malattia, DPI…) hanno la stessa barra a pillole del resto dell'app, anche per i capi.
     $('viste-operatore').classList.add('schede-capo');
 
@@ -8957,6 +9005,7 @@ function saluto(chi) {
       "<b>Ispezioni del cliente</b>: sotto l'attività trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
       "<b>App nella Home</b>, per aprirla con un tocco. iPhone (Safari): <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b> o <b>Installa app</b>."] },
     "mie-richieste": { t: "Ferie e permessi", p: [
+      "In <b>Assenze</b> scegli in alto <b>Ferie e permessi</b> o <b>Malattia</b>.",
       "Scegli <b>Ferie</b> o <b>Permesso</b> e la sede.",
       "Scrivi le date <b>Dal</b> e <b>Al</b> (per il permesso anche gli orari) e il motivo se serve.",
       "Premi <b>Chiedi</b>: la richiesta parte con il tuo PIN, senza firma.",
@@ -8989,22 +9038,28 @@ function saluto(chi) {
       "<b>Tocca un nome</b> per spostarlo su un'altra attività, aggiungerlo anche altrove, mandarlo <b>in aiuto solo per oggi</b> o toglierlo.",
       "Nello stesso menu, in <b>Ispezioni da fare</b>, dai al dipendente un'ispezione: tutta, <b>solo una carrozza</b> o <b>solo un lato</b>.",
       "Sotto il nome vedi a che punto è, per esempio «🔍 Esterno cassa T112 · 5/18».",
-      "Le modifiche si salvano subito; se sbagli premi <b>Annulla</b> nel messaggio in basso."] },
+      "Le modifiche si salvano subito; se sbagli premi <b>Annulla</b> nel messaggio in basso.",
+      "Per uno scambio di qualche giorno con l'altra squadra usa <b>In aiuto</b>. In grigio, con il bordo tratteggiato, chi è in ferie, in permesso o assente."] },
     "ferie": { t: "Ferie e permessi dei dipendenti", p: [
       "<b>Richieste</b>: quelle da approvare hanno il numerino rosso. Aprile e premi <b>Approva</b> o <b>Rifiuta</b>.",
       "<b>Promemoria</b>: chi è assente nei prossimi giorni.",
-      "<b>Registra assenze</b>: per segnare a mano un'assenza o vedere il mese."] },
+      "<b>Registra assenze</b>: per segnare a mano un'assenza o vedere il mese. Straordinario: sabato, domenica e le ore oltre le 8; permesso: uscita anticipata o entrata posticipata.",
+      "Chi approva: Verniciatura il capo cantiere, i responsabili della Verniciatura o il capo del personale; Foratura il suo responsabile, il capo cantiere o il responsabile della Carpenteria; il resto della Carpenteria il capo cantiere o il suo responsabile.",
+      "Approvata o respinta, il dipendente lo vede al suo prossimo accesso."] },
     "report": { t: "Ispezioni del cliente", p: [
       "<b>Carica un report</b>: scegli l'attività e il PDF del cliente; l'app legge treno, ispezione e note. Spunta quelle da lavorare e premi <b>Salva e manda ai dipendenti</b>.",
-      "<b>Treni</b>: per ogni treno le ispezioni e quanti punti sono fatti. Con <b>Assegna in blocco</b> dai tutti i punti, una carrozza o un lato a una persona.",
+      "<b>Ispezioni per treno</b>: per ogni treno le ispezioni e quanti punti sono fatti. Con <b>Assegna in blocco</b> dai tutti i punti, una carrozza o un lato a una persona.",
       "I punti in <b>arancione</b> hanno un problema segnalato dal dipendente, con il motivo: quando è sistemato premi <b>Risolto</b>.",
       "<b>Da caricare sul MOM</b>: le note fatte; caricale sul MOM del cliente e premi <b>Caricata</b>.",
+      "Il report del cliente va caricato uno per ogni ispezione (esterno cassa, interno, sottocassa…). I dipendenti assegnati vedono i punti in Il mio lavoro, li segnano fatti e possono allegare una foto.",
+      "Su <b>Da caricare sul MOM</b>, <b>Tutte caricate</b> segna in un colpo un report intero.",
       "A lavoro finito premi <b>Chiudi il report</b>: sparisce ai dipendenti."] },
     "ore": { t: "Lavori", p: [
       "<b>Oggi</b>: scegli il giorno dal calendario (o con ‹ ›). <b>Per attività</b> vedi chi ha inviato e chi manca; <b>Elenco lavorazioni</b> mostra tutte le lavorazioni del giorno, dipendente per dipendente, con la ricerca.",
       "<b>Storico</b>: i giorni passati, da controllare o correggere.",
-      "<b>Treni</b>: le ore di ogni treno. Quando un treno è finito premi <b>✅ Treno finito</b>: va in archivio e negli avanzamenti diventa da avanzare. Se ha ancora punti di ispezione aperti l'app te lo dice prima.",
-      "<b>Mod. 25</b> ed <b>Excel e attestati</b>: i moduli e i riepiloghi da scaricare."] },
+      "<b>Ore per treno</b>: le ore di ogni treno (Verniciatura). Quando un treno è finito premi <b>✅ Treno finito</b>: va in archivio e negli avanzamenti diventa da avanzare. Se ha ancora punti di ispezione aperti l'app te lo dice prima.",
+      "Su <b>Ore per treno</b> contano solo le attività pagate a treno; i lavori extra chiesti dal cliente restano a parte, in giallo. Le ore dell'ordine le scrivi tu o, dagli Avanzamenti (scheda Ordini), chi segue gli ordini.",
+      "<b>Documenti</b>: Mod. 25 (una scheda a settimana per operatore, con orari, casse, lavorazioni e ambito; la firmi con il PIN e la scarichi in PDF), resoconti Excel e attestati mensili (attività, ore, straordinario e assenze del mese)."] },
     "avanzamenti": { t: "Avanzamenti", p: [
       "Le lavorazioni registrate, da avanzare, con ordini e statini.",
       "<b>Ordini</b>: carica il file di Hitachi quando arriva; N° ordine, ordine di produzione e posizione si scrivono da soli sulle casse.",
@@ -9012,10 +9067,13 @@ function saluto(chi) {
     "attrezzi": { t: "Attrezzature", p: [
       "<b>Chi ha cosa</b>: gli attrezzi in carico a ogni dipendente.",
       "<b>Consegna</b>: scegli il dipendente e cosa gli dai; lui conferma con <b>Ricevuto</b> dalla sua pagina.",
-      "<b>Elenco</b> e <b>Storico</b>: tutti gli attrezzi e i movimenti. <b>Abbigliamento</b>: le richieste da consegnare."] },
-    "dipendenti": { t: "Dipendenti e PIN", p: [
-      "Aggiungi un dipendente con <b>Nuovo dipendente</b>.",
-      "Crea o cambia i PIN: il PIN è personale, consegnalo a mano."] },
+      "<b>Elenco</b> e <b>Storico</b>: tutti gli attrezzi e i movimenti. L'elenco dei DPI lo tengono gli addetti agli avanzamenti (scheda DPI). Importando il file dell'attrezzatura ogni foglio diventa una categoria; le voci con lo stesso CODICE si aggiornano tenendo consegne e stato.",
+      "<b>Richieste abbigliamento</b>: le richieste con il modulo firmato con il PIN; quelle degli altri reparti si possono solo vedere."] },
+    "dipendenti": { t: "Dipendenti", p: [
+      "<b>Schede</b>: tocca un nome (o cercalo) e vedi tutto di quella persona: dove lavora, lavori fatti, ferie, permessi, malattie, attrezzi, DPI e abbigliamento.",
+      "<b>PIN e gestione</b>: aggiungi un dipendente con <b>Nuovo dipendente</b>. In fondo c'è il <b>Registro dei dati</b> (apri il foglio, o azzeralo: solo se sai cosa fai).",
+      "Crea o cambia i PIN (da 4 a 8 cifre, diverso da quello degli altri): si vede solo quando lo crei, annotalo e consegnalo a mano.",
+      "Chi viene eliminato sparisce da elenchi e assegnazioni; le compilazioni già inviate restano. L'azzeramento del registro cancella tutte le compilazioni ma tiene dipendenti, PIN e assegnazioni."] },
     "generale": { t: "Guida", p: [
       "In alto trovi le schede: toccale per cambiare argomento.",
       "Il numerino rosso su una scheda indica qualcosa da fare.",
@@ -9043,7 +9101,12 @@ function saluto(chi) {
   // La schermata aperta: la scheda premuta (e la sottoscheda), o l'accesso se non si è ancora entrati.
   function chiaveGuida() {
     var capo = $('viste-capo') || document.querySelector('.viste-capo.schede-capo'), op = $('viste-operatore');
-    var premuto = function (nav) { var b = nav && nav.querySelector('button[aria-pressed=true]'); return b ? b.id.replace(/^vista-/, '') : ''; };
+    var premuto = function (nav) {
+      var b = nav && nav.querySelector('button[aria-pressed=true]');
+      var k = b ? b.id.replace(/^vista-/, '') : '';
+      // «Assenze» del dipendente: se è aperta la malattia, la guida è quella della malattia.
+      return k === 'mie-richieste' && $('modulo').classList.contains('in-malattia') ? 'mia-malattia' : k;
+    };
     if (visibile(capo)) {
       var k = premuto(capo);
       if ((k === 'lavoro' || k === 'ferie' || k === 'mie-cose') && visibile(op)) return premuto(op) || 'mio-lavoro';
