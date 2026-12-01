@@ -1205,6 +1205,32 @@
   /* Il nome c'è già nella testata: nella scheda restano solo Cambia PIN ed Esci. */
   html body #operatore-attivo #nome-operatore { display: none; }
   html body #operatore-attivo { justify-content: flex-end; }
+  /* ===== Sfondo più chiaro: stessi colori (petrolio in alto, sabbia in basso), tonalità più leggere. ===== */
+  html body:not(#_) { background-color: #a9c7bf !important;
+    background-image: radial-gradient(60% 45% at 0% 0%, rgba(44, 110, 112, .75) 0%, transparent 70%),
+      radial-gradient(50% 40% at 100% 8%, rgba(120, 186, 182, .55) 0%, transparent 70%),
+      radial-gradient(45% 35% at 20% 50%, rgba(140, 190, 184, .45) 0%, transparent 70%),
+      radial-gradient(70% 55% at 90% 100%, rgba(251, 241, 228, .95) 0%, transparent 70%),
+      radial-gradient(50% 45% at 0% 100%, rgba(236, 222, 196, .9) 0%, transparent 70%),
+      linear-gradient(165deg, #3f7f80 0%, #7fb3ae 42%, #e2d5bc 76%, #fbf3e8 100%) !important;
+    background-attachment: fixed !important; }
+  /* Con lo sfondo chiaro: testata un po' più chiara (petrolio medio) e scritta della squadra scura, che si legga bene. */
+  html body header:not(#_):not(#__) { background: linear-gradient(180deg, #1e5257 0%, #276468 60%, rgba(39, 100, 104, .82) 70%, rgba(39, 100, 104, .5) 82%, rgba(39, 100, 104, .2) 92%, rgba(39, 100, 104, 0) 100%) !important;
+    padding-bottom: 34px !important; margin-bottom: -20px; }
+  html body .banda-reparto:not(#_):not(#__) { --p: 29, 95, 168; color: #fff; font-weight: 800; font-size: 12px; text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+    background: radial-gradient(ellipse 75% 95% at 50% 50%, rgba(var(--p), 1) 0%, rgba(var(--p), .9) 35%, rgba(var(--p), .55) 65%, rgba(var(--p), 0) 100%) !important;
+    margin-top: -12px !important; padding: 14px 16px 16px !important; position: relative; z-index: 1; }
+  html body .banda-reparto.reparto-carpenteria:not(#_):not(#__) { --p: 107, 63, 160; }
+  html body .banda-reparto.reparto-redolone:not(#_):not(#__) { --p: 196, 84, 30; }
+  /* La squadra / il reparto: pillola di vetro chiara, centrata, con il pallino del colore del reparto e la scritta scura. */
+  html body .banda-reparto:not(#_):not(#__):not(#___) { display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px);
+    margin: 18px auto 6px !important; padding: 6px 15px 6px 12px !important; border-radius: 999px; position: static;
+    background: rgba(255, 255, 255, .78) !important; border: 1px solid rgba(255, 255, 255, .92); box-shadow: 0 2px 12px rgba(16, 41, 44, .12);
+    color: #16383b; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-shadow: none;
+    -webkit-backdrop-filter: blur(16px) saturate(170%) !important; backdrop-filter: blur(16px) saturate(170%) !important; }
+  html body .banda-reparto:not(#_):not(#__):not(#___)::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2f7fd0; }
+  html body .banda-reparto.reparto-carpenteria:not(#_):not(#__):not(#___)::before { background: #7d4fc0; }
+  html body .banda-reparto.reparto-redolone:not(#_):not(#__):not(#___)::before { background: #d9541e; }
   /* ===== Computer (schermo largo, da 900 px): si attiva da sola. Sul telefono non cambia niente. ===== */
   @media (min-width: 900px) {
     header .testata, header h1 { max-width: 1680px; }
