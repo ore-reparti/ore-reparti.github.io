@@ -1083,6 +1083,8 @@
   .lav-reparti button[aria-pressed=true]::before { background: #fff; box-shadow: none; }
   .elenco-reparto { margin: 8px 0 18px; }
   .lista-mancano { display: grid; gap: 6px; padding-bottom: 8px; }
+  html body .giorno-rapido:not(#_) { display: inline-flex; gap: 4px; padding: 4px !important; border-radius: 999px !important; }
+  html body .giorno-rapido button:not(#_):not(#__) { min-height: 34px; max-height: 34px; padding: 0 16px; font-size: 14px; }
   html body .lav-vista.lav-tre:not(#_) { display: flex; width: 100%; }
   html body .lav-vista.lav-tre button:not(#_) { flex: 1; min-width: 0; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13.5px; white-space: nowrap; }
   .lav-tre .conta-v { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; font-size: 12.5px; line-height: 22px; text-align: center; }
@@ -1093,6 +1095,9 @@
   html body .lav-tre button[aria-pressed=true] .conta-v.no:not(#_) { color: #b3261e !important; }
   .mancante { background: rgba(255, 255, 255, .78); border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
   .mancante strong { font-size: 15px; color: var(--inchiostro); }
+  html body button.nome-apre:not(#_):not(#__) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0; min-height: 0; max-height: none;
+    width: auto !important; font: inherit; font-size: 15px; font-weight: 800; color: #1b5e60 !important; text-align: left; cursor: pointer; }
+  .mancante .nome-apre { align-self: flex-start; }
   .mancante small { font-size: 12.5px; color: #5a6b76; }
   .elenco-reparto .elenco-persona { margin: 0 0 10px; }
   .elenco-reparto h3.reparto { text-transform: none; letter-spacing: .02em; }
@@ -4933,6 +4938,13 @@ function saluto(chi) {
         .schedaDipendente(cred, n);
     }
     disegnaElenco();
+    // Da altre schede (es. Lavori › Oggi) toccando un nome si apre qui la sua scheda.
+    window.apriSchedaPersona = function (n) {
+      var t = $('vista-dipendenti');
+      if (t) t.click();
+      if (window.vaiSottoscheda) window.vaiSottoscheda('schede');
+      apri(n);
+    };
   }
 
   function avviaLavori(cred, conConferma) {
@@ -4954,6 +4966,40 @@ function saluto(chi) {
     try { repGiorno = localStorage.getItem('lavori-reparto') || ''; } catch (e) { /* niente memoria */ }
     try { var vg = localStorage.getItem('lavori-vista'); vistaGiorno = vg === 'mancano' || vg === 'attivita' ? vg : 'elenco'; } catch (e) { vistaGiorno = 'elenco'; }
     var bello = function (n) { return String(n).toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
+    // Il nome di un dipendente: toccandolo si apre la sua Scheda dipendente (se chi guarda la può vedere).
+    var nomeCheApre = function (n, padre) {
+      if (!window.apriSchedaPersona) return nuovo('strong', '', bello(n), padre);
+      var b = nuovo('button', 'nome-apre', bello(n) + ' ›', padre);
+      b.type = 'button';
+      b.title = 'Apri la scheda di ' + bello(n);
+      b.addEventListener('click', function () { window.apriSchedaPersona(n); });
+      return b;
+    };
+    // I pulsanti dei reparti, gli stessi per Inviato e Mancano: la scelta vale per tutte e due.
+    var ordRepG = function (x) { return x === 'Verniciatura' ? 0 : x === 'Carpenteria' ? 1 : x ? 2 : 3; };
+    var barraReparti = function (r, quanti, ridisegna) {
+      var presenti = [];
+      r.attivita.forEach(function (v) { var x = v.reparto || ''; if (presenti.indexOf(x) === -1) presenti.push(x); });
+      presenti.sort(function (a2, b2) { return ordRepG(a2) - ordRepG(b2) || a2.localeCompare(b2); });
+      if (repGiorno === '*primo') repGiorno = presenti.filter(function (x) { return quanti(x) > 0; })[0] || presenti[0];
+      if (presenti.indexOf(repGiorno) === -1) repGiorno = presenti[0];
+      var box = nuovo('div', 'lav-reparti', null, boxO);
+      box.hidden = presenti.length < 2;
+      var disegna = function () {
+        box.textContent = '';
+        presenti.forEach(function (x) {
+          var b = nuovo('button', 'reparto-' + (x || 'altro').toLowerCase(), (x || 'Altre') + ' (' + quanti(x) + ')', box);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', x === repGiorno ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            repGiorno = x;
+            try { localStorage.setItem('lavori-reparto', x); } catch (e) { /* niente memoria */ }
+            disegna(); ridisegna();
+          });
+        });
+      };
+      disegna();
+    };
     var disegnaElencoGiorno = function (r) {
       var righe = [];
       r.attivita.forEach(function (v) {
@@ -4964,32 +5010,7 @@ function saluto(chi) {
           });
         });
       });
-      // Un pulsante per reparto: si vede un reparto alla volta.
-      var ordRep = function (r) { return r === 'Verniciatura' ? 0 : r === 'Carpenteria' ? 1 : r ? 2 : 3; };
-      var repPresenti = [];
-      r.attivita.forEach(function (v) { var x = v.reparto || ''; if (repPresenti.indexOf(x) === -1) repPresenti.push(x); });
-      righe.forEach(function (x) { if (repPresenti.indexOf(x.reparto) === -1) repPresenti.push(x.reparto); });
-      repPresenti.sort(function (a, b) { return ordRep(a) - ordRep(b) || a.localeCompare(b); });
-      // Arrivando da «hanno inviato»: si apre il primo reparto che ha davvero lavorazioni.
-      if (repGiorno === '*primo') repGiorno = repPresenti.filter(function (r) { return righe.some(function (x) { return x.reparto === r; }); })[0] || repPresenti[0];
-      if (repPresenti.indexOf(repGiorno) === -1) repGiorno = repPresenti[0];
-      var pulsRep = nuovo('div', 'lav-reparti', null, boxO);
-      pulsRep.hidden = repPresenti.length < 2;
-      var disegnaPulsRep = function () {
-        pulsRep.textContent = '';
-        repPresenti.forEach(function (r) {
-          var n = righe.filter(function (x) { return x.reparto === r; }).length;
-          var b = nuovo('button', 'reparto-' + (r || 'altro').toLowerCase(), (r || 'Altre') + ' (' + n + ')', pulsRep);
-          b.type = 'button';
-          b.setAttribute('aria-pressed', r === repGiorno ? 'true' : 'false');
-          b.addEventListener('click', function () {
-            repGiorno = r;
-            try { localStorage.setItem('lavori-reparto', r); } catch (e) { /* niente memoria */ }
-            disegnaPulsRep(); lista();
-          });
-        });
-      };
-      disegnaPulsRep();
+      barraReparti(r, function (x) { return righe.filter(function (y) { return y.reparto === x; }).length; }, function () { lista(); });
       var cerca = document.createElement('input');
       cerca.type = 'search';
       cerca.className = 'lav-cerca-giorno';
@@ -5005,9 +5026,6 @@ function saluto(chi) {
         });
         if (!righe.filter(function (x) { return x.reparto === repGiorno; }).length) { nuovo('p', 'lav-vuoto', 'Nessuna lavorazione ' + (repGiorno ? 'della ' + repGiorno + ' ' : '') + 'in questo giorno.', zona); return; }
         if (!vis.length) { nuovo('p', 'spiega', 'Niente con questa ricerca.', zona); return; }
-        var nPers = {};
-        vis.forEach(function (x) { nPers[x.nome] = true; });
-        nuovo('p', 'spiega piccola', vis.length + (vis.length === 1 ? ' lavorazione' : ' lavorazioni') + ' di ' + Object.keys(nPers).length + (Object.keys(nPers).length === 1 ? ' dipendente' : ' dipendenti') + '.', zona);
         // Separate per reparto: prima Verniciatura, poi Carpenteria, poi il resto.
         var reparti = {};
         vis.forEach(function (x) { (reparti[x.reparto] = reparti[x.reparto] || []).push(x); });
@@ -5016,15 +5034,17 @@ function saluto(chi) {
         var delRep = reparti[rep];
         var oreRep = delRep.reduce(function (s, x) { return s + (x.conOre && x.ore ? x.ore : 0); }, 0);
         var g = nuovo('div', 'gruppo-reparto elenco-reparto reparto-' + (rep || 'altro').toLowerCase(), null, zona);
-        nuovo('h3', 'reparto', (rep ? 'Reparto ' + rep : 'Altre attività') + ' · ' + delRep.length + (delRep.length === 1 ? ' lavorazione' : ' lavorazioni') + (oreRep ? ' · ' + ore(oreRep) : ''), g);
         var persone = {};
         delRep.forEach(function (x) { (persone[x.nome] = persone[x.nome] || []).push(x); });
+        var nP = Object.keys(persone).length;
+        nuovo('h3', 'reparto', (rep ? 'Reparto ' + rep : 'Altre attività') + ' · ' + nP + (nP === 1 ? ' persona' : ' persone') + ' · ' +
+          delRep.length + (delRep.length === 1 ? ' lavorazione' : ' lavorazioni') + (oreRep ? ' · ' + ore(oreRep) : ''), g);
         Object.keys(persone).sort().forEach(function (n) {
           var sue = persone[n];
           var tot = sue.reduce(function (s, x) { return s + (x.conOre && x.ore ? x.ore : 0); }, 0);
           var card = nuovo('div', 'lav-card elenco-persona', null, g);
           var testa = nuovo('div', 'lav-card-testa', null, card);
-          nuovo('strong', '', bello(n), testa);
+          nomeCheApre(n, testa);
           if (tot) nuovo('span', 'lav-conta ok', ore(tot), testa);
           sue.forEach(function (x) {
             var rr = nuovo('div', 'elenco-riga', null, card);
@@ -5033,7 +5053,8 @@ function saluto(chi) {
             nuovo('span', 'lav-ser', x.seriale || '—', su);
             nuovo('span', 'elenco-att', x.commessa + ' – ' + x.attivita, su);
             if (x.conOre && x.ore) nuovo('span', 'lav-ore', ore(x.ore), su);
-            passoLavoro(x.passo, su);
+            // Lo stato della cassa solo quando dice qualcosa di nuovo (finita, avanzata…), non per ogni cassa appena inserita.
+            if (x.passo && x.passo.stato !== 'dichiarata') passoLavoro(x.passo, su);
             nuovo('div', 'elenco-lav', (x.lavorazione || 'Lavorazione non scritta') + (x.note ? ' · Note: ' + x.note : ''), rr);
           });
         });
@@ -5059,6 +5080,15 @@ function saluto(chi) {
       var dopo = bottone(nav, '›', 'mini tondo', function () { spost(1); });
       dopo.setAttribute('aria-label', 'Giorno dopo');
       dopo.disabled = giorno >= oggi();
+      // Ieri | Oggi: si salta subito al giorno giusto (prima delle 16 si apre ieri).
+      var ieriIso = (function () { var d = new Date(oggi() + 'T12:00'); d.setDate(d.getDate() - 1); return iso(d); })();
+      var rapidi = nuovo('div', 'segmenti giorno-rapido', null, testa);
+      [['Ieri', ieriIso], ['Oggi', oggi()]].forEach(function (o) {
+        var b = nuovo('button', '', o[0], rapidi);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', giorno === o[1] ? 'true' : 'false');
+        b.addEventListener('click', function () { if (giorno !== o[1]) { giorno = o[1]; carica(); } });
+      });
       if (!datiGiorno) { nuovo('p', 'spiega', 'Carico…', boxO); return; }
       var r = datiGiorno;
       // Una barra sola, con la scelta colorata: chi ha inviato (e cosa), chi manca, oppure la vista per attività.
@@ -5095,21 +5125,24 @@ function saluto(chi) {
         });
         var lista = Object.keys(mancanti).map(function (k) { return mancanti[k]; });
         if (!lista.length) { nuovo('p', 'lav-vuoto', 'Non manca nessuno: hanno inviato tutti.', boxO); return; }
-        var ordRepM = function (x) { return x === 'Verniciatura' ? 0 : x === 'Carpenteria' ? 1 : x ? 2 : 3; };
-        var reps = [];
-        lista.forEach(function (x) { if (reps.indexOf(x.reparto) === -1) reps.push(x.reparto); });
-        reps.sort(function (a2, b2) { return ordRepM(a2) - ordRepM(b2); });
-        reps.forEach(function (rp) {
-          var dir = lista.filter(function (x) { return x.reparto === rp; }).sort(function (a2, b2) { return a2.nome.localeCompare(b2.nome); });
-          var g = nuovo('div', 'gruppo-reparto elenco-reparto reparto-' + (rp || 'altro').toLowerCase(), null, boxO);
-          nuovo('h3', 'reparto', (rp ? 'Reparto ' + rp : 'Altre attività') + ' · ' + dir.length + (dir.length === 1 ? ' manca' : ' mancano'), g);
+        var zonaM = nuovo('div', '', null, boxO);
+        var disegnaMancanti = function () {
+          zonaM.textContent = '';
+          var dir = lista.filter(function (x) { return x.reparto === repGiorno; }).sort(function (a2, b2) { return a2.nome.localeCompare(b2.nome); });
+          if (!dir.length) { nuovo('p', 'lav-vuoto', 'Nella ' + (repGiorno || 'squadra') + ' hanno inviato tutti.', zonaM); return; }
+          var g = nuovo('div', 'gruppo-reparto elenco-reparto reparto-' + (repGiorno || 'altro').toLowerCase(), null, zonaM);
+          nuovo('h3', 'reparto', (repGiorno ? 'Reparto ' + repGiorno : 'Altre attività') + ' · ' + dir.length + (dir.length === 1 ? ' manca' : ' mancano'), g);
           var ul = nuovo('div', 'lista-mancano', null, g);
           dir.forEach(function (x) {
             var riga = nuovo('div', 'mancante', null, ul);
-            nuovo('strong', '', bello(x.nome), riga);
+            nomeCheApre(x.nome, riga);
             nuovo('small', '', x.att.join(' · '), riga);
           });
-        });
+        };
+        // Per Mancano si apre il primo reparto dove manca qualcuno.
+        if (repGiorno === '*primo' || !lista.some(function (x) { return x.reparto === repGiorno; })) repGiorno = '*primo';
+        barraReparti(r, function (x) { return lista.filter(function (y) { return y.reparto === x; }).length; }, disegnaMancanti);
+        disegnaMancanti();
         return;
       }
       var att = r.attivita.filter(function (v) { return !soloMancano || v.persone.some(function (p) { return p.stato === 'manca'; }); });
