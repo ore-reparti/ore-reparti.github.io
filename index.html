@@ -2901,6 +2901,9 @@ function saluto(chi) {
     var dataIt = function (s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; };
     var nomeAtt = function (a) { return (a.codice ? a.codice + ' · ' : '') + a.descrizione + (a.serie ? ' · ' + a.serie : ''); };
     var catAtt = '';
+    // Tutto quello che si può cercare di un attrezzo: codice, descrizione (il tipo: martello, trapano…), marca, serie, categoria, note.
+    var testoAtt = function (a) { return [a.codice, a.descrizione, a.marca, a.serie, a.categoria, a.note].join(' ').toLowerCase(); };
+    var cercaChi = '';
     var squadraDi = function (n) { var d = (D.dipendenti || []).filter(function (x) { return x.nome === n; })[0]; return d ? d.squadra : ''; };
     var titolo = function (box, t, spiega) { box.textContent = ''; nuovo('h2', '', t, box); if (spiega) nuovo('p', 'spiega', spiega, box); };
 
@@ -2994,7 +2997,22 @@ function saluto(chi) {
       D.movimenti.forEach(function (m) { if (m.movimento === 'Consegna DPI') (dpiDi[m.nome] = dpiDi[m.nome] || []).push(m); });
       var nomi = D.dipendenti.map(function (d) { return d.nome; }).filter(function (n) { return per[n] || dpiDi[n]; });
       if (!nomi.length) nuovo('p', 'spiega', 'Ancora nessun attrezzo consegnato.', box);
+      // Cerca chi ha un attrezzo (es. martello) o un dipendente: restano solo le persone e gli attrezzi che corrispondono.
+      var cer = nuovo('input', 'sq-cerca', null, nuovo('label', '', 'Cerca', nuovo('div', 'att-form', null, box)));
+      cer.type = 'search'; cer.placeholder = 'es. martello, codice o nome'; cer.value = cercaChi;
+      var cont = nuovo('div', '', null, box);
+      cer.oninput = function () { cercaChi = cer.value.trim(); elenca(); };
+      var elenca = function () {
+      cont.textContent = '';
+      var q = cercaChi.toLowerCase();
+      var trovati = 0;
       nomi.forEach(function (n) {
+        var perNome = !q || n.toLowerCase().indexOf(q) !== -1;
+        var suoi = (per[n] || []).filter(function (a) { return perNome || testoAtt(a).indexOf(q) !== -1; });
+        var dpiSuoi = (dpiDi[n] || []).filter(function (m) { return perNome || String(m.descrizione || '').toLowerCase().indexOf(q) !== -1; });
+        if (q && !perNome && !suoi.length && !dpiSuoi.length) return;
+        trovati++;
+        var box = cont;
         var div = nuovo('div', 'att-persona', null, box);
         var h = nuovo('h3', '', null, div);
         nuovo('span', 'att-pallino ' + (squadraDi(n) || '').toLowerCase(), null, h);
@@ -3003,14 +3021,17 @@ function saluto(chi) {
         b.style.marginLeft = 'auto';
         bottone(h, 'Verbale', 'mini', function (x) { verbale(n, consegneDi(n), x); });
         bottone(h, 'Storico', 'mini', function () { filtro.nome = n; disegnaStorico(); mostraSotto('storico-att'); });
-        (per[n] || []).forEach(function (a) {
+        suoi.forEach(function (a) {
           var c = nuovo('span', 'att-chip' + (a.ricevuto ? '' : ' da-confermare'), nomeAtt(a) + ' ', div);
           nuovo('small', '', 'dal ' + dataIt(a.dal) + (a.ricevuto ? '' : ' · da confermare'), c);
           c.onclick = function () { menuRientro(a); };
         });
-        var d = dpiDi[n] || [];
+        var d = dpiSuoi;
         if (d.length) nuovo('p', 'spiega piccola', 'DPI: ' + d.slice(0, 4).map(function (m) { return m.descrizione + ' ×' + m.qta + ' (' + dataIt(m.data) + ')'; }).join(', ') + (d.length > 4 ? '…' : ''), div);
       });
+      if (q && !trovati) nuovo('p', 'spiega piccola', 'Nessuno ha un attrezzo con questa ricerca.', cont);
+      };
+      elenca();
     }
     function menuRientro(a) {
       var box = $('att-chi');
@@ -3047,14 +3068,14 @@ function saluto(chi) {
       cat.value = catAtt;
       cat.onchange = function () { catAtt = cat.value; dis(); };
       var cer = nuovo('input', '', null, nuovo('label', '', 'Cerca', f));
-      cer.type = 'search'; cer.placeholder = 'Codice, descrizione, marca, n° serie'; cer.value = cerca;
+      cer.type = 'search'; cer.placeholder = 'es. martello, codice, marca, n° serie'; cer.value = cerca;
       var lista = nuovo('div', '', null, box);
       var spunte = {}, quanti = {};
       var spunteN = function () { return Object.keys(spunte).filter(function (k) { return spunte[k]; }).length; };
       var dis = function () {
         lista.textContent = '';
         var q = cerca.toLowerCase();
-        var va = function (a) { return !q || ((a.codice || '') + ' ' + a.descrizione + ' ' + a.marca + ' ' + a.serie + ' ' + a.categoria).toLowerCase().indexOf(q) !== -1; };
+        var va = function (a) { return !q || testoAtt(a).indexOf(q) !== -1; };
         var liberi = D.attrezzi.filter(function (a) { return a.tipo === 'Attrezzo' && !a.a && a.stato === 'Disponibile' && va(a) && (!catAtt || (a.categoria || 'Senza categoria') === catAtt); });
         var tanti = liberi.length > 80 && !spunteN();
         if (tanti) { nuovo('h3', 'titoletto', 'Attrezzi disponibili (' + liberi.length + ')', lista); nuovo('p', 'spiega piccola', 'Sono tanti: scegli la categoria o cerca il codice o la descrizione.', lista); liberi = []; }
@@ -3118,6 +3139,9 @@ function saluto(chi) {
       (D.puoDpi ? ['Attrezzo', 'DPI'] : ['Attrezzo']).forEach(function (t) { nuovo('option', '', t, tipo).value = t; });
       tipo.value = x.tipo;
       var campo = function (etichetta, val, ph) { var i = nuovo('input', '', null, nuovo('label', '', etichetta, f)); i.value = val || ''; if (ph) i.placeholder = ph; return i; };
+      // Il codice si sceglie solo aggiungendo: se resta vuoto lo crea l'app (LD-0001, LD-0002…). Dopo non cambia più.
+      var codice = campo('Codice', modifica ? (x.codice || 'senza codice') : '', 'Vuoto = lo crea l\'app');
+      if (modifica) codice.disabled = true;
       var desc = campo('Descrizione', x.descrizione, 'es. Smerigliatrice 125, Guanti antitaglio');
       var cat = campo('Categoria', x.categoria, 'es. Utensili elettrici, Misura, Guanti, Scarpe');
       var due = nuovo('div', 'att-due', null, f);
@@ -3135,7 +3159,7 @@ function saluto(chi) {
       var az = nuovo('div', 'azioni-gestione', null, f);
       var salva = bottone(az, modifica ? 'Salva le modifiche' : 'Aggiungi all\'elenco', 'invia', function () {
         salva.disabled = true;
-        chiama('salvaAttrezzo', { id: modifica ? modifica.id : '', tipo: tipo.value, descrizione: desc.value, categoria: cat.value, marca: marca.value,
+        chiama('salvaAttrezzo', { id: modifica ? modifica.id : '', codice: modifica ? '' : codice.value.trim(), tipo: tipo.value, descrizione: desc.value, categoria: cat.value, marca: marca.value,
           serie: serie.value, qta: qta.value, stato: stato.value, note: note.value }, (modifica ? 'Salvato: ' : 'Aggiunto: ') + desc.value)
           .then(function () { modifica = null; disegna(); }, function () { salva.disabled = false; });
       });
@@ -3170,14 +3194,14 @@ function saluto(chi) {
         };
       }
       var cerElenco = nuovo('input', 'sq-cerca', null, nuovo('label', '', 'Cerca nell\'elenco', nuovo('div', 'att-form', null, box)));
-      cerElenco.type = 'search'; cerElenco.placeholder = 'Codice, descrizione, marca'; cerElenco.value = cercaElenco;
+      cerElenco.type = 'search'; cerElenco.placeholder = 'es. martello, codice, marca, categoria'; cerElenco.value = cercaElenco;
       var contElenco = nuovo('div', '', null, box);
       cerElenco.oninput = function () { cercaElenco = cerElenco.value.trim(); disegnaVoci(); };
       function disegnaVoci() {
       contElenco.textContent = '';
       var q = cercaElenco.toLowerCase();
       ['Attrezzo', 'DPI'].forEach(function (t) {
-        var voci = D.attrezzi.filter(function (a) { return a.tipo === t && (!q || ((a.codice || '') + ' ' + a.descrizione + ' ' + a.marca + ' ' + a.serie).toLowerCase().indexOf(q) !== -1); });
+        var voci = D.attrezzi.filter(function (a) { return a.tipo === t && (!q || testoAtt(a).indexOf(q) !== -1); });
         nuovo('h3', 'titoletto', (t === 'DPI' ? 'DPI' : 'Attrezzi') + ' (' + voci.length + ')', contElenco);
         var gruppi = {};
         voci.forEach(function (a) { (gruppi[a.categoria || 'Senza categoria'] = gruppi[a.categoria || 'Senza categoria'] || []).push(a); });
