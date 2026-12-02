@@ -1082,6 +1082,18 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px rgba(20, 40, 70, .3); }
   .lav-reparti button[aria-pressed=true]::before { background: #fff; box-shadow: none; }
   .elenco-reparto { margin: 8px 0 18px; }
+  .lista-mancano { display: grid; gap: 6px; padding-bottom: 8px; }
+  html body .lav-vista.lav-tre:not(#_) { display: flex; width: 100%; }
+  html body .lav-vista.lav-tre button:not(#_) { flex: 1; min-width: 0; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13.5px; white-space: nowrap; }
+  .lav-tre .conta-v { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; font-size: 12.5px; line-height: 22px; text-align: center; }
+  .lav-tre .conta-v.ok { background: #dff3e4; color: #1c6b3c; }
+  .lav-tre .conta-v.no { background: #fde2e1; color: #b3261e; }
+  html body .lav-tre button[aria-pressed=true] .conta-v:not(#_) { background: rgba(255, 255, 255, .92); }
+  html body .lav-tre button[aria-pressed=true] .conta-v.ok:not(#_) { color: #1c6b3c !important; }
+  html body .lav-tre button[aria-pressed=true] .conta-v.no:not(#_) { color: #b3261e !important; }
+  .mancante { background: rgba(255, 255, 255, .78); border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .mancante strong { font-size: 15px; color: var(--inchiostro); }
+  .mancante small { font-size: 12.5px; color: #5a6b76; }
   .elenco-reparto .elenco-persona { margin: 0 0 10px; }
   .elenco-reparto h3.reparto { text-transform: none; letter-spacing: .02em; }
   .elenco-riga { border-left: 4px solid rgba(44, 122, 123, .5); padding: 6px 0 6px 10px; margin-top: 8px; }
@@ -4940,7 +4952,7 @@ function saluto(chi) {
     // Vista del giorno: per attività (chi ha inviato e chi manca) o elenco di tutte le lavorazioni, per dipendente.
     var vistaGiorno = 'attivita', cercaGiorno = '', repGiorno = '';
     try { repGiorno = localStorage.getItem('lavori-reparto') || ''; } catch (e) { /* niente memoria */ }
-    try { vistaGiorno = localStorage.getItem('lavori-vista') === 'elenco' ? 'elenco' : 'attivita'; } catch (e) { /* niente memoria */ }
+    try { var vg = localStorage.getItem('lavori-vista'); vistaGiorno = vg === 'mancano' || vg === 'attivita' ? vg : 'elenco'; } catch (e) { vistaGiorno = 'elenco'; }
     var bello = function (n) { return String(n).toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
     var disegnaElencoGiorno = function (r) {
       var righe = [];
@@ -4958,6 +4970,8 @@ function saluto(chi) {
       r.attivita.forEach(function (v) { var x = v.reparto || ''; if (repPresenti.indexOf(x) === -1) repPresenti.push(x); });
       righe.forEach(function (x) { if (repPresenti.indexOf(x.reparto) === -1) repPresenti.push(x.reparto); });
       repPresenti.sort(function (a, b) { return ordRep(a) - ordRep(b) || a.localeCompare(b); });
+      // Arrivando da «hanno inviato»: si apre il primo reparto che ha davvero lavorazioni.
+      if (repGiorno === '*primo') repGiorno = repPresenti.filter(function (r) { return righe.some(function (x) { return x.reparto === r; }); })[0] || repPresenti[0];
       if (repPresenti.indexOf(repGiorno) === -1) repGiorno = repPresenti[0];
       var pulsRep = nuovo('div', 'lav-reparti', null, boxO);
       pulsRep.hidden = repPresenti.length < 2;
@@ -5047,28 +5061,57 @@ function saluto(chi) {
       dopo.disabled = giorno >= oggi();
       if (!datiGiorno) { nuovo('p', 'spiega', 'Carico…', boxO); return; }
       var r = datiGiorno;
-      var rias = nuovo('div', 'lav-riassunto', null, boxO);
-      nuovo('span', 'lav-num ok', null, rias).innerHTML = '<b>' + r.conta.inviato + '</b> hanno inviato';
-      var m = nuovo('button', 'lav-num ' + (r.conta.manca ? 'no' : 'ok'), null, rias);
-      m.type = 'button';
-      m.innerHTML = '<b>' + r.conta.manca + '</b> ' + (r.conta.manca === 1 ? 'manca' : 'mancano') + (soloMancano ? ' · mostra tutti' : r.conta.manca ? ' · vedi chi' : '');
-      m.disabled = !r.conta.manca && !soloMancano;
-      m.addEventListener('click', function () { soloMancano = !soloMancano; disegnaOggi(); });
-      if (r.conta.assente) nuovo('span', 'lav-num', null, rias).innerHTML = '<b>' + r.conta.assente + '</b> assenti';
-      nuovo('p', 'spiega piccola', giornoNome(r.data) + ' ' + dataIt(r.data) + (r.data === r.oggi ? ' (oggi)' : '') + (vistaGiorno === 'elenco' ? '.' : '. Tocca una cassa per vedere la lavorazione.'), boxO);
-      var seg = nuovo('div', 'lav-vista', null, boxO);
-      [['attivita', 'Per attività'], ['elenco', 'Elenco lavorazioni']].forEach(function (o) {
-        var b = nuovo('button', '', o[1], seg);
+      // Una barra sola, con la scelta colorata: chi ha inviato (e cosa), chi manca, oppure la vista per attività.
+      if (vistaGiorno !== 'mancano' && vistaGiorno !== 'attivita') vistaGiorno = 'elenco';
+      soloMancano = vistaGiorno === 'mancano';
+      var seg = nuovo('div', 'lav-vista lav-tre', null, boxO);
+      [['elenco', 'Inviato', r.conta.inviato, 'ok'], ['mancano', 'Mancano', r.conta.manca, 'no'], ['attivita', 'Attività', null, '']].forEach(function (o) {
+        var b = nuovo('button', '', null, seg);
         b.type = 'button';
+        nuovo('span', '', o[1], b);
+        if (o[2] !== null) nuovo('b', 'conta-v ' + o[3], String(o[2]), b);
         b.setAttribute('aria-pressed', vistaGiorno === o[0] ? 'true' : 'false');
         b.addEventListener('click', function () {
           if (vistaGiorno === o[0]) return;
           vistaGiorno = o[0];
+          if (o[0] === 'elenco') repGiorno = '*primo';
           try { localStorage.setItem('lavori-vista', o[0]); } catch (e) { /* niente memoria */ }
           disegnaOggi();
         });
       });
+      nuovo('p', 'spiega piccola', giornoNome(r.data) + ' ' + dataIt(r.data) + (r.data === r.oggi ? ' (oggi)' : '') +
+        (r.conta.assente ? ' · ' + r.conta.assente + (r.conta.assente === 1 ? ' assente' : ' assenti') : '') +
+        (vistaGiorno === 'attivita' ? '. Tocca una cassa per vedere la lavorazione.' : '.'), boxO);
       if (vistaGiorno === 'elenco') { disegnaElencoGiorno(r); return; }
+      // «vedi chi» manca: una lista semplice di nomi, divisa per reparto, con l'attività su cui sono.
+      if (soloMancano) {
+        var mancanti = {};
+        r.attivita.forEach(function (v) {
+          v.persone.forEach(function (p) {
+            if (p.stato !== 'manca') return;
+            var k = (v.reparto || '') + '|' + p.nome;
+            (mancanti[k] = mancanti[k] || { nome: p.nome, reparto: v.reparto || '', att: [] }).att.push(v.commessa + ' – ' + v.nome);
+          });
+        });
+        var lista = Object.keys(mancanti).map(function (k) { return mancanti[k]; });
+        if (!lista.length) { nuovo('p', 'lav-vuoto', 'Non manca nessuno: hanno inviato tutti.', boxO); return; }
+        var ordRepM = function (x) { return x === 'Verniciatura' ? 0 : x === 'Carpenteria' ? 1 : x ? 2 : 3; };
+        var reps = [];
+        lista.forEach(function (x) { if (reps.indexOf(x.reparto) === -1) reps.push(x.reparto); });
+        reps.sort(function (a2, b2) { return ordRepM(a2) - ordRepM(b2); });
+        reps.forEach(function (rp) {
+          var dir = lista.filter(function (x) { return x.reparto === rp; }).sort(function (a2, b2) { return a2.nome.localeCompare(b2.nome); });
+          var g = nuovo('div', 'gruppo-reparto elenco-reparto reparto-' + (rp || 'altro').toLowerCase(), null, boxO);
+          nuovo('h3', 'reparto', (rp ? 'Reparto ' + rp : 'Altre attività') + ' · ' + dir.length + (dir.length === 1 ? ' manca' : ' mancano'), g);
+          var ul = nuovo('div', 'lista-mancano', null, g);
+          dir.forEach(function (x) {
+            var riga = nuovo('div', 'mancante', null, ul);
+            nuovo('strong', '', bello(x.nome), riga);
+            nuovo('small', '', x.att.join(' · '), riga);
+          });
+        });
+        return;
+      }
       var att = r.attivita.filter(function (v) { return !soloMancano || v.persone.some(function (p) { return p.stato === 'manca'; }); });
       if (!att.length) nuovo('p', 'spiega', soloMancano ? 'Non manca nessuno.' : 'Nessuna attività assegnata in questo giorno.', boxO);
       att.forEach(function (v) {
