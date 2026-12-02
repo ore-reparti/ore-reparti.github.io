@@ -545,6 +545,7 @@
   #elenco-dipendenti li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--bordo); font-size: 14px; }
   .stato-pin { display: block; font-size: 12px; color: var(--ok); }
   .stato-pin.manca { color: var(--errore); font-weight: 600; }
+  .stato-pin.temporaneo { color: #c76a1a; font-weight: 600; }
   .azioni { display: flex; flex: none; gap: 6px; }
   .azione { flex: none; min-height: 40px; padding: 0 12px; background: transparent; color: var(--primario); border: 1px solid var(--primario); font-size: 14px; }
   .viste-capo { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -7842,13 +7843,17 @@ function saluto(chi) {
       doc.setFillColor(0, 0, 0);
       for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) doc.rect(x + (c + 1) * m, y + (r + 1) * m, m + 0.02, m + 0.02, 'F');
     };
-    var foglliettiPin = function (righe, bott, nomeFile) {
+    // Il PDF si apre in una scheda nuova come anteprima: da lì si stampa o si salva se serve.
+    // La scheda va aperta subito al tocco, altrimenti il telefono la blocca; se non si apre, il PDF si scarica.
+    var apriSchedaPdf = function () {
+      var f = null;
+      try { f = window.open('', '_blank'); } catch (e) { f = null; }
+      if (f) { try { f.document.title = 'PDF'; f.document.body.textContent = 'Preparo il PDF…'; } catch (e) {} }
+      return f;
+    };
+    var foglliettiPin = function (righe, bott, nomeFile, giaAperta) {
       bott.disabled = true;
-      // Il PDF si apre in una scheda nuova come anteprima: da lì si stampa o si salva se serve.
-      // La scheda si apre subito (al tocco), altrimenti il telefono la blocca; se non si apre, il PDF si scarica.
-      var finestra = null;
-      try { finestra = window.open('', '_blank'); } catch (e) { finestra = null; }
-      if (finestra) { try { finestra.document.title = 'PDF'; finestra.document.body.textContent = 'Preparo il PDF…'; } catch (e) {} }
+      var finestra = giaAperta !== undefined ? giaAperta : apriSchedaPdf();
       var js = function (u) { return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore di PDF non si è caricato: controlla la connessione.')); }; document.head.appendChild(sc); }); };
       Promise.all([window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
         window.qrcode ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')]).then(function () {
@@ -8009,8 +8014,8 @@ function saluto(chi) {
         var testo = document.createElement('span');
         testo.textContent = x.nome;
         var stato = document.createElement('span');
-        stato.className = 'stato-pin' + (x.pinAttivo ? '' : ' manca');
-        stato.textContent = x.pinAttivo ? 'PIN attivo' : 'PIN mancante';
+        stato.className = 'stato-pin' + (x.pinAttivo ? (x.provvisorio ? ' temporaneo' : '') : ' manca');
+        stato.textContent = x.pinAttivo ? (x.provvisorio ? 'PIN temporaneo, mai usato' : 'PIN attivo') : 'PIN mancante';
         testo.appendChild(stato);
         if (x.richieste) {
           var badge = document.createElement('span');
@@ -8074,7 +8079,32 @@ function saluto(chi) {
           bottoneQr.className = 'azione';
           bottoneQr.textContent = '🖨️ QR';
           bottoneQr.title = 'PDF con QR e link di ' + x.nome;
-          bottoneQr.addEventListener('click', function () { foglliettiPin([{ nome: x.nome }], bottoneQr, 'QR e link - ' + x.nome + '.pdf'); });
+          var nomeQr = 'QR e link - ' + x.nome + '.pdf';
+          if (!x.pinAttivo || x.provvisorio) {
+            // Senza PIN o con il PIN temporaneo mai usato: gliene crea uno nuovo temporaneo e lo stampa sul foglietto.
+            bottoneQr.title += ' e un PIN temporaneo nuovo';
+            var qrConPin = function () {
+              var fin = apriSchedaPdf();
+              bottoneQr.disabled = true;
+              google.script.run
+                .withSuccessHandler(function (r) {
+                  aggiorna(r.dipendenti);
+                  mostraPin([{ nome: x.nome, pin: r.pin }]);
+                  foglliettiPin([{ nome: x.nome, pin: r.pin }], bottoneQr, nomeQr, fin);
+                })
+                .withFailureHandler(function (err) {
+                  if (fin && !fin.closed) fin.close();
+                  bottoneQr.disabled = false;
+                  mostraErrore(err.message);
+                })
+                .nuovoPin(x.nome, cred);
+            };
+            // Il PIN temporaneo di prima smette di funzionare: chiede conferma.
+            if (x.pinAttivo) conPrimaConferma(bottoneQr, '🖨️ QR', qrConPin);
+            else bottoneQr.addEventListener('click', qrConPin);
+          } else {
+            bottoneQr.addEventListener('click', function () { foglliettiPin([{ nome: x.nome }], bottoneQr, nomeQr); });
+          }
           azioni.appendChild(bottoneQr);
         }
         if (x.gestibile) {
@@ -8135,10 +8165,25 @@ function saluto(chi) {
     });
 
     // Un foglietto per ogni dipendente con QR e indirizzo della sua pagina; il PIN non si può rileggere, c'è lo spazio per scriverlo.
-    $('fogli-qr-tutti').addEventListener('click', function () {
-      var tutti = dipendentiGestiti.map(function (n) { return { nome: n }; });
-      if (!tutti.length) return;
-      foglliettiPin(tutti, this, 'QR e link dipendenti.pdf');
+    // Tutti: a chi non ha il PIN o non ha mai usato quello temporaneo ne dà uno nuovo temporaneo, stampato sul foglietto;
+    // chi si è già scelto il suo PIN ha la riga per scriverlo a mano. Chiede conferma perché cambia i PIN temporanei.
+    conPrimaConferma($('fogli-qr-tutti'), '🖨️ PDF con QR e link di tutti', function () {
+      var bottone = $('fogli-qr-tutti');
+      var fin = apriSchedaPdf();
+      var finito = function () { bottone.disabled = false; bottone.classList.remove('conferma'); bottone.textContent = '🖨️ PDF con QR e link di tutti'; };
+      var ko = function (err) { if (fin && !fin.closed) fin.close(); finito(); mostraErrore(err.message); };
+      google.script.run.withSuccessHandler(function (r1) {
+        google.script.run.withSuccessHandler(function (r2) {
+          aggiorna(r2.dipendenti);
+          var nuovi = r1.generati.concat(r2.generati), pinDi = {};
+          nuovi.forEach(function (g) { pinDi[g.nome] = g.pin; });
+          if (nuovi.length) mostraPin(nuovi);
+          var tutti = dipendentiGestiti.map(function (n) { return { nome: n, pin: pinDi[n] }; });
+          finito();
+          if (!tutti.length) { if (fin && !fin.closed) fin.close(); return; }
+          foglliettiPin(tutti, bottone, 'QR e link dipendenti.pdf', fin);
+        }).withFailureHandler(ko).generaPinMancanti(cred);
+      }).withFailureHandler(ko).rifaiPinProvvisori(cred);
     });
 
     $('genera-mancanti').addEventListener('click', function () {
