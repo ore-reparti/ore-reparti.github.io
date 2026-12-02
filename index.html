@@ -1731,6 +1731,7 @@
     <p class="spiega" id="spiega-gestione"></p>
     <div class="azioni-gestione">
       <button class="azione" id="genera-mancanti" type="button">Crea i PIN mancanti</button>
+      <button class="azione" id="fogli-qr-tutti" type="button" title="Un foglietto per dipendente con QR e indirizzo della sua pagina">🖨️ PDF con QR e link di tutti</button>
       <button class="azione" id="rifai-provvisori" type="button" title="Nuovo PIN solo a chi non è mai entrato a sceglierne uno suo">Rifai i PIN non ancora usati</button>
       <button class="azione" id="cambia-master" type="button" hidden>Cambia il mio PIN</button>
       <button class="azione" id="master-a-mano" type="button" hidden>Mio PIN a mano</button>
@@ -7831,7 +7832,7 @@ function saluto(chi) {
     };
     // PDF con un foglietto per dipendente (10 per pagina): nome, PIN provvisorio, link e istruzioni.
     // Nome → pezzo di link della sua pagina ('?sezione=…' per i capi), dall'elenco dei dipendenti: per il QR dei foglietti.
-    var paginaDipendente = {};
+    var paginaDipendente = {}, dipendentiGestiti = [];
     // Il QR disegnato a quadratini nel PDF (vettoriale, nitido anche stampato piccolo).
     var disegnaQr = function (doc, testo, x, y, lato) {
       var q = window.qrcode(0, 'M');
@@ -7841,8 +7842,13 @@ function saluto(chi) {
       doc.setFillColor(0, 0, 0);
       for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) doc.rect(x + (c + 1) * m, y + (r + 1) * m, m + 0.02, m + 0.02, 'F');
     };
-    var foglliettiPin = function (righe, bott) {
+    var foglliettiPin = function (righe, bott, nomeFile) {
       bott.disabled = true;
+      // Il PDF si apre in una scheda nuova come anteprima: da lì si stampa o si salva se serve.
+      // La scheda si apre subito (al tocco), altrimenti il telefono la blocca; se non si apre, il PDF si scarica.
+      var finestra = null;
+      try { finestra = window.open('', '_blank'); } catch (e) { finestra = null; }
+      if (finestra) { try { finestra.document.title = 'PDF'; finestra.document.body.textContent = 'Preparo il PDF…'; } catch (e) {} }
       var js = function (u) { return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore di PDF non si è caricato: controlla la connessione.')); }; document.head.appendChild(sc); }); };
       Promise.all([window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
         window.qrcode ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')]).then(function () {
@@ -7860,16 +7866,31 @@ function saluto(chi) {
           doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(0);
           var pagina = paginaDipendente[r.nome] || '', link = 'https://ore-reparti.github.io/' + pagina;
           disegnaQr(doc, link, x + W - 29, y + 3, 26);
-          doc.text(doc.splitTextToSize(r.nome, W - 36)[0], x + 4, y + 25);
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('PIN provvisorio:', x + 4, y + 33);
-          doc.setFont('courier', 'bold'); doc.setFontSize(20); doc.text(String(r.pin), x + 33, y + 34);
+          doc.text(doc.splitTextToSize(r.nome, W - 36)[0], x + 4, y + 24);
+          // L'indirizzo scritto, per chi non usa il QR.
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(23, 56, 60);
+          doc.text(doc.splitTextToSize(link.replace('https://', ''), W - 8)[0], x + 4, y + 32);
+          doc.setTextColor(0); doc.setFontSize(9);
+          if (r.pin) {
+            doc.text('PIN provvisorio:', x + 4, y + 38);
+            doc.setFont('courier', 'bold'); doc.setFontSize(20); doc.text(String(r.pin), x + 33, y + 39);
+          } else {
+            // Il PIN già dato non si può rileggere: lo spazio per scriverlo a mano.
+            doc.text('PIN:', x + 4, y + 38);
+            doc.setDrawColor(120); doc.line(x + 13, y + 38.5, x + 55, y + 38.5);
+          }
           doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(60);
-          doc.text(doc.splitTextToSize((pagina ? 'Inquadra il QR: apre la tua pagina di capo. Entra con questo PIN' : 'Inquadra il QR (o apri ore-reparti.github.io), entra con questo PIN')
-            + ' e scegline subito uno tuo (da 4 a 8 cifre). Il PIN è personale: non darlo a nessuno.', W - 8), x + 4, y + 41);
+          doc.text(doc.splitTextToSize((pagina ? 'Inquadra il QR: apre la tua pagina di capo.' : 'Inquadra il QR (o scrivi l\'indirizzo).')
+            + (r.pin ? ' Entra con questo PIN e scegline subito uno tuo (da 4 a 8 cifre).' : ' Entra con il tuo PIN.')
+            + ' Il PIN è personale: non darlo a nessuno.', W - 8), x + 4, y + 44.5);
         });
-        doc.save('PIN iniziali dipendenti.pdf');
+        if (finestra && !finestra.closed) {
+          finestra.location.href = URL.createObjectURL(doc.output('blob'));
+        } else {
+          doc.save(nomeFile || 'PIN iniziali dipendenti.pdf');
+        }
         bott.disabled = false;
-      }).catch(function (e) { bott.disabled = false; alert(e.message); });
+      }).catch(function (e) { bott.disabled = false; if (finestra && !finestra.closed) finestra.close(); alert(e.message); });
     };
     var mostraPin = function (righe) {
       var zona = $('pin-mostrato');
@@ -7978,6 +7999,7 @@ function saluto(chi) {
     var disegna = function (dipendenti) {
       paginaDipendente = {};
       dipendenti.forEach(function (x) { paginaDipendente[x.nome] = x.pagina || ''; });
+      dipendentiGestiti = dipendenti.filter(function (x) { return x.gestibile; }).map(function (x) { return x.nome; });
       CONFIG.operatori = dipendenti.map(function (x) { return x.nome; });
       $('gestione-titolo').textContent = 'Gestisci dipendenti e PIN (' + dipendenti.length + ')';
       var lista = $('elenco-dipendenti');
@@ -8045,6 +8067,15 @@ function saluto(chi) {
             });
           });
           azioni.appendChild(bottoneMano);
+
+          // Il foglietto di questo dipendente: QR, indirizzo e la riga per scrivere il PIN a mano.
+          var bottoneQr = document.createElement('button');
+          bottoneQr.type = 'button';
+          bottoneQr.className = 'azione';
+          bottoneQr.textContent = '🖨️ QR';
+          bottoneQr.title = 'PDF con QR e link di ' + x.nome;
+          bottoneQr.addEventListener('click', function () { foglliettiPin([{ nome: x.nome }], bottoneQr, 'QR e link - ' + x.nome + '.pdf'); });
+          azioni.appendChild(bottoneQr);
         }
         if (x.gestibile) {
           var elimina = document.createElement('button');
@@ -8101,6 +8132,13 @@ function saluto(chi) {
           mostraErrore(err.message);
         })
         .rifaiPinProvvisori(cred);
+    });
+
+    // Un foglietto per ogni dipendente con QR e indirizzo della sua pagina; il PIN non si può rileggere, c'è lo spazio per scriverlo.
+    $('fogli-qr-tutti').addEventListener('click', function () {
+      var tutti = dipendentiGestiti.map(function (n) { return { nome: n }; });
+      if (!tutti.length) return;
+      foglliettiPin(tutti, this, 'QR e link dipendenti.pdf');
     });
 
     $('genera-mancanti').addEventListener('click', function () {
