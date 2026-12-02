@@ -558,6 +558,8 @@
   .pin-mostrato > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 0; }
   .pin-wa { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #1f8f4e; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .pin-wa.inviato { background: #8aa39a; }
+  .pin-wa + .pin-wa { margin-left: 6px; background: #2c7a7b; }
+  .pin-wa + .pin-wa.inviato { background: #8aa39a; }
   #compilazioni summary { cursor: pointer; min-height: 28px; }
   .titolo-compilazioni { font-weight: 700; font-size: 17px; }
   #riassunto-compilazioni { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--ok); }
@@ -7745,10 +7747,22 @@ function saluto(chi) {
       $('avviso-gestione').scrollIntoView({ block: 'center' });
     };
     // PDF con un foglietto per dipendente (10 per pagina): nome, PIN provvisorio, link e istruzioni.
+    // Nome → pezzo di link della sua pagina ('?sezione=…' per i capi), dall'elenco dei dipendenti: per il QR dei foglietti.
+    var paginaDipendente = {};
+    // Il QR disegnato a quadratini nel PDF (vettoriale, nitido anche stampato piccolo).
+    var disegnaQr = function (doc, testo, x, y, lato) {
+      var q = window.qrcode(0, 'M');
+      q.addData(testo); q.make();
+      var n = q.getModuleCount(), m = lato / (n + 2);
+      doc.setFillColor(255, 255, 255); doc.rect(x, y, lato, lato, 'F');
+      doc.setFillColor(0, 0, 0);
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) doc.rect(x + (c + 1) * m, y + (r + 1) * m, m + 0.02, m + 0.02, 'F');
+    };
     var foglliettiPin = function (righe, bott) {
       bott.disabled = true;
       var js = function (u) { return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore di PDF non si è caricato: controlla la connessione.')); }; document.head.appendChild(sc); }); };
-      (window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(function () {
+      Promise.all([window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+        window.qrcode ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')]).then(function () {
         var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
         var logo = document.querySelector('.logo-ld img'), W = 95, H = 55, X0 = 10, Y0 = 11;
         righe.forEach(function (r, i) {
@@ -7761,11 +7775,14 @@ function saluto(chi) {
           doc.text('App LD Montaggi', x + 30, y + 9);
           doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text('ore, lavori, ferie, attrezzi', x + 30, y + 13.5);
           doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(0);
-          doc.text(r.nome, x + 4, y + 25);
+          var pagina = paginaDipendente[r.nome] || '', link = 'https://ore-reparti.github.io/' + pagina;
+          disegnaQr(doc, link, x + W - 29, y + 3, 26);
+          doc.text(doc.splitTextToSize(r.nome, W - 36)[0], x + 4, y + 25);
           doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('PIN provvisorio:', x + 4, y + 33);
           doc.setFont('courier', 'bold'); doc.setFontSize(20); doc.text(String(r.pin), x + 33, y + 34);
           doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(60);
-          doc.text(doc.splitTextToSize('Apri ore-reparti.github.io sul telefono, entra con questo PIN e scegline subito uno tuo (da 4 a 8 cifre). Il PIN è personale: non darlo a nessuno.', W - 8), x + 4, y + 41);
+          doc.text(doc.splitTextToSize((pagina ? 'Inquadra il QR: apre la tua pagina di capo. Entra con questo PIN' : 'Inquadra il QR (o apri ore-reparti.github.io), entra con questo PIN')
+            + ' e scegline subito uno tuo (da 4 a 8 cifre). Il PIN è personale: non darlo a nessuno.', W - 8), x + 4, y + 41);
         });
         doc.save('PIN iniziali dipendenti.pdf');
         bott.disabled = false;
@@ -7781,18 +7798,28 @@ function saluto(chi) {
         valore.textContent = r.pin;
         riga.appendChild(valore);
         // Mandare il PIN provvisorio su WhatsApp: si apre con il messaggio pronto, il contatto lo sceglie chi invia.
-        if (!/^Capo /.test(r.nome)) {
-          var wa = document.createElement('a');
-          wa.className = 'pin-wa';
-          wa.target = '_blank';
-          wa.rel = 'noopener';
-          wa.textContent = '💬 Invia su WhatsApp';
-          wa.href = 'https://wa.me/?text=' + encodeURIComponent(
-            'Ciao, questo è il tuo PIN provvisorio per l\'app LD Montaggi: ' + r.pin + '\n\n' +
-            'Entra da https://ore-reparti.github.io/ e al primo accesso scegline uno tuo (da 4 a 8 cifre).\n' +
-            'Il PIN è personale: non darlo a nessuno.');
-          wa.addEventListener('click', function () { wa.classList.add('inviato'); wa.textContent = '✓ Aperto WhatsApp'; });
-          riga.appendChild(wa);
+        // Messaggio pronto con il link della sua pagina (i capi la loro sezione) e il PIN: su WhatsApp o per mail, il destinatario lo sceglie chi invia.
+        var personale = r.nome === 'Capo del personale';
+        if (personale || !/^Capo /.test(r.nome)) {
+          var link = 'https://ore-reparti.github.io/' + (personale ? '?vista=personale' : (paginaDipendente[r.nome] || ''));
+          var testo = personale
+            ? 'Ciao, questo è il tuo PIN per la pagina del capo del personale dell\'app LD Montaggi: ' + r.pin + '\n\n' +
+              'Entra da questo link: ' + link + '\n\nIl PIN è personale: non darlo a nessuno.'
+            : 'Ciao, questo è il tuo PIN provvisorio per l\'app LD Montaggi: ' + r.pin + '\n\n' +
+              'Entra da questo link: ' + link + '\nAl primo accesso scegline uno tuo (da 4 a 8 cifre).\n' +
+              'Il PIN è personale: non darlo a nessuno.';
+          var invio = function (etichetta, fatto, href) {
+            var a = document.createElement('a');
+            a.className = 'pin-wa';
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = etichetta;
+            a.href = href;
+            a.addEventListener('click', function () { a.classList.add('inviato'); a.textContent = fatto; });
+            riga.appendChild(a);
+          };
+          invio('💬 Invia su WhatsApp', '✓ Aperto WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(testo));
+          invio('✉️ Invia per mail', '✓ Aperta la mail', 'mailto:?subject=' + encodeURIComponent('App LD Montaggi: il tuo accesso') + '&body=' + encodeURIComponent(testo));
         }
         zona.appendChild(riga);
       });
@@ -7804,7 +7831,7 @@ function saluto(chi) {
       if (dip.length) {
         var bf = document.createElement('button');
         bf.type = 'button'; bf.className = 'azione'; bf.style.marginTop = '8px';
-        bf.textContent = '🖨️ Scarica i foglietti con i PIN da stampare (PDF)';
+        bf.textContent = '🖨️ Scarica i foglietti con PIN e QR da stampare (PDF)';
         bf.addEventListener('click', function () { foglliettiPin(dip, bf); });
         zona.appendChild(bf);
       }
@@ -7866,6 +7893,8 @@ function saluto(chi) {
     };
 
     var disegna = function (dipendenti) {
+      paginaDipendente = {};
+      dipendenti.forEach(function (x) { paginaDipendente[x.nome] = x.pagina || ''; });
       CONFIG.operatori = dipendenti.map(function (x) { return x.nome; });
       $('gestione-titolo').textContent = 'Gestisci dipendenti e PIN (' + dipendenti.length + ')';
       var lista = $('elenco-dipendenti');
