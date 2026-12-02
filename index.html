@@ -4826,9 +4826,8 @@ function saluto(chi) {
           if (tAtt && tAtt.firstChild) tAtt.firstChild.nodeValue = 'DPI ';
           saluto(dati.nomeCapoCantiere || 'Capo cantiere');
           avviaLavoroCapo(pin);
-          avviaSchede(true, null, { cred: cred, ordine: dati.ordineSchede, testoLavoro: 'Le mie ferie', lavoroIn: 'ferie',
-            bottoniLavoro: ['vista-mie-richieste', 'vista-mia-malattia'],
-            schedaCose: { id: 'mie-cose', testo: 'DPI e abbigliamento', bottoni: ['vista-miei-attrezzi', 'vista-mio-abb'] } });
+          avviaSchede(true, null, { cred: cred, ordine: dati.ordineSchede, senzaOre: true,
+            bottoniCose: ['vista-miei-attrezzi', 'vista-mio-abb'] });
         })
         .withFailureHandler(ko)
         .accediGestione(pin);
@@ -9115,21 +9114,31 @@ function saluto(chi) {
     var nav = $('viste-capo');
     nav.textContent = '';
     var presenti = SCHEDE_PAGINA.filter(function (x) { return x.sezioni.some(function (id) { return $(id) && !$(id).hidden; }); });
-    // Le proprie ferie possono stare dentro una scheda esistente (es. Ferie e permessi) come sottoscheda, invece che da sole.
-    var dentro = conLavoro && opzioni.lavoroIn && presenti.filter(function (x) { return x.id === opzioni.lavoroIn; })[0];
-    if (dentro) {
-      presenti = presenti.map(function (x) {
-        if (x !== dentro) return x;
-        var c = {};
-        for (var k in x) c[k] = x[k];
-        c.lavoro = true;
-        c.bottoni = opzioni.bottoniLavoro;
-        c.sotto = (x.sotto || []).concat([{ id: 'mie', testo: opzioni.testoLavoro || 'Le mie', el: ['modulo', 'esito'], sempre: true }]);
-        return c;
-      });
-      // Le cose personali (attrezzi, DPI, abbigliamento) in una scheda tutta loro.
-      if (opzioni.schedaCose) presenti.push({ id: opzioni.schedaCose.id, testo: opzioni.schedaCose.testo, icona: 'attrezzi', sezioni: [], lavoro: true, bottoni: opzioni.schedaCose.bottoni });
-    } else if (conLavoro) presenti.push({ id: 'lavoro', testo: opzioni.testoLavoro || 'Il mio lavoro', icona: opzioni.testoLavoro ? 'ferie' : '', sezioni: [], lavoro: true });
+    // Le cose personali di chi usa la pagina stanno dentro la scheda giusta, come sottoscheda:
+    // le proprie ferie e malattia in «Ferie e permessi», attrezzi, DPI e abbigliamento in «Attrezzature».
+    // «Il mio lavoro» resta solo per le ore e le attività.
+    if (conLavoro) {
+      var aggiungiMie = function (idScheda, idSotto, testoSotto, bottoni, ripiego) {
+        var trovata = false;
+        presenti = presenti.map(function (x) {
+          if (x.id !== idScheda) return x;
+          trovata = true;
+          var c = {};
+          for (var k in x) c[k] = x[k];
+          c.lavoro = true;
+          c.bottoni = bottoni;
+          c.sotto = (x.sotto || [{ id: idScheda + '-tutti', testo: 'Dei dipendenti', el: x.sezioni }])
+            .concat([{ id: idSotto, testo: testoSotto, el: ['modulo', 'esito'], sempre: true }]);
+          return c;
+        });
+        if (!trovata) { ripiego.sezioni = []; ripiego.lavoro = true; ripiego.bottoni = bottoni; presenti.push(ripiego); }
+      };
+      aggiungiMie('ferie', 'mie', 'Le mie', opzioni.bottoniFerie || ['vista-mie-richieste', 'vista-mia-malattia'],
+        { id: 'mie-ferie', testo: 'Le mie ferie', icona: 'ferie' });
+      aggiungiMie('attrezzi', 'miei', 'I miei', opzioni.bottoniCose || ['vista-miei-attrezzi', 'vista-miei-dpi', 'vista-mio-abb'],
+        { id: 'mie-cose', testo: 'DPI e abbigliamento', icona: 'attrezzi' });
+      if (!opzioni.senzaOre) presenti.push({ id: 'lavoro', testo: 'Il mio lavoro', icona: '', sezioni: [], lavoro: true, bottoni: ['vista-mio-lavoro'] });
+    }
     var iniziale = presenti.map(function (x) { return x.id; });
     var tutte = [];
     SCHEDE_PAGINA.forEach(function (x) { tutte = tutte.concat(x.sezioni); });
@@ -9302,7 +9311,8 @@ function saluto(chi) {
         richieste: conta.ferie,
         mom: (/(\d+) da caricare/.exec($('riassunto-report').textContent) || [])[1],
         treni: (/(\d+) punt/.exec($('riassunto-report').textContent) || [])[1],
-        conferma: $('lavori-conferma').dataset.conta || ''
+        conferma: $('lavori-conferma').dataset.conta || '',
+        miei: conta['mie-cose']
       };
       $('sotto-schede').querySelectorAll('button').forEach(function (b) {
         var n = sotto[b.dataset.sotto];
@@ -9571,7 +9581,7 @@ function saluto(chi) {
     };
     if (visibile(capo)) {
       var k = premuto(capo);
-      if ((k === 'lavoro' || k === 'ferie' || k === 'mie-cose') && visibile(op)) return premuto(op) || 'mio-lavoro';
+      if ((k === 'lavoro' || k === 'ferie' || k === 'attrezzi' || k === 'mie-ferie' || k === 'mie-cose') && visibile(op) && !op.classList.contains('fuori-sotto')) return premuto(op) || 'mio-lavoro';
       return GUIDA[k] ? k : 'generale';
     }
     if (visibile(op)) return premuto(op) || 'mio-lavoro';
