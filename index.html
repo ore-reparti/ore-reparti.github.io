@@ -3139,8 +3139,8 @@ function saluto(chi) {
       (D.puoDpi ? ['Attrezzo', 'DPI'] : ['Attrezzo']).forEach(function (t) { nuovo('option', '', t, tipo).value = t; });
       tipo.value = x.tipo;
       var campo = function (etichetta, val, ph) { var i = nuovo('input', '', null, nuovo('label', '', etichetta, f)); i.value = val || ''; if (ph) i.placeholder = ph; return i; };
-      // Il codice si sceglie solo aggiungendo: se resta vuoto lo crea l'app (LD-0001, LD-0002…). Dopo non cambia più.
-      var codice = campo('Codice', modifica ? (x.codice || 'senza codice') : '', 'Vuoto = lo crea l\'app');
+      // Il codice si scrive a mano solo aggiungendo (facoltativo); dopo non cambia più.
+      var codice = campo('Codice (facoltativo)', modifica ? (x.codice || 'senza codice') : '', 'Scrivi il codice dell\'attrezzo');
       if (modifica) codice.disabled = true;
       var desc = campo('Descrizione', x.descrizione, 'es. Smerigliatrice 125, Guanti antitaglio');
       var cat = campo('Categoria', x.categoria, 'es. Utensili elettrici, Misura, Guanti, Scarpe');
