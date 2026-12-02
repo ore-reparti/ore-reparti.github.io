@@ -6692,6 +6692,7 @@ function saluto(chi) {
       });
     }
     $('elenco-richieste-mie').textContent = '';
+    if (!pinOperatore) return;
     google.script.run
       .withSuccessHandler(disegna)
       .withFailureHandler(function (err) { avviso(err.message); })
@@ -9319,6 +9320,9 @@ function saluto(chi) {
   // Il capo reparto compila il proprio lavoro dalla sua pagina, con lo stesso PIN.
   function avviaLavoroCapo(pin) {
     capoPin = pin;
+    // Subito, non solo quando arriva il proprio lavoro: ferie, malattia e attrezzi possono partire prima
+    // e senza PIN il server risponderebbe "PIN errato" (e conterebbe un tentativo sbagliato).
+    pinOperatore = pin;
     $('accesso-operatore').hidden = true;
     $('esci').hidden = true;
     $('apri-cambio-pin').hidden = true;
