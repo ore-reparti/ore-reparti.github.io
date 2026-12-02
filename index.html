@@ -559,6 +559,10 @@
   .pin-wa { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #1f8f4e; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .pin-wa.inviato { background: #8aa39a; }
   .pin-wa + .pin-wa { margin-left: 6px; background: #2c7a7b; }
+  .velo-pin { position: fixed; inset: 0; z-index: 10000; background: rgba(10, 30, 34, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .box-pin { background: #fff; border-radius: 22px; padding: 20px; max-width: 380px; width: 100%; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .box-pin h2 { margin: 0; font-size: 20px; color: #16383b; }
+  .box-pin p { margin: 0; font-size: 15px; color: #333; }
   .pin-wa + .pin-wa.inviato { background: #8aa39a; }
   #compilazioni summary { cursor: pointer; min-height: 28px; }
   .titolo-compilazioni { font-weight: 700; font-size: 17px; }
@@ -1963,6 +1967,53 @@ function saluto(chi) {
     return window.confirm(nome + ': ' + ass.testo.toLowerCase() + '.\nAssegnarlo lo stesso?');
   }
 
+  // Capi e chi carica i report entrati con il PIN provvisorio: prima di tutto scelgono il loro PIN.
+  // Finestra che non si chiude; dopo il cambio la pagina si riapre e si entra con il PIN nuovo.
+  function cambioPinPrimoAccesso(pin) {
+    var velo = document.createElement('div');
+    velo.className = 'velo-pin';
+    var box = document.createElement('form');
+    box.className = 'box-pin';
+    box.noValidate = true;
+    var h = document.createElement('h2');
+    h.textContent = 'Scegli il tuo PIN';
+    var p = document.createElement('p');
+    p.textContent = 'Primo accesso: il PIN che ti hanno dato è provvisorio. Scegline uno tuo (da 4 a 8 cifre) e ricordatelo: da ora entrerai con quello.';
+    var campo = function (testo) {
+      var i = document.createElement('input');
+      i.type = 'password'; i.inputMode = 'numeric'; i.autocomplete = 'new-password'; i.maxLength = 8;
+      i.placeholder = testo; i.setAttribute('aria-label', testo);
+      return i;
+    };
+    var nuovo = campo('Nuovo PIN'), ancora = campo('Ripeti il nuovo PIN');
+    var errore = document.createElement('div');
+    errore.className = 'avviso'; errore.setAttribute('role', 'alert'); errore.hidden = true;
+    var b = document.createElement('button');
+    b.type = 'submit'; b.className = 'invia'; b.textContent = 'Salva il mio PIN';
+    [h, p, nuovo, ancora, errore, b].forEach(function (x) { box.appendChild(x); });
+    velo.appendChild(box);
+    document.body.appendChild(velo);
+    nuovo.focus();
+    var sbaglio = function (t) { errore.textContent = t; errore.hidden = false; b.disabled = false; b.textContent = 'Salva il mio PIN'; };
+    box.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var n = nuovo.value.trim();
+      if (!/^\d{4,8}$/.test(n)) return sbaglio('Il PIN deve avere da 4 a 8 cifre.');
+      if (n !== ancora.value.trim()) return sbaglio('I due PIN non sono uguali.');
+      b.disabled = true; b.textContent = 'Salvo…'; errore.hidden = true;
+      google.script.run
+        .withSuccessHandler(function () {
+          box.textContent = '';
+          var ok = document.createElement('p');
+          ok.textContent = 'Fatto: il tuo PIN è cambiato. Ora entra con il PIN nuovo.';
+          box.appendChild(ok);
+          setTimeout(function () { location.reload(); }, 1800);
+        })
+        .withFailureHandler(function (err) { sbaglio(err.message); })
+        .cambiaMioPin(pin, n);
+    });
+  }
+
   function chiediAccesso(titolo, entra) {
     $('accesso').hidden = false;
     $('titolo-accesso').textContent = titolo;
@@ -1995,6 +2046,7 @@ function saluto(chi) {
           // I capi reparto hanno il filo dorato sotto la testata, come il capo cantiere.
           document.querySelector('header').classList.add('capo-cantiere');
           mostraAssegnazioni(dati, cred, CONFIG.sezione.titolo);
+          if (dati.pinDaCambiare) cambioPinPrimoAccesso(pin);
           // Per i capi reparto i resoconti stanno in fondo, chiusi, e non si inviano per mail.
           $('resoconti').parentNode.insertBefore($('resoconti'), $('esito'));
           $('resoconti').open = false;
@@ -4692,14 +4744,21 @@ function saluto(chi) {
           ok();
           var cred = { sezioneId: CONFIG.sezione.id, pin: pin };
           saluto(CONFIG.sezione.titolo);
+          if (dati.pinDaCambiare) cambioPinPrimoAccesso(pin);
           avviaReport(cred, dati.report, dati.attivita, true, dati.persone, false);
           $('report-cliente').open = true;
           $('report-cliente').classList.add('pagina-sola');
-          // Chi carica i report lavora anche lui: Il mio lavoro, ferie, permessi e malattia.
-          if (dati.io) {
-            avviaLavoroCapo(pin);
-            avviaSchede(true, SCHEDE_REPORT, { cred: cred, ordine: dati.ordineSchede });
+          // Se assegna anche i lavori del suo reparto: Assegnazioni e Attrezzature, come un capo reparto.
+          var schede = SCHEDE_REPORT;
+          if (dati.assegnazioni) {
+            mostraAssegnazioni(dati.assegnazioni, cred, CONFIG.sezione.titolo);
+            avviaAttrezzature(cred);
+            schede = SCHEDE.filter(function (x) { return x.id === 'assegna'; }).concat(SCHEDE_REPORT,
+              SCHEDE.filter(function (x) { return x.id === 'attrezzi'; }));
           }
+          // Chi carica i report lavora anche lui: Il mio lavoro, ferie, permessi e malattia.
+          if (dati.io) avviaLavoroCapo(pin);
+          if (dati.io || dati.assegnazioni) avviaSchede(!!dati.io, schede, { cred: cred, ordine: dati.ordineSchede });
         })
         .withFailureHandler(ko)
         .accediReport(CONFIG.sezione.id, pin);
