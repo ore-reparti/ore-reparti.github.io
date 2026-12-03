@@ -1382,6 +1382,25 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .tg-foto{display:block;background:rgba(255,255,255,.8);border-radius:14px;overflow:hidden;color:#16383b;text-decoration:none;font-size:12px}
 .tg-foto img{width:100%;height:110px;object-fit:cover;display:block}
 .tg-foto span{display:block;padding:4px 6px}
+/* ----- Calendario: lavoro del giorno e del mese ----- */
+.cal-giorno.con-lavoro { cursor: pointer; }
+.cal-giorno.scelto { box-shadow: inset 0 0 0 2px #f08a4b; }
+.cal-lavoro { font-size: 10.5px; font-weight: 600; color: #1e5257; background: rgba(44, 122, 123, .14); border-radius: 999px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.giorno-lavoro, .lm-voce { background: rgba(255, 255, 255, .72); border-radius: 18px; padding: 10px 14px; margin: 8px 0; }
+.giorno-lavoro h4 { margin: 0 0 6px; font-size: 16px; color: #16383b; }
+.gl-persona { border-top: 1px solid rgba(20, 60, 60, .1); padding: 6px 0; }
+.gl-persona:first-of-type { border-top: 0; }
+.gl-nome { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: #16383b; }
+.gl-riga { font-size: 14px; margin: 2px 0 0 10px; }
+.gl-riga small, .lm-voce small { display: block; color: #5a6b76; }
+.gl-assenti { font-size: 14px; margin-top: 8px; }
+.gl-mancano { font-size: 14px; margin-top: 6px; color: #c62828; }
+#lavoro-mese-vista { display: flex; gap: 6px; margin-bottom: 6px; }
+#lavoro-mese-vista button { flex: 1; }
+.lm-voce summary { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: #16383b; list-style: none; }
+.lm-voce summary::-webkit-details-marker { display: none; }
+.lm-voce ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.lm-voce li { margin: 3px 0; }
 </style>
 </head>
 <body>
@@ -1607,7 +1626,15 @@ table.tg-casse th{font-weight:600;color:#3b5458}
     <select id="mese-assenze"></select>
     <h3>Calendario del mese</h3>
     <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto permessi"></span>Permesso <span class="punto malattia"></span>Malattia</div>
+    <p class="spiega piccola">Tocca un giorno per vedere chi ha lavorato, dove e cosa ha fatto.</p>
     <div class="calendario" id="calendario-assenze"></div>
+    <div id="giorno-lavoro" class="giorno-lavoro" hidden></div>
+    <h3>Lavoro del mese</h3>
+    <div class="segmenti" id="lavoro-mese-vista">
+      <button type="button" data-v="persone" aria-pressed="true">Per dipendente</button>
+      <button type="button" data-v="attivita" aria-pressed="false">Per attività</button>
+    </div>
+    <div id="lavoro-mese"></div>
     <h3>Ore del mese</h3>
     <p class="spiega piccola">Valori in ore.</p>
     <div class="legenda"><span class="punto lavorate"></span>Ordinarie <span class="punto straordinario"></span>Straordinario <span class="punto permessi"></span>Permesso</div>
@@ -6522,7 +6549,8 @@ function saluto(chi) {
     };
     var moduloPronto = false;
     var disegna = function (r) {
-      disegnaCalendario(r.mese, r.assenze);
+      disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.dipendenti || []);
+      disegnaLavoroMese(r.lavoro || []);
       graficoDipendenti(r.riepilogo);
       var gestisco = r.gestisco || r.dipendenti;
       elencoAssenze($('elenco-assenze'), r.assenze, true, function (a) { return tipiGestiti.indexOf(a.tipo) !== -1 && gestisco.indexOf(a.nome) !== -1; }, function (a, fine) {
@@ -7860,9 +7888,13 @@ function saluto(chi) {
   }
 
   // Calendario del mese con le assenze, giorno per giorno.
-  function disegnaCalendario(mese, assenze) {
+  function disegnaCalendario(mese, assenze, lavoro, dipendenti) {
     var zona = $('calendario-assenze');
     zona.textContent = '';
+    lavoro = lavoro || [];
+    var perGiorno = {};
+    lavoro.forEach(function (r) { (perGiorno[r[0]] = perGiorno[r[0]] || []).push(r); });
+    $('giorno-lavoro').hidden = true;
     var p = mese.split('-');
     var primo = new Date(+p[0], +p[1] - 1, 1);
     var giorni = new Date(+p[0], +p[1], 0).getDate();
@@ -7891,8 +7923,114 @@ function saluto(chi) {
           e.title = a.nome + ' – ' + a.tipo + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '');
           cella.appendChild(e);
         });
+      var delGiorno = perGiorno[iso] || [];
+      if (delGiorno.length) {
+        var persone = {};
+        var ore = 0;
+        delGiorno.forEach(function (r) { persone[r[1]] = true; ore += r[5]; });
+        var l = document.createElement('span');
+        l.className = 'cal-lavoro';
+        var np = Object.keys(persone).length;
+        l.textContent = np + (np === 1 ? ' pers.' : ' pers.') + (ore ? ' · ' + formatta(ore) + ' h' : '');
+        cella.appendChild(l);
+      }
+      // Ogni giorno si tocca: chi ha lavorato, dove, cosa ha fatto; chi era assente; chi non ha inviato.
+      if (delGiorno.length || giorno !== 0 && giorno !== 6 || assenze.some(function (a) { return a.dal <= iso && a.al >= iso; })) {
+        cella.classList.add('con-lavoro');
+        cella.setAttribute('role', 'button');
+        cella.tabIndex = 0;
+        (function (iso, cella, giorno) {
+          var apri = function () {
+            zona.querySelectorAll('.scelto').forEach(function (c) { c.classList.remove('scelto'); });
+            cella.classList.add('scelto');
+            disegnaGiornoLavoro(iso, giorno, perGiorno[iso] || [], assenze, dipendenti || []);
+          };
+          cella.addEventListener('click', apri);
+          cella.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+        })(iso, cella, giorno);
+      }
       zona.appendChild(cella);
     }
+  }
+  /** Il dettaglio di un giorno sotto il calendario. */
+  function disegnaGiornoLavoro(iso, giorno, righe, assenze, dipendenti) {
+    var box = $('giorno-lavoro');
+    box.textContent = '';
+    box.hidden = false;
+    var p = iso.split('-');
+    var titolo = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+    var oreTot = righe.reduce(function (a, r) { return a + r[5]; }, 0);
+    nuovo('h4', null, titolo.charAt(0).toUpperCase() + titolo.slice(1) + (oreTot ? ' · ' + formatta(oreTot) + ' h' : ''), box);
+    var perPersona = {};
+    righe.forEach(function (r) { (perPersona[r[1]] = perPersona[r[1]] || []).push(r); });
+    var nomi = Object.keys(perPersona).sort();
+    if (!nomi.length) nuovo('p', 'spiega piccola', 'Nessun lavoro inviato in questo giorno.', box);
+    nomi.forEach(function (n) {
+      var d = nuovo('div', 'gl-persona', null, box);
+      var t = nuovo('div', 'gl-nome', null, d);
+      nuovo('span', null, n, t);
+      var h = perPersona[n].reduce(function (a, r) { return a + r[5]; }, 0);
+      nuovo('span', null, h ? formatta(h) + ' h' : '', t);
+      perPersona[n].forEach(function (r) {
+        var riga = nuovo('div', 'gl-riga', null, d);
+        nuovo('span', null, r[2] + ' · ' + r[3] + (r[4] ? ' · ' + r[4] : '') + (r[5] ? ' · ' + formatta(r[5]) + ' h' : ''), riga);
+        if (r[6]) nuovo('small', null, r[6], riga);
+      });
+    });
+    var assenti = assenze.filter(function (a) { return a.dal <= iso && a.al >= iso && !(a.tipo !== 'Permesso' && (giorno === 0 || giorno === 6)); });
+    if (assenti.length) {
+      nuovo('div', 'gl-assenti', 'Assenti: ' + assenti.map(function (a) {
+        return a.nome + ' (' + a.tipo.toLowerCase() + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '') + ')';
+      }).join(', '), box);
+    }
+    // Chi non ha inviato niente (giorni feriali fino a oggi, esclusi gli assenti per l'intera giornata).
+    if (giorno !== 0 && giorno !== 6 && iso <= oggi()) {
+      var fuori = {};
+      assenti.forEach(function (a) { if (a.tipo !== 'Permesso') fuori[a.nome] = true; });
+      var mancano = dipendenti.filter(function (n) {
+        return !perPersona[n] && !fuori[n] && (CONFIG.nonSelezionabili || []).indexOf(n) === -1;
+      });
+      if (mancano.length) nuovo('div', 'gl-mancano', 'Non hanno inviato: ' + mancano.join(', '), box);
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  /** Riepilogo del mese: per dipendente (ore e giorni per attività) o per attività (ore, persone, treni/casse). */
+  var vistaLavoroMese = 'persone';
+  var ultimoLavoroMese = [];
+  function disegnaLavoroMese(lavoro) {
+    ultimoLavoroMese = lavoro;
+    var zona = $('lavoro-mese');
+    zona.textContent = '';
+    $('lavoro-mese-vista').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === vistaLavoroMese));
+      b.onclick = function () { vistaLavoroMese = b.getAttribute('data-v'); disegnaLavoroMese(ultimoLavoroMese); };
+    });
+    if (!lavoro.length) { nuovo('p', 'spiega piccola', 'Nessun lavoro inviato in questo mese.', zona); return; }
+    var gruppi = {};
+    var chiave = vistaLavoroMese === 'persone' ? function (r) { return r[1]; } : function (r) { return r[2] + ' · ' + r[3]; };
+    var sotto = vistaLavoroMese === 'persone' ? function (r) { return r[2] + ' · ' + r[3]; } : function (r) { return r[1]; };
+    lavoro.forEach(function (r) {
+      var g = gruppi[chiave(r)] = gruppi[chiave(r)] || { ore: 0, giorni: {}, voci: {} };
+      g.ore += r[5]; g.giorni[r[0]] = true;
+      var v = g.voci[sotto(r)] = g.voci[sotto(r)] || { ore: 0, giorni: {}, seriali: {} };
+      v.ore += r[5]; v.giorni[r[0]] = true;
+      if (r[4]) v.seriali[r[4]] = true;
+    });
+    Object.keys(gruppi).sort(function (a, b) { return gruppi[b].ore - gruppi[a].ore || a.localeCompare(b); }).forEach(function (k) {
+      var g = gruppi[k];
+      var det = nuovo('details', 'lm-voce', null, zona);
+      var sm = nuovo('summary', null, null, det);
+      nuovo('span', null, k, sm);
+      var ng = Object.keys(g.giorni).length;
+      nuovo('span', null, formatta(g.ore) + ' h · ' + ng + (ng === 1 ? ' giorno' : ' giorni'), sm);
+      var ul = nuovo('ul', null, null, det);
+      Object.keys(g.voci).sort(function (a, b) { return g.voci[b].ore - g.voci[a].ore; }).forEach(function (s) {
+        var v = g.voci[s];
+        var li = nuovo('li', null, s + ': ' + formatta(v.ore) + ' h, ' + Object.keys(v.giorni).length + ' gg', ul);
+        var ser = Object.keys(v.seriali);
+        if (ser.length) nuovo('small', null, 'Treni / casse: ' + ser.slice(0, 30).join(', ') + (ser.length > 30 ? '…' : ''), li);
+      });
+    });
   }
 
   // Per il capo cantiere e i capi reparto: avviso delle nuove richieste e gestione.
