@@ -1,6 +1,6 @@
 // La pagina si prende sempre fresca dal sito (così si vede subito l'ultima versione); la copia salvata
 // serve solo se manca la rete o il sito non risponde entro 4 secondi. I dati arrivano sempre dal server.
-var CACHE = 'ld-montaggi-7d190cd51c';
+var CACHE = 'ld-montaggi-c6b6ad2d1e';
 var FILE = ['./index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png', './icona-maskable.png'];
 
 self.addEventListener('install', function (e) {
@@ -45,5 +45,27 @@ self.addEventListener('fetch', function (e) {
       }
       return rete;
     });
+  }));
+});
+
+// Notifiche push: il server manda { titolo, testo, pagina, tag }; toccandola si porta davanti l'app (o si apre la pagina giusta).
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { testo: e.data ? e.data.text() : '' }; }
+  var url = new URL('./' + (d.pagina || ''), self.registration.scope).href;
+  var opzioni = { body: d.testo || '', icon: 'icona-192.png', badge: 'icona-192.png', data: { url: url } };
+  if (d.tag) { opzioni.tag = d.tag; opzioni.renotify = true; }
+  e.waitUntil(self.registration.showNotification(d.titolo || 'LD Montaggi', opzioni));
+});
+
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (finestre) {
+    var uguale = finestre.filter(function (f) { return f.url.split('#')[0] === url; })[0];
+    // Una finestra dell'app già aperta si porta davanti così com'è (niente lavoro perso); altrimenti si apre la pagina.
+    var aperta = uguale || finestre.filter(function (f) { return f.url.indexOf(self.registration.scope) === 0; })[0];
+    if (aperta && 'focus' in aperta) return aperta.focus();
+    return self.clients.openWindow(url);
   }));
 });

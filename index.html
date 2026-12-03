@@ -1386,6 +1386,11 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .tg-lista small{display:block;color:#5a6b76}
 .tg-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .tg-foto{display:block;background:rgba(255,255,255,.8);border-radius:14px;overflow:hidden;color:#16383b;text-decoration:none;font-size:12px}
+.box-notifiche{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(20,60,60,.18);border:1px solid rgba(240,138,75,.55);color:#16383b;font-size:15px;line-height:1.4}
+.box-notifiche .azioni-notifiche{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+html body .box-notifiche .azioni-notifiche button:not(#_){width:auto;flex:1 1 auto;min-height:44px}
+html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 auto;background:rgba(27,68,74,.1);color:#1b444a;border:0;padding:0 16px}
 .avviso-versione{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;
   display:flex;align-items:center;gap:10px;width:min(560px,calc(100% - 32px));padding:10px 10px 10px 16px;border-radius:22px;
   background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(20,60,60,.25);
@@ -1883,7 +1888,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2021,7 +2026,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '11ebc94cf2';
+var VERSIONE_PAGINA = '77447d81ab';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2103,6 +2108,113 @@ document.addEventListener('click', function (e) {
   if (!p.classList.contains('aperta') && p.scrollHeight <= p.clientHeight + 2) return;
   p.classList.toggle('aperta');
 });
+// ----- Notifiche push: riquadro "🔔 Attiva le notifiche" in cima alla pagina, dopo l'accesso con il PIN. -----
+// Funziona nella pagina installabile (con il service worker). Su iPhone serve l'app aggiunta alla schermata Home.
+// Se le notifiche sono già attive, il telefono si ricollega in silenzio a chi è entrato (telefono passato a un altro).
+var Notifiche = (function () {
+  var pinUsato = null, chiave = '', box = null;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var installata = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var possibile = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+  var BLOCCATE = '🔕 <strong>Le notifiche sono bloccate</strong> per questa app. Riattivale dalle impostazioni del telefono ' +
+    '(Notifiche → LD Montaggi), poi riapri l\'app.';
+  function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function scrivi(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function nonOra() { return Date.now() - Number(leggi('notifiche-non-ora') || 0) < 7 * 86400000; }
+  function byte(t) {
+    t = String(t).replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var s = atob(t), b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  function dispositivo() {
+    var u = navigator.userAgent;
+    return (/iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' :
+      /Windows/.test(u) ? 'Windows' : 'Altro') + (installata ? ' (app)' : '');
+  }
+  function registrazione() {
+    return navigator.serviceWorker.getRegistration().then(function (r) {
+      return r || navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+    }).then(function () { return navigator.serviceWorker.ready; });
+  }
+  function manda(iscr, prova) {
+    return new Promise(function (ok, ko) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(ko).attivaNotifiche(pinUsato, iscr.toJSON(), prova, dispositivo());
+    });
+  }
+  function chiudi() { if (box) { box.remove(); box = null; } }
+  function mostra(html, conBottone, conNonOra) {
+    chiudi();
+    var main = document.querySelector('main');
+    if (!main) return;
+    box = document.createElement('div');
+    box.className = 'box-notifiche';
+    box.setAttribute('role', 'status');
+    var t = document.createElement('div');
+    t.className = 'testo-notifiche';
+    t.innerHTML = html;
+    box.appendChild(t);
+    var riga = document.createElement('div');
+    riga.className = 'azioni-notifiche';
+    if (conBottone) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'invia'; b.textContent = '🔔 Attiva le notifiche';
+      b.onclick = attiva;
+      riga.appendChild(b);
+    }
+    var no = document.createElement('button');
+    no.type = 'button'; no.className = 'secondario'; no.textContent = conNonOra === false ? 'Chiudi' : 'Non ora';
+    no.onclick = function () { if (conNonOra !== false) scrivi('notifiche-non-ora', String(Date.now())); chiudi(); };
+    riga.appendChild(no);
+    box.appendChild(riga);
+    main.insertBefore(box, main.firstChild);
+  }
+  function attiva() {
+    var b = box && box.querySelector('button.invia');
+    if (b) { b.disabled = true; b.textContent = 'Attendi…'; }
+    // Il permesso si chiede subito, dentro il tocco (l'iPhone lo vuole così).
+    Promise.resolve(Notification.requestPermission()).then(function (p) {
+      if (p !== 'granted') throw new Error(p === 'denied' ? 'BLOCCATE' : 'Non hai dato il permesso.');
+      return registrazione();
+    }).then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (s) {
+        return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: byte(chiave) });
+      });
+    }).then(function (s) { return manda(s, true); }).then(function () {
+      mostra('✅ <strong>Notifiche attive.</strong> Tra pochi secondi arriva una notifica di prova.', false, false);
+      setTimeout(chiudi, 8000);
+    }).catch(function (e) {
+      var m = String(e && e.message || e);
+      if (m === 'BLOCCATE') { mostra(BLOCCATE, false, false); return; }
+      var d = document.createElement('div'); d.textContent = m;
+      mostra('⚠️ Le notifiche non si sono attivate: ' + d.innerHTML, true);
+    });
+  }
+  function offri(pin) {
+    if (!pin || pin === pinUsato) return;
+    pinUsato = pin;
+    if (ios && !installata) {
+      if (nonOra()) return;
+      mostra('🔔 <strong>Vuoi le notifiche?</strong> Su iPhone prima aggiungi l\'app alla schermata Home: tocca <strong>Condividi</strong> ' +
+        '(il quadrato con la freccia ⬆️), poi <strong>Aggiungi alla schermata Home</strong>. Apri LD Montaggi da lì e attiva le notifiche.', false);
+      return;
+    }
+    if (!possibile) return;
+    google.script.run.withSuccessHandler(function (k) {
+      chiave = k || '';
+      if (!chiave) return;
+      registrazione().then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) {
+        if (s && Notification.permission === 'granted') { manda(s, false).catch(function () {}); return; }
+        if (nonOra()) return;
+        if (Notification.permission === 'denied') { mostra(BLOCCATE, false); return; }
+        mostra('🔔 <strong>Vuoi ricevere le notifiche?</strong> Ti avvisiamo prima della fine del turno se non hai ancora inviato il lavoro ' +
+          'e, se approvi ferie e permessi, quando arriva una richiesta.', true);
+      }).catch(function () {});
+    }).withFailureHandler(function () {}).chiaveNotifiche();
+  }
+  return { offri: offri };
+})();
 function saluto(chi) {
   var el = document.getElementById('saluto');
   if (!el || !chi) return;
@@ -9524,6 +9636,7 @@ function saluto(chi) {
       .withSuccessHandler(function () {
         $('salva-pin').disabled = false;
         pinOperatore = nuovo;
+        Notifiche.offri(nuovo);
         if (cambioObbligato) {
           cambioObbligato = false;
           $('modulo').classList.remove('pin-obbligato');
@@ -9660,6 +9773,7 @@ function saluto(chi) {
     google.script.run
       .withSuccessHandler(function (r) {
         pinOperatore = pin;
+        Notifiche.offri(pin);
         $('pin-operatore').value = '';
         $('accesso-operatore').hidden = true;
         $('nome-operatore').textContent = r.nome;
@@ -10187,6 +10301,7 @@ function saluto(chi) {
     // Subito, non solo quando arriva il proprio lavoro: ferie, malattia e attrezzi possono partire prima
     // e senza PIN il server risponderebbe "PIN errato" (e conterebbe un tentativo sbagliato).
     pinOperatore = pin;
+    Notifiche.offri(pin);
     $('accesso-operatore').hidden = true;
     $('esci').hidden = true;
     $('apri-cambio-pin').hidden = true;
