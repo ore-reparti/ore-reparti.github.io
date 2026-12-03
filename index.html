@@ -1384,6 +1384,13 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .tg-lista small{display:block;color:#5a6b76}
 .tg-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .tg-foto{display:block;background:rgba(255,255,255,.8);border-radius:14px;overflow:hidden;color:#16383b;text-decoration:none;font-size:12px}
+.avviso-versione{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;
+  display:flex;align-items:center;gap:10px;width:min(560px,calc(100% - 32px));padding:10px 10px 10px 16px;border-radius:22px;
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(20,60,60,.25);
+  color:#16383b;font-weight:600;font-size:15px}
+.avviso-versione span{flex:1}
+html body .avviso-versione button.invia:not(#_){width:auto;min-height:42px;max-height:42px;padding:0 18px;font-size:15px;flex:none}
+html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:36px;max-height:36px;padding:0;border:0;background:rgba(27,68,74,.1);color:#1b444a;flex:none}
 .tg-foto img,.tg-foto video{width:100%;height:110px;object-fit:cover;display:block;background:#16383b}
 .tg-foto span{display:block;padding:4px 6px}
 /* ----- Calendario: lavoro del giorno e del mese ----- */
@@ -1999,6 +2006,42 @@ function nomeVisibile(t) {
     });
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   document.addEventListener('DOMContentLoaded', function () { giro(document.body); });
+})();
+// Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
+// se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
+// La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
+var VERSIONE_PAGINA = '40fbf32582';
+(function () {
+  if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
+  var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
+  var ultimo = 0, avvisato = false;
+  var avviso = function () {
+    avvisato = true;
+    var b = document.createElement('div');
+    b.className = 'avviso-versione';
+    b.setAttribute('role', 'status');
+    b.innerHTML = '<span>È disponibile una nuova versione dell\'app</span>';
+    var su = document.createElement('button');
+    su.type = 'button'; su.className = 'invia'; su.textContent = 'Aggiorna';
+    su.onclick = function () { su.disabled = true; location.reload(); };
+    var no = document.createElement('button');
+    no.type = 'button'; no.className = 'chiudi-versione'; no.setAttribute('aria-label', 'Chiudi'); no.textContent = '✕';
+    no.onclick = function () { b.remove(); };
+    b.appendChild(su); b.appendChild(no);
+    document.body.appendChild(b);
+  };
+  var controlla = function () {
+    if (avvisato || Date.now() - ultimo < 60000) return;
+    ultimo = Date.now();
+    fetch(file + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+      v = String(v).trim();
+      if (/^[0-9a-f]{10}$/.test(v) && v !== VERSIONE_PAGINA && !avvisato) avviso();
+    }).catch(function () {});
+  };
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') controlla(); });
+  window.addEventListener('focus', controlla);
+  setInterval(controlla, 15 * 60000);
+  setTimeout(controlla, 20000);
 })();
 // Anche nei PDF fatti nel telefono (testo e tabelle passano tutti da doc.text).
 function nomiVisibiliPdf() {
