@@ -1348,9 +1348,13 @@
     main:not(:has(> #viste-capo:not([hidden]))) { max-width: 820px; }
   }
 /* ----- Guida montaggio targhette (riquadro a tutto schermo) e scheda Targhette e corredo ----- */
-.velo-guida-tg{position:fixed;inset:0;z-index:2000;background:#e9f0ee}
-.velo-guida-tg iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.velo-guida-tg{display:flex;flex-direction:column;height:calc(100dvh - var(--alto-testata, 80px));padding:0 10px 6px;box-sizing:border-box}
+.velo-guida-tg iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:transparent;border-radius:18px}
+html.guida-tg-aperta body > *:not(header):not(#velo-guida-tg):not(script){display:none !important}
 html.guida-tg-aperta, html.guida-tg-aperta body{overflow:hidden}
+.tg-torna{display:flex;align-items:center;gap:10px;margin:6px 0 8px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(20,60,60,.12)}
+html body .tg-torna button:not(#_){min-height:40px;padding:0 16px;font-weight:600}
+.tg-torna span{font-weight:600;color:#16383b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.guida-tg{display:block;width:100%;margin:8px 0 4px;min-height:46px;border-radius:999px;border:1px solid rgba(44,122,123,.35);
   background:linear-gradient(135deg,#2c7a7b,#38a3a5);color:#fff;font-weight:600;font-size:16px}
 #targhette-corredo .tg-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
@@ -3776,6 +3780,15 @@ function saluto(chi) {
       r[nome].apply(r, args || []);
     });
   }
+  // I dati della guida (disegni, posizioni) si scaricano in anticipo: la guida li prende una volta con window.tgPrimiDati().
+  var tgDatiPronti = null;
+  function tgPreparaDati(cred) {
+    if (!tgDatiPronti) {
+      tgDatiPronti = tgChiama('tg_dati', [cred]);
+      tgDatiPronti.catch(function () { tgDatiPronti = null; });
+    }
+  }
+  window.tgPrimiDati = function () { var p = tgDatiPronti; tgDatiPronti = null; return p; };
   function tgScaricaPagina(cred) {
     if (!tgPagina) {
       tgPagina = tgChiama('tg_pagina', [cred]);
@@ -3798,12 +3811,22 @@ function saluto(chi) {
     chiudiGuidaTarghette();
     var velo = nuovo('div', 'velo-guida-tg', null, document.body);
     velo.id = 'velo-guida-tg';
+    var testata = document.querySelector('body > header');
+    document.documentElement.style.setProperty('--alto-testata', (testata ? Math.ceil(testata.getBoundingClientRect().height) : 80) + 'px');
+    var barra = nuovo('div', 'tg-torna', null, velo);
+    var torna = nuovo('button', null, '‹ Torna', barra);
+    torna.type = 'button';
+    torna.onclick = chiudiGuidaTarghette;
+    nuovo('span', null, '📋 Guida montaggio · ' + (modo === 'corredo' ? 'Attrezzi di corredo' : 'Targhette'), barra);
+    window.scrollTo(0, 0);
     var cornice = nuovo('iframe', null, null, velo);
+    cornice.setAttribute('allowtransparency', 'true');
     cornice.id = 'cornice-guida-tg';
     cornice.title = 'Guida montaggio';
     cornice.setAttribute('allow', 'camera');
-    cornice.srcdoc = '<p style="font:16px -apple-system,sans-serif;color:#1e5257;padding:24px">Carico la guida…</p>';
+    cornice.srcdoc = '<p style="font:16px -apple-system,sans-serif;color:#16383b;padding:24px">Carico la guida…</p>';
     document.documentElement.classList.add('guida-tg-aperta');
+    tgPreparaDati(cred);
     Promise.all([tgScaricaPagina(cred), tgChiama('tg_apri', [cred, modo])]).then(function (x) {
       var html = x[0], chi = x[1] || {};
       var ctx = { modo: chi.modo || modo, treno: treno || chi.treno || '', cred: cred, ruolo: chi.ruolo || 'operatore', nome: chi.nome || '' };
@@ -3819,6 +3842,12 @@ function saluto(chi) {
   function tastoGuidaTarghette(scheda, attivita) {
     var modo = tgModoAttivita(attivita);
     if (!modo || !pinOperatore) return;
+    // Pagina e dati della guida in sottofondo poco dopo l'accesso: quando si tocca il pulsante è già quasi tutto qui.
+    if (!tastoGuidaTarghette.avviato) {
+      tastoGuidaTarghette.avviato = true;
+      var credPre = { op: pinOperatore };
+      setTimeout(function () { tgScaricaPagina(credPre); tgPreparaDati(credPre); }, 3000);
+    }
     var b = nuovo('button', 'guida-tg', '📋 Guida montaggio', scheda);
     b.type = 'button';
     b.addEventListener('click', function () {
