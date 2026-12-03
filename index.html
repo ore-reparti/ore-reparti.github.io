@@ -7949,6 +7949,13 @@ function saluto(chi) {
       return 'Ciao, in allegato il foglio con il QR e il link per entrare nell\'app LD Montaggi.\n\n' +
         'Link: ' + link + '\n' + (conPin ? 'Il PIN è scritto sul foglio.' : 'Entra con il tuo PIN.') + ' Il PIN è personale: non darlo a nessuno.';
     };
+    // Una mail nuova nel programma di posta del computer (Outlook se è quello predefinito), con il link cliccabile.
+    var mailConLink = function (nome) {
+      var link = 'https://ore-reparti.github.io/' + (paginaDipendente[nome] || '');
+      var testo = 'Ciao, questo è il link per entrare nell\'app LD Montaggi, anche dal computer:\n' + link +
+        '\n\nEntra con il tuo PIN. Il PIN è personale: non darlo a nessuno.';
+      window.location.href = 'mailto:?subject=' + encodeURIComponent('App LD Montaggi: il tuo link') + '&body=' + encodeURIComponent(testo);
+    };
     // Invio del PDF per mail (Outlook, Mail, …): si apre il menu Condividi con il PDF già allegato.
     // Dove il menu non c'è (alcuni computer) il PDF si scarica e si apre una mail pronta: va solo allegato.
     var inviaFoglietti = function (righe, bott, nomeFile, testo) {
@@ -8213,6 +8220,13 @@ function saluto(chi) {
           bottoneInvia.title = 'Invia per mail il PDF con QR e link di ' + x.nome;
           bottoneInvia.addEventListener('click', function () { inviaFoglietti([{ nome: x.nome }], bottoneInvia, nomeQr, testoInvio(x.nome)); });
           azioni.appendChild(bottoneInvia);
+          var bottoneMail = document.createElement('button');
+          bottoneMail.type = 'button';
+          bottoneMail.className = 'azione';
+          bottoneMail.textContent = '📧 Mail';
+          bottoneMail.title = 'Mail nuova con il link di ' + x.nome + ' (si apre nel programma di posta, es. Outlook)';
+          bottoneMail.addEventListener('click', function () { mailConLink(x.nome); });
+          azioni.appendChild(bottoneMail);
         }
         if (x.gestibile) {
           var elimina = document.createElement('button');
@@ -8304,6 +8318,13 @@ function saluto(chi) {
         bInvia.title = 'Invia per mail il PDF con QR e link di ' + x.nome;
         bInvia.addEventListener('click', function () { inviaFoglietti([{ nome: x.nome }], bInvia, 'QR e link - ' + x.nome + '.pdf', testoInvio(x.nome)); });
         azioni.appendChild(bInvia);
+        var bMail = document.createElement('button');
+        bMail.type = 'button';
+        bMail.className = 'azione';
+        bMail.textContent = '📧 Mail';
+        bMail.title = 'Mail nuova con il link di ' + x.nome + ' (si apre nel programma di posta, es. Outlook)';
+        bMail.addEventListener('click', function () { mailConLink(x.nome); });
+        azioni.appendChild(bMail);
         riga.appendChild(azioni);
         lista.appendChild(riga);
       });
