@@ -1559,6 +1559,15 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
             <button type="button" class="chip" data-stab="Serravalle" aria-pressed="false">Serravalle</button>
           </div>
         </div>
+        <div class="campo-stab" id="campo-turno">
+          <span class="etichetta-stab">Turno</span>
+          <div class="chip-tipi" id="scelta-turno">
+            <button type="button" class="chip" data-turno="6-14" aria-pressed="false">6–14</button>
+            <button type="button" class="chip" data-turno="14-22" aria-pressed="false">14–22</button>
+            <button type="button" class="chip" data-turno="16-24" aria-pressed="false">16–24</button>
+            <button type="button" class="chip" data-turno="8-17" aria-pressed="false">8–17</button>
+          </div>
+        </div>
       </div>
     </section>
     <section class="scheda" id="attrezzi-mie">
@@ -2012,7 +2021,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '06437a18dd';
+var VERSIONE_PAGINA = '11ebc94cf2';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -6243,7 +6252,7 @@ function saluto(chi) {
           var gg = nuovo('div', 'm25-giorni', null, c);
           s.giorni.forEach(function (g, i) {
             var x = nuovo('span', 'm25-g ' + (g.vuoto ? (g.causale ? 'ass' : 'vuoto') : 'si'), GG[i], gg);
-            x.title = dataIt(g.data) + ': ' + (g.vuoto ? (g.causale || 'niente') : ore(g.ore) + ' · ' + g.convogli.join(', '));
+            x.title = dataIt(g.data) + ': ' + (g.vuoto ? (g.causale || 'niente') : (g.inizio && g.fine ? g.inizio + '–' + g.fine + ' · ' : '') + ore(g.ore) + ' · ' + g.convogli.join(', '));
           });
           var az2 = nuovo('div', 'lav-azioni', null, c);
           if (s.firma) nuovo('small', 'm25-firma', 'Firmata da ' + s.firma.da + ' il ' + dataIt(s.firma.il.slice(0, 10)), az2);
@@ -9737,12 +9746,20 @@ function saluto(chi) {
       mostraAvviso('avviso', 'Scegli lo stabilimento: Pistoia o Serravalle.');
       return null;
     }
+    var turno = turnoScelto();
+    if (!turno) {
+      $('campo-turno').classList.add('campo-mancante');
+      $('campo-turno').scrollIntoView({ block: 'center' });
+      mostraAvviso('avviso', 'Scegli il turno: 6–14, 14–22, 16–24 o 8–17.');
+      return null;
+    }
     return {
       id: idCompilazione,
       pin: pinOperatore,
       data: data,
       note: $('note').value.trim(),
       stabilimento: stab,
+      turno: turno,
       righe: righe
     };
   }
@@ -9752,6 +9769,23 @@ function saluto(chi) {
     var b = document.querySelector('#scelta-stab [aria-pressed=true]');
     return b ? b.dataset.stab : '';
   }
+  // Il turno (va nel Mod. 25 con l'orario vero): si ricorda l'ultima scelta su questo telefono.
+  function turnoScelto() {
+    var b = document.querySelector('#scelta-turno [aria-pressed=true]');
+    return b ? b.dataset.turno : '';
+  }
+  (function () {
+    var salvato = '';
+    try { salvato = localStorage.getItem('turno') || ''; } catch (e) { salvato = ''; }
+    document.querySelectorAll('#scelta-turno button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.turno === salvato ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#scelta-turno button').forEach(function (y) { y.setAttribute('aria-pressed', y === b ? 'true' : 'false'); });
+        $('campo-turno').classList.remove('campo-mancante');
+        try { localStorage.setItem('turno', b.dataset.turno); } catch (e) {}
+      });
+    });
+  })();
   (function () {
     var salvato = '';
     try { salvato = localStorage.getItem('stabilimento') || localStorage.getItem('sede-richiesta') || ''; } catch (e) { salvato = ''; }
@@ -10288,7 +10322,7 @@ function saluto(chi) {
       "Se lo sbagli troppe volte l'app si blocca per qualche minuto: aspetta e riprova.",
       "Metti l'icona sul telefono. iPhone (Safari): <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b> o <b>Installa app</b>."] },
     "mio-lavoro": { t: "Lavoro: scrivi il tuo turno", p: [
-      "Controlla la <b>Data del turno</b> e lo <b>Stabilimento</b> (Pistoia o Serravalle).",
+      "Controlla la <b>Data del turno</b>, lo <b>Stabilimento</b> (Pistoia o Serravalle) e il <b>Turno</b> (6–14, 14–22, 16–24 o 8–17: va nel Mod. 25).",
       "Sotto trovi le attività che ti ha dato il capo. Per ognuna scrivi la <b>lavorazione eseguita</b>, il <b>seriale della cassa</b> o il <b>numero del treno</b> e le <b>ore</b>.",
       "Più casse? <b>+ Aggiungi cassa / treno</b>. Una riga sbagliata? La <b>×</b> la toglie.",
       "<b>🎤 Dillo a voce</b>: premi il tasto (su iPhone poi premi il 🎤 della tastiera) e di' tutto in una frase, per esempio <i>«Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</i>. L'app riempie i campi (in arancione): controlla e premi <b>Invia</b>.",
