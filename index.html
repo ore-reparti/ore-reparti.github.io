@@ -6549,7 +6549,7 @@ function saluto(chi) {
     };
     var moduloPronto = false;
     var disegna = function (r) {
-      disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.dipendenti || []);
+      disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.assegnati || r.dipendenti || []);
       disegnaLavoroMese(r.lavoro || []);
       graficoDipendenti(r.riepilogo);
       var gestisco = r.gestisco || r.dipendenti;
@@ -7983,7 +7983,7 @@ function saluto(chi) {
         return a.nome + ' (' + a.tipo.toLowerCase() + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '') + ')';
       }).join(', '), box);
     }
-    // Chi non ha inviato niente (giorni feriali fino a oggi, esclusi gli assenti per l'intera giornata).
+    // Chi ha un lavoro assegnato e non ha inviato niente (giorni feriali fino a oggi, esclusi gli assenti per l'intera giornata).
     if (giorno !== 0 && giorno !== 6 && iso <= oggi()) {
       var fuori = {};
       assenti.forEach(function (a) { if (a.tipo !== 'Permesso') fuori[a.nome] = true; });
