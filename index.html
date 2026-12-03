@@ -1384,7 +1384,7 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .tg-lista small{display:block;color:#5a6b76}
 .tg-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .tg-foto{display:block;background:rgba(255,255,255,.8);border-radius:14px;overflow:hidden;color:#16383b;text-decoration:none;font-size:12px}
-.tg-foto img{width:100%;height:110px;object-fit:cover;display:block}
+.tg-foto img,.tg-foto video{width:100%;height:110px;object-fit:cover;display:block;background:#16383b}
 .tg-foto span{display:block;padding:4px 6px}
 /* ----- Calendario: lavoro del giorno e del mese ----- */
 .cal-giorno.con-lavoro { cursor: pointer; }
@@ -1412,7 +1412,7 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .lm-voce ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
 .lm-voce li { margin: 3px 0; }
 /* Registra un'assenza: tasto che apre il modulo; giorno del calendario: nomi che si aprono */
-html body button.tasto-registra-assenza:not(#_) { display: block; width: 100%; margin: 14px 0 6px; font-weight: 600; }
+html body button.tasto-registra-assenza:not(#_) { display: block; width: 100%; margin: 14px 0 6px; font-weight: 600; min-height: 46px; }
 .gl-inviato { font-size: 13px; color: #5a6b76; margin: 0 0 4px; }
 details.gl-persona > summary { cursor: pointer; list-style: none; }
 details.gl-persona > summary::-webkit-details-marker { display: none; }
@@ -1660,7 +1660,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <h3>Ferie e malattia, in giorni</h3>
     <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto malattia"></span>Malattia</div>
     <div class="grafico" id="grafico-giorni"></div>
-    <button type="button" id="titolo-registra-assenza" class="tasto-registra-assenza" aria-expanded="false">➕ Registra un'assenza</button>
+    <button type="button" id="titolo-registra-assenza" class="tasto-registra-assenza azione" aria-expanded="false">➕ Registra un'assenza</button>
     <div id="zona-registra-assenza" hidden><div id="modulo-assenza-capo"></div></div>
     <h3>Assenze del mese</h3>
     <ul class="elenco-assenze" id="elenco-assenze"></ul>
@@ -1740,10 +1740,10 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <h2>🏷️ Targhette e corredo · ETR 1000</h2>
     <div id="avviso-targhette" class="avviso" role="alert" hidden></div>
     <div class="tg-azioni">
-      <button type="button" id="tg-guida-targhette">📋 Guida targhette</button>
-      <button type="button" id="tg-guida-corredo">📋 Guida attrezzi di corredo</button>
-      <button type="button" id="tg-excel">📊 Scarica Excel</button>
-      <button type="button" id="tg-aggiorna">↻ Aggiorna</button>
+      <button type="button" class="azione" id="tg-guida-targhette">📋 Guida targhette</button>
+      <button type="button" class="azione" id="tg-guida-corredo">📋 Guida attrezzi di corredo</button>
+      <button type="button" class="azione" id="tg-excel">📊 Scarica Excel</button>
+      <button type="button" class="azione" id="tg-aggiorna">↻ Aggiorna</button>
     </div>
     <div id="tg-avanzamento"></div>
     <div id="tg-mancanti"></div>
@@ -1865,7 +1865,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -1969,6 +1969,49 @@ var CONFIG = (function () {
   if (q.vista === 'gestione' || q.vista === 'personale') return { vista: q.vista };
   return { vista: 'operatore' };
 })();
+// Nomi delle attività come si leggono: nei fogli resta il nome vecchio (storico, QR stampati, altre app),
+// sullo schermo, nei PDF e negli Excel si legge il nuovo.
+var NOMI_VISIBILI = [[/applicazione targhette/gi, 'Applicazione pittogrammi']];
+function nomeVisibile(t) {
+  if (typeof t !== 'string' || !/targhette/i.test(t)) return t;
+  NOMI_VISIBILI.forEach(function (x) {
+    t = t.replace(x[0], function (m) { return m === m.toUpperCase() ? x[1].toUpperCase() : x[1]; });
+  });
+  return t;
+}
+(function () {
+  var salta = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1 };
+  var testo = function (n) {
+    if (n.parentNode && salta[n.parentNode.nodeName]) return;
+    var v = nomeVisibile(n.nodeValue);
+    if (v !== n.nodeValue) n.nodeValue = v;
+  };
+  var giro = function (el) {
+    if (el.nodeType === 3) return testo(el);
+    if (el.nodeType !== 1 || salta[el.nodeName] || !/targhette/i.test(el.textContent || '')) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) testo(n);
+  };
+  new MutationObserver(function (lista) {
+    lista.forEach(function (m) {
+      if (m.type === 'characterData') testo(m.target);
+      else for (var i = 0; i < m.addedNodes.length; i++) giro(m.addedNodes[i]);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  document.addEventListener('DOMContentLoaded', function () { giro(document.body); });
+})();
+// Anche nei PDF fatti nel telefono (testo e tabelle passano tutti da doc.text).
+function nomiVisibiliPdf() {
+  var J = window.jspdf && window.jspdf.jsPDF;
+  if (!J || J.API.__nomiVisibili) return;
+  var orig = J.API.text;
+  J.API.text = function (t) {
+    var a = Array.prototype.slice.call(arguments);
+    a[0] = Array.isArray(t) ? t.map(nomeVisibile) : nomeVisibile(t);
+    return orig.apply(this, a);
+  };
+  J.API.__nomiVisibili = true;
+}
 // Le librerie per i PDF (e simili) arrivano da cdnjs; se non risponde (rete lenta, blocchi) si riprova
 // e poi si passa a un secondo sito con gli stessi file.
 var RISERVA_SCRIPT = {
@@ -1996,7 +2039,7 @@ function caricaScriptPdf(u) {
       throw new Error('Il generatore di PDF non si è caricato: controlla la connessione e riprova.');
     });
   };
-  return avanti();
+  return avanti().then(function () { nomiVisibiliPdf(); });
 }
 // Sotto "LD Montaggi": chi è entrato e la data di oggi (prima dell'accesso solo "Entra con il tuo PIN").
 // Un tocco su una spiegazione accorciata la apre per intero (e la richiude).
@@ -3859,7 +3902,7 @@ function saluto(chi) {
   }
 
   /* ----- Scheda "Targhette e corredo": capo cantiere e capi della Verniciatura ETR 1000 ----- */
-  var TG_NOMI = { targhette: 'Applicazione targhette', corredo: 'Montaggio attrezzi di corredo' };
+  var TG_NOMI = { targhette: 'Applicazione pittogrammi', corredo: 'Montaggio attrezzi di corredo' };
   function tgData(t) {
     if (!t) return '';
     var d = typeof t === 'number' ? new Date(t) : new Date(String(t).replace(' ', 'T'));
@@ -3938,7 +3981,7 @@ function saluto(chi) {
       });
       disegnaMancanti();
       // Foto ricevute dai telefoni.
-      if (!(dati.foto || []).length) nuovo('p', 'tg-vuoto', 'Nessuna foto ricevuta.', fo);
+      if (!(dati.foto || []).length) nuovo('p', 'tg-vuoto', 'Nessuna foto o video ricevuti.', fo);
       var perCassa = {};
       (dati.foto || []).forEach(function (f) { (perCassa[f.car] = perCassa[f.car] || []).push(f); });
       Object.keys(perCassa).sort(tgOrdineCasse).forEach(function (car) {
@@ -3947,7 +3990,8 @@ function saluto(chi) {
         perCassa[car].forEach(function (f) {
           var a = nuovo('a', 'tg-foto', null, g);
           a.href = f.url || '#'; a.target = '_blank'; a.rel = 'noopener';
-          if (f.url) { var im = nuovo('img', null, null, a); im.src = f.url; im.alt = f.nome; im.loading = 'lazy'; }
+          if (f.url && f.video) { var vi = nuovo('video', null, null, a); vi.src = f.url; vi.controls = true; vi.preload = 'metadata'; vi.setAttribute('playsinline', ''); a.removeAttribute('href'); }
+          else if (f.url) { var im = nuovo('img', null, null, a); im.src = f.url; im.alt = f.nome; im.loading = 'lazy'; }
           nuovo('span', null, (f.treno ? 'Treno ' + f.treno + ' · ' : '') + (f.da || '') + ' · ' + tgData(f.t), a);
         });
       });
@@ -9747,7 +9791,7 @@ function saluto(chi) {
     { id: 'targhette', testo: 'Targhette e corredo', sezioni: ['targhette-corredo'], sotto: [
       { id: 'tg-avanz', testo: 'Avanzamento', el: ['tg-avanzamento'] },
       { id: 'tg-manc', testo: 'Mancanti', el: ['tg-mancanti'] },
-      { id: 'tg-foto', testo: 'Foto ricevute', el: ['tg-foto-elenco'] }
+      { id: 'tg-foto', testo: 'Foto e video', el: ['tg-foto-elenco'] }
     ] },
     { id: 'attrezzi', testo: 'Attrezzature', sezioni: ['attrezzature'], sotto: [
       { id: 'chi-ha', testo: 'Chi ha cosa', el: ['att-chi'] },
@@ -9865,13 +9909,15 @@ function saluto(chi) {
     var ordine = opzioni.ordine;
     if (!ordine) { try { ordine = JSON.parse(localStorage.getItem(chiaveOrdine) || 'null'); } catch (e) { ordine = null; } }
     var ordina = function (lista) {
-      if (!lista || !lista.length) return;
+      if (!lista || !lista.length) lista = iniziale;
       presenti.sort(function (a, b) {
         var ia = lista.indexOf(a.id), ib = lista.indexOf(b.id);
         if (ia === -1) ia = 100 + iniziale.indexOf(a.id);
         if (ib === -1) ib = 100 + iniziale.indexOf(b.id);
         return ia - ib;
       });
+      // «Il mio lavoro» sempre in cima: si trova subito.
+      presenti.sort(function (a, b) { return (b.id === 'lavoro') - (a.id === 'lavoro'); });
     };
     ordina(ordine);
     var disegnaBottoni = function () {
