@@ -7823,6 +7823,8 @@ function saluto(chi) {
   function avviaGestione(cred, dipendentiIniziali, aperta, dopoModifica) {
     var master = !cred.sezioneId;
     $('gestione').hidden = false;
+    // Le librerie del PDF in anticipo: «✉️ Invia» apre subito il menu Condividi.
+    setTimeout(function () { caricaLibrerieFoglietti().catch(function () {}); }, 2500);
     $('gestione').open = aperta;
     $('cambia-master').hidden = !master;
     $('master-a-mano').hidden = !master;
@@ -7880,44 +7882,60 @@ function saluto(chi) {
       if (f) { try { f.document.title = 'PDF'; f.document.body.textContent = 'Preparo il PDF…'; } catch (e) {} }
       return f;
     };
+    // Le librerie del PDF: si caricano appena si apre la gestione, così «Invia» può aprire subito il menu Condividi.
+    var librerieFoglietti = function () { return !!(window.jspdf && window.jspdf.jsPDF && window.qrcode); };
+    var caricaLibrerieFoglietti = function () {
+      return Promise.all([window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : caricaScriptPdf('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+        window.qrcode ? Promise.resolve() : caricaScriptPdf('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')]);
+    };
+    // Il documento con i foglietti (10 per pagina): logo, nome, QR, link e PIN (o la riga per scriverlo).
+    var docFoglietti = function (righe) {
+      var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      var logo = document.querySelector('.logo-ld img'), W = 95, H = 55, X0 = 10, Y0 = 11;
+      righe.forEach(function (r, i) {
+        var k = i % 10;
+        if (i && !k) doc.addPage();
+        var x = X0 + (k % 2) * W, y = Y0 + Math.floor(k / 2) * H;
+        doc.setLineDashPattern([1.5, 1.5], 0); doc.setDrawColor(170); doc.rect(x, y, W, H); doc.setLineDashPattern([], 0);
+        if (logo && /^data:image\/jpeg/.test(logo.dataset.pdf || '')) { try { doc.addImage(logo.dataset.pdf, 'JPEG', x + 4, y + 4, 22, 13.4); } catch (e) {} }
+        doc.setTextColor(23, 56, 60); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+        doc.text('App LD Montaggi', x + 30, y + 9);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text('ore, lavori, ferie, attrezzi', x + 30, y + 13.5);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(0);
+        var pagina = paginaDipendente[r.nome] || '', link = 'https://ore-reparti.github.io/' + pagina;
+        disegnaQr(doc, link, x + W - 29, y + 3, 26);
+        doc.text(doc.splitTextToSize(r.nome, W - 36)[0], x + 4, y + 24);
+        // L'indirizzo scritto, per chi non usa il QR.
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(23, 56, 60);
+        // Cliccabile (indirizzo e QR): chi apre il PDF dal computer entra con un clic.
+        var scritto = doc.splitTextToSize(link.replace('https://', ''), W - 8)[0];
+        doc.setTextColor(0, 102, 204);
+        doc.textWithLink(scritto, x + 4, y + 32, { url: link });
+        doc.setDrawColor(0, 102, 204); doc.setLineWidth(0.15);
+        doc.line(x + 4, y + 32.6, x + 4 + doc.getTextWidth(scritto), y + 32.6);
+        doc.setLineWidth(0.2);
+        doc.link(x + W - 29, y + 3, 26, 26, { url: link });
+        doc.setTextColor(0); doc.setFontSize(9);
+        if (r.pin) {
+          doc.text(r.avanzamenti ? 'PIN:' : 'PIN provvisorio:', x + 4, y + 38);
+          doc.setFont('courier', 'bold'); doc.setFontSize(20); doc.text(String(r.pin), x + 33, y + 39);
+        } else {
+          // Il PIN già dato non si può rileggere: lo spazio per scriverlo a mano.
+          doc.text('PIN:', x + 4, y + 38);
+          doc.setDrawColor(120); doc.line(x + 13, y + 38.5, x + 55, y + 38.5);
+        }
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(60);
+        doc.text(doc.splitTextToSize((pagina ? 'Inquadra il QR: apre la tua pagina di capo.' : 'Inquadra il QR (o scrivi l\'indirizzo).')
+          + (r.pin ? ' Entra con questo PIN e scegline subito uno tuo (da 4 a 8 cifre).' : ' Entra con il tuo PIN.')
+          + ' Il PIN è personale: non darlo a nessuno.', W - 8), x + 4, y + 44.5);
+      });
+      return doc;
+    };
     var foglliettiPin = function (righe, bott, nomeFile, giaAperta) {
       bott.disabled = true;
       var finestra = giaAperta !== undefined ? giaAperta : apriSchedaPdf();
-      var js = caricaScriptPdf;
-      Promise.all([window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
-        window.qrcode ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')]).then(function () {
-        var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-        var logo = document.querySelector('.logo-ld img'), W = 95, H = 55, X0 = 10, Y0 = 11;
-        righe.forEach(function (r, i) {
-          var k = i % 10;
-          if (i && !k) doc.addPage();
-          var x = X0 + (k % 2) * W, y = Y0 + Math.floor(k / 2) * H;
-          doc.setLineDashPattern([1.5, 1.5], 0); doc.setDrawColor(170); doc.rect(x, y, W, H); doc.setLineDashPattern([], 0);
-          if (logo && /^data:image\/jpeg/.test(logo.dataset.pdf || '')) { try { doc.addImage(logo.dataset.pdf, 'JPEG', x + 4, y + 4, 22, 13.4); } catch (e) {} }
-          doc.setTextColor(23, 56, 60); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-          doc.text('App LD Montaggi', x + 30, y + 9);
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text('ore, lavori, ferie, attrezzi', x + 30, y + 13.5);
-          doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(0);
-          var pagina = paginaDipendente[r.nome] || '', link = 'https://ore-reparti.github.io/' + pagina;
-          disegnaQr(doc, link, x + W - 29, y + 3, 26);
-          doc.text(doc.splitTextToSize(r.nome, W - 36)[0], x + 4, y + 24);
-          // L'indirizzo scritto, per chi non usa il QR.
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(23, 56, 60);
-          doc.text(doc.splitTextToSize(link.replace('https://', ''), W - 8)[0], x + 4, y + 32);
-          doc.setTextColor(0); doc.setFontSize(9);
-          if (r.pin) {
-            doc.text(r.avanzamenti ? 'PIN:' : 'PIN provvisorio:', x + 4, y + 38);
-            doc.setFont('courier', 'bold'); doc.setFontSize(20); doc.text(String(r.pin), x + 33, y + 39);
-          } else {
-            // Il PIN già dato non si può rileggere: lo spazio per scriverlo a mano.
-            doc.text('PIN:', x + 4, y + 38);
-            doc.setDrawColor(120); doc.line(x + 13, y + 38.5, x + 55, y + 38.5);
-          }
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(60);
-          doc.text(doc.splitTextToSize((pagina ? 'Inquadra il QR: apre la tua pagina di capo.' : 'Inquadra il QR (o scrivi l\'indirizzo).')
-            + (r.pin ? ' Entra con questo PIN e scegline subito uno tuo (da 4 a 8 cifre).' : ' Entra con il tuo PIN.')
-            + ' Il PIN è personale: non darlo a nessuno.', W - 8), x + 4, y + 44.5);
-        });
+      caricaLibrerieFoglietti().then(function () {
+        var doc = docFoglietti(righe);
         if (finestra && !finestra.closed) {
           finestra.location.href = URL.createObjectURL(doc.output('blob'));
         } else {
@@ -7925,6 +7943,48 @@ function saluto(chi) {
         }
         bott.disabled = false;
       }).catch(function (e) { bott.disabled = false; if (finestra && !finestra.closed) finestra.close(); alert(e.message); });
+    };
+    var testoInvio = function (nome, conPin) {
+      var link = 'https://ore-reparti.github.io/' + (paginaDipendente[nome] || '');
+      return 'Ciao, in allegato il foglio con il QR e il link per entrare nell\'app LD Montaggi.\n\n' +
+        'Link: ' + link + '\n' + (conPin ? 'Il PIN è scritto sul foglio.' : 'Entra con il tuo PIN.') + ' Il PIN è personale: non darlo a nessuno.';
+    };
+    // Invio del PDF per mail (Outlook, Mail, …): si apre il menu Condividi con il PDF già allegato.
+    // Dove il menu non c'è (alcuni computer) il PDF si scarica e si apre una mail pronta: va solo allegato.
+    var inviaFoglietti = function (righe, bott, nomeFile, testo) {
+      var etichetta = bott.dataset.etichetta || bott.textContent;
+      bott.dataset.etichetta = etichetta;
+      if (!librerieFoglietti()) {
+        bott.disabled = true;
+        bott.textContent = 'Preparo il PDF…';
+        caricaLibrerieFoglietti().then(function () {
+          bott.disabled = false;
+          bott.textContent = '✉️ Pronto: tocca per inviare';
+        }).catch(function (e) { bott.disabled = false; bott.textContent = etichetta; alert(e.message); });
+        return;
+      }
+      var blob = docFoglietti(righe).output('blob');
+      var oggetto = 'App LD Montaggi: ' + nomeFile.replace(/\.pdf$/i, '');
+      var file = null;
+      try { file = new File([blob], nomeFile, { type: 'application/pdf' }); } catch (e) { file = null; }
+      var aMano = function () {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = nomeFile;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () {
+          window.location.href = 'mailto:?subject=' + encodeURIComponent(oggetto) + '&body=' +
+            encodeURIComponent(testo + '\n\n(Allega il PDF «' + nomeFile + '» appena scaricato.)');
+        }, 600);
+      };
+      bott.textContent = etichetta;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: oggetto, text: testo }).catch(function (e) {
+          if (!e || e.name !== 'AbortError') aMano();
+        });
+      } else {
+        aMano();
+      }
     };
     var mostraPin = function (righe) {
       var zona = $('pin-mostrato');
@@ -7975,6 +8035,12 @@ function saluto(chi) {
         bf.textContent = '🖨️ Scarica i foglietti con PIN e QR da stampare (PDF)';
         bf.addEventListener('click', function () { foglliettiPin(dip, bf); });
         zona.appendChild(bf);
+        var bi = document.createElement('button');
+        bi.type = 'button'; bi.className = 'azione'; bi.style.marginTop = '8px';
+        bi.textContent = '✉️ Invia il PDF per mail';
+        var nomeInvio = dip.length === 1 ? 'QR e PIN - ' + dip[0].nome + '.pdf' : 'QR e PIN dipendenti.pdf';
+        bi.addEventListener('click', function () { inviaFoglietti(dip, bi, nomeInvio, testoInvio(dip.length === 1 ? dip[0].nome : '', true)); });
+        zona.appendChild(bi);
       }
       zona.hidden = false;
       $('avviso-gestione').hidden = true;
@@ -8138,6 +8204,15 @@ function saluto(chi) {
             bottoneQr.addEventListener('click', function () { foglliettiPin([{ nome: x.nome }], bottoneQr, nomeQr); });
           }
           azioni.appendChild(bottoneQr);
+
+          // Il foglietto per mail (Outlook, Mail…): il PDF già allegato, senza scaricarlo. Il PIN non cambia.
+          var bottoneInvia = document.createElement('button');
+          bottoneInvia.type = 'button';
+          bottoneInvia.className = 'azione';
+          bottoneInvia.textContent = '✉️ Invia';
+          bottoneInvia.title = 'Invia per mail il PDF con QR e link di ' + x.nome;
+          bottoneInvia.addEventListener('click', function () { inviaFoglietti([{ nome: x.nome }], bottoneInvia, nomeQr, testoInvio(x.nome)); });
+          azioni.appendChild(bottoneInvia);
         }
         if (x.gestibile) {
           var elimina = document.createElement('button');
@@ -8222,6 +8297,13 @@ function saluto(chi) {
         bQr.title = 'PDF con QR e link di ' + x.nome;
         bQr.addEventListener('click', function () { foglliettiPin([{ nome: x.nome }], bQr, 'QR e link - ' + x.nome + '.pdf'); });
         azioni.appendChild(bQr);
+        var bInvia = document.createElement('button');
+        bInvia.type = 'button';
+        bInvia.className = 'azione';
+        bInvia.textContent = '✉️ Invia';
+        bInvia.title = 'Invia per mail il PDF con QR e link di ' + x.nome;
+        bInvia.addEventListener('click', function () { inviaFoglietti([{ nome: x.nome }], bInvia, 'QR e link - ' + x.nome + '.pdf', testoInvio(x.nome)); });
+        azioni.appendChild(bInvia);
         riga.appendChild(azioni);
         lista.appendChild(riga);
       });
