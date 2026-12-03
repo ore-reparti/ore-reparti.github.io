@@ -1407,6 +1407,13 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .lm-voce summary::-webkit-details-marker { display: none; }
 .lm-voce ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
 .lm-voce li { margin: 3px 0; }
+/* Registra un'assenza: tasto che apre il modulo; giorno del calendario: nomi che si aprono */
+html body button.tasto-registra-assenza:not(#_) { display: block; width: 100%; margin: 14px 0 6px; font-weight: 600; }
+.gl-inviato { font-size: 13px; color: #5a6b76; margin: 0 0 4px; }
+details.gl-persona > summary { cursor: pointer; list-style: none; }
+details.gl-persona > summary::-webkit-details-marker { display: none; }
+details.gl-persona > summary > span:first-child::before { content: '▸ '; color: #2c7a7b; }
+details.gl-persona[open] > summary > span:first-child::before { content: '▾ '; }
 </style>
 </head>
 <body>
@@ -1649,8 +1656,8 @@ table.tg-casse th{font-weight:600;color:#3b5458}
     <h3>Ferie e malattia, in giorni</h3>
     <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto malattia"></span>Malattia</div>
     <div class="grafico" id="grafico-giorni"></div>
-    <h3 id="titolo-registra-assenza">Registra un'assenza</h3>
-    <div id="modulo-assenza-capo"></div>
+    <button type="button" id="titolo-registra-assenza" class="tasto-registra-assenza" aria-expanded="false">➕ Registra un'assenza</button>
+    <div id="zona-registra-assenza" hidden><div id="modulo-assenza-capo"></div></div>
     <h3>Assenze del mese</h3>
     <ul class="elenco-assenze" id="elenco-assenze"></ul>
   </details>
@@ -6568,6 +6575,13 @@ function saluto(chi) {
       // Ferie e permessi si registrano solo per chi si può approvare.
       $('modulo-assenza-capo').hidden = !gestisco.length;
       $('titolo-registra-assenza').hidden = !gestisco.length;
+      // Il modulo resta chiuso: si apre con il tasto "Registra un'assenza".
+      $('titolo-registra-assenza').onclick = function () {
+        var z = $('zona-registra-assenza');
+        z.hidden = !z.hidden;
+        this.setAttribute('aria-expanded', String(!z.hidden));
+        this.textContent = z.hidden ? '➕ Registra un\'assenza' : '✕ Chiudi';
+      };
       if (!moduloPronto && gestisco.length) {
         moduloPronto = true;
         moduloAssenza($('modulo-assenza-capo'), gestisco.filter(function (n) { return (CONFIG.nonSelezionabili || []).indexOf(n) === -1; }), function (nome, dati, fine) {
@@ -6581,6 +6595,9 @@ function saluto(chi) {
             .withSuccessHandler(function (n) {
               fine(true);
               avviso(dati.tipo + ' registrata per ' + nome + '.', true);
+              $('zona-registra-assenza').hidden = true;
+              $('titolo-registra-assenza').setAttribute('aria-expanded', 'false');
+              $('titolo-registra-assenza').textContent = '➕ Registra un\'assenza';
               disegna(n);
             })
             .withFailureHandler(function (err) { fine(false); avviso(err.message); })
@@ -7971,9 +7988,10 @@ function saluto(chi) {
     righe.forEach(function (r) { (perPersona[r[1]] = perPersona[r[1]] || []).push(r); });
     var nomi = Object.keys(perPersona).sort();
     if (!nomi.length) nuovo('p', 'spiega piccola', 'Nessun lavoro inviato in questo giorno.', box);
+    if (nomi.length) nuovo('p', 'gl-inviato', 'Hanno inviato (' + nomi.length + '): tocca un nome per vedere cosa ha fatto.', box);
     nomi.forEach(function (n) {
-      var d = nuovo('div', 'gl-persona', null, box);
-      var t = nuovo('div', 'gl-nome', null, d);
+      var d = nuovo('details', 'gl-persona', null, box);
+      var t = nuovo('summary', 'gl-nome', null, d);
       nuovo('span', null, n, t);
       var h = perPersona[n].reduce(function (a, r) { return a + r[5]; }, 0);
       nuovo('span', null, h ? formatta(h) + ' h' : '', t);
