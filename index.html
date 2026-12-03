@@ -1352,9 +1352,11 @@
 .velo-guida-tg iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:transparent;border-radius:18px}
 html.guida-tg-aperta body > *:not(header):not(#velo-guida-tg):not(script){display:none !important}
 html.guida-tg-aperta, html.guida-tg-aperta body{overflow:hidden}
-.tg-torna{display:flex;align-items:center;gap:10px;margin:6px 0 8px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(20,60,60,.12)}
-html body .tg-torna button:not(#_){min-height:40px;padding:0 16px;font-weight:600}
-.tg-torna span{font-weight:600;color:#16383b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg-torna{display:flex;align-items:center;gap:12px;margin:6px 0 8px;padding:6px 16px 6px 6px;border-radius:22px;background:rgba(255,255,255,.66);
+  border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 30px rgba(20,40,70,.14)}
+html body .tg-torna button:not(#_){min-height:40px;max-height:40px;padding:0 16px;flex:none;width:auto}
+.tg-torna span{font-size:17px;font-weight:700;letter-spacing:-.3px;color:#1c1c1e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.guida-tg{display:block;width:100%;margin:8px 0 4px;min-height:46px;border-radius:999px;border:1px solid rgba(44,122,123,.35);
   background:linear-gradient(135deg,#2c7a7b,#38a3a5);color:#fff;font-weight:600;font-size:16px}
 #targhette-corredo .tg-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
@@ -2010,7 +2012,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '40fbf32582';
+var VERSIONE_PAGINA = '06437a18dd';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3874,6 +3876,15 @@ function saluto(chi) {
       tgDatiPronti.catch(function () { tgDatiPronti = null; });
     }
   }
+  // Anche chi sei e il treno (tg_apri) in anticipo, per modalità: all'apertura la guida parte subito.
+  var tgApriPronti = {};
+  function tgPreparaApri(cred, modo) {
+    if (!tgApriPronti[modo]) {
+      var p = tgApriPronti[modo] = tgChiama('tg_apri', [cred, modo]);
+      p.catch(function () { if (tgApriPronti[modo] === p) delete tgApriPronti[modo]; });
+    }
+    return tgApriPronti[modo];
+  }
   window.tgPrimiDati = function () { var p = tgDatiPronti; tgDatiPronti = null; return p; };
   function tgScaricaPagina(cred) {
     if (!tgPagina) {
@@ -3900,10 +3911,10 @@ function saluto(chi) {
     var testata = document.querySelector('body > header');
     document.documentElement.style.setProperty('--alto-testata', (testata ? Math.ceil(testata.getBoundingClientRect().height) : 80) + 'px');
     var barra = nuovo('div', 'tg-torna', null, velo);
-    var torna = nuovo('button', null, '‹ Torna', barra);
+    var torna = nuovo('button', 'azione', '‹ Torna', barra);
     torna.type = 'button';
     torna.onclick = chiudiGuidaTarghette;
-    nuovo('span', null, '📋 Guida montaggio · ' + (modo === 'corredo' ? 'Attrezzi di corredo' : 'Targhette'), barra);
+    nuovo('span', null, TG_NOMI[modo] || 'Guida montaggio', barra);
     window.scrollTo(0, 0);
     var cornice = nuovo('iframe', null, null, velo);
     cornice.setAttribute('allowtransparency', 'true');
@@ -3913,7 +3924,9 @@ function saluto(chi) {
     cornice.srcdoc = '<p style="font:16px -apple-system,sans-serif;color:#16383b;padding:24px">Carico la guida…</p>';
     document.documentElement.classList.add('guida-tg-aperta');
     tgPreparaDati(cred);
-    Promise.all([tgScaricaPagina(cred), tgChiama('tg_apri', [cred, modo])]).then(function (x) {
+    var apri = tgPreparaApri(cred, modo);
+    delete tgApriPronti[modo];
+    Promise.all([tgScaricaPagina(cred), apri]).then(function (x) {
       var html = x[0], chi = x[1] || {};
       var ctx = { modo: chi.modo || modo, treno: treno || chi.treno || '', cred: cred, ruolo: chi.ruolo || 'operatore', nome: chi.nome || '' };
       if (!$('velo-guida-tg')) return;
@@ -3932,7 +3945,7 @@ function saluto(chi) {
     if (!tastoGuidaTarghette.avviato) {
       tastoGuidaTarghette.avviato = true;
       var credPre = { op: pinOperatore };
-      setTimeout(function () { tgScaricaPagina(credPre); tgPreparaDati(credPre); }, 3000);
+      setTimeout(function () { tgScaricaPagina(credPre); tgPreparaDati(credPre); tgPreparaApri(credPre, modo); }, 1500);
     }
     var b = nuovo('button', 'guida-tg', '📋 Guida montaggio', scheda);
     b.type = 'button';
