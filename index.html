@@ -1347,6 +1347,41 @@
     /* Pagina del dipendente sul computer: un po' più larga, ma sempre una colonna. */
     main:not(:has(> #viste-capo:not([hidden]))) { max-width: 820px; }
   }
+/* ----- Guida montaggio targhette (riquadro a tutto schermo) e scheda Targhette e corredo ----- */
+.velo-guida-tg{position:fixed;inset:0;z-index:2000;background:#e9f0ee}
+.velo-guida-tg iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+html.guida-tg-aperta, html.guida-tg-aperta body{overflow:hidden}
+button.guida-tg{display:block;width:100%;margin:8px 0 4px;min-height:46px;border-radius:999px;border:1px solid rgba(44,122,123,.35);
+  background:linear-gradient(135deg,#2c7a7b,#38a3a5);color:#fff;font-weight:600;font-size:16px}
+#targhette-corredo .tg-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+#targhette-corredo .tg-azioni button{flex:1 1 auto}
+.tg-treno{background:rgba(255,255,255,.72);border-radius:18px;padding:10px 14px;margin:0 0 10px;box-shadow:0 1px 6px rgba(20,60,60,.08)}
+.tg-treno summary{cursor:pointer;list-style:none}
+.tg-treno summary::-webkit-details-marker{display:none}
+.tg-treno summary strong{font-size:17px;color:#16383b}
+.tg-quando{float:right;font-size:13px;color:#5a6b76}
+.tg-riga{margin:8px 0 2px}
+.tg-riga-testa{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.tg-riga-num{color:#3b5458;white-space:nowrap}
+.tg-barra{height:10px;border-radius:999px;background:rgba(44,122,123,.14);overflow:hidden;margin-top:4px}
+.tg-pieno{height:100%;border-radius:999px;background:linear-gradient(90deg,#2c7a7b,#38a3a5)}
+.tg-pieno.tutto{background:linear-gradient(90deg,#2e9a72,#5cc79a)}
+table.tg-casse{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.tg-casse th,table.tg-casse td{text-align:left;padding:5px 6px;border-top:1px solid rgba(20,60,60,.1)}
+table.tg-casse th{font-weight:600;color:#3b5458}
+.tg-rosso{color:#c62828;font-weight:700}
+.tg-vuoto{color:#5a6b76}
+.tg-scelta-treno{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tg-blocco{background:rgba(255,255,255,.72);border-radius:18px;padding:10px 14px;margin:0 0 10px}
+.tg-blocco h3{margin:2px 0 6px;font-size:16px;color:#16383b}
+.tg-titolo-cassa{margin:10px 0 4px;font-size:15px;color:#1e5257}
+.tg-lista{margin:0;padding-left:18px}
+.tg-lista li{margin:4px 0}
+.tg-lista small{display:block;color:#5a6b76}
+.tg-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tg-foto{display:block;background:rgba(255,255,255,.8);border-radius:14px;overflow:hidden;color:#16383b;text-decoration:none;font-size:12px}
+.tg-foto img{width:100%;height:110px;object-fit:cover;display:block}
+.tg-foto span{display:block;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -1657,6 +1692,19 @@
     <div id="avviso-avanzamenti" class="avviso" role="alert" hidden></div>
     <iframe id="cornice-avanzamenti" title="Avanzamenti" allowtransparency="true"></iframe>
   </section>
+  <section class="scheda" id="targhette-corredo" hidden>
+    <h2>🏷️ Targhette e corredo · ETR 1000</h2>
+    <div id="avviso-targhette" class="avviso" role="alert" hidden></div>
+    <div class="tg-azioni">
+      <button type="button" id="tg-guida-targhette">📋 Guida targhette</button>
+      <button type="button" id="tg-guida-corredo">📋 Guida attrezzi di corredo</button>
+      <button type="button" id="tg-excel">📊 Scarica Excel</button>
+      <button type="button" id="tg-aggiorna">↻ Aggiorna</button>
+    </div>
+    <div id="tg-avanzamento"></div>
+    <div id="tg-mancanti"></div>
+    <div id="tg-foto-elenco"></div>
+  </section>
   <form id="assegna" novalidate hidden>
     <div id="avviso-assegna" class="avviso" role="alert" hidden></div>
     <section class="scheda">
@@ -1773,7 +1821,7 @@
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2098,6 +2146,7 @@ function saluto(chi) {
           if (dati.attivitaReport && dati.attivitaReport.length) avviaReport(cred, dati.report, dati.attivitaReport, false, dati.persone, true);
           if (dati.io) avviaLavoroCapo(pin);
           if (dati.avanzamenti) avviaAvanzamenti(cred);
+          if (['etr1000-verniciatura', 'etr1000-targhette'].indexOf(CONFIG.sezione.id) !== -1) avviaTarghetteCorredo(cred);
           avviaAttrezzature(cred);
           avviaSchede(!!dati.io, null, { cred: cred, ordine: dati.ordineSchede });
         })
@@ -3674,6 +3723,230 @@ function saluto(chi) {
     };
   }
 
+
+  /* ----- Guida montaggio ETR 1000 (targhette e attrezzi di corredo) ----- */
+  // La guida arriva dal server (tg_pagina) e si apre a tutto schermo in un riquadro, come gli Avanzamenti.
+  // Disegni e dati li chiede lei al server, con il PIN: nella pagina pubblica non c'è niente di riservato.
+  var TG_ATTIVITA = { 'Applicazione targhette': 'targhette', 'Montaggio attrezzi di corredo': 'corredo' };
+  function tgModoAttivita(a) { return a && a.commessa === 'ETR 1000' ? (TG_ATTIVITA[a.nome] || '') : ''; }
+  var tgPagina = null;
+  function tgChiama(nome, args) {
+    return new Promise(function (ok, ko) {
+      var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { ko(e && e.message ? e : new Error(String(e))); });
+      r[nome].apply(r, args || []);
+    });
+  }
+  function tgScaricaPagina(cred) {
+    if (!tgPagina) {
+      tgPagina = tgChiama('tg_pagina', [cred]);
+      tgPagina.catch(function () { tgPagina = null; });
+    }
+    return tgPagina;
+  }
+  window.addEventListener('message', function (e) {
+    var c = $('cornice-guida-tg');
+    if (!c || !e.data || e.data.tg !== 'chiudi' || e.source !== c.contentWindow) return;
+    chiudiGuidaTarghette();
+  });
+  function chiudiGuidaTarghette() {
+    var v = $('velo-guida-tg');
+    if (v) v.remove();
+    document.documentElement.classList.remove('guida-tg-aperta');
+  }
+  // cred: { op: PIN } da "Il mio lavoro", oppure le credenziali della pagina dei responsabili.
+  function apriGuidaTarghette(cred, modo, treno) {
+    chiudiGuidaTarghette();
+    var velo = nuovo('div', 'velo-guida-tg', null, document.body);
+    velo.id = 'velo-guida-tg';
+    var cornice = nuovo('iframe', null, null, velo);
+    cornice.id = 'cornice-guida-tg';
+    cornice.title = 'Guida montaggio';
+    cornice.setAttribute('allow', 'camera');
+    cornice.srcdoc = '<p style="font:16px -apple-system,sans-serif;color:#1e5257;padding:24px">Carico la guida…</p>';
+    document.documentElement.classList.add('guida-tg-aperta');
+    Promise.all([tgScaricaPagina(cred), tgChiama('tg_apri', [cred, modo])]).then(function (x) {
+      var html = x[0], chi = x[1] || {};
+      var ctx = { modo: chi.modo || modo, treno: treno || chi.treno || '', cred: cred, ruolo: chi.ruolo || 'operatore', nome: chi.nome || '' };
+      if (!$('velo-guida-tg')) return;
+      cornice.srcdoc = html.replace(/<head>/i, '<head><script>window.TG_CTX = ' + JSON.stringify(ctx).replace(/</g, '\\u003c') + ';<\/script>');
+    }).catch(function (err) {
+      cornice.srcdoc = '<div style="font:16px -apple-system,sans-serif;padding:24px;color:#8a1c1c">' +
+        String(err && err.message ? err.message : err).replace(/[<&]/g, '') +
+        '<p><button onclick="parent.postMessage({tg:\'chiudi\'},\'*\')" style="font:inherit;padding:10px 18px;border-radius:999px;border:0;background:#1e5257;color:#fff">Chiudi</button></p></div>';
+    });
+  }
+  /** Il pulsante "📋 Guida montaggio" nella scheda dell'attività (Il mio lavoro). */
+  function tastoGuidaTarghette(scheda, attivita) {
+    var modo = tgModoAttivita(attivita);
+    if (!modo || !pinOperatore) return;
+    var b = nuovo('button', 'guida-tg', '📋 Guida montaggio', scheda);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      // Il treno scritto nella scheda, se c'è; altrimenti l'ultimo compilato (lo trova il server).
+      var s = scheda.querySelector('.seriale');
+      var m = s && /\d{3,5}/.exec(s.value || '');
+      apriGuidaTarghette({ op: pinOperatore }, modo, m ? m[0] : '');
+    });
+  }
+
+  /* ----- Scheda "Targhette e corredo": capo cantiere e capi della Verniciatura ETR 1000 ----- */
+  var TG_NOMI = { targhette: 'Applicazione targhette', corredo: 'Montaggio attrezzi di corredo' };
+  function tgData(t) {
+    if (!t) return '';
+    var d = typeof t === 'number' ? new Date(t) : new Date(String(t).replace(' ', 'T'));
+    if (isNaN(d)) return String(t);
+    return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function tgOrdineCasse(a, b) {
+    var na = Number((/\d+$/.exec(a) || [0])[0]), nb = Number((/\d+$/.exec(b) || [0])[0]);
+    return na - nb || (a < b ? -1 : a > b ? 1 : 0);
+  }
+  function tgPerc(f, t) { return t ? Math.round(f * 100 / t) : 0; }
+  function tgBarra(padre, titolo, f, t, extra) {
+    var r = nuovo('div', 'tg-riga', null, padre);
+    var testa = nuovo('div', 'tg-riga-testa', null, r);
+    nuovo('span', 'tg-riga-nome', titolo, testa);
+    nuovo('span', 'tg-riga-num', f + ' / ' + t + ' · ' + tgPerc(f, t) + '%' + (extra || ''), testa);
+    var b = nuovo('div', 'tg-barra', null, r);
+    var p = nuovo('div', 'tg-pieno', null, b);
+    p.style.width = Math.min(100, tgPerc(f, t)) + '%';
+    if (t && f >= t) p.classList.add('tutto');
+    return r;
+  }
+  function avviaTarghetteCorredo(cred) {
+    var sez = $('targhette-corredo');
+    if (!sez) return;
+    sez.hidden = false;
+    var dati = null, trenoScelto = '';
+    var carica = function () {
+      $('tg-avanzamento').textContent = 'Carico…';
+      return tgChiama('tg_riepilogo', [cred, true]).then(function (d) {
+        dati = d || { treni: [] };
+        if (!trenoScelto && dati.treni.length) trenoScelto = dati.treni[0].treno;
+        disegna();
+      }).catch(function (e) {
+        $('tg-avanzamento').textContent = '';
+        mostraAvviso('avviso-targhette', 'Targhette e corredo non caricati: ' + e.message);
+      });
+    };
+    $('tg-guida-targhette').onclick = function () { apriGuidaTarghette(cred, 'targhette', trenoScelto); };
+    $('tg-guida-corredo').onclick = function () { apriGuidaTarghette(cred, 'corredo', trenoScelto); };
+    $('tg-aggiorna').onclick = function () { carica(); };
+    $('tg-excel').onclick = function () { if (dati) tgExcel(dati); };
+    var disegna = function () {
+      var av = $('tg-avanzamento'), ma = $('tg-mancanti'), fo = $('tg-foto-elenco');
+      av.textContent = ''; ma.textContent = ''; fo.textContent = '';
+      if (!dati.treni.length) nuovo('p', 'tg-vuoto', 'Nessun segno ancora: compaiono qui appena gli operatori usano la guida.', av);
+      dati.treni.forEach(function (tr) {
+        var box = nuovo('details', 'tg-treno', null, av);
+        if (tr.treno === trenoScelto) box.open = true;
+        var sm = nuovo('summary', null, null, box);
+        nuovo('strong', null, 'Treno ' + tr.treno, sm);
+        if (tr.ultimo) nuovo('span', 'tg-quando', 'ultimo segno ' + tgData(tr.ultimo), sm);
+        Object.keys(TG_NOMI).forEach(function (m) {
+          var x = tr.modi[m];
+          tgBarra(sm, TG_NOMI[m], x.fatte, x.totali, x.mancanti ? ' · ' + x.mancanti + ' mancanti' : '');
+        });
+        var tab = nuovo('table', 'tg-casse', null, box);
+        var th = nuovo('tr', null, null, nuovo('thead', null, null, tab));
+        ['Cassa', 'Targhette', 'Corredo', 'Mancanti'].forEach(function (t) { nuovo('th', null, t, th); });
+        var tb = nuovo('tbody', null, null, tab);
+        var casse = {};
+        Object.keys(TG_NOMI).forEach(function (m) { tr.modi[m].casse.forEach(function (c) { (casse[c.car] = casse[c.car] || {})[m] = c; }); });
+        Object.keys(casse).sort(tgOrdineCasse).forEach(function (car) {
+          var rr = nuovo('tr', null, null, tb);
+          nuovo('td', null, car, rr);
+          var mancanti = 0;
+          Object.keys(TG_NOMI).forEach(function (m) {
+            var c = casse[car][m];
+            nuovo('td', null, c && c.totali ? tgPerc(c.fatte, c.totali) + '% (' + c.fatte + '/' + c.totali + ')' : '–', rr);
+            if (c) mancanti += c.mancanti.length;
+          });
+          var tdm = nuovo('td', mancanti ? 'tg-rosso' : null, mancanti ? String(mancanti) : '–', rr);
+          if (mancanti) tdm.title = 'Vedi Mancanti';
+        });
+        box.addEventListener('toggle', function () { if (box.open) { trenoScelto = tr.treno; disegnaMancanti(); } });
+      });
+      disegnaMancanti();
+      // Foto ricevute dai telefoni.
+      if (!(dati.foto || []).length) nuovo('p', 'tg-vuoto', 'Nessuna foto ricevuta.', fo);
+      var perCassa = {};
+      (dati.foto || []).forEach(function (f) { (perCassa[f.car] = perCassa[f.car] || []).push(f); });
+      Object.keys(perCassa).sort(tgOrdineCasse).forEach(function (car) {
+        nuovo('h3', 'tg-titolo-cassa', 'Cassa ' + car, fo);
+        var g = nuovo('div', 'tg-griglia', null, fo);
+        perCassa[car].forEach(function (f) {
+          var a = nuovo('a', 'tg-foto', null, g);
+          a.href = f.url || '#'; a.target = '_blank'; a.rel = 'noopener';
+          if (f.url) { var im = nuovo('img', null, null, a); im.src = f.url; im.alt = f.nome; im.loading = 'lazy'; }
+          nuovo('span', null, (f.treno ? 'Treno ' + f.treno + ' · ' : '') + (f.da || '') + ' · ' + tgData(f.t), a);
+        });
+      });
+    };
+    var disegnaMancanti = function () {
+      var ma = $('tg-mancanti');
+      ma.textContent = '';
+      if (!dati.treni.length) { nuovo('p', 'tg-vuoto', 'Nessun mancante.', ma); return; }
+      var scelta = nuovo('div', 'tg-scelta-treno', null, ma);
+      dati.treni.forEach(function (tr) {
+        var b = nuovo('button', 'chip', 'Treno ' + tr.treno, scelta);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(tr.treno === trenoScelto));
+        b.onclick = function () { trenoScelto = tr.treno; disegnaMancanti(); };
+      });
+      var tr = dati.treni.filter(function (x) { return x.treno === trenoScelto; })[0];
+      if (!tr) return;
+      Object.keys(TG_NOMI).forEach(function (m) {
+        var blocco = nuovo('div', 'tg-blocco', null, ma);
+        nuovo('h3', null, TG_NOMI[m] + ' · treno ' + tr.treno, blocco);
+        var casse = tr.modi[m].casse.filter(function (c) { return c.mancanti.length; });
+        if (!casse.length) { nuovo('p', 'tg-vuoto', 'Nessun mancante.', blocco); return; }
+        casse.forEach(function (c) {
+          nuovo('h4', 'tg-titolo-cassa', 'Cassa ' + c.car + ' · ' + c.mancanti.length, blocco);
+          var ul = nuovo('ul', 'tg-lista', null, blocco);
+          c.mancanti.forEach(function (x) {
+            var li = nuovo('li', null, null, ul);
+            nuovo('strong', null, (x.ref ? 'Rif. ' + x.ref + ' · ' : '') + (x.pn || ''), li);
+            nuovo('span', null, ' ' + (x.name || ''), li);
+            nuovo('small', null, [x.code || x.asm, x.zone, x.sheet ? 'foglio ' + x.sheet : ''].filter(function (v) { return v; }).join(' · ') +
+              ' — ' + (x.da || '') + ' ' + tgData(x.t), li);
+          });
+        });
+      });
+    };
+    var caricata = false;
+    window.apriTarghetteCorredo = function () { if (!caricata) { caricata = true; carica(); } };
+  }
+  /** Excel: riepilogo per treno e cassa, e i mancanti in due fogli separati (targhette / attrezzi di corredo). */
+  function tgExcel(dati) {
+    var carica = window.XLSX ? Promise.resolve() : new Promise(function (ok, ko) {
+      var sc = document.createElement('script');
+      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore Excel non si è caricato: controlla la connessione.')); };
+      document.head.appendChild(sc);
+    });
+    carica.then(function () {
+      var X = window.XLSX, wb = X.utils.book_new();
+      Object.keys(TG_NOMI).forEach(function (m) {
+        var righe = [['Treno', 'Cassa', 'Fatte', 'Totali', '%', 'Mancanti']];
+        dati.treni.forEach(function (tr) {
+          var x = tr.modi[m];
+          righe.push([tr.treno, 'Tutte', x.fatte, x.totali, tgPerc(x.fatte, x.totali), x.mancanti]);
+          x.casse.forEach(function (c) { righe.push([tr.treno, c.car, c.fatte, c.totali, tgPerc(c.fatte, c.totali), c.mancanti.length]); });
+        });
+        X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(righe), m === 'targhette' ? 'Avanzamento targhette' : 'Avanzamento corredo');
+        var manc = [['Treno', 'Cassa', 'Rif. BOM', 'Codice', 'Descrizione', 'Montaggio', 'Zona', 'Foglio', 'Segnalato da', 'Quando']];
+        dati.treni.forEach(function (tr) {
+          tr.modi[m].casse.forEach(function (c) {
+            c.mancanti.forEach(function (x) { manc.push([tr.treno, c.car, x.ref, x.pn, x.name, x.code || x.asm, x.zone, x.sheet, x.da, tgData(x.t)]); });
+          });
+        });
+        X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(manc), m === 'targhette' ? 'Mancanti targhette' : 'Mancanti corredo');
+      });
+      X.writeFile(wb, 'Targhette_e_corredo_ETR1000.xlsx');
+    }).catch(function (e) { mostraAvviso('avviso-targhette', e.message); });
+  }
+
   /* ----- Prestiti: un dipendente su un'altra attività per qualche giorno ----- */
 
   function avviaPrestiti(dati, cred, ricalcola) {
@@ -4850,6 +5123,7 @@ function saluto(chi) {
           mostraInArrivo(dati.inArrivo || []);
           if (dati.attivitaReport && dati.attivitaReport.length) avviaReport(cred, dati.report, dati.attivitaReport, true, dati.persone, true);
           if (dati.avanzamenti) avviaAvanzamenti(cred);
+          avviaTarghetteCorredo(cred);
           avviaAttrezzature(cred);
           // Anche il capo cantiere chiede ferie e permessi (li approva il capo del personale) e comunica la malattia.
           window.paginaCapoCantiere = true;
@@ -8873,6 +9147,7 @@ function saluto(chi) {
       if (attivita.report && attivita.report.length) disegnaReportOperatore(scheda, attivita.report);
 
       tastoVoce(scheda, attivita);
+      tastoGuidaTarghette(scheda, attivita);
 
       var lavorazione = document.createElement('textarea');
       lavorazione.className = 'lavorazione';
@@ -9272,6 +9547,11 @@ function saluto(chi) {
       { id: 'documenti', testo: 'Documenti', el: ['resoconti', 'attestati', 'mod25'] }
     ] },
     { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
+    { id: 'targhette', testo: 'Targhette e corredo', sezioni: ['targhette-corredo'], sotto: [
+      { id: 'tg-avanz', testo: 'Avanzamento', el: ['tg-avanzamento'] },
+      { id: 'tg-manc', testo: 'Mancanti', el: ['tg-mancanti'] },
+      { id: 'tg-foto', testo: 'Foto ricevute', el: ['tg-foto-elenco'] }
+    ] },
     { id: 'attrezzi', testo: 'Attrezzature', sezioni: ['attrezzature'], sotto: [
       { id: 'chi-ha', testo: 'Chi ha cosa', el: ['att-chi'] },
       { id: 'consegna', testo: 'Consegna', el: ['att-consegna'] },
@@ -9318,6 +9598,7 @@ function saluto(chi) {
     dpi: '<path d="M3 17.5h18v2H3z"/><path d="M5 17.5a7 7 0 0 1 14 0"/><path d="M10 7v4M14 7v4"/>',
     assenze: '<rect x="4" y="5" width="16" height="16" rx="2.2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
     riepilogo: '<path d="M4 20h16M7 20v-6M12 20V8M17 20V11"/>',
+    targhette: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.4 6.4a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.6"/>',
     abbigliamento: '<path d="M8.5 3.5 4 6l1.8 4.6L8 9.8V20.5h8V9.8l2.2.8L20 6l-4.5-2.5a3.6 3.6 0 0 1-7 0z"/>'
   };
   function svgIcona(nome) {
@@ -9482,6 +9763,7 @@ function saluto(chi) {
       try { localStorage.setItem(chiave, x.id); } catch (e) { /* senza memoria si riparte dalla prima */ }
       disegnaSotto(x);
       if (x.apri && window.apriAvanzamenti) apriAvanzamenti();
+      if (x.id === 'targhette' && window.apriTarghetteCorredo) apriTarghetteCorredo();
       if (!iniziale) window.scrollTo(0, 0);
     }
     // Le sottoschede della scheda aperta: una parte alla volta, ricordando l'ultima usata.
