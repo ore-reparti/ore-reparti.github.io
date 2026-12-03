@@ -1815,7 +1815,7 @@
 })();
 
 var CONFIG = (function () {
-  var PAGINE = {"etr1000-verniciatura": ["assegna", "Verniciatura"], "etr1000-attrezzi": ["assegna", "Verniciatura"], "carpenteria": ["assegna", "Carpenteria"], "carpenteria-foratura": ["assegna", "Carpenteria"], "report-verniciatura": ["report", "Verniciatura"]};
+  var PAGINE = {"etr1000-verniciatura": ["assegna", "Verniciatura"], "etr1000-targhette": ["assegna", "Verniciatura"], "carpenteria": ["assegna", "Carpenteria"], "carpenteria-foratura": ["assegna", "Carpenteria"], "report-verniciatura": ["report", "Verniciatura"]};
   var q = {};
   location.search.replace(/^\?/, '').split('&').forEach(function (p) {
     if (!p) return;
@@ -1824,6 +1824,12 @@ var CONFIG = (function () {
     q[k] = i < 0 ? '' : decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' '));
   });
   var sezione = q.sezione || '';
+  // Pagine rinominate: il link vecchio porta a quella nuova (e l'indirizzo si aggiorna).
+  var RINOMINATE = {"etr1000-attrezzi": "etr1000-targhette"};
+  if (RINOMINATE.hasOwnProperty(sezione)) {
+    sezione = RINOMINATE[sezione];
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&]sezione=)[^&]*/, '$1' + encodeURIComponent(sezione)) + location.hash); } catch (e) { /* resta l'indirizzo vecchio */ }
+  }
   if (/^avanzamenti/.test(sezione)) {
     // Con Google le pagine degli avanzamenti restano su Google.
     if (!window.SU_SUPABASE) {
@@ -7950,11 +7956,39 @@ function saluto(chi) {
         'Link: ' + link + '\n' + (conPin ? 'Il PIN è scritto sul foglio.' : 'Entra con il tuo PIN.') + ' Il PIN è personale: non darlo a nessuno.';
     };
     // Una mail nuova nel programma di posta del computer (Outlook se è quello predefinito), con il link cliccabile.
-    var mailConLink = function (nome) {
+    var mailConLink = function (nome, riga) {
+      var aperto = riga.querySelector('.mail-link');
+      if (aperto) { aperto.remove(); return; }
       var link = 'https://ore-reparti.github.io/' + (paginaDipendente[nome] || '');
+      var oggetto = 'App LD Montaggi: il tuo link';
       var testo = 'Ciao, questo è il link per entrare nell\'app LD Montaggi, anche dal computer:\n' + link +
         '\n\nEntra con il tuo PIN. Il PIN è personale: non darlo a nessuno.';
-      window.location.href = 'mailto:?subject=' + encodeURIComponent('App LD Montaggi: il tuo link') + '&body=' + encodeURIComponent(testo);
+      // Il messaggio pronto: «Apri la mail» usa il programma di posta predefinito; se non si apre, si copia e si incolla in Outlook.
+      var box = document.createElement('div');
+      box.className = 'pin-a-mano mail-link';
+      var area = document.createElement('textarea');
+      area.readOnly = true;
+      area.rows = 4;
+      area.value = testo;
+      area.style.flexBasis = '100%';
+      area.setAttribute('aria-label', 'Messaggio con il link per ' + nome);
+      var copia = document.createElement('button');
+      copia.type = 'button';
+      copia.className = 'azione';
+      copia.textContent = '📋 Copia il messaggio';
+      copia.addEventListener('click', function () {
+        var fatto = function () { copia.textContent = '✓ Copiato: incollalo nella mail'; };
+        var vecchio = function () { area.focus(); area.select(); try { document.execCommand('copy'); fatto(); } catch (e) { /* resta selezionato */ } };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(testo).then(fatto, vecchio); else vecchio();
+      });
+      var apri = document.createElement('a');
+      apri.className = 'azione';
+      apri.href = 'mailto:?subject=' + encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(testo);
+      apri.textContent = '📧 Apri la mail';
+      box.appendChild(area);
+      box.appendChild(copia);
+      box.appendChild(apri);
+      riga.appendChild(box);
     };
     // Invio del PDF per mail (Outlook, Mail, …): si apre il menu Condividi con il PDF già allegato.
     // Dove il menu non c'è (alcuni computer) il PDF si scarica e si apre una mail pronta: va solo allegato.
@@ -8225,7 +8259,7 @@ function saluto(chi) {
           bottoneMail.className = 'azione';
           bottoneMail.textContent = '📧 Mail';
           bottoneMail.title = 'Mail nuova con il link di ' + x.nome + ' (si apre nel programma di posta, es. Outlook)';
-          bottoneMail.addEventListener('click', function () { mailConLink(x.nome); });
+          bottoneMail.addEventListener('click', function () { mailConLink(x.nome, riga); });
           azioni.appendChild(bottoneMail);
         }
         if (x.gestibile) {
@@ -8323,7 +8357,7 @@ function saluto(chi) {
         bMail.className = 'azione';
         bMail.textContent = '📧 Mail';
         bMail.title = 'Mail nuova con il link di ' + x.nome + ' (si apre nel programma di posta, es. Outlook)';
-        bMail.addEventListener('click', function () { mailConLink(x.nome); });
+        bMail.addEventListener('click', function () { mailConLink(x.nome, riga); });
         azioni.appendChild(bMail);
         riga.appendChild(azioni);
         lista.appendChild(riga);
