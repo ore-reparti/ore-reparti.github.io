@@ -1394,7 +1394,13 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .gl-riga { font-size: 14px; margin: 2px 0 0 10px; }
 .gl-riga small, .lm-voce small { display: block; color: #5a6b76; }
 .gl-assenti { font-size: 14px; margin-top: 8px; }
-.gl-mancano { font-size: 14px; margin-top: 6px; color: #c62828; }
+.gl-mancano { font-size: 14px; margin-top: 8px; color: #c62828; }
+.gl-mancano summary { cursor: pointer; font-weight: 600; display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(198, 40, 40, .1); list-style: none; }
+.gl-mancano summary::-webkit-details-marker { display: none; }
+.gl-mancano summary::after { content: ' ▾'; }
+.gl-mancano[open] summary::after { content: ' ▴'; }
+.gl-mancano ul { margin: 6px 0 0; padding-left: 18px; color: #16383b; }
+.gl-mancano li { margin: 2px 0; }
 #lavoro-mese-vista { display: flex; gap: 6px; margin-bottom: 6px; }
 #lavoro-mese-vista button { flex: 1; }
 .lm-voce summary { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: #16383b; list-style: none; }
@@ -7990,7 +7996,13 @@ function saluto(chi) {
       var mancano = dipendenti.filter(function (n) {
         return !perPersona[n] && !fuori[n] && (CONFIG.nonSelezionabili || []).indexOf(n) === -1;
       });
-      if (mancano.length) nuovo('div', 'gl-mancano', 'Non hanno inviato: ' + mancano.join(', '), box);
+      if (mancano.length) {
+        // Chiuso: solo il numero; toccandolo si apre l'elenco dei nomi.
+        var dm = nuovo('details', 'gl-mancano', null, box);
+        nuovo('summary', null, 'Non hanno inviato (' + mancano.length + ')', dm);
+        var ul = nuovo('ul', null, null, dm);
+        mancano.forEach(function (n) { nuovo('li', null, n, ul); });
+      }
     }
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
