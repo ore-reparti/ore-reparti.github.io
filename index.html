@@ -1871,6 +1871,35 @@ var CONFIG = (function () {
   if (q.vista === 'gestione' || q.vista === 'personale') return { vista: q.vista };
   return { vista: 'operatore' };
 })();
+// Le librerie per i PDF (e simili) arrivano da cdnjs; se non risponde (rete lenta, blocchi) si riprova
+// e poi si passa a un secondo sito con gli stessi file.
+var RISERVA_SCRIPT = {
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js': 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js': 'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js': 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'
+};
+function caricaScriptPdf(u) {
+  var prova = function (url) {
+    return new Promise(function (ok, ko) {
+      var sc = document.createElement('script');
+      var tempo = setTimeout(function () { sc.onload = sc.onerror = null; sc.remove(); ko(new Error('tempo')); }, 20000);
+      sc.src = url;
+      sc.onload = function () { clearTimeout(tempo); ok(); };
+      sc.onerror = function () { clearTimeout(tempo); sc.remove(); ko(new Error('rete')); };
+      document.head.appendChild(sc);
+    });
+  };
+  var elenco = [u, u, RISERVA_SCRIPT[u]].filter(Boolean);
+  var i = 0;
+  var avanti = function () {
+    return prova(elenco[i]).catch(function () {
+      i++;
+      if (i < elenco.length) return avanti();
+      throw new Error('Il generatore di PDF non si è caricato: controlla la connessione e riprova.');
+    });
+  };
+  return avanti();
+}
 // Sotto "LD Montaggi": chi è entrato e la data di oggi (prima dell'accesso solo "Entra con il tuo PIN").
 // Un tocco su una spiegazione accorciata la apre per intero (e la richiude).
 document.addEventListener('click', function (e) {
@@ -2912,7 +2941,7 @@ function saluto(chi) {
     // ----- Verbale di consegna (PDF fatto qui nella pagina) -----
     var caricaPdf = function () {
       if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable) return Promise.resolve();
-      var js = function (u) { return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore di PDF non si è caricato: controlla la connessione.')); }; document.head.appendChild(sc); }); };
+      var js = caricaScriptPdf;
       return js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
         .then(function () { return js('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'); });
     };
@@ -5449,7 +5478,7 @@ function saluto(chi) {
     // Il riepilogo per il cliente: ore dell'ordine, ore fatte, ore in più, extra, RNC e giorno per giorno.
     var caricaJsPdf = function () {
       if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable) return Promise.resolve();
-      var js = function (u) { return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore di PDF non si è caricato: controlla la connessione.')); }; document.head.appendChild(sc); }); };
+      var js = caricaScriptPdf;
       return js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(function () { return js('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'); });
     };
     var riepilogoTrenoPdf = function (x, o, bott) {
@@ -7854,7 +7883,7 @@ function saluto(chi) {
     var foglliettiPin = function (righe, bott, nomeFile, giaAperta) {
       bott.disabled = true;
       var finestra = giaAperta !== undefined ? giaAperta : apriSchedaPdf();
-      var js = function (u) { return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = function () { ko(new Error('Il generatore di PDF non si è caricato: controlla la connessione.')); }; document.head.appendChild(sc); }); };
+      var js = caricaScriptPdf;
       Promise.all([window.jspdf && window.jspdf.jsPDF ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
         window.qrcode ? Promise.resolve() : js('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')]).then(function () {
         var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
