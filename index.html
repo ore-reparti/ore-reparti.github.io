@@ -1469,11 +1469,13 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
 @media (max-width: 899px) {
   html.nav-nuova #nav-sezioni { border-radius: 30px; padding: 6px;
     background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .22) 100%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+    transform: translateZ(0); will-change: transform;
     border: 1px solid rgba(255, 255, 255, .55);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .25), inset 0 0 22px rgba(255, 255, 255, .18), 0 10px 30px rgba(10, 40, 44, .28); }
-  #nav-sezioni button { border-radius: 24px; color: #183f43; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); transition: background .25s, transform .2s; }
-  #nav-sezioni button:active { transform: scale(.94); }
+  #nav-sezioni button { border-radius: 24px; color: #183f43; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); transition: transform .12s;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #nav-sezioni button:active { transform: scale(.92); }
   /* La sezione aperta: una «lente» di vetro più chiaro, non più il pieno verde. */
   #nav-sezioni button[aria-pressed=true] { color: #0f5d60; text-shadow: none;
     background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .5) 100%);
@@ -2206,7 +2208,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '068809e1cf';
+var VERSIONE_PAGINA = '1e8ba90051';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2503,12 +2505,16 @@ var VERSIONE_PAGINA = '068809e1cf';
       navFogli = document.createElement('div'); navFogli.id = 'nav-fogli';
       nav.parentNode.insertBefore(navSez, nav);
       nav.parentNode.insertBefore(navFogli, nav.nextSibling);
+      // Su iPhone :active (il tasto che si schiaccia) funziona solo se la barra ascolta il tocco.
+      navSez.addEventListener('touchstart', function () {}, { passive: true });
       navSez.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         var dentro = lista.filter(function (f) { return f.sez === b.dataset.sez; });
         var ricordo = ultimo[b.dataset.sez];
         var f = dentro.filter(function (g) { return g.s + ':' + (g.t || (g.av !== undefined ? 'av' + g.av : '')) === ricordo; })[0] || dentro[0];
-        apri(f); window.scrollTo(0, 0);
+        // Prima si accende subito il tasto toccato, poi (al disegno dopo) si apre la sezione: il tocco risponde all'istante.
+        Array.prototype.forEach.call(navSez.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        requestAnimationFrame(function () { setTimeout(function () { apri(f); window.scrollTo(0, 0); }, 0); });
       });
       navFogli.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-i]'); if (!b) return;
