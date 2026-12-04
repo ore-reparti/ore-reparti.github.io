@@ -1586,10 +1586,11 @@ html.guida-tg-aperta #nav-sezioni { display: none !important; }
   html.nav-nuova body #pillola-azione:not(#_):not(#__) { bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
   html.nav-nuova .avviso-versione { bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
-main.scivola-sx{animation:scivola-sx .22s ease-out}
-main.scivola-dx{animation:scivola-dx .22s ease-out}
-@keyframes scivola-sx{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
-@keyframes scivola-dx{from{transform:translateX(-24px);opacity:.6}to{transform:none;opacity:1}}
+/* Lo scivolamento dello swipe sposta main con left (non transform né opacità): così le barre fisse in fondo, che stanno dentro main, restano ferme e visibili. */
+main.scivola-sx{position:relative;animation:scivola-sx .22s ease-out}
+main.scivola-dx{position:relative;animation:scivola-dx .22s ease-out}
+@keyframes scivola-sx{from{left:24px}to{left:0}}
+@keyframes scivola-dx{from{left:-24px}to{left:0}}
 @media (prefers-reduced-motion: reduce){main.scivola-sx,main.scivola-dx{animation:none}}
 .conta-natale{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
   color:#fff;background:linear-gradient(135deg,#c1121f,#e63946);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(120,10,20,.3);white-space:nowrap;width:max-content}
@@ -2324,7 +2325,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'e9ba0132fc';
+var VERSIONE_PAGINA = 'b15d4e5ea8';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5240,7 +5241,8 @@ function saluto(chi) {
     return pdfPronto;
   }
 
-  // Il testo del PDF, una riga per ogni riga scritta (le celle della tabella restano separate).
+  // Il testo del PDF, una riga per ogni riga scritta (le celle della tabella restano separate),
+  // e le scritte con la loro posizione (voci), per i report fatti a tabella.
   function testoDelPdf(buffer) {
     return caricaPdfJs().then(function (lib) {
       return lib.getDocument({ data: buffer, isEvalSupported: false }).promise;
@@ -5248,9 +5250,10 @@ function saluto(chi) {
       var pagine = [];
       for (var i = 1; i <= doc.numPages; i++) {
         pagine.push(doc.getPage(i).then(function (p) { return p.getTextContent(); }).then(function (tc) {
-          var righe = [], riga = '', prima = null;
+          var righe = [], riga = '', prima = null, voci = [];
           tc.items.forEach(function (it) {
             if (typeof it.str !== 'string') return;
+            if (it.str.trim()) voci.push({ x: it.transform[4], y: it.transform[5], s: it.str.replace(/\s+/g, ' ').trim() });
             // Gli spazi vuoti separano le colonne della tabella: chiudono la riga.
             if (!it.str.trim()) { if (riga) righe.push(riga); riga = ''; prima = null; return; }
             var x = it.transform[4], y = it.transform[5];
@@ -5263,11 +5266,55 @@ function saluto(chi) {
             if (it.hasEOL) { righe.push(riga); riga = ''; prima = null; }
           });
           righe.push(riga);
-          return righe.join('\n');
+          return { testo: righe.join('\n'), voci: voci };
         }));
       }
       return Promise.all(pagine);
-    }).then(function (testi) { return testi.join('\n'); });
+    }).then(function (pp) {
+      return { testo: pp.map(function (x) { return x.testo; }).join('\n'), pagine: pp.map(function (x) { return x.voci; }) };
+    });
+  }
+
+  // Report fatti a tabella (per esempio il «Rapporto di non conformità» Rock: N°, Description, Owner, Type, Supplier, Priority):
+  // le note si leggono per colonne. Il numero è quello della colonna N°, la descrizione tutto quello che sta nella colonna Description
+  // alla sua altezza (anche su più righe). Senza la tabella: nessuna nota (si usa l'altra lettura).
+  function puntiDaTabella(pagine) {
+    var punti = [];
+    (pagine || []).forEach(function (voci) {
+      var testa = function (re) { return voci.filter(function (v) { return re.test(v.s); })[0]; };
+      var hDesc = testa(/^(description|descrizione)$/i), hOwner = testa(/^(owner|responsabile)$/i);
+      var hN = testa(/^N°$|^N\.?$|^Item$/i);
+      if (!hDesc || !hOwner || !hN) return;
+      var hSup = testa(/^(supplier|fornitore)$/i), hTipo = testa(/^(type|tipo)$/i), hPri = testa(/^(priority|priorità)$/i);
+      // La tabella comincia sotto le intestazioni (tutte: alcune sono su due righe).
+      var sotto = Math.min(hN.y, hDesc.y, hOwner.y) - 5;
+      var numeri = voci.filter(function (v) { return /^\d{1,3}$/.test(v.s) && v.y < sotto && Math.abs(v.x - hN.x) < 25; })
+        .sort(function (a, b) { return b.y - a.y; });
+      if (!numeri.length) return;
+      var colDesc = numeri[0].x + 10, fineDesc = hOwner.x - 10;
+      // La riga di una scritta: il numero più vicino in altezza (solo dentro la tabella, sopra l'ultima riga di poco).
+      var rigaDi = function (v) {
+        var best = null;
+        numeri.forEach(function (n) { if (!best || Math.abs(n.y - v.y) < Math.abs(best.y - v.y)) best = n; });
+        return best && Math.abs(best.y - v.y) < 12 ? best : null;
+      };
+      var colonna = function (v, da, a) { return v.x >= da && v.x < a; };
+      numeri.forEach(function (n) {
+        var mie = voci.filter(function (v) { return v.y < sotto && v !== n && rigaDi(v) === n; })
+          .sort(function (a, b) { return b.y - a.y || a.x - b.x; });
+        var testo = mie.filter(function (v) { return colonna(v, colDesc, fineDesc); }).map(function (v) { return v.s; }).join(' ').replace(/\s+/g, ' ').trim();
+        if (!testo) return;
+        var dopoTipo = hTipo ? hTipo.x - 25 : Infinity, dopoSup = hSup ? hSup.x - 10 : Infinity, dopoPri = hPri ? hPri.x - 5 : Infinity;
+        var tipo = mie.filter(function (v) { return colonna(v, dopoTipo, dopoSup); }).map(function (v) { return v.s; }).join(' ');
+        var fornitore = mie.filter(function (v) { return colonna(v, dopoSup, dopoPri); }).map(function (v) { return v.s; }).join(' ');
+        // Carrozza e lato, se la nota comincia così (per esempio «DM1 FARO … LATO A …»).
+        var car = (testo.match(/^([A-Z]{1,3}\d{1,2})\s(?![A-Z]{1,3}\d{1,2}\b)/) || [])[1] || '';
+        var lato = (testo.match(/\bLATO ([AB])\b(?! E [AB])/) || [])[1] || '';
+        punti.push({ n: Number(n.s), carrozza: car, lato: lato, testo: testo + (tipo ? ' (' + tipo + (fornitore ? ' · ' + fornitore : '') + ')' : ''),
+          chi: '', scelto: false });
+      });
+    });
+    return punti;
   }
 
 
@@ -5278,17 +5325,24 @@ function saluto(chi) {
     var codice = /^([A-Z]{1,3}\d{1,2}|N\.? ?G\.?)\s*-\s*/;
     var fine = /^(RAPPORTO|DOC\.|DATA\b|PROGETTO|CLIENTE|TRENO|SAP\b|FASE|SEZIONE|ELEMENTO|REV\b|ORIGINE|DETECTED|CLOSED|OPEN|ITEM|N°)/i;
     var maiuscolo = function (r) { return r === r.toUpperCase() && /[A-Z]/.test(r); };
+    // Il numero della nota può stare su una riga a sé o attaccato alla descrizione ("12 C1 - A - ..."):
+    // in tutti e due i casi è una nota nuova, con il numero scritto nel PDF.
+    var attaccato = /^(\d{1,3})\s*[.)]?\s+((?:[A-Z]{1,3}\d{1,2}|N\.? ?G\.?)\s*-\s*.*)$/;
+    var nuovaNota = function (k) { return attaccato.test(righe[k]) || (/^\d{1,3}$/.test(righe[k]) && k + 1 < righe.length && codice.test(righe[k + 1])); };
     var punti = [];
-    for (var i = 0; i < righe.length - 1; i++) {
-      if (!/^\d{1,3}$/.test(righe[i]) || !codice.test(righe[i + 1])) continue;
-      var desc = righe[i + 1], j = i + 2;
-      while (j < righe.length && maiuscolo(righe[j]) && !/^\d{1,3}$/.test(righe[j]) && !fine.test(righe[j]) && !/^\d{1,2}\/\d{1,2}/.test(righe[j])) {
+    for (var i = 0; i < righe.length; i++) {
+      var numero, desc, j;
+      var ma = righe[i].match(attaccato);
+      if (ma) { numero = ma[1]; desc = ma[2]; j = i + 1; }
+      else if (/^\d{1,3}$/.test(righe[i]) && i + 1 < righe.length && codice.test(righe[i + 1])) { numero = righe[i]; desc = righe[i + 1]; j = i + 2; }
+      else continue;
+      while (j < righe.length && maiuscolo(righe[j]) && !nuovaNota(j) && !/^\d{1,3}$/.test(righe[j]) && !fine.test(righe[j]) && !/^\d{1,2}\/\d{1,2}/.test(righe[j])) {
         desc += ' ' + righe[j];
         j++;
       }
       var m = desc.match(/^([A-Z]{1,3}\d{1,2}|N\.? ?G\.?)\s*-\s*(?:([AB](?:\s*\/\s*[AB])?)\s*-\s*)?(.*)$/);
       if (m && m[3].trim()) {
-        punti.push({ n: Number(righe[i]), carrozza: m[1].replace(/\s/g, ''), lato: (m[2] || '').replace(/\s/g, ''), testo: m[3].trim(), chi: '', scelto: false });
+        punti.push({ n: Number(numero), carrozza: m[1].replace(/\s/g, ''), lato: (m[2] || '').replace(/\s/g, ''), testo: m[3].trim(), chi: '', scelto: false });
       }
       i = j - 1;
     }
@@ -5306,7 +5360,9 @@ function saluto(chi) {
     };
     var doc = dopo(/^DOC\.? ?N/i);
     var treno = dopo(/^TRENO$/i);
-    var numeroTreno = (treno.match(/(\d+)\s*$/) || [])[1] || treno;
+    var numeroTreno = (treno.match(/(\d+)\s*$/) || [])[1] || '';
+    // Rock: "CARAVAGGIO-5- CASSE/HLV0077/0181/PT": il treno è il numero dopo la sigla (0181 → 181).
+    if (!numeroTreno) { var t2 = dopo(/^TRENO$/i, 2); numeroTreno = ((t2.match(/\/0*(\d+)\/[A-Z]*\s*$/) || [])[1]) || treno; }
     // Il tipo di ispezione è scritto nella "Fase" del report, per esempio
     // "63 - VISITA DI VERIFICA FINALE TRENO COMPLETO (ISPEZIONI VISIVE ESTERNO CASSA)": si prende quello che c'è scritto.
     var fase = dopo(/^FASE/i, 1);
@@ -5725,8 +5781,11 @@ function saluto(chi) {
         var bytes = new Uint8Array(buffer), bin = '';
         for (var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
         nuovoReport.file = { tipo: 'application/pdf', dati: btoa(bin) };
-        testoDelPdf(buffer.slice(0)).then(function (testo) {
-          var letto = puntiDaTesto(testo);
+        testoDelPdf(buffer.slice(0)).then(function (pdf) {
+          var letto = puntiDaTesto(pdf.testo);
+          // Report a tabella (Rock): se lì le note sono di più, valgono quelle.
+          var tab = puntiDaTabella(pdf.pagine);
+          if (tab.length > letto.punti.length) letto.punti = tab;
           if (letto.treno && !$('report-treno').value) $('report-treno').value = letto.treno;
           if (!$('report-titolo').value) $('report-titolo').value = letto.titolo || f.name.replace(/\.pdf$/i, '');
           if (letto.ispezione && !selIsp.value) selIsp.value = letto.ispezione;
