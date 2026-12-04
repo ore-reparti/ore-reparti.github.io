@@ -1396,7 +1396,8 @@ html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 au
 .luci-natale{position:absolute;left:0;right:0;bottom:-7px;height:14px;display:flex;justify-content:space-around;align-items:center;pointer-events:none;z-index:2;
   background:radial-gradient(ellipse at 50% -40%,transparent 55%,rgba(20,50,40,.55) 56%,transparent 60%) repeat-x;background-size:calc(100% / 14) 14px}
 .luci-natale i{width:7px;height:10px;border-radius:50% 50% 45% 45%;box-shadow:0 0 6px 1px currentColor;animation:luce-natale 2.4s ease-in-out infinite}
-@keyframes luce-natale{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+/* Le lucine cambiano solo l'opacità: il telefono la anima da solo, senza ridisegnare la pagina a ogni battito. */
+@keyframes luce-natale{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes stella-natale{0%,100%{filter:drop-shadow(0 0 2px #ffd166)}50%{filter:drop-shadow(0 0 7px #ffd166)}}
 .binario-natale{position:relative;height:72px;margin:4px -16px -4px;overflow:visible;clip-path:inset(-60px 0 0 0);z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9edf1'/%3E%3Cstop offset='.45' stop-color='%239aa3ab'/%3E%3Cstop offset='1' stop-color='%234b525a'/%3E%3C/linearGradient%3E%3CradialGradient id='l'%3E%3Cstop offset='0' stop-color='%23ffe3a0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ffe3a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 68 Q10 64 22 67 Q36 63 50 67 Q66 64 80 67 Q96 63 112 67 Q128 64 142 67 Q160 63 180 68 L180 72 L0 72 Z' fill='%23fff' opacity='.9'/%3E%3Crect x='4' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='4' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='19' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='19' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='34' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='34' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='49' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='49' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='64' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='64' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='79' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='79' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='94' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='94' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='109' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='109' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='124' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='124' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='139' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='139' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='154' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='154' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='169' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='169' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='0' y='60' width='180' height='3.4' fill='url(%23r)'/%3E%3Crect x='0' y='60.3' width='180' height='.7' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='140' cy='22' r='14' fill='url(%23l)'/%3E%3Crect x='139' y='24' width='2.2' height='38' fill='%232f3337'/%3E%3Cpath d='M135 18 L145 18 L143.5 26 L136.5 26 Z' fill='%232f3337'/%3E%3Crect x='137' y='19.5' width='6' height='5.5' fill='%23ffd98a'/%3E%3Cpath d='M134 18 Q140 12 146 18 Z' fill='%23fff'/%3E%3C/svg%3E") left bottom/180px 72px repeat-x}
 .babbo-muletto{position:absolute;left:0;bottom:6px;width:114px;height:64px;pointer-events:none;visibility:hidden;transform:translateX(-130px)}
@@ -1476,6 +1477,10 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
   #nav-sezioni button { border-radius: 24px; color: #183f43; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); transition: transform .12s;
     touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   #nav-sezioni button:active { transform: scale(.92); }
+  /* Leggerezza nel passare da una pagina all'altra: il vetro sfocato resta sui riquadri grandi della pagina, non su ogni riquadro dentro
+     (sfocature una sopra l'altra pesano molto sul telefono), e la neve non ha l'ombra ricalcolata a ogni fotogramma. */
+  main > * * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .neve-natale { filter: none !important; }
   /* La sezione aperta: una «lente» di vetro più chiaro, non più il pieno verde. */
   #nav-sezioni button[aria-pressed=true] { color: #0f5d60; text-shadow: none;
     background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .5) 100%);
@@ -2208,7 +2213,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '1e8ba90051';
+var VERSIONE_PAGINA = '0d6b4a7a69';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
