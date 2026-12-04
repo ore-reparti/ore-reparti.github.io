@@ -1391,6 +1391,43 @@ table.tg-casse th{font-weight:600;color:#3b5458}
 .box-notifiche .azioni-notifiche{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 html body .box-notifiche .azioni-notifiche button:not(#_){width:auto;flex:1 1 auto;min-height:44px}
 html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 auto;background:rgba(27,68,74,.1);color:#1b444a;border:0;padding:0 16px}
+.neve-natale{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;filter:drop-shadow(0 0 2px rgba(20,60,70,.25))}
+@media print{.neve-natale{display:none}}
+.luci-natale{position:absolute;left:0;right:0;bottom:-7px;height:14px;display:flex;justify-content:space-around;align-items:center;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at 50% -40%,transparent 55%,rgba(20,50,40,.55) 56%,transparent 60%) repeat-x;background-size:calc(100% / 14) 14px}
+.luci-natale i{width:7px;height:10px;border-radius:50% 50% 45% 45%;box-shadow:0 0 6px 1px currentColor;animation:luce-natale 2.4s ease-in-out infinite}
+@keyframes luce-natale{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+.albero-natale{flex:none;margin-left:auto;margin-right:8px;pointer-events:none;line-height:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.albero-natale svg{width:54px;height:71px;display:block;overflow:visible}
+.albero-natale + .aiuto{margin-left:0}
+.albero-natale .lucine circle{animation:luce-natale 1.8s ease-in-out infinite}
+.albero-natale .lucine circle:nth-child(2n){animation-delay:.6s}
+.albero-natale .lucine circle:nth-child(3n){animation-delay:1.2s}
+.albero-natale .stella{animation:stella-natale 2.6s ease-in-out infinite}
+.albero-natale .alone{animation:luce-natale 2.6s ease-in-out infinite}
+@keyframes stella-natale{0%,100%{filter:drop-shadow(0 0 2px #ffd166)}50%{filter:drop-shadow(0 0 7px #ffd166)}}
+.babbo-muletto{position:absolute;left:0;top:100%;margin-top:6px;width:225px;height:57px;z-index:6;pointer-events:none;visibility:hidden;transform:translateX(-240px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.babbo-muletto .sobbalza{display:flex;align-items:flex-end}
+.babbo-muletto svg{width:84px;height:57px;display:block;overflow:visible;flex:none}
+.babbo-muletto svg.trenino{width:144px;margin-right:-3px}
+.babbo-muletto.via{visibility:visible;animation:babbo-guida 18s linear forwards}
+.babbo-muletto.via .sobbalza{animation:babbo-sobbalza .35s ease-in-out infinite alternate}
+.babbo-muletto .ruota{transform-box:fill-box;transform-origin:center;animation:babbo-ruota .6s linear infinite}
+.babbo-muletto .ohoh{position:absolute;left:170px;top:-20px;background:#fff;color:#c1121f;font:800 11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.2);opacity:0}
+.babbo-muletto.via .ohoh{animation:babbo-ohoh 18s linear forwards}
+@keyframes babbo-guida{from{transform:translateX(-240px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes babbo-sobbalza{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes babbo-ruota{to{transform:rotate(360deg)}}
+@keyframes babbo-ohoh{0%,22%{opacity:0}26%,48%{opacity:1}52%,100%{opacity:0}}
+@media print{.babbo-muletto{display:none}}
+html.guida-tg-aperta .babbo-muletto{display:none}
+@media (max-width:600px){.albero-natale svg{width:42px;height:55px}}
+@media print{.albero-natale{display:none}}
+html.guida-tg-aperta .albero-natale{display:none}
+.conta-natale{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,#c1121f,#e63946);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(120,10,20,.3);white-space:nowrap;width:max-content}
+@media (prefers-reduced-motion: reduce){.luci-natale i{animation:none}}
+@media print{.luci-natale,.conta-natale{display:none}}
 .avviso-versione{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;
   display:flex;align-items:center;gap:10px;width:min(560px,calc(100% - 32px));padding:10px 10px 10px 16px;border-radius:22px;
   background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(20,60,60,.25);
@@ -2070,7 +2107,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'b4d835dcf4';
+var VERSIONE_PAGINA = 'a8c11698b7';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2102,6 +2139,183 @@ var VERSIONE_PAGINA = 'b4d835dcf4';
   window.addEventListener('focus', controlla);
   setInterval(controlla, 15 * 60000);
   setTimeout(controlla, 20000);
+})();
+// Neve di Natale (dal 1° dicembre al 6 gennaio): fiocchi leggeri che scendono sopra lo sfondo, non si toccano
+// (i tocchi passano sotto). Spenta con "riduci movimento", con la guida aperta e quando l'app non si vede.
+(function () {
+  var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
+  if (!(m === 11 || (m === 0 && g <= 6))) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var c = document.createElement('canvas');
+    c.className = 'neve-natale';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var x = c.getContext('2d'), fiocchi = [], L = 0, A = 0, r = Math.min(window.devicePixelRatio || 1, 2), corre = false;
+    var misura = function () {
+      L = window.innerWidth; A = window.innerHeight;
+      c.width = L * r; c.height = A * r; x.setTransform(r, 0, 0, r, 0, 0);
+      var quanti = Math.round(Math.min(90, Math.max(30, L * A / 14000)));
+      while (fiocchi.length < quanti) fiocchi.push(nuovo(true));
+      fiocchi.length = quanti;
+    };
+    var nuovo = function (ovunque) {
+      var z = Math.random();
+      var k = Math.random();
+      // 'tondo' (neve), 'stella' (fiocco di cristallo che gira), 'oro' (scintilla dorata che brilla)
+      return { x: Math.random() * L, y: ovunque ? Math.random() * A : -10, r: 1.2 + z * 2.6, v: 0.35 + z * 0.9,
+        o: 0.45 + z * 0.45, f: Math.random() * 6.28, d: 0.004 + Math.random() * 0.012,
+        t: k < 0.62 ? 'tondo' : k < 0.92 ? 'stella' : 'oro', a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.02 };
+    };
+    var passo = function () {
+      if (!corre) return;
+      x.clearRect(0, 0, L, A);
+      var ferma = document.documentElement.classList.contains('guida-tg-aperta');
+      if (!ferma) {
+        x.fillStyle = '#fff';
+        fiocchi.forEach(function (p, i) {
+          p.f += p.d; p.y += p.v; p.x += Math.sin(p.f) * 0.45;
+          if (p.y > A + 10) fiocchi[i] = p = nuovo(false);
+          if (p.t === 'stella') {
+            p.a += p.va;
+            var R = 3 + p.r * 2.2;
+            x.globalAlpha = p.o;
+            x.strokeStyle = '#fff'; x.lineWidth = 1.1; x.lineCap = 'round';
+            x.beginPath();
+            for (var b = 0; b < 6; b++) {
+              var an = p.a + b * 1.0472, cx = Math.cos(an), sy = Math.sin(an);
+              x.moveTo(p.x, p.y); x.lineTo(p.x + cx * R, p.y + sy * R);
+              var mx = p.x + cx * R * 0.55, my = p.y + sy * R * 0.55, ram = R * 0.3;
+              x.moveTo(mx, my); x.lineTo(mx + Math.cos(an + 0.7) * ram, my + Math.sin(an + 0.7) * ram);
+              x.moveTo(mx, my); x.lineTo(mx + Math.cos(an - 0.7) * ram, my + Math.sin(an - 0.7) * ram);
+            }
+            x.stroke();
+          } else if (p.t === 'oro') {
+            x.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(p.f * 3));
+            x.fillStyle = '#ffd56b';
+            x.beginPath(); x.arc(p.x, p.y, p.r * 0.8, 0, 6.2832); x.fill();
+            x.fillStyle = '#fff';
+          } else {
+            x.globalAlpha = p.o;
+            x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.2832); x.fill();
+          }
+        });
+      }
+      requestAnimationFrame(passo);
+    };
+    var avvia = function () { if (!corre && document.visibilityState === 'visible') { corre = true; requestAnimationFrame(passo); } };
+    window.addEventListener('resize', misura);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') avvia(); else corre = false; });
+    misura();
+    avvia();
+  });
+})();
+// Natale: lucine colorate sotto la testata e il conto alla rovescia accanto al nome (fino al 6 gennaio).
+(function () {
+  var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
+  if (!(m === 11 || (m === 0 && g <= 6))) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var testata = document.querySelector('body > header');
+    if (!testata) return;
+    var luci = document.createElement('div');
+    luci.className = 'luci-natale';
+    luci.setAttribute('aria-hidden', 'true');
+    var colori = ['#e63946', '#ffd166', '#2a9d8f', '#f4f1de', '#ff7b54', '#6fdcae'];
+    for (var i = 0; i < 28; i++) {
+      var l = document.createElement('i');
+      l.style.background = colori[i % colori.length];
+      l.style.color = colori[i % colori.length];
+      l.style.animationDelay = ((i * 0.37) % 2.4).toFixed(2) + 's';
+      luci.appendChild(l);
+    }
+    testata.appendChild(luci);
+    var zero = new Date(oggi.getFullYear(), m, g);
+    var natale = new Date(m === 0 ? oggi.getFullYear() - 1 : oggi.getFullYear(), 11, 25);
+    var giorni = Math.round((natale - zero) / 86400000);
+    var testo = giorni > 1 ? 'Mancano ' + giorni + ' giorni a Natale' : giorni === 1 ? 'Domani è Natale!' :
+      giorni === 0 ? 'Buon Natale!' : 'Buone feste!';
+    var pill = document.createElement('span');
+    pill.className = 'conta-natale';
+    pill.innerHTML = '<span aria-hidden="true">🎄</span> ';
+    pill.appendChild(document.createTextNode(testo));
+    var dove = document.querySelector('header .testata > div:not(.logo-ld)') || testata;
+    dove.appendChild(pill);
+    // L'albero di Natale nella testata, accanto al «?»: palline che brillano e la stella in cima (non si tocca).
+    var albero = document.createElement('div');
+    albero.className = 'albero-natale';
+    albero.setAttribute('aria-hidden', 'true');
+    albero.innerHTML = '<svg viewBox="0 0 100 132" width="100" height="132">' +
+      '<defs>' +
+      '<linearGradient id="an-ramo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cb878"/><stop offset="1" stop-color="#16613f"/></linearGradient>' +
+      '<radialGradient id="an-stella"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#ffb703"/></radialGradient>' +
+      '<radialGradient id="an-alone"><stop offset="0" stop-color="#ffe58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="14" r="16" fill="url(#an-alone)" class="alone"/>' +
+      '<rect x="45" y="104" width="10" height="12" rx="2" fill="#7b4a2b"/>' +
+      '<rect x="18" y="110" width="20" height="16" rx="2" fill="#d62839"/><rect x="26" y="110" width="4" height="16" fill="#ffd166"/><rect x="18" y="116" width="20" height="3.5" fill="#ffd166"/><path d="M28 110 q-6 -6 -8 -1 q3 2 8 1 q6 -6 8 -1 q-3 2 -8 1" fill="none" stroke="#ffd166" stroke-width="1.6"/>' +
+      '<rect x="60" y="114" width="22" height="12" rx="2" fill="#1d6fb8"/><rect x="69" y="114" width="4" height="12" fill="#e9ecef"/><rect x="60" y="118.5" width="22" height="3" fill="#e9ecef"/>' +
+      '<rect x="40" y="118" width="16" height="9" rx="1.5" fill="#2a9d8f"/><rect x="46.5" y="118" width="3" height="9" fill="#ffd166"/>' +
+      '<path d="M50 52 L92 104 Q72 98 50 106 Q28 98 8 104 Z" fill="url(#an-ramo)"/>' +
+      '<path d="M50 34 L82 76 Q66 71 50 78 Q34 71 18 76 Z" fill="url(#an-ramo)"/>' +
+      '<path d="M50 16 L72 50 Q61 46 50 52 Q39 46 28 50 Z" fill="url(#an-ramo)"/>' +
+      '<path d="M8 104 Q28 98 50 106 Q72 98 92 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".92"/>' +
+      '<path d="M18 76 Q34 71 50 78 Q66 71 82 76" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/>' +
+      '<path d="M28 50 Q39 46 50 52 Q61 46 72 50" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".92"/>' +
+      '<path d="M34 34 Q48 40 62 32 M26 60 Q48 70 74 59 M18 88 Q48 100 82 86" fill="none" stroke="#0d3b26" stroke-width=".8" opacity=".7"/>' +
+      '<g class="lucine">' +
+      '<circle cx="36" cy="34" r="1.7" fill="#ff595e"/>' +
+      '<circle cx="44" cy="37" r="1.7" fill="#ffca3a"/>' +
+      '<circle cx="52" cy="36" r="1.7" fill="#8ac926"/>' +
+      '<circle cx="60" cy="33" r="1.7" fill="#1982c4"/>' +
+      '<circle cx="30" cy="62" r="1.7" fill="#ffffff"/>' +
+      '<circle cx="40" cy="66" r="1.7" fill="#ff595e"/>' +
+      '<circle cx="50" cy="67" r="1.7" fill="#ffca3a"/>' +
+      '<circle cx="60" cy="65" r="1.7" fill="#8ac926"/>' +
+      '<circle cx="70" cy="61" r="1.7" fill="#1982c4"/>' +
+      '<circle cx="22" cy="90" r="1.7" fill="#ffffff"/>' +
+      '<circle cx="34" cy="95" r="1.7" fill="#ff595e"/>' +
+      '<circle cx="46" cy="97" r="1.7" fill="#ffca3a"/>' +
+      '<circle cx="58" cy="96" r="1.7" fill="#8ac926"/>' +
+      '<circle cx="70" cy="93" r="1.7" fill="#1982c4"/>' +
+      '<circle cx="80" cy="88" r="1.7" fill="#ffffff"/>' +
+      '</g><g class="palline">' +
+      '<g><circle cx="44" cy="30" r="4.2" fill="#e63946"/><circle cx="42.6" cy="28.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="57" cy="44" r="4.2" fill="#ffd166"/><circle cx="55.6" cy="42.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="40" cy="58" r="4.2" fill="#4ea8de"/><circle cx="38.6" cy="56.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="62" cy="64" r="4.2" fill="#e63946"/><circle cx="60.6" cy="62.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="31" cy="80" r="4.2" fill="#ffd166"/><circle cx="29.6" cy="78.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="52" cy="84" r="4.2" fill="#c77dff"/><circle cx="50.6" cy="82.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="70" cy="90" r="4.2" fill="#4ea8de"/><circle cx="68.6" cy="88.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="24" cy="96" r="4.2" fill="#e63946"/><circle cx="22.6" cy="94.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '<g><circle cx="46" cy="98" r="4.2" fill="#ffd166"/><circle cx="44.6" cy="96.5" r="1.3" fill="#fff" opacity=".75"/></g>' +
+      '</g>' +
+      '<path class="stella" d="M50 2 L53.6 10 L62 10.9 L55.7 16.6 L57.5 25 L50 20.7 L42.5 25 L44.3 16.6 L38 10.9 L46.4 10 Z" fill="url(#an-stella)" stroke="#f59e0b" stroke-width=".8" stroke-linejoin="round"/>' +
+      '</svg>';
+    var aiuto = document.querySelector('header .testata > .aiuto');
+    if (aiuto) aiuto.parentNode.insertBefore(albero, aiuto); else (document.querySelector('header .testata') || testata).appendChild(albero);
+  });
+})();
+// Natale: Babbo Natale passa sul muletto elettrico rosso che traina un trenino rosso stile ETR 1000 (ogni tanto, non si tocca).
+(function () {
+  var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
+  if (!(m === 11 || (m === 0 && g <= 6))) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var testata = document.querySelector('body > header');
+    if (!testata) return;
+    var babbo = document.createElement('div');
+    babbo.className = 'babbo-muletto';
+    babbo.setAttribute('aria-hidden', 'true');
+    babbo.innerHTML = '<span class="ohoh">Oh oh oh!</span><div class="sobbalza">' + '<svg class="trenino" viewBox="0 0 212 84" width="212" height="84"><path d="M4 66 Q3 56 16 48 Q32 38 58 38 L104 38 L104 66 Z" fill="#d1001f"/><path d="M14 50 Q26 42 44 41 L44 47 Q30 47 18 52 Z" fill="#2a3540"/><path d="M4 66 Q4 60 10 57 L104 57 L104 66 Z" fill="#c9ced3"/><rect x="4" y="62" width="100" height="4" fill="#5a6068"/><path d="M30 54 L104 54" stroke="#fff" stroke-width="1.2"/><rect x="50" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="60" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="70" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="80" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="90" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><circle cx="9" cy="59" r="1.6" fill="#fff6c8"/><g class="ruota"><circle cx="22" cy="69" r="3.6" fill="#2b2b2b"/><rect x="21.4" y="66" width="1.2" height="3" fill="#888"/></g><g class="ruota"><circle cx="34" cy="69" r="3.6" fill="#2b2b2b"/><rect x="33.4" y="66" width="1.2" height="3" fill="#888"/></g><g class="ruota"><circle cx="84" cy="69" r="3.6" fill="#2b2b2b"/><rect x="83.4" y="66" width="1.2" height="3" fill="#888"/></g><g class="ruota"><circle cx="96" cy="69" r="3.6" fill="#2b2b2b"/><rect x="95.4" y="66" width="1.2" height="3" fill="#888"/></g><path d="M104 61 L110 61" stroke="#444" stroke-width="2"/><rect x="110" y="38" width="88" height="28" rx="3" fill="#d1001f"/><rect x="110" y="57" width="88" height="9" fill="#c9ced3"/><rect x="110" y="62" width="88" height="4" fill="#5a6068"/><path d="M110 54 L198 54" stroke="#fff" stroke-width="1.2"/><rect x="116" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="126" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="136" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="146" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="156" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="166" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="176" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><rect x="186" y="44" width="7" height="5" rx="1.2" fill="#2a3540"/><g class="ruota"><circle cx="120" cy="69" r="3.6" fill="#2b2b2b"/><rect x="119.4" y="66" width="1.2" height="3" fill="#888"/></g><g class="ruota"><circle cx="132" cy="69" r="3.6" fill="#2b2b2b"/><rect x="131.4" y="66" width="1.2" height="3" fill="#888"/></g><g class="ruota"><circle cx="176" cy="69" r="3.6" fill="#2b2b2b"/><rect x="175.4" y="66" width="1.2" height="3" fill="#888"/></g><g class="ruota"><circle cx="188" cy="69" r="3.6" fill="#2b2b2b"/><rect x="187.4" y="66" width="1.2" height="3" fill="#888"/></g><path d="M198 61 L212 61" stroke="#444" stroke-width="2"/></svg>' + '<svg viewBox="0 0 124 84" width="124" height="84"><rect x="36" y="4" width="54" height="4" rx="2" fill="#3a3a3a"/><rect x="38" y="6" width="3" height="38" fill="#3a3a3a"/><rect x="85" y="6" width="3" height="38" fill="#3a3a3a"/><rect x="92" y="8" width="5" height="62" rx="1" fill="#6b6b6b"/><rect x="98" y="14" width="4" height="56" rx="1" fill="#8a8a8a"/><rect x="100" y="64" width="22" height="3" rx="1" fill="#444"/><rect x="103" y="44" width="18" height="20" rx="2" fill="#1f8a4c"/><rect x="110.5" y="44" width="3" height="20" fill="#ffd166"/><rect x="103" y="52" width="18" height="3" fill="#ffd166"/><path d="M112 44 q-6 -7 -8 -1 q3 2 8 1 q6 -7 8 -1 q-3 2 -8 1" fill="none" stroke="#ffd166" stroke-width="1.6"/><path d="M58 30 q-4 -14 6 -18 q10 -2 12 10 z" fill="#d62839"/><rect x="54" y="24" width="20" height="20" rx="9" fill="#d62839"/><rect x="54" y="35" width="20" height="3.5" fill="#222"/><rect x="62" y="34.5" width="4" height="4.5" rx=".8" fill="#ffd166"/><path d="M72 30 L82 34" stroke="#d62839" stroke-width="5" stroke-linecap="round"/><circle cx="83" cy="34" r="2.6" fill="#fff"/><path d="M80 30 L84 38" stroke="#222" stroke-width="2.2" stroke-linecap="round"/><circle cx="66" cy="17" r="6.5" fill="#f6c9a8"/><path d="M59.5 18 q1 11 7 11 q6 0 7 -11 q-3 3 -7 3 q-4 0 -7 -3z" fill="#fff"/><circle cx="68.5" cy="15.5" r="1" fill="#222"/><circle cx="71" cy="18.5" r="1.6" fill="#ef8a8a"/><path d="M59 13 q4 -12 14 -2 z" fill="#d62839"/><path d="M66 6 q-8 -2 -13 6" fill="none" stroke="#d62839" stroke-width="3.5" stroke-linecap="round"/><rect x="58" y="11.5" width="16" height="3.4" rx="1.7" fill="#fff"/><circle cx="52" cy="13" r="2.6" fill="#fff"/><path d="M14 66 L14 50 Q14 42 22 42 L50 42 L50 40 L90 40 L92 48 L92 66 Z" fill="#e01e2b"/><path d="M14 66 L14 50 Q14 42 22 42 L30 42 L30 66 Z" fill="#9e0f1a"/><rect x="46" y="44" width="30" height="3" rx="1.5" fill="#fff" opacity=".45"/><g class="ruota"><circle cx="34" cy="68" r="10" fill="#222"/><circle cx="34" cy="68" r="4" fill="#bbb"/><rect x="33" y="59" width="2" height="6" fill="#555"/></g><g class="ruota"><circle cx="80" cy="70" r="8" fill="#222"/><circle cx="80" cy="70" r="3.2" fill="#bbb"/><rect x="79" y="62.5" width="2" height="5" fill="#555"/></g><path d="M62 47 L55 57 L60 57 L57 64 L66 53 L61 53 L64 47 Z" fill="#ffd166" stroke="#7a0a12" stroke-width=".6"/></svg>' + '</div>';
+    testata.appendChild(babbo);
+    function parti() {
+      if (document.hidden || document.documentElement.classList.contains('guida-tg-aperta')) return;
+      babbo.classList.remove('via'); void babbo.offsetWidth; babbo.classList.add('via');
+    }
+    babbo.addEventListener('animationend', function (e) { if (e.animationName === 'babbo-guida') babbo.classList.remove('via'); });
+    setTimeout(parti, 3000);
+    setInterval(parti, 90000);
+  });
 })();
 // Anche nei PDF fatti nel telefono (testo e tabelle passano tutti da doc.text).
 function nomiVisibiliPdf() {
