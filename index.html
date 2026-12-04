@@ -1447,6 +1447,50 @@ html body #squadra .sq-filtri .sq-seg button:not(#_){flex:1 1 0;min-width:0}
   .babbo-muletto,.babbo-muletto svg{width:92px !important;height:52px !important}
   .babbo-muletto .ohoh{left:94px !important;bottom:26px !important}
 }
+.swipe-dove{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:60;pointer-events:none;opacity:0;
+  background:rgba(23,56,60,.92);color:#fff;font:700 15px/1.2 -apple-system,system-ui,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .18s,transform .18s}
+.swipe-dove.si{opacity:1;transform:translate(-50%,0)}
+
+/* ----- Navigazione a sezioni ----- */
+html.nav-nuova main > #viste-capo, html.nav-nuova #sotto-schede, html.nav-nuova #ordina-schede-riga, html.nav-nuova #pannello-ordina, html.nav-nuova #av-schede { display: none !important; }
+#nav-sezioni, #nav-fogli { display: none; }
+html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40;
+  max-width: 560px; margin: 0 auto; padding: 6px; border-radius: 24px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 8px 26px rgba(10, 40, 44, .25); }
+#nav-sezioni button { position: relative; border: 0; background: none; border-radius: 18px; min-height: 52px; padding: 6px 2px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: 600 11.5px/1.1 -apple-system, system-ui, sans-serif; color: #4b6a6e; cursor: pointer; }
+#nav-sezioni button svg { width: 24px; height: 24px; flex: none; }
+#nav-sezioni button[aria-pressed=true] { background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%); color: #fff; }
+#nav-sezioni .num { position: absolute; top: 3px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3b30; color: #fff; font: 700 11px/18px system-ui; text-align: center; }
+#nav-sezioni button.da-fare:not([aria-pressed=true]) { color: #b3261e; }
+html.nav-nuova #nav-fogli { display: block; margin: 0 0 14px; }
+#nav-fogli .fogli-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 4px 8px; }
+#nav-fogli .fogli-testa strong { font-size: 22px; line-height: 1.1; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .25); }
+#nav-fogli .fogli-testa span { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .85); white-space: nowrap; }
+#nav-fogli .fogli-striscia { display: flex; gap: 6px; overflow-x: auto; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .6); scrollbar-width: none; }
+#nav-fogli .fogli-striscia::-webkit-scrollbar { display: none; }
+#nav-fogli .fogli-striscia button { flex: none; border: 0; border-radius: 999px; min-height: 38px; padding: 0 15px; font: 600 14.5px -apple-system, system-ui, sans-serif; color: #17383c; background: transparent; cursor: pointer; white-space: nowrap; }
+#nav-fogli .fogli-striscia button[aria-pressed=true] { background: linear-gradient(135deg, rgba(44, 122, 123, .95) 0%, rgba(56, 163, 165, .95) 100%); color: #fff; box-shadow: 0 2px 8px rgba(20, 80, 82, .25); }
+/* Sul telefono la barra delle sezioni sta in fondo: quello che era in fondo sale sopra di lei. */
+html.nav-nuova main { padding-bottom: calc(120px + env(safe-area-inset-bottom)) !important; }
+html.nav-nuova body .barra:not(#_):not(#__) { bottom: calc(74px + env(safe-area-inset-bottom)) !important; border-radius: 18px; margin: 0 10px; }
+html.nav-nuova body #pillola-azione:not(#_):not(#__) { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+html.nav-nuova .swipe-dove { bottom: calc(96px + env(safe-area-inset-bottom)); }
+html.nav-nuova .avviso-versione { bottom: calc(84px + env(safe-area-inset-bottom)); }
+html.guida-tg-aperta #nav-sezioni { display: none !important; }
+@media print { #nav-sezioni, #nav-fogli { display: none !important; } }
+/* Sul computer: le sezioni nella colonna a sinistra (come le schede di prima), i fogli in alto sopra il contenuto. */
+@media (min-width: 900px) {
+  html.nav-nuova main:has(> #nav-sezioni) { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 28px; align-items: start; grid-auto-flow: row dense; }
+  html.nav-nuova main > #nav-sezioni { grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 96px; left: auto; right: auto; bottom: auto; margin: 0; max-width: none;
+    grid-auto-flow: row; grid-auto-columns: auto; gap: 6px; padding: 10px; border-radius: 22px; background: rgba(255, 255, 255, .55); box-shadow: 0 6px 18px rgba(10, 40, 44, .12); }
+  #nav-sezioni button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 14px; font-size: 15px; color: #17383c; }
+  #nav-sezioni .num { position: static; margin-left: auto; }
+  html.nav-nuova main { padding-bottom: 80px !important; }
+  html.nav-nuova body .barra:not(#_):not(#__) { bottom: 0 !important; margin: 0; border-radius: 0; }
+  html.nav-nuova body #pillola-azione:not(#_):not(#__) { bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
+  html.nav-nuova .avviso-versione { bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
 main.scivola-sx{animation:scivola-sx .22s ease-out}
 main.scivola-dx{animation:scivola-dx .22s ease-out}
 @keyframes scivola-sx{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
@@ -1516,6 +1560,17 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
   .tit-num span { font-size: 14px; color: var(--tenue); }
   .tit-num.ok { background: var(--ok-sfondo); } .tit-num.ok b { color: var(--ok); }
   .tit-num.no { background: var(--errore-sfondo); } .tit-num.no b { color: var(--errore); }
+  .parere-titolare { display: block; margin: 6px 0 2px; padding: 6px 10px; border-left: 3px solid #8e6bbf; background: #f6f2fb; border-radius: 6px; font-size: 14px; }
+  .lav-visto, .tit-visto { color: #1e7d3c; font-size: 13px; font-weight: 600; }
+  .tit-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .tit-zona textarea { width: 100%; min-height: 90px; font-size: 17px; padding: 10px; border-radius: 10px; border: 1px solid #cfd6dd; box-sizing: border-box; }
+  .tit-nota-riga { border-top: .5px solid #eceff2; padding: 8px 0; }
+  .tit-nota-riga small { color: var(--tenue); display: block; font-size: 13px; }
+  .tit-tab { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .tit-tab td { padding: 5px 4px; border-top: .5px solid #eceff2; }
+  .tit-tab td:last-child { text-align: right; white-space: nowrap; }
+  .note-titolare { border: 2px solid #8e6bbf; }
+  .note-titolare summary .nuove { color: #fff; background: #8e6bbf; border-radius: 10px; padding: 1px 8px; font-size: 13px; margin-left: 6px; }
   .tit-blocco { background: #fff; border: 1px solid #e3e7eb; border-radius: 14px; padding: 4px 14px 10px; margin: 12px 0; }
   .tit-mancano { border-left: 5px solid var(--errore); }
   .tit-riga { padding: 8px 0; border-top: .5px solid #eceff2; display: flex; flex-direction: column; }
@@ -1997,7 +2052,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareMese", "titolareTreni", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "noteDelTitolare", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareMese", "titolareNote", "titolareParere", "titolareScriviNota", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2135,7 +2190,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '57a8f708de';
+var VERSIONE_PAGINA = '7e35e98894';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2320,35 +2375,220 @@ var VERSIONE_PAGINA = '57a8f708de';
     setInterval(parti, 90000);
   });
 })();
-// Swipe a destra/sinistra: in alto (testata) = scheda accanto; nel resto della pagina = sottoscheda accanto
-// (se la pagina non ha sottoschede, scheda accanto). Come premere il tasto vicino.
-// Non parte da campi, tabelle o strisce che scorrono di lato, né dal bordo dello schermo (lì c'è l'«indietro» del telefono).
+// Navigazione a sezioni: 5 sezioni (in basso sul telefono, a sinistra sul computer) e i «fogli» di ogni sezione
+// (le schede e sottoschede di prima, raggruppate) in una striscia in alto. Lo swipe sfoglia i fogli della sezione.
+// Sopra le schede di sempre: un foglio = la sua scheda + la sua sottoscheda, aperte toccando i loro tasti (nascosti).
 (function () {
-  var x0 = 0, y0 = 0, t0 = 0, valido = false, alto = false;
+  var SEZIONI = [
+    { id: 'oggi', nome: 'Oggi', icona: '<path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+    { id: 'persone', nome: 'Persone', icona: '<circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6 M16 5.5a3 3 0 010 5.6 M18 14c2 .8 3 3 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+    { id: 'treni', nome: 'Treni', icona: '<rect x="5" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h14 M8 21l2-4 M16 21l-2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/>' },
+    { id: 'magazzino', nome: 'Magazzino', icona: '<path d="M3 9l9-5 9 5v11H3z M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+    { id: 'archivio', nome: 'Archivio', icona: '<rect x="3" y="4" width="18" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v11h14V9 M10 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+    { id: 'altro', nome: 'Altro', icona: '<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>' }
+  ];
+  // In che sezione va ogni scheda (o «scheda:sottoscheda»); quello che non c'è va in «Altro».
+  var DOVE = {
+    'lavoro': 'oggi', 'assegna': 'oggi', 'ore:oggi': 'oggi', 'riepilogo': 'oggi',
+    'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
+    'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'targhette': 'treni',
+    'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
+    'ore': 'archivio'
+  };
+  // Nomi più chiari quando il foglio sta da solo nella striscia.
+  var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
+    'ferie:mie': 'Le mie ferie', 'attrezzi:miei': 'I miei attrezzi', 'assegna:chi': 'Chi fa cosa' };
+  var $ = function (id) { return document.getElementById(id); };
+  var visibile = function (el) { return el && !el.hidden && el.offsetParent !== null; };
+  var pulito = function (t) { return String(t || '').replace(/\s*\d+\s*$/, '').replace(/\s+/g, ' ').trim(); };
+  var navSez = null, navFogli = null, ultimo = {}, lista = [], attuale = -1, attiva = false;
+  try { ultimo = JSON.parse(localStorage.getItem('foglio-per-sezione') || '{}') || {}; } catch (e) { ultimo = {}; }
+
+  // Tutti i fogli della pagina, nell'ordine: sezione per sezione, scheda per scheda.
+  var calcola = function () {
+    var ns = window.navSchede, out = [];
+    if (!ns) return out;
+    ns.presenti.forEach(function (x) {
+      var parti = (x.sotto || []).filter(function (s) { var e = $(s.el[0]); return s.sempre || (e && !e.hidden); });
+      var av = x.id === 'avanzamenti' ? [].slice.call(document.querySelectorAll('#av-schede button')) : [];
+      if (av.length > 1) {
+        av.forEach(function (b, i) { out.push({ s: x.id, av: i, nome: pulito(b.textContent), sez: DOVE[x.id] || 'altro' }); });
+      } else if (parti.length < 2) {
+        out.push({ s: x.id, t: null, nome: x.testo, sez: DOVE[x.id] || 'altro' });
+      } else {
+        parti.forEach(function (p) {
+          var k = x.id + ':' + p.id;
+          out.push({ s: x.id, t: p.id, nome: NOMI[k] || p.testo, sez: DOVE[k] || DOVE[x.id] || 'altro' });
+        });
+      }
+    });
+    // Stesso nome due volte nella stessa sezione: si aggiunge la scheda.
+    out.forEach(function (f) {
+      if (out.some(function (g) { return g !== f && g.sez === f.sez && g.nome === f.nome; })) {
+        var x = ns.presenti.filter(function (y) { return y.id === f.s; })[0];
+        if (x) f.nome += ' · ' + x.testo;
+      }
+    });
+    var ordine = SEZIONI.map(function (z) { return z.id; });
+    out.forEach(function (f, i) { f.i = i; });
+    out.sort(function (a, b) { return (ordine.indexOf(a.sez) - ordine.indexOf(b.sez)) || (a.i - b.i); });
+    return out;
+  };
+  var qualeAperto = function () {
+    var ns = window.navSchede;
+    if (!ns) return -1;
+    var s = ns.attiva(), sb = document.querySelector('#sotto-schede:not([hidden]) button[aria-pressed="true"]');
+    var t = sb ? sb.dataset.sotto : null;
+    var avb = [].slice.call(document.querySelectorAll('#av-schede button')), avi = avb.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    for (var i = 0; i < lista.length; i++) {
+      var f = lista[i];
+      if (f.s !== s) continue;
+      if (f.av !== undefined) { if (f.av === avi) return i; continue; }
+      if (!f.t || f.t === t) return i;
+    }
+    for (var k = 0; k < lista.length; k++) if (lista[k].s === s) return k;
+    return -1;
+  };
+  var apri = function (f) {
+    var ns = window.navSchede;
+    if (!ns || !f) return;
+    if (ns.attiva() !== f.s) { var b = $('vista-' + f.s); if (b) b.click(); }
+    if (f.t) {
+      var sb = document.querySelector('#sotto-schede button[data-sotto="' + f.t + '"]');
+      if (sb && sb.getAttribute('aria-pressed') !== 'true') sb.click();
+    }
+    if (f.av !== undefined) {
+      var avb = document.querySelectorAll('#av-schede button')[f.av];
+      if (avb && avb.getAttribute('aria-pressed') !== 'true') avb.click();
+    }
+    ultimo[f.sez] = f.s + ':' + (f.t || (f.av !== undefined ? 'av' + f.av : ''));
+    try { localStorage.setItem('foglio-per-sezione', JSON.stringify(ultimo)); } catch (e) {}
+    disegna();
+  };
+  var numeroDi = function (sid) {
+    var b = $('vista-' + sid), n = 0, rosso = false;
+    if (b) {
+      var bd = b.querySelector('.badge-scheda');
+      if (bd && !bd.hidden) n = parseInt(bd.textContent, 10) || 0;
+      rosso = b.classList.contains('da-fare');
+    }
+    return { n: n, rosso: rosso };
+  };
+  var disegna = function () {
+    var nav = $('viste-capo');
+    var pronta = window.navSchede && nav && !nav.hidden;
+    lista = pronta ? calcola() : [];
+    var sezioniUsate = SEZIONI.filter(function (z) { return lista.some(function (f) { return f.sez === z.id; }); });
+    attiva = sezioniUsate.length >= 2;
+    document.documentElement.classList.toggle('nav-nuova', attiva);
+    if (!attiva) return;
+    if (!navSez) {
+      navSez = document.createElement('nav'); navSez.id = 'nav-sezioni'; navSez.setAttribute('aria-label', 'Sezioni');
+      navFogli = document.createElement('div'); navFogli.id = 'nav-fogli';
+      nav.parentNode.insertBefore(navSez, nav);
+      nav.parentNode.insertBefore(navFogli, nav.nextSibling);
+      navSez.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var dentro = lista.filter(function (f) { return f.sez === b.dataset.sez; });
+        var ricordo = ultimo[b.dataset.sez];
+        var f = dentro.filter(function (g) { return g.s + ':' + (g.t || (g.av !== undefined ? 'av' + g.av : '')) === ricordo; })[0] || dentro[0];
+        apri(f); window.scrollTo(0, 0);
+      });
+      navFogli.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]'); if (!b) return;
+        apri(lista[+b.dataset.i]); window.scrollTo(0, 0);
+      });
+    }
+    attuale = qualeAperto();
+    var sezOra = attuale >= 0 ? lista[attuale].sez : sezioniUsate[0].id;
+    // Le sezioni, con il numero delle cose da fare (somma dei numeri delle sue schede).
+    var html = '';
+    sezioniUsate.forEach(function (z) {
+      var schede = [];
+      lista.forEach(function (f) { if (f.sez === z.id && schede.indexOf(f.s) === -1) schede.push(f.s); });
+      var tot = 0, rosso = false;
+      schede.forEach(function (s) { var r = numeroDi(s); tot += r.n; rosso = rosso || r.rosso; });
+      html += '<button type="button" data-sez="' + z.id + '" aria-pressed="' + (z.id === sezOra) + '"' + (rosso ? ' class="da-fare"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + z.icona + '</svg><span>' + z.nome + '</span>' +
+        (tot ? '<b class="num">' + tot + '</b>' : '') + '</button>';
+    });
+    navSez.innerHTML = html;
+    var dentro = lista.filter(function (f) { return f.sez === sezOra; });
+    var pos = dentro.indexOf(lista[attuale]);
+    var h = '<div class="fogli-testa"><strong>' + SEZIONI.filter(function (z) { return z.id === sezOra; })[0].nome + '</strong>' +
+      (dentro.length > 1 ? '<span>' + (pos + 1) + ' di ' + dentro.length + '</span>' : '') + '</div>';
+    if (dentro.length > 1) {
+      h += '<div class="fogli-striscia">';
+      dentro.forEach(function (f) {
+        var t = document.createElement('span'); t.textContent = f.nome;
+        h += '<button type="button" data-i="' + lista.indexOf(f) + '" aria-pressed="' + (f === lista[attuale]) + '">' + t.innerHTML + '</button>';
+      });
+      h += '</div>';
+    }
+    navFogli.innerHTML = h;
+    var on = navFogli.querySelector('button[aria-pressed="true"]');
+    if (on) { var st = on.parentNode; st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }
+  };
+  var tempo = 0;
+  var presto = function () { cancelAnimationFrame(tempo); tempo = requestAnimationFrame(disegna); };
+  window.navSezioniAggiorna = presto;
+  document.addEventListener('DOMContentLoaded', function () {
+    var osserva = new MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) {
+        var el = m[i].target.nodeType === 1 ? m[i].target : m[i].target.parentElement;
+        if (el && el.closest && el.closest('#viste-capo, #sotto-schede, #av-schede')) { presto(); return; }
+      }
+    });
+    osserva.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden', 'class'], characterData: true });
+  });
+
+  // ----- Swipe -----
+  // Con le sezioni: a destra e a sinistra si sfogliano i fogli della sezione (non si cambia sezione).
+  // Senza (pagina del dipendente): la scheda accanto. Non parte da campi, tabelle o strisce che scorrono di lato,
+  // né dal bordo dello schermo (lì c'è l'«indietro» del telefono).
+  var x0 = 0, y0 = 0, t0 = 0, valido = false;
   var scorreDiLato = function (el) {
     var doc = el && el.ownerDocument, vista = doc && doc.defaultView;
     for (; el && el.nodeType === 1 && el !== doc.body; el = el.parentElement) {
       if (/^(INPUT|TEXTAREA|SELECT|CANVAS|VIDEO|IFRAME)$/.test(el.tagName) || el.isContentEditable) return true;
+      if (el.id === 'nav-fogli' || el.id === 'nav-sezioni') return false;
       var ox = vista.getComputedStyle(el).overflowX;
       if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 4) return true;
     }
     return false;
   };
-  var visibile = function (el) { return el && !el.hidden && el.offsetParent !== null; };
-  var barraSchede = function () {
-    var prime = [document.getElementById('viste-capo'), document.getElementById('viste-operatore')];
-    for (var i = 0; i < prime.length; i++) if (visibile(prime[i])) return prime[i];
-    var altre = document.querySelectorAll('nav.viste-capo');
-    for (var k = 0; k < altre.length; k++) if (visibile(altre[k])) return altre[k];
-    return null;
+  var cartello = null, tempoCartello = 0;
+  var mostraDove = function (testo) {
+    if (!cartello) { cartello = document.createElement('div'); cartello.className = 'swipe-dove'; cartello.setAttribute('aria-live', 'polite'); document.body.appendChild(cartello); }
+    cartello.textContent = testo;
+    cartello.classList.remove('si'); void cartello.offsetWidth; cartello.classList.add('si');
+    clearTimeout(tempoCartello);
+    tempoCartello = setTimeout(function () { cartello.classList.remove('si'); }, 1000);
   };
-  var barraSotto = function () {
-    var c = ['#sotto-schede', '#av-schede', '#squadra .sq-viste'];
-    for (var i = 0; i < c.length; i++) {
-      var b = document.querySelector(c[i]);
-      if (visibile(b) && b.querySelector('[aria-pressed="true"]')) return b;
+  var scivola = function (dx) {
+    var m = document.querySelector('main');
+    if (m) { m.classList.remove('scivola-sx', 'scivola-dx'); void m.offsetWidth; m.classList.add(dx < 0 ? 'scivola-sx' : 'scivola-dx'); }
+  };
+  var vai = function (dx, e) {
+    var vista = e.target.ownerDocument && e.target.ownerDocument.defaultView || window;
+    var sel = vista.getSelection && vista.getSelection();
+    if (sel && String(sel).length) return;
+    if (attiva) {
+      disegna();
+      if (attuale < 0) return;
+      var dentro = lista.filter(function (f) { return f.sez === lista[attuale].sez; });
+      var dopo = dentro[dentro.indexOf(lista[attuale]) + (dx < 0 ? 1 : -1)];
+      if (!dopo) return;
+      apri(dopo); scivola(dx); mostraDove(dopo.nome);
+      return;
     }
-    return null;
+    var barra = $('viste-operatore');
+    if (!visibile(barra)) return;
+    var t = [].filter.call(barra.querySelectorAll('button'), function (b) { return visibile(b) && !b.disabled; });
+    var ora = t.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    var b2 = ora < 0 ? null : t[ora + (dx < 0 ? 1 : -1)];
+    if (!b2) return;
+    b2.click(); scivola(dx); mostraDove(pulito(b2.textContent));
   };
   var inizio = function (e) {
     valido = false;
@@ -2357,10 +2597,8 @@ var VERSIONE_PAGINA = '57a8f708de';
     if (t.clientX < 16 || t.clientX > largo - 16) return;
     if (document.documentElement.classList.contains('guida-tg-aperta')) return;
     if (scorreDiLato(e.target)) return;
-    alto = e.target.ownerDocument === document && !!(e.target.closest && e.target.closest('body > header, #viste-capo, #viste-operatore'));
     x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); valido = true;
   };
-  // Scatta già mentre il dito scorre (non serve staccarlo); alla fine, anche un colpo breve ma veloce.
   var muovi = function (e) {
     if (!valido || e.touches.length !== 1) return;
     var t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
@@ -2374,22 +2612,6 @@ var VERSIONE_PAGINA = '57a8f708de';
     var veloce = tempo < 300 && Math.abs(dx) >= 30;
     if (tempo > 1000 || (Math.abs(dx) < 45 && !veloce) || Math.abs(dy) > Math.abs(dx) * 0.75) return;
     vai(dx, e);
-  };
-  var vai = function (dx, e) {
-    var vista = e.target.ownerDocument && e.target.ownerDocument.defaultView || window;
-    var sel = vista.getSelection && vista.getSelection();
-    if (sel && String(sel).length) return;
-    var sotto = alto ? null : barraSotto(), barra = sotto || barraSchede();
-    if (!barra) return;
-    var tasti = [].filter.call(barra.querySelectorAll('button'), function (b) { return visibile(b) && !b.disabled; });
-    var ora = tasti.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
-    if (ora < 0) return;
-    var dopo = tasti[ora + (dx < 0 ? 1 : -1)];
-    if (!dopo) return;
-    dopo.click();
-    try { dopo.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (er) {}
-    var m = sotto ? null : document.querySelector('main');
-    if (m) { m.classList.remove('scivola-sx', 'scivola-dx'); void m.offsetWidth; m.classList.add(dx < 0 ? 'scivola-sx' : 'scivola-dx'); }
   };
   // Anche dentro le pagine in cornice (Avanzamenti): i tocchi lì non arrivano alla pagina, si ascoltano dentro.
   window.agganciaSwipe = function (doc) {
@@ -2582,7 +2804,7 @@ var Notifiche = (function () {
         (m !== 'TEMPO' && passo !== 'iscrizione' && passo !== 'server' ? '<br><small>(' + d.innerHTML + ')</small>' : ''), true);
     });
   }
-  function offri(pin) {
+  function offri(pin, perche) {
     if (!pin || pin === pinUsato) return;
     pinUsato = pin;
     if (ios && !installata) {
@@ -2601,8 +2823,8 @@ var Notifiche = (function () {
         if (s && Notification.permission === 'granted') { manda(s, false).catch(function () {}); return; }
         if (nonOra()) return;
         if (Notification.permission === 'denied') { mostra(BLOCCATE, false); return; }
-        mostra('🔔 <strong>Vuoi ricevere le notifiche?</strong> Ti avvisiamo prima della fine del turno se non hai ancora inviato il lavoro ' +
-          'e, se approvi ferie e permessi, quando arriva una richiesta.', true);
+        mostra('🔔 <strong>Vuoi ricevere le notifiche?</strong> ' + (perche || 'Ti avvisiamo prima della fine del turno se non hai ancora inviato il lavoro ' +
+          'e, se approvi ferie e permessi, quando arriva una richiesta.'), true);
       }).catch(function () {});
     }).withFailureHandler(function () {}).chiaveNotifiche();
   }
@@ -5824,6 +6046,7 @@ function saluto(chi) {
           avviaLavoroCapo(pin);
           avviaSchede(true, null, { cred: cred, ordine: dati.ordineSchede, senzaOre: true,
             bottoniCose: ['vista-miei-attrezzi', 'vista-mio-abb'] });
+          mostraNoteTitolare(cred);
         })
         .withFailureHandler(ko)
         .accediGestione(pin);
@@ -6244,6 +6467,7 @@ function saluto(chi) {
           nuovo('span', 'lav-nome', p.nome + (p.aiuto ? ' (in aiuto)' : '') + (p.capo ? ' (capo)' : '') + (p.fuori ? ' (non assegnato)' : ''), c);
           var st = { inviato: v.conOre ? 'Inviato · ' + ore(p.ore) : 'Inviato', manca: 'Manca', assente: 'Assente' + (p.tipo ? ' · ' + p.tipo.toLowerCase() : ''), altrove: 'Ha inviato su un\'altra attività' }[p.stato];
           nuovo('span', 'lav-stato', st, c);
+          if (p.visto) nuovo('span', 'lav-visto', '👍 Visto da ' + p.visto, c);
           if (p.righe.length) {
             var cs = nuovo('div', 'lav-casse', null, riga);
             p.righe.forEach(function (x) {
@@ -7545,6 +7769,13 @@ function saluto(chi) {
       var bottoni = document.createElement('div');
       bottoni.className = 'azioni-richiesta';
       azioni(r, bottoni);
+      // Il parere del titolare sulle ferie lunghe: solo un consiglio, la decisione resta a chi approva.
+      if (perCapo && r.parere && r.stato === 'Da firmare') {
+        var pt = document.createElement('div');
+        pt.className = 'parere-titolare';
+        pt.textContent = '💬 Parere di ' + r.parere.da + ' (non vincolante): «' + r.parere.testo + '»';
+        testo.appendChild(pt);
+      }
       testo.appendChild(bottoni);
       var stato = document.createElement('span');
       stato.className = 'stato ' + r.stato.toLowerCase().replace(' ', '-');
@@ -8509,6 +8740,8 @@ function saluto(chi) {
           saluto(d.nome || 'Titolare');
           CONFIG.nonSelezionabili = d.nonSelezionabili || [];
           paginaTitolare(pin, d.oggi || oggi());
+          Notifiche.offri({ titolare: true, pin: pin }, 'Il venerdì ricevi il riepilogo della settimana; negli altri giorni solo le cose importanti ' +
+            '(malattie lunghe, treni oltre le ore dell\'ordine, punti bloccati nelle ispezioni).');
         })
         .withFailureHandler(ko)
         .accediTitolare(pin);
@@ -8522,17 +8755,17 @@ function saluto(chi) {
     };
     var sez = nuovo('section', 'titolare', null, document.querySelector('main'));
     sez.id = 'titolare';
-    nuovo('p', 'tit-nota', 'Pagina di sola consultazione: qui si guarda, non si modifica nulla.', sez);
+    nuovo('p', 'tit-nota', 'Qui si guarda il lavoro: non si assegna e non si modifica nulla. Puoi mettere il visto, scrivere al capo cantiere e dare un parere.', sez);
     var barra = nuovo('div', 'segmenti tit-schede', null, sez);
     barra.setAttribute('role', 'tablist');
     var zone = {}, caricate = {};
-    var schede = [['oggi', 'Oggi'], ['mese', 'Mese'], ['treni', 'Treni']];
+    var schede = [['oggi', 'Oggi'], ['settimana', 'Settimana'], ['mese', 'Mese'], ['treni', 'Treni'], ['note', 'Note']];
     var apri = function (k) {
       schede.forEach(function (s) {
         zone[s[0]].hidden = s[0] !== k;
         barra.querySelector('[data-k="' + s[0] + '"]').setAttribute('aria-pressed', String(s[0] === k));
       });
-      if (!caricate[k]) { caricate[k] = true; ({ oggi: caricaGiorno, mese: caricaMese, treni: caricaTreni })[k](); }
+      if (!caricate[k]) { caricate[k] = true; ({ oggi: caricaGiorno, settimana: caricaSettimana, mese: caricaMese, treni: caricaTreni, note: caricaNote })[k](); }
     };
     schede.forEach(function (s) {
       var b = nuovo('button', null, s[1], barra);
@@ -8574,6 +8807,7 @@ function saluto(chi) {
       r.attivita.forEach(function (v) {
         v.persone.forEach(function (p) {
           var x = persone[p.nome] = persone[p.nome] || { nome: p.nome, stato: p.stato, tipo: p.tipo, ore: 0, voci: [], att: [] };
+          if (p.visto) x.visto = true;
           if (p.stato === 'inviato') x.stato = 'inviato';
           else if (x.stato !== 'inviato' && p.stato === 'altrove') x.stato = 'altrove';
           if (p.righe.length) { x.ore += p.ore; x.voci.push({ v: v, p: p }); }
@@ -8608,11 +8842,29 @@ function saluto(chi) {
       var dl = nuovo('div', 'tit-blocco', null, boxG);
       nuovo('h3', null, 'Chi ha lavorato e su cosa', dl);
       if (!inviato.length) nuovo('p', 'spiega', 'Nessun lavoro inviato in questo giorno.', dl);
-      nuovo('p', 'spiega piccola', inviato.length ? 'Tocca un nome per vedere i treni e la lavorazione.' : '', dl);
+      nuovo('p', 'spiega piccola', inviato.length ? 'Tocca un nome per vedere i treni e la lavorazione. Con «Visto» la persona riceve un avviso: hai guardato il suo lavoro.' : '', dl);
+      var conLavoro = inviato.filter(function (x) { return x.voci.length; });
+      var daVedere = conLavoro.filter(function (x) { return !x.visto; });
+      var segnaVisto = function (nomi, b) {
+        b.disabled = true;
+        b.textContent = 'Attendi…';
+        google.script.run.withSuccessHandler(function () { caricaGiorno(); })
+          .withFailureHandler(function (e) { b.disabled = false; b.textContent = 'Riprova'; alert(e.message); })
+          .titolareVisto(pin, giorno, nomi);
+      };
+      if (daVedere.length > 1) {
+        var az = nuovo('div', 'tit-azioni', null, dl);
+        var tutti = bottone(az, '👍 Visto a tutti (' + daVedere.length + ')', 'invia', function () { segnaVisto(daVedere.map(function (x) { return x.nome; }), tutti); });
+      }
       inviato.sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(function (x) {
         var d = nuovo('details', 'tit-persona', null, dl);
         var s = nuovo('summary', null, null, d);
         nuovo('strong', null, x.nome, s);
+        if (x.visto) nuovo('span', 'tit-visto', '👍 Visto', s);
+        else if (x.voci.length) {
+          var bv = bottone(s, '👍 Visto', 'mini', function (b, ev) { segnaVisto([x.nome], bv); });
+          bv.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+        }
         nuovo('span', null, x.voci.map(function (y) { return y.v.nome; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).join(', ') + (x.ore ? ' · ' + ore(x.ore) : ''), s);
         x.voci.forEach(function (y) {
           var b = nuovo('div', 'tit-att', null, d);
@@ -8698,7 +8950,155 @@ function saluto(chi) {
     }
     cercaT.addEventListener('input', function () { if (treni) disegnaTreni(); });
 
+    // ----- Settimana: lo stesso riepilogo che arriva il venerdì con la notifica -----
+    var lunedi = (function () { var d = new Date(oggiIso + 'T12:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); })();
+    var lunediOggi = lunedi;
+    var testaS = nuovo('div', 'tit-giorno', null, zone.settimana);
+    var primaS = nuovo('button', 'azione', '◀', testaS);
+    var titoloS = nuovo('strong', null, '', testaS);
+    var dopoS = nuovo('button', 'azione', '▶', testaS);
+    primaS.type = dopoS.type = 'button';
+    primaS.setAttribute('aria-label', 'Settimana prima');
+    dopoS.setAttribute('aria-label', 'Settimana dopo');
+    var boxS = nuovo('div', null, null, zone.settimana);
+    var spostaS = function (n) { var d = new Date(lunedi + 'T12:00'); d.setDate(d.getDate() + 7 * n); lunedi = iso(d); caricaSettimana(); };
+    primaS.addEventListener('click', function () { spostaS(-1); });
+    dopoS.addEventListener('click', function () { spostaS(1); });
+    var breve = function (d) { return d.slice(8, 10) + '/' + d.slice(5, 7); };
+    function caricaSettimana() {
+      var dom = new Date(lunedi + 'T12:00'); dom.setDate(dom.getDate() + 6);
+      titoloS.textContent = 'Dal ' + breve(lunedi) + ' al ' + breve(iso(dom)) + (lunedi === lunediOggi ? ' (questa settimana)' : '');
+      dopoS.disabled = lunedi >= lunediOggi;
+      boxS.textContent = 'Carico…';
+      google.script.run.withSuccessHandler(disegnaSettimana)
+        .withFailureHandler(function (e) { boxS.textContent = 'Non caricato: ' + e.message; })
+        .titolareSettimana(pin, lunedi);
+    }
+    function disegnaSettimana(r) {
+      boxS.textContent = '';
+      var conta = nuovo('div', 'tit-conta', null, boxS);
+      [[formatta(Math.round(r.ore)), 'ore lavorate', 'ok'], [String(r.persone), 'persone al lavoro', ''], [String(r.treni.lavorati), 'treni lavorati', ''], [String(r.treni.finiti.length), 'treni finiti', r.treni.finiti.length ? 'ok' : '']].forEach(function (c) {
+        var b = nuovo('div', 'tit-num ' + c[2], null, conta);
+        nuovo('b', null, c[0], b);
+        nuovo('span', null, c[1], b);
+      });
+      var bc = nuovo('div', 'tit-blocco', null, boxS);
+      nuovo('h3', null, 'Ore per commessa', bc);
+      if (!r.commesse.length) nuovo('p', 'spiega', 'Nessun lavoro inviato in questa settimana.', bc);
+      else {
+        var tab = nuovo('table', 'tit-tab', null, bc);
+        r.commesse.forEach(function (c) {
+          var tr = nuovo('tr', null, null, tab);
+          nuovo('td', null, c.commessa + ' · ' + c.persone + ' pers.', tr);
+          nuovo('td', null, ore(c.ore), tr);
+        });
+      }
+      if (r.treni.finiti.length || r.treni.oltre.length) {
+        var bt = nuovo('div', 'tit-blocco', null, boxS);
+        nuovo('h3', null, 'Treni', bt);
+        if (r.treni.finiti.length) nuovo('p', null, 'Finiti: ' + r.treni.finiti.join(', '), bt);
+        if (r.treni.oltre.length) nuovo('p', null, 'Oltre le ore dell\'ordine: ' + r.treni.oltre.map(function (t) { return t.treno + ' (+' + formatta(Math.round(t.oltre)) + ' h)'; }).join(', '), bt);
+      }
+      var ba = nuovo('div', 'tit-blocco', null, boxS);
+      nuovo('h3', null, 'Ferie, malattie e permessi', ba);
+      var nessuno = true;
+      [['Ferie', 'Ferie'], ['Malattia', 'Malattia'], ['Permesso', 'Permessi']].forEach(function (t) {
+        var el = r.assenze[t[0]] || [];
+        if (!el.length) return;
+        nessuno = false;
+        nuovo('p', null, t[1] + ': ' + el.map(function (a) {
+          return a.nome + ' (' + (a.ore ? formatta(a.ore) + ' h' : a.dal === a.al ? breve(a.dal) : breve(a.dal) + '→' + breve(a.al)) + ')';
+        }).join(', '), ba);
+      });
+      if (nessuno) nuovo('p', 'spiega', 'Nessuno.', ba);
+    }
+
+    // ----- Note: messaggi solo per il capo cantiere e parere sulle ferie lunghe -----
+    var boxN = nuovo('div', null, null, zone.note);
+    function caricaNote() {
+      boxN.textContent = 'Carico…';
+      google.script.run.withSuccessHandler(disegnaNote)
+        .withFailureHandler(function (e) { boxN.textContent = 'Non caricato: ' + e.message; }).titolareNote(pin);
+    }
+    var dataOra = function (s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + ' alle ' + s.slice(11, 16) : ''; };
+    function disegnaNote(r) {
+      boxN.textContent = '';
+      var bn = nuovo('div', 'tit-blocco', null, boxN);
+      nuovo('h3', null, 'Scrivi al capo cantiere', bn);
+      nuovo('p', 'spiega piccola', 'La nota arriva solo al capo cantiere, con una notifica. I dipendenti non la vedono: decide lui cosa farne.', bn);
+      var ta = nuovo('textarea', null, null, bn);
+      ta.maxLength = 1000;
+      ta.setAttribute('aria-label', 'Nota per il capo cantiere');
+      var az = nuovo('div', 'tit-azioni', null, bn);
+      var esito = nuovo('p', 'spiega', '', bn);
+      var manda = bottone(az, 'Manda al capo cantiere', 'invia', function () {
+        if (!ta.value.trim()) { esito.textContent = 'Scrivi prima la nota.'; return; }
+        manda.disabled = true;
+        google.script.run.withSuccessHandler(function (x) { disegnaNote(x); alert('Nota mandata al capo cantiere.'); })
+          .withFailureHandler(function (e) { manda.disabled = false; esito.textContent = e.message; })
+          .titolareScriviNota(pin, ta.value);
+      });
+      if (r.note.length) {
+        nuovo('h3', null, 'Le tue note', bn);
+        r.note.slice(0, 20).forEach(function (n) {
+          var riga = nuovo('div', 'tit-nota-riga', null, bn);
+          nuovo('div', null, n.testo, riga);
+          nuovo('small', null, 'Mandata il ' + dataOra(n.il) + ' · ' + (n.letta ? '✓ letta il ' + dataOra(n.letta) : 'non ancora letta'), riga);
+        });
+      }
+      var bf = nuovo('div', 'tit-blocco', null, boxN);
+      nuovo('h3', null, 'Ferie lunghe da decidere', bf);
+      nuovo('p', 'spiega piccola', 'Puoi lasciare un parere: lo vedono il capo cantiere e chi approva. È solo un consiglio, decidono loro.', bf);
+      if (!r.ferie.length) nuovo('p', 'spiega', 'Nessuna richiesta di ferie lunghe in attesa.', bf);
+      r.ferie.forEach(function (f) {
+        var riga = nuovo('div', 'tit-nota-riga', null, bf);
+        nuovo('strong', null, f.nome, riga);
+        nuovo('div', null, 'Ferie dal ' + breve(f.dal) + ' al ' + breve(f.al) + ' · ' + f.giorni + ' giorni lavorativi' + (f.motivo ? ' · ' + f.motivo : ''), riga);
+        nuovo('small', null, 'La approvano: ' + f.approvatori, riga);
+        var t = nuovo('textarea', null, null, riga);
+        t.maxLength = 500;
+        t.style.minHeight = '60px';
+        t.placeholder = 'Il tuo parere (facoltativo)';
+        t.value = f.parere ? f.parere.testo : '';
+        var a2 = nuovo('div', 'tit-azioni', null, riga);
+        var b = bottone(a2, f.parere ? 'Aggiorna il parere' : 'Lascia il parere', 'invia', function () {
+          b.disabled = true;
+          google.script.run.withSuccessHandler(function (x) { disegnaNote(x); })
+            .withFailureHandler(function (e) { b.disabled = false; alert(e.message); })
+            .titolareParere(pin, f.id, t.value);
+        });
+        if (f.parere) nuovo('small', null, 'Parere lasciato il ' + dataOra(f.parere.il) + '. Per toglierlo cancella il testo e premi Aggiorna.', riga);
+      });
+    }
+
     apri('oggi');
+  }
+
+  // Gestione Master: le note che il titolare manda al capo cantiere (aprendole si segnano come lette).
+  function mostraNoteTitolare(cred) {
+    google.script.run.withSuccessHandler(function (d) {
+      if (!d || !d.note || !d.note.length) return;
+      var main = document.querySelector('main');
+      var det = document.createElement('details');
+      det.className = 'scheda note-titolare';
+      var s = nuovo('summary', null, '📝 Note da ' + d.da, det);
+      var bollo = d.nuove ? nuovo('span', 'nuove', d.nuove === 1 ? '1 nuova' : d.nuove + ' nuove', s) : null;
+      nuovo('p', 'spiega piccola', 'Le scrive il titolare solo per te: i dipendenti non le vedono.', det);
+      d.note.forEach(function (n) {
+        var riga = nuovo('div', 'tit-nota-riga', null, det);
+        nuovo('div', null, n.testo, riga);
+        nuovo('small', null, n.il.slice(8, 10) + '/' + n.il.slice(5, 7) + ' alle ' + n.il.slice(11, 16), riga);
+      });
+      det.open = d.nuove > 0;
+      var segna = function () {
+        if (!bollo) return;
+        google.script.run.withSuccessHandler(function () { if (bollo) { bollo.remove(); bollo = null; } })
+          .withFailureHandler(function () {}).noteDelTitolare(cred, true);
+      };
+      det.addEventListener('toggle', function () { if (det.open) segna(); });
+      if (det.open) segna();
+      main.insertBefore(det, main.firstChild);
+    }).withFailureHandler(function () {}).noteDelTitolare(cred, false);
   }
 
   function avviaPersonale() {
@@ -9031,22 +9431,49 @@ function saluto(chi) {
     if (iniziali) disegna(iniziali);
     // Con richieste nuove la sezione si apre da sola: l'avviso si vede subito.
     if (iniziali && iniziali.nuove) $('richieste').open = true;
-    var segna = function () {
+    // "nuova" resta evidenziata finché la pagina è aperta, anche dopo averla vista.
+    var evidenziate = {}, conosciute = null, inCorso = false;
+    if (iniziali) {
+      conosciute = {};
+      iniziali.richieste.forEach(function (x) { conosciute[x.id] = true; if (x.nuova) evidenziate[x.id] = true; });
+    }
+    var segna = function (automatico) {
+      if (inCorso) return;
+      inCorso = true;
       google.script.run
         .withSuccessHandler(function (d) {
-          // "nuova" resta evidenziata finché la pagina è aperta, anche dopo averla vista.
-          if (iniziali) d.richieste.forEach(function (r) {
-            if (iniziali.richieste.some(function (x) { return x.id === r.id && x.nuova; })) r.nuova = true;
+          inCorso = false;
+          // Arrivate mentre la pagina era aperta: evidenziate come nuove e la sezione si apre.
+          var arrivate = 0;
+          d.richieste.forEach(function (r) {
+            if (conosciute && !conosciute[r.id]) { evidenziate[r.id] = true; arrivate++; }
+            if (evidenziate[r.id]) r.nuova = true;
           });
+          conosciute = {};
+          d.richieste.forEach(function (r) { conosciute[r.id] = true; });
           d.nuove = d.richieste.filter(function (r) { return r.nuova; }).length;
-          // Se qualcuno sta già firmando, l'elenco non si ridisegna sotto le sue dita.
-          disegna(d, !!$('elenco-richieste').querySelector('.pannello-firma'));
+          // Se qualcuno sta firmando o confermando, l'elenco non si ridisegna sotto le sue dita.
+          var occupato = !!$('elenco-richieste').querySelector('.pannello-firma, .conferma');
+          disegna(d, occupato);
+          if (arrivate && automatico) {
+            if (!$('richieste').open) $('richieste').open = true;
+            avviso(arrivate === 1 ? 'È arrivata una nuova richiesta.' : 'Sono arrivate ' + arrivate + ' nuove richieste.', true);
+          }
         })
-        .withFailureHandler(function (err) { avviso(err.message); })
+        .withFailureHandler(function (err) { inCorso = false; if (!automatico) avviso(err.message); })
         .segnaRichiesteViste(credServer);
     };
     if ($('richieste').open) segna();
     $('richieste').addEventListener('toggle', function () { if ($('richieste').open) segna(); });
+    // Si aggiorna da sola: ogni 30 secondi e quando si torna sulla pagina (solo se la pagina si vede).
+    var controllaNuove = function () { if (!document.hidden) segna(true); };
+    setInterval(controllaNuove, 30000);
+    document.addEventListener('visibilitychange', controllaNuove);
+    window.addEventListener('focus', controllaNuove);
+    // Appena arriva una notifica push (es. una richiesta nuova), la lista si aggiorna subito, senza aspettare.
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data && e.data.ldPush) controllaNuove();
+    });
   }
 
   $('chiudi-documento').addEventListener('click', function () { $('documento').hidden = true; });
@@ -10793,6 +11220,9 @@ function saluto(chi) {
       });
     };
     disegnaBottoni();
+    // Per la navigazione a sezioni (in basso / a sinistra): le schede di questa pagina e come aprirle.
+    window.navSchede = { presenti: presenti, attiva: function () { return schedaAttiva; } };
+    if (window.navSezioniAggiorna) window.navSezioniAggiorna();
     // Ordina le schede: frecce su e giù, salvato per questa persona.
     var salvaOrdine = function () {
       var lista = presenti.map(function (x) { return x.id; });

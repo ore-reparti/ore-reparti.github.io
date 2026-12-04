@@ -1,6 +1,6 @@
 // La pagina si prende sempre fresca dal sito (così si vede subito l'ultima versione); la copia salvata
 // serve solo se manca la rete o il sito non risponde entro 4 secondi. I dati arrivano sempre dal server.
-var CACHE = 'ld-montaggi-8235cfaba4';
+var CACHE = 'ld-montaggi-5c9779e0c9';
 var FILE = ['./index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png', './icona-maskable.png'];
 
 self.addEventListener('install', function (e) {
@@ -55,7 +55,11 @@ self.addEventListener('push', function (e) {
   var url = new URL('./' + (d.pagina || ''), self.registration.scope).href;
   var opzioni = { body: d.testo || '', icon: 'icona-192.png', badge: 'icona-192.png', data: { url: url } };
   if (d.tag) { opzioni.tag = d.tag; opzioni.renotify = true; }
-  e.waitUntil(self.registration.showNotification(d.titolo || 'LD Montaggi', opzioni));
+  // Le pagine dell'app già aperte lo sanno subito (es. la lista delle richieste si aggiorna da sola).
+  var avvisaPagine = self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (pagine) {
+    pagine.forEach(function (p) { p.postMessage({ ldPush: d }); });
+  }).catch(function () {});
+  e.waitUntil(Promise.all([self.registration.showNotification(d.titolo || 'LD Montaggi', opzioni), avvisaPagine]));
 });
 
 self.addEventListener('notificationclick', function (e) {
