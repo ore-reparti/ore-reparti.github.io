@@ -2132,7 +2132,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '9c475e6701';
+var VERSIONE_PAGINA = 'c4e5b0fdf4';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2342,16 +2342,27 @@ var VERSIONE_PAGINA = '9c475e6701';
     valido = false;
     if (e.touches.length !== 1) return;
     var t = e.touches[0], largo = (e.target.ownerDocument && e.target.ownerDocument.defaultView || window).innerWidth;
-    if (t.clientX < 24 || t.clientX > largo - 24) return;
+    if (t.clientX < 16 || t.clientX > largo - 16) return;
     if (document.documentElement.classList.contains('guida-tg-aperta')) return;
     if (scorreDiLato(e.target)) return;
     x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); valido = true;
   };
+  // Scatta già mentre il dito scorre (non serve staccarlo); alla fine, anche un colpo breve ma veloce.
+  var muovi = function (e) {
+    if (!valido || e.touches.length !== 1) return;
+    var t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx)) { valido = false; return; }
+    if (Math.abs(dx) >= 55 && Math.abs(dy) < Math.abs(dx) * 0.7) { valido = false; vai(dx, e); }
+  };
   var fine = function (e) {
     if (!valido) return;
     valido = false;
-    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    if (Date.now() - t0 > 700 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, tempo = Date.now() - t0;
+    var veloce = tempo < 300 && Math.abs(dx) >= 30;
+    if (tempo > 1000 || (Math.abs(dx) < 45 && !veloce) || Math.abs(dy) > Math.abs(dx) * 0.75) return;
+    vai(dx, e);
+  };
+  var vai = function (dx, e) {
     var vista = e.target.ownerDocument && e.target.ownerDocument.defaultView || window;
     var sel = vista.getSelection && vista.getSelection();
     if (sel && String(sel).length) return;
@@ -2372,6 +2383,7 @@ var VERSIONE_PAGINA = '9c475e6701';
     if (!doc || doc.__swipe) return;
     doc.__swipe = true;
     doc.addEventListener('touchstart', inizio, { passive: true });
+    doc.addEventListener('touchmove', muovi, { passive: true });
     doc.addEventListener('touchend', fine, { passive: true });
   };
   window.agganciaSwipe(document);
