@@ -1398,7 +1398,7 @@ html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 au
 .luci-natale i{width:7px;height:10px;border-radius:50% 50% 45% 45%;box-shadow:0 0 6px 1px currentColor;animation:luce-natale 2.4s ease-in-out infinite}
 @keyframes luce-natale{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
 @keyframes stella-natale{0%,100%{filter:drop-shadow(0 0 2px #ffd166)}50%{filter:drop-shadow(0 0 7px #ffd166)}}
-.binario-natale{position:relative;height:72px;margin:4px -16px -4px;overflow:hidden;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9edf1'/%3E%3Cstop offset='.45' stop-color='%239aa3ab'/%3E%3Cstop offset='1' stop-color='%234b525a'/%3E%3C/linearGradient%3E%3CradialGradient id='l'%3E%3Cstop offset='0' stop-color='%23ffe3a0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ffe3a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 68 Q10 64 22 67 Q36 63 50 67 Q66 64 80 67 Q96 63 112 67 Q128 64 142 67 Q160 63 180 68 L180 72 L0 72 Z' fill='%23fff' opacity='.9'/%3E%3Crect x='4' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='4' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='19' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='19' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='34' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='34' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='49' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='49' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='64' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='64' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='79' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='79' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='94' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='94' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='109' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='109' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='124' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='124' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='139' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='139' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='154' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='154' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='169' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='169' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='0' y='60' width='180' height='3.4' fill='url(%23r)'/%3E%3Crect x='0' y='60.3' width='180' height='.7' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='140' cy='22' r='14' fill='url(%23l)'/%3E%3Crect x='139' y='24' width='2.2' height='38' fill='%232f3337'/%3E%3Cpath d='M135 18 L145 18 L143.5 26 L136.5 26 Z' fill='%232f3337'/%3E%3Crect x='137' y='19.5' width='6' height='5.5' fill='%23ffd98a'/%3E%3Cpath d='M134 18 Q140 12 146 18 Z' fill='%23fff'/%3E%3C/svg%3E") left bottom/180px 72px repeat-x}
+.binario-natale{position:relative;height:72px;margin:4px -16px -4px;overflow:visible;clip-path:inset(-60px 0 0 0);z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9edf1'/%3E%3Cstop offset='.45' stop-color='%239aa3ab'/%3E%3Cstop offset='1' stop-color='%234b525a'/%3E%3C/linearGradient%3E%3CradialGradient id='l'%3E%3Cstop offset='0' stop-color='%23ffe3a0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ffe3a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 68 Q10 64 22 67 Q36 63 50 67 Q66 64 80 67 Q96 63 112 67 Q128 64 142 67 Q160 63 180 68 L180 72 L0 72 Z' fill='%23fff' opacity='.9'/%3E%3Crect x='4' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='4' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='19' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='19' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='34' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='34' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='49' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='49' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='64' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='64' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='79' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='79' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='94' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='94' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='109' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='109' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='124' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='124' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='139' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='139' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='154' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='154' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='169' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='169' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='0' y='60' width='180' height='3.4' fill='url(%23r)'/%3E%3Crect x='0' y='60.3' width='180' height='.7' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='140' cy='22' r='14' fill='url(%23l)'/%3E%3Crect x='139' y='24' width='2.2' height='38' fill='%232f3337'/%3E%3Cpath d='M135 18 L145 18 L143.5 26 L136.5 26 Z' fill='%232f3337'/%3E%3Crect x='137' y='19.5' width='6' height='5.5' fill='%23ffd98a'/%3E%3Cpath d='M134 18 Q140 12 146 18 Z' fill='%23fff'/%3E%3C/svg%3E") left bottom/180px 72px repeat-x}
 .babbo-muletto{position:absolute;left:0;bottom:6px;width:114px;height:64px;pointer-events:none;visibility:hidden;transform:translateX(-130px)}
 .babbo-muletto svg{width:114px;height:64px;display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .babbo-muletto.via{visibility:visible;animation:babbo-guida 20s linear forwards}
@@ -1408,7 +1408,9 @@ html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 au
 .babbo-muletto .lucine circle{animation:luce-natale 1.4s ease-in-out infinite}
 .babbo-muletto .lucine circle:nth-child(2n){animation-delay:.7s}
 .babbo-muletto .faro{animation:luce-natale 1.6s ease-in-out infinite}
-.babbo-muletto .ohoh{position:absolute;left:116px;bottom:34px;background:#fff;color:#c1121f;font:800 11px/1 system-ui,sans-serif;padding:4px 8px;border-radius:10px 10px 10px 2px;font-size:12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2);opacity:0}
+.babbo-muletto .ohoh{position:absolute;left:40px;bottom:calc(100% + 4px);background:#fff;color:#c1121f;font:800 11px/1 system-ui,sans-serif;padding:4px 8px;border-radius:10px 10px 10px 3px;font-size:12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2);opacity:0}
+/* La vignetta esce dalla testa di Babbo Natale: sta sopra di lui, con la punta in giù verso il cappello. */
+.babbo-muletto .ohoh::after{content:'';position:absolute;left:8px;bottom:-7px;border:4px solid transparent;border-top:8px solid #fff;border-left-width:2px}
 .babbo-muletto.via .ohoh{animation:babbo-ohoh 20s linear forwards}
 @media print{.babbo-muletto,.binario-natale{display:none}}
 html.guida-tg-aperta .babbo-muletto,html.guida-tg-aperta .binario-natale{display:none}
@@ -1418,7 +1420,7 @@ html.natale body header.capo-cantiere::after{display:none !important}
 @keyframes babbo-sobbalza{from{transform:translateY(0)}to{transform:translateY(-1px)}}
 @keyframes babbo-ruota{to{transform:rotate(360deg)}}
 @keyframes babbo-lampeggia{0%{opacity:1}100%{opacity:.25}}
-@keyframes babbo-ohoh{0%,20%{opacity:0}24%,50%{opacity:1}54%,100%{opacity:0}}
+@keyframes babbo-ohoh{0%,22%{opacity:0}26%,52%{opacity:1}56%,100%{opacity:0}}
 .albero-sfondo{flex:none;margin-left:auto;margin-right:8px;width:78px;margin-top:-6px;margin-bottom:-6px;pointer-events:none;line-height:0;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
 .albero-sfondo + .aiuto{margin-left:0}
 .albero-sfondo path{stroke-width:6.5px}
@@ -1445,7 +1447,7 @@ html body #squadra .sq-filtri .sq-seg button:not(#_){flex:1 1 0;min-width:0}
   .albero-sfondo{width:46px !important;margin-right:2px}
   .binario-natale{height:58px !important}
   .babbo-muletto,.babbo-muletto svg{width:92px !important;height:52px !important}
-  .babbo-muletto .ohoh{left:94px !important;bottom:26px !important}
+  .babbo-muletto .ohoh{left:31px !important;bottom:calc(100% + 3px) !important}
 }
 .swipe-dove{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:60;pointer-events:none;opacity:0;
   background:rgba(23,56,60,.92);color:#fff;font:700 15px/1.2 -apple-system,system-ui,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .18s,transform .18s}
@@ -1463,6 +1465,20 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
 #nav-sezioni button[aria-pressed=true] { background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%); color: #fff; }
 #nav-sezioni .num { position: absolute; top: 3px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3b30; color: #fff; font: 700 11px/18px system-ui; text-align: center; }
 #nav-sezioni button.da-fare:not([aria-pressed=true]) { color: #b3261e; }
+/* Sul telefono la barra in basso è di «vetro liquido»: trasparente, sfoca e ravviva quello che passa sotto, con riflessi sui bordi. */
+@media (max-width: 899px) {
+  html.nav-nuova #nav-sezioni { border-radius: 30px; padding: 6px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .22) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, .55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .25), inset 0 0 22px rgba(255, 255, 255, .18), 0 10px 30px rgba(10, 40, 44, .28); }
+  #nav-sezioni button { border-radius: 24px; color: #183f43; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); transition: background .25s, transform .2s; }
+  #nav-sezioni button:active { transform: scale(.94); }
+  /* La sezione aperta: una «lente» di vetro più chiaro, non più il pieno verde. */
+  #nav-sezioni button[aria-pressed=true] { color: #0f5d60; text-shadow: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .5) 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(15, 93, 96, .12), 0 3px 10px rgba(10, 40, 44, .16); }
+}
 html.nav-nuova #nav-fogli { display: block; margin: 0 0 14px; }
 #nav-fogli .fogli-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 4px 8px; }
 #nav-fogli .fogli-testa strong { font-size: 22px; line-height: 1.1; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .25); }
@@ -2190,7 +2206,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '7e35e98894';
+var VERSIONE_PAGINA = '068809e1cf';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
