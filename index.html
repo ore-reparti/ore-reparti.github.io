@@ -1486,6 +1486,44 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
     background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .5) 100%);
     box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(15, 93, 96, .12), 0 3px 10px rgba(10, 40, 44, .16); }
 }
+/* Pagina del dipendente, sul telefono: le sue schede (Lavoro, Assenze, Attrezzi, DPI, Abbigliamento) diventano
+   la barra in basso di vetro, come le sezioni dei capi. Solo la pagina del dipendente (html.pagina-dipendente). */
+@media (max-width: 899px) {
+  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore:not([hidden]):not(#_) {
+    display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px !important;
+    position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40;
+    max-width: 560px; margin: 0 auto !important; padding: 6px !important; border-radius: 30px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .22) 100%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(160%) !important; backdrop-filter: blur(14px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, .55) !important; transform: translateZ(0);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .25), inset 0 0 22px rgba(255, 255, 255, .18), 0 10px 30px rgba(10, 40, 44, .28) !important; }
+  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button:not([hidden]):not(#_) {
+    position: relative !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 3px !important;
+    flex: none !important; width: auto !important; min-width: 0 !important; min-height: 54px !important; padding: 6px 2px 5px !important; margin: 0 !important;
+    border-radius: 24px !important; border: 0 !important; background: none !important; box-shadow: none !important;
+    font: 600 11px/1.1 -apple-system, system-ui, sans-serif !important; color: #183f43 !important; text-align: center;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .12s; }
+  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button:active { transform: scale(.92); }
+  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button[aria-pressed=true]:not(#_) {
+    color: #0f5d60 !important; background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .5) 100%) !important;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(15, 93, 96, .12), 0 3px 10px rgba(10, 40, 44, .16) !important; }
+  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button[aria-pressed=true] * { color: #0f5d60 !important; }
+  html.pagina-dipendente #viste-operatore button .icona-scheda { display: block !important; line-height: 0; margin: 0 !important; }
+  html.pagina-dipendente #viste-operatore::before, html.pagina-dipendente #viste-operatore::after { display: none !important; }
+  html.pagina-dipendente #viste-operatore { overflow: visible !important; }
+  html.pagina-dipendente #viste-operatore button .icona-scheda svg { width: 23px; height: 23px; }
+  html.pagina-dipendente #viste-operatore button > span:not(.icona-scheda) { display: block !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.pagina-dipendente #viste-operatore .badge-scheda { position: absolute; top: 2px; right: calc(50% - 24px); margin: 0; min-width: 18px; padding: 0 5px; }
+  /* Lo spazio in fondo, perché la barra non copra l'ultima riga. */
+  html.pagina-dipendente body:has(#modulo:not(.pin-obbligato) #viste-operatore:not([hidden])) main { padding-bottom: 96px !important; }
+  /* «Totale ore / Invia» resta in vista, appena sopra la barra delle schede, come un riquadro di vetro staccato. */
+  html.pagina-dipendente body:has(#modulo:not(.pin-obbligato) #viste-operatore:not([hidden])) #barra-modulo:not([hidden]) {
+    left: 10px !important; right: 10px !important; bottom: calc(76px + env(safe-area-inset-bottom)) !important; max-width: 560px; margin: 0 auto;
+    padding: 8px 10px 8px 16px !important; border-radius: 22px !important; border: 1px solid rgba(255, 255, 255, .6);
+    background: rgba(255, 255, 255, .84) !important; -webkit-backdrop-filter: blur(14px) saturate(160%) !important; backdrop-filter: blur(14px) saturate(160%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 8px 22px rgba(10, 40, 44, .2); }
+  html.pagina-dipendente body:has(#modulo:not(.pin-obbligato) #viste-operatore:not([hidden])):has(#barra-modulo:not([hidden])) main { padding-bottom: 170px !important; }
+}
 html.nav-nuova #nav-fogli { display: block; margin: 0 0 14px; }
 #nav-fogli .fogli-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 4px 8px; }
 #nav-fogli .fogli-testa strong { font-size: 22px; line-height: 1.1; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .25); }
@@ -2213,7 +2251,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '0d6b4a7a69';
+var VERSIONE_PAGINA = 'aa41b3803f';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -11780,6 +11818,16 @@ function saluto(chi) {
   } else if (CONFIG.vista === 'report') {
     avviaPaginaReport();
   } else {
+    // Pagina del dipendente: sul telefono le sue schede vanno nella barra in basso (vedi lo stile «pagina-dipendente»).
+    document.documentElement.classList.add('pagina-dipendente');
+    // Sul telefono, nella barra in basso, le scritte lunghe in breve (sul computer restano intere).
+    if (window.matchMedia && matchMedia('(max-width: 899px)').matches) {
+      [['vista-miei-attrezzi', 'Attrezzi'], ['vista-mio-abb', 'Vestiario']].forEach(function (x) {
+        var sp = document.querySelector('#' + x[0] + ' > span:not(.icona-scheda)');
+        var t = sp && sp.firstChild;
+        if (t && t.nodeType === 3) t.nodeValue = x[1] + (t.nodeValue.slice(-1) === ' ' ? ' ' : '');
+      });
+    }
     avviaOperatore();
   }
 })();
