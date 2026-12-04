@@ -2135,7 +2135,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '7133849733';
+var VERSIONE_PAGINA = '57a8f708de';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2320,10 +2320,11 @@ var VERSIONE_PAGINA = '7133849733';
     setInterval(parti, 90000);
   });
 })();
-// Swipe a destra/sinistra sulla pagina = scheda accanto (come premere il tasto della scheda vicina).
+// Swipe a destra/sinistra: in alto (testata) = scheda accanto; nel resto della pagina = sottoscheda accanto
+// (se la pagina non ha sottoschede, scheda accanto). Come premere il tasto vicino.
 // Non parte da campi, tabelle o strisce che scorrono di lato, né dal bordo dello schermo (lì c'è l'«indietro» del telefono).
 (function () {
-  var x0 = 0, y0 = 0, t0 = 0, valido = false;
+  var x0 = 0, y0 = 0, t0 = 0, valido = false, alto = false;
   var scorreDiLato = function (el) {
     var doc = el && el.ownerDocument, vista = doc && doc.defaultView;
     for (; el && el.nodeType === 1 && el !== doc.body; el = el.parentElement) {
@@ -2341,6 +2342,14 @@ var VERSIONE_PAGINA = '7133849733';
     for (var k = 0; k < altre.length; k++) if (visibile(altre[k])) return altre[k];
     return null;
   };
+  var barraSotto = function () {
+    var c = ['#sotto-schede', '#av-schede', '#squadra .sq-viste'];
+    for (var i = 0; i < c.length; i++) {
+      var b = document.querySelector(c[i]);
+      if (visibile(b) && b.querySelector('[aria-pressed="true"]')) return b;
+    }
+    return null;
+  };
   var inizio = function (e) {
     valido = false;
     if (e.touches.length !== 1) return;
@@ -2348,6 +2357,7 @@ var VERSIONE_PAGINA = '7133849733';
     if (t.clientX < 16 || t.clientX > largo - 16) return;
     if (document.documentElement.classList.contains('guida-tg-aperta')) return;
     if (scorreDiLato(e.target)) return;
+    alto = e.target.ownerDocument === document && !!(e.target.closest && e.target.closest('body > header, #viste-capo, #viste-operatore'));
     x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); valido = true;
   };
   // Scatta già mentre il dito scorre (non serve staccarlo); alla fine, anche un colpo breve ma veloce.
@@ -2369,7 +2379,7 @@ var VERSIONE_PAGINA = '7133849733';
     var vista = e.target.ownerDocument && e.target.ownerDocument.defaultView || window;
     var sel = vista.getSelection && vista.getSelection();
     if (sel && String(sel).length) return;
-    var barra = barraSchede();
+    var sotto = alto ? null : barraSotto(), barra = sotto || barraSchede();
     if (!barra) return;
     var tasti = [].filter.call(barra.querySelectorAll('button'), function (b) { return visibile(b) && !b.disabled; });
     var ora = tasti.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
@@ -2378,7 +2388,7 @@ var VERSIONE_PAGINA = '7133849733';
     if (!dopo) return;
     dopo.click();
     try { dopo.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (er) {}
-    var m = document.querySelector('main');
+    var m = sotto ? null : document.querySelector('main');
     if (m) { m.classList.remove('scivola-sx', 'scivola-dx'); void m.offsetWidth; m.classList.add(dx < 0 ? 'scivola-sx' : 'scivola-dx'); }
   };
   // Anche dentro le pagine in cornice (Avanzamenti): i tocchi lì non arrivano alla pagina, si ascoltano dentro.
