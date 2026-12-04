@@ -2070,7 +2070,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '08df7f870c';
+var VERSIONE_PAGINA = 'b4d835dcf4';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8418,6 +8418,7 @@ function saluto(chi) {
           // Una scheda per argomento: Malattie, Ferie e permessi, Assenze, Riepilogo.
           avviaMod25(cred);
           if (d.io) avviaLavoroCapo(pin);
+          if (d.pinDaCambiare) cambioPinPrimoAccesso(pin);
           // Il capo del personale non compila le ore: niente «Il mio lavoro»; delle sue cose solo l'abbigliamento.
           avviaSchede(!!d.io, SCHEDE_PERSONALE, { cred: cred, ordine: d.ordineSchede, senzaOre: true,
             bottoniCose: ['vista-mio-abb'], testoCose: 'Abbigliamento' });
