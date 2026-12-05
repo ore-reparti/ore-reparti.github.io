@@ -1,6 +1,6 @@
 // La pagina si prende sempre fresca dal sito (così si vede subito l'ultima versione); la copia salvata
 // serve solo se manca la rete o il sito non risponde entro 4 secondi. I dati arrivano sempre dal server.
-var CACHE = 'ld-montaggi-2d7afb9b55';
+var CACHE = 'ld-montaggi-25fa68da3b';
 var FILE = ['./index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png', './icona-maskable.png'];
 
 self.addEventListener('install', function (e) {
@@ -53,7 +53,9 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { testo: e.data ? e.data.text() : '' }; }
   var url = new URL('./' + (d.pagina || ''), self.registration.scope).href;
-  var opzioni = { body: d.testo || '', icon: 'icona-192.png', badge: 'icona-192.png', data: { url: url } };
+  // Dove porta il tocco: i messaggi nella sezione Messaggi, le richieste di ferie e permessi nella loro scheda.
+  var apri = /^(messaggio|messaggio-titolare|nota-titolare)$/.test(d.tag || '') ? 'messaggi' : /^Richiesta di/.test(d.titolo || '') ? 'ferie' : '';
+  var opzioni = { body: d.testo || '', icon: 'icona-192.png', badge: 'icona-192.png', data: { url: url, apri: apri } };
   if (d.tag) { opzioni.tag = d.tag; opzioni.renotify = true; }
   // Le pagine dell'app già aperte lo sanno subito (es. la lista delle richieste si aggiorna da sola).
   var avvisaPagine = self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (pagine) {
@@ -65,11 +67,16 @@ self.addEventListener('push', function (e) {
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  var apri = (e.notification.data && e.notification.data.apri) || '';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (finestre) {
     var uguale = finestre.filter(function (f) { return f.url.split('#')[0] === url; })[0];
-    // Una finestra dell'app già aperta si porta davanti così com'è (niente lavoro perso); altrimenti si apre la pagina.
+    // Una finestra dell'app già aperta si porta davanti (niente lavoro perso) e va alla sezione giusta;
+    // altrimenti si apre la pagina, che dopo l'accesso va da sola alla sezione.
     var aperta = uguale || finestre.filter(function (f) { return f.url.indexOf(self.registration.scope) === 0; })[0];
-    if (aperta && 'focus' in aperta) return aperta.focus();
-    return self.clients.openWindow(url);
+    if (aperta && 'focus' in aperta) {
+      if (apri) aperta.postMessage({ ldApri: apri });
+      return aperta.focus();
+    }
+    return self.clients.openWindow(url + (apri ? '#apri=' + apri : ''));
   }));
 });

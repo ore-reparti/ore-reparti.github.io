@@ -159,6 +159,8 @@
   .punto-nuovo textarea { width: 100%; margin-bottom: 4px; }
   .punto-nuovo select { width: 100%; }
   .zona-report .report-operatore { margin: 8px 0 12px; }
+  .tasto-ispezioni { display: block; width: 100%; margin: 8px 0 4px; text-align: left; }
+  .tasto-ispezioni[hidden] { display: none; }
   .scelta-tutte { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; background: #fff4e5; border-radius: 10px; }
   .scelta-tutte strong { flex: 1; min-width: 160px; }
   .coda-mom { border: 2px solid #ff9f0a; border-radius: 12px; padding: 12px; margin: 12px 0; background: #fffaf2; }
@@ -1436,7 +1438,7 @@ html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 au
 /* Le lucine cambiano solo l'opacità: il telefono la anima da solo, senza ridisegnare la pagina a ogni battito. */
 @keyframes luce-natale{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes stella-natale{0%,100%{filter:drop-shadow(0 0 2px #ffd166)}50%{filter:drop-shadow(0 0 7px #ffd166)}}
-.binario-natale{position:relative;height:72px;margin:4px -16px -4px;overflow:visible;clip-path:inset(-60px 0 0 0);z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9edf1'/%3E%3Cstop offset='.45' stop-color='%239aa3ab'/%3E%3Cstop offset='1' stop-color='%234b525a'/%3E%3C/linearGradient%3E%3CradialGradient id='l'%3E%3Cstop offset='0' stop-color='%23ffe3a0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ffe3a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 68 Q10 64 22 67 Q36 63 50 67 Q66 64 80 67 Q96 63 112 67 Q128 64 142 67 Q160 63 180 68 L180 72 L0 72 Z' fill='%23fff' opacity='.9'/%3E%3Crect x='4' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='4' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='19' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='19' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='34' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='34' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='49' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='49' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='64' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='64' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='79' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='79' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='94' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='94' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='109' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='109' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='124' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='124' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='139' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='139' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='154' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='154' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='169' y='63.5' width='9' height='5' rx='1' fill='%234a3424'/%3E%3Crect x='169' y='62.8' width='9' height='1.8' rx='.9' fill='%23fff'/%3E%3Crect x='0' y='60' width='180' height='3.4' fill='url(%23r)'/%3E%3Crect x='0' y='60.3' width='180' height='.7' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='140' cy='22' r='14' fill='url(%23l)'/%3E%3Crect x='139' y='24' width='2.2' height='38' fill='%232f3337'/%3E%3Cpath d='M135 18 L145 18 L143.5 26 L136.5 26 Z' fill='%232f3337'/%3E%3Crect x='137' y='19.5' width='6' height='5.5' fill='%23ffd98a'/%3E%3Cpath d='M134 18 Q140 12 146 18 Z' fill='%23fff'/%3E%3C/svg%3E") left bottom/180px 72px repeat-x}
+.binario-natale{position:relative;height:72px;margin:4px -16px -4px;overflow:visible;clip-path:inset(-60px 0 0 0);z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9edf1'/%3E%3Cstop offset='.45' stop-color='%239aa3ab'/%3E%3Cstop offset='1' stop-color='%234b525a'/%3E%3C/linearGradient%3E%3CradialGradient id='l'%3E%3Cstop offset='0' stop-color='%23ffe3a0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ffe3a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 68 Q10 64 22 67 Q36 63 50 67 Q66 64 80 67 Q96 63 112 67 Q128 64 142 67 Q160 63 180 68 L180 72 L0 72 Z' fill='%23fff' opacity='.9'/%3E%3Ccircle cx='140' cy='22' r='14' fill='url(%23l)'/%3E%3Crect x='139' y='24' width='2.2' height='38' fill='%232f3337'/%3E%3Cpath d='M135 18 L145 18 L143.5 26 L136.5 26 Z' fill='%232f3337'/%3E%3Crect x='137' y='19.5' width='6' height='5.5' fill='%23ffd98a'/%3E%3Cpath d='M134 18 Q140 12 146 18 Z' fill='%23fff'/%3E%3C/svg%3E") left bottom/180px 72px repeat-x}
 .babbo-muletto{position:absolute;left:0;bottom:6px;width:114px;height:64px;pointer-events:none;visibility:hidden;transform:translateX(-130px)}
 .babbo-muletto svg{width:114px;height:64px;display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .babbo-muletto.via{visibility:visible;animation:babbo-guida 20s linear forwards}
@@ -1832,7 +1834,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
         <button type="button" id="vista-miei-attrezzi" aria-pressed="false"><span class="icona-scheda" data-icona="attrezzi" aria-hidden="true"></span><span>Attrezzi in carico <span class="badge-scheda" id="badge-attrezzi" hidden></span></span></button>
         <button type="button" id="vista-miei-dpi" aria-pressed="false"><span class="icona-scheda" data-icona="dpi" aria-hidden="true"></span><span>DPI <span class="badge-scheda" id="badge-dpi" hidden></span></span></button>
         <button type="button" id="vista-mio-abb" aria-pressed="false"><span class="icona-scheda" data-icona="abbigliamento" aria-hidden="true"></span><span>Abbigliamento</span></button>
-        <button type="button" id="vista-miei-msg" aria-pressed="false" hidden><span class="icona-scheda" data-icona="messaggi" aria-hidden="true"></span><span>Messaggi <span class="badge-scheda" id="badge-msg" hidden></span></span></button>
+        <button type="button" id="vista-miei-msg" aria-pressed="false" hidden><span class="icona-scheda" data-icona="messaggi" aria-hidden="true"></span><span>Messaggi<span class="badge-scheda" id="badge-msg" hidden></span></span></button>
       </nav>
       <div class="campo" id="campo-data">
         <label for="data">Data del turno</label>
@@ -2337,7 +2339,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'cda8db4ed0';
+var VERSIONE_PAGINA = '038ad55789';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2481,45 +2483,19 @@ var VERSIONE_PAGINA = 'cda8db4ed0';
     dove.appendChild(pill);
   });
 })();
-// Natale: Babbo Natale sul muletto elettrico rosso, con i regali e un alberello sulle forche.
-// Passa dentro la testata, dietro le scritte (lì non si scrive niente), ogni tanto. Per una sola persona,
-// riconosciuta da un'impronta del nome (il nome non è scritto qui), dice una frase sua.
+// Natale: sotto la testata una striscia di neve con i lampioni.
 (function () {
   var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
   if (!(m === 11 || (m === 0 && g <= 6))) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var impronta = function (t) {
-    var h = 0x811c9dc5;
-    for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-    return h.toString(16);
-  };
-  var frase = function () {
-    var chi = String(window.chiSaluto || '').toUpperCase().split(/\s+/).filter(Boolean).sort().join(' ');
-    return chi && impronta(chi) === '55e165dc' ? 'Vaffanculo Mauro!' : 'Oh oh oh!';
-  };
   document.addEventListener('DOMContentLoaded', function () {
     var testata = document.querySelector('body > header');
     if (!testata) return;
-    var babbo = document.createElement('div');
-    babbo.className = 'babbo-muletto';
-    babbo.setAttribute('aria-hidden', 'true');
-    babbo.innerHTML = '<span class="ohoh"></span><div class="sobbalza">' + '<svg viewBox="210 -6 160 90" width="160" height="90"><defs><linearGradient id="bm-treno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b4a"/><stop offset=".55" stop-color="#d1001f"/><stop offset="1" stop-color="#a30018"/></linearGradient><linearGradient id="bm-rosso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4250"/><stop offset="1" stop-color="#b80f1d"/></linearGradient><linearGradient id="bm-vetro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7385"/><stop offset="1" stop-color="#1e2a33"/></linearGradient><linearGradient id="bm-pacco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34b36a"/><stop offset="1" stop-color="#16723d"/></linearGradient></defs><g transform="translate(214 0)"><ellipse cx="80" cy="81" rx="74" ry="3" fill="rgba(0,0,0,.22)"/><rect x="106" y="2" width="5" height="70" rx="1" fill="#44474c"/><rect x="112" y="8" width="4" height="64" rx="1" fill="#5a5e64"/><path d="M109.5 6 L109.5 66" stroke="#26282b" stroke-width="1.2" stroke-dasharray="1.6 1"/><rect x="116" y="38" width="4" height="34" rx="1" fill="#3a3d42"/><rect x="118" y="70" width="34" height="3.5" rx="1" fill="#2d2f33"/><rect x="121" y="56" width="15" height="14" rx="1" fill="#d62839" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><rect x="127.3" y="56" width="2.4" height="14" fill="#f1c24b"/><rect x="121" y="61.9" width="15" height="2.2" fill="#f1c24b"/><path d="M128.5 56 q-5 -5 -6 -1 q2 2 6 1 q5 -5 6 -1 q-2 2 -6 1" fill="#f1c24b" stroke="#f1c24b" stroke-width=".6"/><rect x="137" y="61" width="13" height="9" rx="1" fill="#c8102e" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><rect x="142.3" y="61" width="2.4" height="9" fill="#f1c24b"/><rect x="137" y="64.4" width="13" height="2.2" fill="#f1c24b"/><rect x="122" y="43" width="13" height="13" rx="1" fill="#1f7a43" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><rect x="127.3" y="43" width="2.4" height="13" fill="#d62839"/><rect x="122" y="48.4" width="13" height="2.2" fill="#d62839"/><path d="M128.5 43 q-5 -5 -6 -1 q2 2 6 1 q5 -5 6 -1 q-2 2 -6 1" fill="#d62839" stroke="#d62839" stroke-width=".6"/><rect x="124" y="32" width="10" height="11" rx="1" fill="#d62839" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><rect x="127.8" y="32" width="2.4" height="11" fill="#f1c24b"/><rect x="124" y="36.4" width="10" height="2.2" fill="#f1c24b"/><path d="M129.0 32 q-5 -5 -6 -1 q2 2 6 1 q5 -5 6 -1 q-2 2 -6 1" fill="#f1c24b" stroke="#f1c24b" stroke-width=".6"/><path d="M138 61 L150 61 L149 56 L139 56 Z" fill="#a8742f"/><path d="M144 22 L151 34 L148 34 L153 44 L149.5 44 L154 56 L134 56 L138.5 44 L135 44 L140 34 L137 34 Z" fill="#1f7a43"/><path d="M137.5 37 Q144 41 150.5 36 M136 48 Q144 52 152 47" fill="none" stroke="#ffe08a" stroke-width=".6"/><g class="lucine"><circle cx="140" cy="38.5" r=".9" fill="#ffe08a"/><circle cx="146" cy="38.6" r=".9" fill="#ffe08a"/><circle cx="139" cy="49.5" r=".9" fill="#ffe08a"/><circle cx="145" cy="50.8" r=".9" fill="#ffe08a"/><circle cx="150" cy="48.5" r=".9" fill="#ffe08a"/></g><circle cx="142.5" cy="44" r="1.6" fill="#e63946"/><circle cx="148.5" cy="41.5" r="1.4" fill="#e63946"/><circle cx="138.5" cy="53" r="1.6" fill="#e63946"/><circle cx="150" cy="53.5" r="1.5" fill="#e63946"/><path d="M144 17.5 L145.3 20.6 L148.6 20.8 L146 22.8 L146.9 26 L144 24.2 L141.1 26 L142 22.8 L139.4 20.8 L142.7 20.6 Z" fill="#ffc533" stroke="#d99a00" stroke-width=".5"/><path d="M42 20 Q40 18 43 16 L49 16 Q51 16 51.5 18 L55 44 L46 44 Z" fill="#2b2b2b"/><rect x="46" y="41" width="26" height="5" rx="2" fill="#333"/><path d="M54 36 L78 38 Q82 39 82 43 L80 46 L54 44 Z" fill="#d62839"/><rect x="75" y="42" width="9" height="13" rx="2" fill="#d62839"/><rect x="73.5" y="52" width="12" height="4" rx="2" fill="#fff"/><path d="M73 56 L84 56 Q90 56 90 60 L90 62 L73 62 Z" fill="#1b1b1b"/><path d="M50 41 Q47 22 59 19.5 Q72 18.5 74 30 L74 41 Z" fill="#d62839"/><rect x="49" y="38" width="26" height="4" rx="2" fill="#fff"/><path d="M51 33 L73.5 33" stroke="#1b1b1b" stroke-width="3.4"/><rect x="58" y="31" width="6" height="4.4" rx=".8" fill="none" stroke="#f1c24b" stroke-width="1.1"/><path d="M64 24 Q74 30 84 30" stroke="#d62839" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="79" y="26.5" width="4" height="7" rx="2" fill="#fff"/><circle cx="85.5" cy="30" r="3" fill="#fff" stroke="#ddd" stroke-width=".5"/><circle cx="63" cy="12.5" r="7" fill="#f6c9a8"/><path d="M55.5 12 Q54.5 28 63.5 29 Q72.5 28 71 13 Q68 18 63.5 18 Q59 18 55.5 12 Z" fill="#fff"/><path d="M59.5 17.3 Q63.5 14.8 68.5 17 Q64 19.6 59.5 17.3 Z" fill="#f2f2f2"/><path d="M61.5 20 Q64 22 66.5 20" stroke="#b5463f" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="64.6" cy="11.2" r="2" fill="rgba(255,255,255,.25)" stroke="#5a4a3a" stroke-width=".7"/><circle cx="69.3" cy="11.2" r="2" fill="rgba(255,255,255,.25)" stroke="#5a4a3a" stroke-width=".7"/><path d="M66.6 11.2 L67.3 11.2" stroke="#5a4a3a" stroke-width=".7"/><circle cx="64.6" cy="11.4" r=".7" fill="#222"/><circle cx="69.3" cy="11.4" r=".7" fill="#222"/><circle cx="70" cy="15" r="1.4" fill="#e57f7f"/><circle cx="60.5" cy="14.6" r="1.6" fill="#f29b9b" opacity=".6"/><path d="M55 8 Q56 -4 67 -2 Q72 1 71.5 7 Z" fill="#d62839"/><path d="M58 0 Q49 -1 46 8" stroke="#d62839" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="45.5" cy="10" r="3.2" fill="#fff"/><rect x="53.5" y="5.8" width="19" height="4.6" rx="2.3" fill="#fff"/><path d="M95 48 L88 32" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="87" cy="31" rx="6.5" ry="2.2" fill="none" stroke="#1b1b1b" stroke-width="2"/><path d="M12 74 L12 52 Q12 42 24 42 L50 42 L58 50 L104 50 Q107 50 107 54 L107 74 Z" fill="url(#bm-rosso)"/><path d="M12 74 L12 52 Q12 42 24 42 L30 42 L30 74 Z" fill="#9e0f1a"/><rect x="12" y="64" width="95" height="4" fill="#2b2d31"/><path d="M20 74 A14 14 0 0 1 48 74 Z M82 74 A14 14 0 0 1 110 74 Z" fill="#2b2d31"/><rect x="34" y="44" width="70" height="1.8" rx=".9" fill="#fff" opacity=".35"/><path d="M66 52 L60 59 L64 59 L61.5 64 L69 56.5 L65 56.5 L67.5 52 Z" fill="#ffd166" stroke="#7a0a12" stroke-width=".5"/><path d="M30 44 L37 7 Q38 3 42 3 L97 3 Q101 3 101.5 7 L105 50" fill="none" stroke="#3a3d42" stroke-width="4" stroke-linejoin="round"/><rect x="60" y="-4" width="13" height="7" rx="3" fill="#ff8c1a" class="lampeggia"/><ellipse cx="66.5" cy="-1" rx="10" ry="6" fill="#ffae4d" opacity=".35" class="lampeggia"/><rect x="100" y="9" width="6" height="9" rx="2" fill="#2b2b2b"/><rect x="104" y="10.5" width="2.2" height="6" rx="1" fill="#ffb347"/><g class="ruota"><circle cx="34" cy="70" r="11" fill="#1c1c1c"/><circle cx="34" cy="70" r="9.4" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="2 2"/><circle cx="34" cy="70" r="5.3" fill="#d62839"/><circle cx="34" cy="70" r="2.0" fill="#8e0c17"/><circle cx="34" cy="66.5" r=".8" fill="#5a0a10"/><circle cx="34" cy="73.5" r=".8" fill="#5a0a10"/></g><g class="ruota"><circle cx="96" cy="70" r="11" fill="#1c1c1c"/><circle cx="96" cy="70" r="9.4" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="2 2"/><circle cx="96" cy="70" r="5.3" fill="#d62839"/><circle cx="96" cy="70" r="2.0" fill="#8e0c17"/><circle cx="96" cy="66.5" r=".8" fill="#5a0a10"/><circle cx="96" cy="73.5" r=".8" fill="#5a0a10"/></g></g></svg>' + '</div>';
-    // La sua corsia: una striscia con i binari sotto la testata, dove non c'è altro (si vede intero, non copre niente).
+    // Una striscia sotto la testata con la neve e i lampioni (Babbo Natale e i binari tolti su richiesta).
     var corsia = document.createElement('div');
     corsia.className = 'binario-natale';
     corsia.setAttribute('aria-hidden', 'true');
-    corsia.appendChild(babbo);
     testata.appendChild(corsia);
-    var parti = function () {
-      if (document.hidden || document.documentElement.classList.contains('guida-tg-aperta')) return;
-      babbo.querySelector('.ohoh').textContent = frase();
-      babbo.classList.remove('via'); void babbo.offsetWidth; babbo.classList.add('via');
-    };
-    babbo.addEventListener('animationend', function (e) { if (e.animationName === 'babbo-guida') babbo.classList.remove('via'); });
-    // Il primo passaggio subito dopo l'accesso (così ha già il nome giusto); prima, solo se nessuno entra.
-    var primo = setTimeout(parti, 4000);
-    document.addEventListener('ld-saluto', function () { clearTimeout(primo); setTimeout(parti, 1500); });
-    setInterval(parti, 90000);
   });
 })();
 // Navigazione a sezioni: 5 sezioni (in basso sul telefono, a sinistra sul computer) e i «fogli» di ogni sezione
@@ -2542,14 +2518,17 @@ var VERSIONE_PAGINA = 'cda8db4ed0';
     'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
     'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'targhette': 'treni',
     'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
-    'ore': 'archivio'
+    'ore': 'archivio', 'mod25': 'archivio'
   };
   // Nomi più chiari quando il foglio sta da solo nella striscia.
   var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
-    'ferie:mie': 'Le mie ferie', 'attrezzi:miei': 'I miei attrezzi', 'assegna:chi': 'Chi fa cosa' };
+    'ferie:mie': 'Le mie ferie', 'ferie:ferie-tutti': 'Ferie dei dipendenti', 'attrezzi:miei': 'I miei attrezzi', 'assegna:chi': 'Chi fa cosa' };
   var $ = function (id) { return document.getElementById(id); };
-  var visibile = function (el) { return el && !el.hidden && el.offsetParent !== null; };
+  // Visibile anche se è una barra fissa (in basso sul telefono): lì offsetParent è vuoto.
+  var visibile = function (el) { return !!el && !el.hidden && el.getClientRects().length > 0; };
   var pulito = function (t) { return String(t || '').replace(/\s*\d+\s*$/, '').replace(/\s+/g, ' ').trim(); };
+  // Le schede di Avanzamenti hanno il nome lungo e quello corto (per la barra del telefono): si prende quello lungo.
+  var nomeTasto = function (b) { var l = b.querySelector('.et-lunga'); return pulito((l || b).textContent); };
   var navSez = null, navFogli = null, ultimo = {}, lista = [], attuale = -1, attiva = false;
   try { ultimo = JSON.parse(localStorage.getItem('foglio-per-sezione') || '{}') || {}; } catch (e) { ultimo = {}; }
 
@@ -2561,7 +2540,7 @@ var VERSIONE_PAGINA = 'cda8db4ed0';
       var parti = (x.sotto || []).filter(function (s) { var e = $(s.el[0]); return s.sempre || (e && !e.hidden); });
       var av = x.id === 'avanzamenti' ? [].slice.call(document.querySelectorAll('#av-schede button')) : [];
       if (av.length > 1) {
-        av.forEach(function (b, i) { out.push({ s: x.id, av: i, nome: pulito(b.textContent), sez: DOVE[x.id] || 'altro' }); });
+        av.forEach(function (b, i) { out.push({ s: x.id, av: i, nome: nomeTasto(b), sez: DOVE[x.id] || 'altro' }); });
       } else if (parti.length < 2) {
         out.push({ s: x.id, t: null, nome: x.testo, sez: DOVE[x.id] || 'altro' });
       } else {
@@ -2735,13 +2714,23 @@ var VERSIONE_PAGINA = 'cda8db4ed0';
       apri(dopo); scivola(dx); mostraDove(dopo.nome);
       return;
     }
+    // Pagina dei soli Avanzamenti: lo swipe passa alla scheda accanto della sua barra.
+    var barraAv = $('av-schede');
+    if (document.documentElement.classList.contains('pagina-avanzamenti') && barraAv && !barraAv.hidden) {
+      var ta = [].slice.call(barraAv.querySelectorAll('button'));
+      var ia = ta.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      var ba = ia < 0 ? null : ta[ia + (dx < 0 ? 1 : -1)];
+      if (!ba) return;
+      ba.click(); scivola(dx); mostraDove(nomeTasto(ba));
+      return;
+    }
     var barra = $('viste-operatore');
     if (!visibile(barra)) return;
     var t = [].filter.call(barra.querySelectorAll('button'), function (b) { return visibile(b) && !b.disabled; });
     var ora = t.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
     var b2 = ora < 0 ? null : t[ora + (dx < 0 ? 1 : -1)];
     if (!b2) return;
-    b2.click(); scivola(dx); mostraDove(pulito(b2.textContent));
+    b2.click(); scivola(dx); mostraDove(nomeTasto(b2));
   };
   var inizio = function (e) {
     valido = false;
@@ -6065,22 +6054,48 @@ function saluto(chi) {
     timerVisti = setTimeout(function () {
       var vl2 = $('vista-mio-lavoro');
       if (document.hidden || (vl2 && vl2.getAttribute('aria-pressed') !== 'true')) return;
-      var v = puntiVisti();
-      tutte.forEach(function (k) { v[k] = 1; });
+      // Viste solo quelle delle ispezioni aperte con il loro pulsante.
+      var v = puntiVisti(), cambiate = false;
+      document.querySelectorAll('.zona-report').forEach(function (z) {
+        if (z.hidden) return;
+        JSON.parse(z.dataset.nuove || '[]').forEach(function (k) { v[k] = 1; cambiate = true; });
+        z.dataset.nuove = '[]';
+      });
+      if (!cambiate) return;
       salvaVisti();
-      document.querySelectorAll('.zona-report').forEach(function (z) { z.dataset.nuove = '[]'; });
       aggiornaNuove();
     }, 4000);
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('#vista-mio-lavoro')) setTimeout(aggiornaNuove, 50);
   });
+  var ispezioniAperte = {};
   function disegnaReportOperatore(scheda, elenco) {
     var zona = scheda.querySelector('.zona-report');
+    // Le ispezioni non stanno nella lista dei lavori: si aprono con il loro pulsante sulla scheda dell'attività.
+    var chiaveIsp = scheda.dataset.commessa + '|' + scheda.dataset.attivita;
+    var tasto = scheda.querySelector('.tasto-ispezioni');
     if (!zona) {
+      tasto = nuovo('button', 'azione tasto-ispezioni', '', null);
+      tasto.type = 'button';
       zona = nuovo('div', 'zona-report');
+      zona.hidden = !ispezioniAperte[chiaveIsp];
       scheda.insertBefore(zona, scheda.querySelector('.campo-lavorazione') || null);
+      scheda.insertBefore(tasto, zona);
+      tasto.addEventListener('click', function () {
+        zona.hidden = !zona.hidden;
+        ispezioniAperte[chiaveIsp] = !zona.hidden;
+        tasto.setAttribute('aria-expanded', String(!zona.hidden));
+        tasto.textContent = tasto.dataset.testo + (zona.hidden ? ' ▾' : ' ▴');
+        if (!zona.hidden) aggiornaNuove();
+      });
     }
+    var daFareTot = 0;
+    (elenco || []).forEach(function (r) { daFareTot += r.punti.filter(function (p) { return !p.fattoDa; }).length; });
+    tasto.hidden = !(elenco || []).length;
+    tasto.dataset.testo = '🔍 Ispezioni' + (daFareTot ? ' · ' + daFareTot + ' punti da fare' : ' · tutto fatto');
+    tasto.textContent = tasto.dataset.testo + (zona.hidden ? ' ▾' : ' ▴');
+    tasto.setAttribute('aria-expanded', String(!zona.hidden));
     var firma = JSON.stringify(elenco || []);
     if (zona.dataset.firma === firma) return;
     zona.dataset.firma = firma;
@@ -9552,6 +9567,43 @@ function saluto(chi) {
     }, 120000);
     return { ricarica: carica };
   }
+
+  // ===== Tocco sulla notifica: si va alla sezione giusta (Messaggi, Ferie e permessi) =====
+  // Arriva dal service worker (app già aperta) o da «#apri=…» nell'indirizzo (app aperta dalla notifica).
+  // Se serve prima il PIN, si aspetta l'accesso e poi si va lì.
+  (function () {
+    var voluto = '', fino = 0, giro = 0;
+    var prova = function () {
+      var b = null;
+      if (voluto === 'messaggi') {
+        b = [$('vista-messaggi'), $('vista-miei-msg'), document.querySelector('.tit-schede button[data-k="note"]')]
+          .filter(function (x) { return x && !x.hidden && (x.id !== 'vista-messaggi' || !$('messaggi-sezione').hidden); })[0];
+      } else if (voluto === 'ferie') {
+        b = [$('vista-ferie'), $('vista-mie-richieste')].filter(function (x) { return x && !x.hidden && (x.id === 'vista-ferie' || x.offsetParent !== null); })[0];
+      }
+      if (!b) return false;
+      b.click();
+      if (voluto === 'ferie' && b.id === 'vista-ferie' && window.vaiSottoscheda) setTimeout(function () { vaiSottoscheda('richieste'); }, 0);
+      window.scrollTo(0, 0);
+      return true;
+    };
+    var vai = function (dove) {
+      voluto = dove; fino = Date.now() + 10 * 60 * 1000;
+      clearInterval(giro);
+      if (prova()) { voluto = ''; return; }
+      giro = setInterval(function () {
+        if (prova() || Date.now() > fino) { voluto = ''; clearInterval(giro); }
+      }, 700);
+    };
+    var h = /[#&]apri=(messaggi|ferie)/.exec(location.hash);
+    if (h) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      document.addEventListener('DOMContentLoaded', function () { vai(h[1]); });
+    }
+    if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data && /^(messaggi|ferie)$/.test(e.data.ldApri || '')) vai(e.data.ldApri);
+    });
+  })();
 
   function avviaPersonale() {
     chiediAccesso('Capo del personale', function (pin, ok, ko) {
