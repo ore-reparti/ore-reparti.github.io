@@ -2339,7 +2339,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '038ad55789';
+var VERSIONE_PAGINA = '2ddb24ae60';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2481,21 +2481,6 @@ var VERSIONE_PAGINA = '038ad55789';
     pill.appendChild(document.createTextNode(testo));
     var dove = document.querySelector('header .testata > div:not(.logo-ld)') || testata;
     dove.appendChild(pill);
-  });
-})();
-// Natale: sotto la testata una striscia di neve con i lampioni.
-(function () {
-  var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
-  if (!(m === 11 || (m === 0 && g <= 6))) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.addEventListener('DOMContentLoaded', function () {
-    var testata = document.querySelector('body > header');
-    if (!testata) return;
-    // Una striscia sotto la testata con la neve e i lampioni (Babbo Natale e i binari tolti su richiesta).
-    var corsia = document.createElement('div');
-    corsia.className = 'binario-natale';
-    corsia.setAttribute('aria-hidden', 'true');
-    testata.appendChild(corsia);
   });
 })();
 // Navigazione a sezioni: 5 sezioni (in basso sul telefono, a sinistra sul computer) e i «fogli» di ogni sezione
