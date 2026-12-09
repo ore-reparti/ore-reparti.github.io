@@ -759,6 +759,16 @@
   .dove { color: var(--tenue); }
   .blocco-assegna summary h2 { font-size: 17px; flex: 1; min-width: 0; margin: 0; }
   /* Il numero di assegnati sta sempre a destra, nella stessa colonna per tutte le attività. */
+  /* Il numero nei titoli delle sezioni: pallino rosso con il numero bianco, come le notifiche. */
+  .numero-titolo {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px;
+    margin-left: 6px; border-radius: 10px; background: #ff3b30; color: #fff; font: 700 12px/20px system-ui, sans-serif;
+    font-variant-numeric: tabular-nums; vertical-align: middle; box-sizing: border-box;
+  }
+  .numero-titolo[hidden] { display: none !important; }
+  /* Lo stesso pallino ovunque (anche dove prima c'era un numero grigio). */
+  html body .numero-titolo:not(#_) { background: #ff3b30 !important; color: #fff !important; min-width: 20px; height: 20px; padding: 0 6px;
+    border-radius: 10px; font: 700 12px/20px system-ui, sans-serif; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center; }
   .blocco-assegna .numero-assegnati {
     flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; display: inline-flex;
     align-items: center; justify-content: center; background: rgba(255, 255, 255, .75); color: var(--inchiostro);
@@ -2126,17 +2136,17 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
       </div>
     </div>
     <section id="coda-mom" class="coda-mom" hidden>
-      <p class="titolo-sezione">Da caricare sul MOM <span class="numero-assegnati" id="numero-mom">0</span></p>
+      <p class="titolo-sezione">Da caricare sul MOM <span class="numero-assegnati numero-titolo" id="numero-mom" hidden></span></p>
       <p class="spiega piccola">Caricale sul MOM del cliente, poi premi <strong>Caricata</strong>.</p>
       <div id="elenco-mom"></div>
       <details id="mom-fatte" hidden>
-        <summary>Già caricate sul MOM <span class="numero-assegnati" id="numero-mom-fatte">0</span></summary>
+        <summary>Già caricate sul MOM <span class="numero-assegnati numero-titolo" id="numero-mom-fatte" hidden></span></summary>
         <div id="elenco-mom-fatte"></div>
       </details>
     </section>
     <div id="elenco-report"></div>
     <details id="archivio-report" hidden>
-      <summary class="titolo-sezione">Report chiusi <span class="numero-assegnati" id="numero-chiusi">0</span></summary>
+      <summary class="titolo-sezione">Report chiusi <span class="numero-assegnati numero-titolo" id="numero-chiusi" hidden></span></summary>
       <div id="elenco-report-chiusi"></div>
     </details>
   </details>
@@ -2165,7 +2175,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
       <p class="spiega" id="spiega-assegna"></p>
     </section>
     <section class="scheda" id="riepilogo-assegna">
-      <p class="titolo-sezione">Chi è libero <span class="numero-assegnati" id="numero-liberi">0</span></p>
+      <p class="titolo-sezione">Chi è libero <span class="numero-assegnati numero-titolo" id="numero-liberi" hidden></span></p>
       <p class="spiega piccola" id="liberi-vuoto" hidden>Tutti hanno almeno un'attività.</p>
       <ul class="elenco-persone" id="elenco-liberi"></ul>
       <details id="per-persona">
@@ -2175,7 +2185,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
       </details>
     </section>
     <details class="scheda" id="prestiti" hidden>
-      <summary class="titolo-sezione">Aiuti temporanei <span class="numero-assegnati" id="numero-prestiti">0</span></summary>
+      <summary class="titolo-sezione">Aiuti temporanei <span class="numero-assegnati numero-titolo" id="numero-prestiti" hidden></span></summary>
       <p class="spiega piccola">Manda un dipendente in aiuto su un'altra attività, anche dell'altro reparto, per uno o più giorni. In quei giorni la trova in Il mio lavoro insieme alle sue; poi sparisce da sola. Le sue assegnazioni non cambiano. Puoi mandare in aiuto i tuoi dipendenti o far venire qualcuno sulle tue attività.</p>
       <div id="avviso-prestiti" class="avviso" role="alert" hidden></div>
       <ul class="elenco-persone" id="elenco-prestiti"></ul>
@@ -2430,7 +2440,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '6fe1b85115';
+var VERSIONE_PAGINA = 'fc4d3684f5';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3106,6 +3116,13 @@ var Notifiche = (function () {
   }
   return { offri: offri };
 })();
+// Il numero accanto al titolo di una sezione: pallino rosso come le notifiche, nascosto quando è 0.
+function mettiNumeroTitolo(id, n) {
+  var e = document.getElementById(id);
+  if (!e) return;
+  e.textContent = n ? String(n) : '';
+  e.hidden = !n;
+}
 // La classe del colore di un tipo di assenza: ferie blu, malattia rosso, permesso arancio, congedo parentale rosa.
 function classeAssenza(t) {
   return t === 'Ferie' ? 'ferie' : t === 'Malattia' ? 'malattia' : t === 'Permesso' ? 'permessi' : t === 'Congedo parentale' ? 'congedo' : 'altra';
@@ -3425,7 +3442,8 @@ function saluto(chi) {
       titolo.textContent = a.commessa + ' – ' + a.nome;
       sommario.appendChild(titolo);
       var numero = document.createElement('span');
-      numero.className = 'numero-assegnati';
+      numero.className = 'numero-assegnati numero-titolo';
+      numero.hidden = true;
       sommario.appendChild(numero);
       scheda.appendChild(sommario);
 
@@ -3441,7 +3459,9 @@ function saluto(chi) {
       var schede = document.querySelectorAll('.blocco-assegna');
       schede.forEach(function (b) {
         var quanti = b.querySelectorAll('input:checked').length;
-        b.querySelector('.numero-assegnati').textContent = String(quanti);
+        var nb = b.querySelector('.numero-assegnati');
+        nb.textContent = quanti ? String(quanti) : '';
+        nb.hidden = !quanti;
         b.querySelector('.numero-assegnati').title = quanti === 1 ? '1 operatore assegnato' : quanti + ' operatori assegnati';
         b.querySelectorAll('input').forEach(function (c) {
           var altrove = dati.occupati[c.value] ? [dati.occupati[c.value]] : [];
@@ -3525,7 +3545,7 @@ function saluto(chi) {
     function aggiornaRiepilogo() {
       if ($('pannello-sposta').closest('#riepilogo-assegna')) rientraPannello();
       var liberi = CONFIG.operatori.filter(libero);
-      $('numero-liberi').textContent = String(liberi.length);
+      mettiNumeroTitolo('numero-liberi', liberi.length);
       $('liberi-vuoto').hidden = liberi.length > 0;
       $('elenco-liberi').textContent = '';
       liberi.forEach(function (nome) {
@@ -3848,7 +3868,7 @@ function saluto(chi) {
         if (!r && !membri.length) return;
         var card = nuovo('div', 'sq-card sq-squadra' + (r ? ' sq-squadra-' + r.toLowerCase() : ''), null, corpo);
         var h = nuovo('h2', '', r ? 'Squadra ' + r : 'Senza squadra', card);
-        nuovo('span', 'n', String(membri.length), h);
+        nuovo('span', 'n numero-titolo', String(membri.length), h).hidden = !membri.length;
         if (r === REDOLONE) nuovo('p', 'sq-vuoto', 'Stabilimento di Serravalle (Via Redolone): per ora non indicano le attività e non vanno sulle lavorazioni in Hitachi.', card);
         if (!r) nuovo('p', 'sq-vuoto', 'Tocca un nome e scegli "Metti nella squadra…".', card);
         if (!membri.length) nuovo('p', 'sq-vuoto', SQ.cerca ? 'Nessuno con questo nome.' : 'Ancora nessuno.', card);
@@ -3871,7 +3891,7 @@ function saluto(chi) {
       var liberi = CONFIG.operatori.filter(function (n) { return libero(n) && nonAss.indexOf(n) === -1 && squadraDi(n) !== REDOLONE && trova(n); });
       var da = nuovo('div', 'sq-card sq-da', null, corpo);
       var h = nuovo('h2', '', 'Da assegnare', da);
-      nuovo('span', 'n', String(liberi.length), h);
+      nuovo('span', 'n numero-titolo', String(liberi.length), h).hidden = !liberi.length;
       if (!liberi.length) nuovo('p', 'sq-vuoto', SQ.cerca ? 'Nessuno con questo nome.' : 'Tutti hanno un\'attività.', da);
       liberi = liberi.filter(function (n) { return !SQ.rep || !squadraDi(n) || squadraDi(n) === SQ.rep; });
       h.lastChild.textContent = String(liberi.length);
@@ -3927,7 +3947,7 @@ function saluto(chi) {
             var card = nuovo('div', 'sq-card', null, corpoCom);
             card.style.borderLeftColor = b.style.backgroundColor || 'transparent';
             var t = nuovo('h2', '', b.dataset.attivita, card);
-            nuovo('span', 'n', String(v.qui.length + v.aiutiQui.length), t);
+            nuovo('span', 'n numero-titolo', String(v.qui.length + v.aiutiQui.length), t).hidden = !(v.qui.length + v.aiutiQui.length);
             var cc = nuovo('div', 'sq-chips', null, card);
             v.qui.filter(trova).forEach(function (n) {
               // Le altre attività della persona non si elencano qui: basta il numero, toccando il nome si vedono tutte.
@@ -5216,7 +5236,7 @@ function saluto(chi) {
       var ul = $('elenco-prestiti');
       ul.textContent = '';
       var voci = dati.prestiti || [];
-      $('numero-prestiti').textContent = String(voci.length);
+      mettiNumeroTitolo('numero-prestiti', voci.length);
       if (!voci.length) nuovo('li', '', 'Nessun aiuto in corso.', ul);
       voci.forEach(function (x) {
         var li = nuovo('li', '', null, ul);
@@ -5700,7 +5720,7 @@ function saluto(chi) {
       if (window.LD_ISPEZIONI && window.LD_ISPEZIONI.dopo) window.LD_ISPEZIONI.dopo();
       if (!aperti.length) nuovo('p', 'spiega piccola', 'Nessun report aperto.', $('elenco-report'));
       $('archivio-report').hidden = !chiusi.length;
-      $('numero-chiusi').textContent = String(chiusi.length);
+      mettiNumeroTitolo('numero-chiusi', chiusi.length);
       riempi($('elenco-report-chiusi'), chiusi);
     }
 
@@ -5876,8 +5896,8 @@ function saluto(chi) {
       });
       var conta = function (g) { return g.reduce(function (t, x) { return t + x.punti.length; }, 0); };
       $('coda-mom').hidden = false;
-      $('numero-mom').textContent = String(conta(daFare));
-      $('numero-mom-fatte').textContent = String(conta(fatte));
+      mettiNumeroTitolo('numero-mom', conta(daFare));
+      mettiNumeroTitolo('numero-mom-fatte', conta(fatte));
       $('mom-fatte').hidden = !fatte.length;
       var riempi = function (zona, gruppi, caricate) {
         zona.textContent = '';
@@ -11185,8 +11205,8 @@ function saluto(chi) {
         var testo = document.createElement('span');
         testo.textContent = x.nome;
         var stato = document.createElement('span');
-        stato.className = 'stato-pin' + (x.pinAttivo ? '' : ' manca');
-        stato.textContent = (x.pinAttivo ? 'PIN attivo' : 'PIN mancante') + ' · Avanzamenti';
+        stato.className = 'stato-pin' + (x.pinAttivo ? (x.provvisorio ? ' temporaneo' : '') : ' manca');
+        stato.textContent = (x.pinAttivo ? (x.provvisorio ? 'PIN temporaneo, mai usato' : 'PIN attivo') : 'PIN mancante') + (x.titolare ? ' · pagina del titolare' : ' · Avanzamenti');
         testo.appendChild(stato);
         riga.appendChild(testo);
         var azioni = document.createElement('div');
@@ -11194,7 +11214,7 @@ function saluto(chi) {
         var fatto = function (r, b) {
           if (b) b.disabled = false;
           caricaCapiAv();
-          mostraPin([{ nome: x.nome, pin: r.pin, avanzamenti: true }]);
+          mostraPin([{ nome: x.nome, pin: r.pin, avanzamenti: !x.titolare }]);
         };
         var etichetta = x.pinAttivo ? 'Nuovo PIN' : 'Crea PIN';
         var bPin = document.createElement('button');
@@ -11203,10 +11223,10 @@ function saluto(chi) {
         bPin.textContent = etichetta;
         var crea = function () {
           bPin.disabled = true;
-          google.script.run
+          var run = google.script.run
             .withSuccessHandler(function (r) { fatto(r, bPin); })
-            .withFailureHandler(function (err) { bPin.disabled = false; mostraErrore(err.message); })
-            .av_nuovoPin({ ld: cred }, x.nome, '');
+            .withFailureHandler(function (err) { bPin.disabled = false; mostraErrore(err.message); });
+          if (x.titolare) run.pinTitolare(cred.pin); else run.av_nuovoPin({ ld: cred }, x.nome, '');
         };
         if (x.pinAttivo) conPrimaConferma(bPin, etichetta, crea);
         else bPin.addEventListener('click', crea);
@@ -11217,10 +11237,10 @@ function saluto(chi) {
         bMano.textContent = 'A mano';
         bMano.addEventListener('click', function () {
           apriPinAMano(riga, function (pin, erroreMano) {
-            google.script.run
+            var run = google.script.run
               .withSuccessHandler(function (r) { fatto(r); })
-              .withFailureHandler(function (err) { erroreMano(err.message); })
-              .av_nuovoPin({ ld: cred }, x.nome, pin);
+              .withFailureHandler(function (err) { erroreMano(err.message); });
+            if (x.titolare) run.pinTitolare(cred.pin, pin); else run.av_nuovoPin({ ld: cred }, x.nome, pin);
           });
         });
         azioni.appendChild(bMano);
