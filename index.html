@@ -1330,6 +1330,14 @@
   /* I campi data non escono mai dal loro riquadro (sul telefono due date affiancate stavano strette). */
   html body input[type=date]:not(#_) { min-width: 0; max-width: 100%; box-sizing: border-box; padding-right: 10px !important; }
   html body label > input[type=date]:not(#_), html body .campo > input[type=date]:not(#_) { width: 100%; }
+  /* La pagina non scorre mai di lato: su iPhone uno swipe la spostava e poi «rimbalzava» indietro.
+     «clip» (non «hidden») così la colonna a sinistra del computer resta ferma mentre si scorre. */
+  html, body { overflow-x: clip; overscroll-behavior-x: none; }
+  /* iPhone: i campi data e ora hanno una larghezza propria e uscivano dalla loro colonna (Dal sopra Al). */
+  html body input[type=date]:not(#_), html body input[type=time]:not(#_) { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  html body .due-colonne input[type=date]:not(#_), html body .due-colonne input[type=time]:not(#_),
+  html body label > input[type=time]:not(#_), html body .campo > input[type=time]:not(#_) { display: block; width: 100%; }
+  input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-and-time-value { text-align: center; }
   html body .due-colonne:not(#_) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   html body .due-colonne > *:not(#_) { min-width: 0; }
   /* Pillola d'azione in basso al centro (compare solo quando c'è qualcosa da confermare). */
@@ -1432,6 +1440,8 @@ html body .box-notifiche .azioni-notifiche button:not(#_){width:auto;flex:1 1 au
 html body .box-notifiche .azioni-notifiche button.secondario:not(#_){flex:0 0 auto;background:rgba(27,68,74,.1);color:#1b444a;border:0;padding:0 16px}
 .neve-natale{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;filter:drop-shadow(0 0 2px rgba(20,60,70,.25))}
 @media print{.neve-natale{display:none}}
+/* Le lucine pendono sotto la testata: il titolo della sezione sta più in basso, non sotto di loro. */
+html.natale.nav-nuova #nav-fogli{margin-top:16px}
 .luci-natale{position:absolute;left:0;right:0;bottom:-7px;height:14px;display:flex;justify-content:space-around;align-items:center;pointer-events:none;z-index:2;
   background:radial-gradient(ellipse at 50% -40%,transparent 55%,rgba(20,50,40,.55) 56%,transparent 60%) repeat-x;background-size:calc(100% / 14) 14px}
 .luci-natale i{width:7px;height:10px;border-radius:50% 50% 45% 45%;box-shadow:0 0 6px 1px currentColor;animation:luce-natale 2.4s ease-in-out infinite}
@@ -2339,7 +2349,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '2ddb24ae60';
+var VERSIONE_PAGINA = '6d641e6341';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2629,7 +2639,7 @@ var VERSIONE_PAGINA = '2ddb24ae60';
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + z.icona + '</svg><span>' + z.nome + '</span>' +
         (tot ? '<b class="num">' + tot + '</b>' : '') + '</button>';
     });
-    navSez.innerHTML = html;
+    if (navSez.__h !== html) { navSez.__h = html; navSez.innerHTML = html; }
     var dentro = lista.filter(function (f) { return f.sez === sezOra; });
     var pos = dentro.indexOf(lista[attuale]);
     var h = '<div class="fogli-testa"><strong>' + SEZIONI.filter(function (z) { return z.id === sezOra; })[0].nome + '</strong>' +
@@ -2642,9 +2652,16 @@ var VERSIONE_PAGINA = '2ddb24ae60';
       });
       h += '</div>';
     }
+    // Si riscrive solo se è cambiato qualcosa, e si porta al centro il foglio aperto solo quando cambia:
+    // così chi fa scorrere la striscia col dito per guardare gli altri fogli non se la vede tornare indietro.
+    if (navFogli.__h === h) return;
+    var vecchia = navFogli.querySelector('.fogli-striscia'), prima = vecchia ? vecchia.scrollLeft : 0;
+    var cambiato = navFogli.__attuale !== attuale;
+    navFogli.__h = h; navFogli.__attuale = attuale;
     navFogli.innerHTML = h;
     var on = navFogli.querySelector('button[aria-pressed="true"]');
-    if (on) { var st = on.parentNode; st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }
+    var st = navFogli.querySelector('.fogli-striscia');
+    if (st) st.scrollLeft = cambiato && on ? on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2 : prima;
   };
   var tempo = 0;
   var presto = function () { cancelAnimationFrame(tempo); tempo = requestAnimationFrame(disegna); };
