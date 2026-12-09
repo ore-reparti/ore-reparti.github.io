@@ -1518,7 +1518,9 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
 #nav-sezioni button svg { width: 24px; height: 24px; flex: none; }
 #nav-sezioni button > span:not(.num) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Con 7 sezioni o più (per esempio con il Calendario) le scritte si stringono per non accavallarsi. */
-#nav-sezioni:has(> button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden])) button { font-size: 9px; letter-spacing: -.04em; padding-left: 0; padding-right: 0; }
+@media (max-width: 899px) {
+  #nav-sezioni:has(> button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden])) button { font-size: 9px; letter-spacing: -.04em; padding-left: 0; padding-right: 0; }
+}
 #nav-sezioni button[aria-pressed=true] { background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%); color: #fff; }
 #nav-sezioni .num { position: absolute; top: 3px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3b30; color: #fff; font: 700 11px/18px system-ui; text-align: center; }
 #nav-sezioni button.da-fare:not([aria-pressed=true]) { color: #b3261e; }
@@ -2387,7 +2389,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'bd1f237577';
+var VERSIONE_PAGINA = 'c080917e54';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
