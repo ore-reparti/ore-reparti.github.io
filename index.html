@@ -417,6 +417,10 @@
   .lav-num.ok b { color: var(--ok); }
   .lav-num.no { background: var(--errore-sfondo); color: var(--errore); cursor: pointer; }
   .lav-num.no b { color: var(--errore); }
+  details.giorno-prima > summary { list-style: none; cursor: pointer; }
+  details.giorno-prima > summary::-webkit-details-marker { display: none; }
+  details.giorno-prima > summary::after { content: '▾'; margin-left: 6px; color: var(--tenue); }
+  details.giorno-prima[open] > summary::after { content: '▴'; }
   .lav-card { background: #fff; border: 1px solid #e3e7eb; border-left: 5px solid #9aa7b1; border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
   .lav-card-testa { display: flex; align-items: center; gap: 8px; }
   .lav-card-testa strong { flex: 1; min-width: 0; font-size: 15px; }
@@ -1579,6 +1583,11 @@ html.nav-nuova #nav-fogli { display: block; margin: 0 0 14px; }
 #nav-fogli .fogli-testa span { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .85); white-space: nowrap; }
 #nav-fogli .fogli-striscia { display: flex; gap: 6px; overflow-x: auto; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .6); scrollbar-width: none; }
 #nav-fogli .fogli-striscia::-webkit-scrollbar { display: none; }
+/* I gruppi della sezione (Treni: Ispezioni, Casse fatte, Avanzamenti, Targhette): quattro bottoni in fila, a tutta larghezza. */
+#nav-fogli .fogli-gruppi { display: flex; gap: 5px; margin: 0 0 8px; }
+#nav-fogli .fogli-gruppi button { flex: 1 1 auto; white-space: nowrap; border: 1px solid rgba(255, 255, 255, .6); border-radius: 14px; min-height: 42px; padding: 0 8px; font: 700 14px/1 -apple-system, system-ui, sans-serif; color: #17383c; background: rgba(255, 255, 255, .7); cursor: pointer; }
+@media (max-width: 420px) { #nav-fogli .fogli-gruppi button { font-size: 12.5px; padding: 0 6px; letter-spacing: -.1px; } }
+#nav-fogli .fogli-gruppi button[aria-pressed=true] { background: #17383c; border-color: #17383c; color: #fff; box-shadow: 0 2px 8px rgba(20, 60, 60, .3); }
 #nav-fogli .fogli-striscia button { flex: none; border: 0; border-radius: 999px; min-height: 38px; padding: 0 15px; font: 600 14.5px -apple-system, system-ui, sans-serif; color: #17383c; background: transparent; cursor: pointer; white-space: nowrap; }
 #nav-fogli .fogli-striscia button[aria-pressed=true] { background: linear-gradient(135deg, rgba(44, 122, 123, .95) 0%, rgba(56, 163, 165, .95) 100%); color: #fff; box-shadow: 0 2px 8px rgba(20, 80, 82, .25); }
 /* Sul telefono la barra delle sezioni sta in fondo: quello che era in fondo sale sopra di lei. */
@@ -1791,6 +1800,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
   </section>
 
   <section id="lavori-oggi" class="scheda" hidden></section>
+  <section id="lavori-prima" class="scheda" hidden></section>
   <section id="lavori-conferma" class="scheda" hidden></section>
   <section id="lavori-storico" class="scheda" hidden></section>
   <section id="lavori-treni" class="scheda" hidden></section>
@@ -2349,7 +2359,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '6d641e6341';
+var VERSIONE_PAGINA = '40a80b970e';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2509,11 +2519,28 @@ var VERSIONE_PAGINA = '6d641e6341';
   // In che sezione va ogni scheda (o «scheda:sottoscheda»); quello che non c'è va in «Altro».
   var DOVE = {
     'messaggi': 'messaggi',
-    'lavoro': 'oggi', 'assegna': 'oggi', 'ore:oggi': 'oggi', 'riepilogo': 'oggi',
+    'lavoro': 'oggi', 'assegna': 'oggi', 'ore:oggi': 'oggi', 'ore:prima': 'oggi', 'riepilogo': 'oggi',
     'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
     'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'targhette': 'treni',
     'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
     'ore': 'archivio', 'mod25': 'archivio'
+  };
+  // Le sezioni con tanta roba si dividono in gruppi (bottoni in alto); la striscia mostra solo i fogli del gruppo.
+  var GRUPPI = {
+    treni: [['ispezioni', 'Ispezioni'], ['casse', 'Casse fatte'], ['avanzamenti', 'Avanzamenti'], ['targhette', 'Targhette']],
+    persone: [['ferie', 'Ferie e assenze'], ['dipendenti', 'Dipendenti']]
+  };
+  // Le parti di Avanzamenti che servono a inserire le casse fatte; le altre stanno in «Avanzamenti».
+  var AV_CASSE = ['Inserisci', 'Da avanzare', 'Inserimento a MOM', 'Registro'];
+  var gruppoDi = function (f) {
+    if (f.sez === 'treni') {
+      if (f.s === 'report') return 'ispezioni';
+      if (f.s === 'targhette') return 'targhette';
+      if (f.s === 'avanzamenti' && AV_CASSE.indexOf(f.nome) !== -1) return 'casse';
+      return 'avanzamenti';
+    }
+    if (f.sez === 'persone') return f.s === 'dipendenti' ? 'dipendenti' : 'ferie';
+    return '';
   };
   // Nomi più chiari quando il foglio sta da solo nella striscia.
   var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
@@ -2553,8 +2580,9 @@ var VERSIONE_PAGINA = '6d641e6341';
       }
     });
     var ordine = SEZIONI.map(function (z) { return z.id; });
-    out.forEach(function (f, i) { f.i = i; });
-    out.sort(function (a, b) { return (ordine.indexOf(a.sez) - ordine.indexOf(b.sez)) || (a.i - b.i); });
+    var posGr = function (f) { var g = GRUPPI[f.sez] || []; for (var k = 0; k < g.length; k++) if (g[k][0] === f.gr) return k; return 0; };
+    out.forEach(function (f, i) { f.i = i; f.gr = gruppoDi(f); });
+    out.sort(function (a, b) { return (ordine.indexOf(a.sez) - ordine.indexOf(b.sez)) || (posGr(a) - posGr(b)) || (a.i - b.i); });
     return out;
   };
   var qualeAperto = function () {
@@ -2585,6 +2613,7 @@ var VERSIONE_PAGINA = '6d641e6341';
       if (avb && avb.getAttribute('aria-pressed') !== 'true') avb.click();
     }
     ultimo[f.sez] = f.s + ':' + (f.t || (f.av !== undefined ? 'av' + f.av : ''));
+    if (f.gr) ultimo[f.sez + '|' + f.gr] = ultimo[f.sez];
     try { localStorage.setItem('foglio-per-sezione', JSON.stringify(ultimo)); } catch (e) {}
     disegna();
   };
@@ -2622,6 +2651,16 @@ var VERSIONE_PAGINA = '6d641e6341';
         requestAnimationFrame(function () { setTimeout(function () { apri(f); window.scrollTo(0, 0); }, 0); });
       });
       navFogli.addEventListener('click', function (e) {
+        // Un gruppo: si apre l'ultimo foglio usato lì, altrimenti il primo.
+        var g = e.target.closest('button[data-gr]');
+        if (g) {
+          var sz = attuale >= 0 ? lista[attuale].sez : '';
+          var nel = lista.filter(function (f) { return f.sez === sz && f.gr === g.dataset.gr; });
+          var ric = ultimo[sz + '|' + g.dataset.gr];
+          var f2 = nel.filter(function (f) { return f.s + ':' + (f.t || (f.av !== undefined ? 'av' + f.av : '')) === ric; })[0] || nel[0];
+          if (f2) { apri(f2); window.scrollTo(0, 0); }
+          return;
+        }
         var b = e.target.closest('button[data-i]'); if (!b) return;
         apri(lista[+b.dataset.i]); window.scrollTo(0, 0);
       });
@@ -2640,10 +2679,19 @@ var VERSIONE_PAGINA = '6d641e6341';
         (tot ? '<b class="num">' + tot + '</b>' : '') + '</button>';
     });
     if (navSez.__h !== html) { navSez.__h = html; navSez.innerHTML = html; }
-    var dentro = lista.filter(function (f) { return f.sez === sezOra; });
+    var tutti = lista.filter(function (f) { return f.sez === sezOra; });
+    var grOra = attuale >= 0 && lista[attuale].sez === sezOra ? lista[attuale].gr : (tutti[0] || {}).gr;
+    var gruppi = (GRUPPI[sezOra] || []).filter(function (g) { return tutti.some(function (f) { return f.gr === g[0]; }); });
+    var conGruppi = gruppi.length > 1;
+    var dentro = conGruppi ? tutti.filter(function (f) { return f.gr === grOra; }) : tutti;
     var pos = dentro.indexOf(lista[attuale]);
     var h = '<div class="fogli-testa"><strong>' + SEZIONI.filter(function (z) { return z.id === sezOra; })[0].nome + '</strong>' +
       (dentro.length > 1 ? '<span>' + (pos + 1) + ' di ' + dentro.length + '</span>' : '') + '</div>';
+    if (conGruppi) {
+      h += '<div class="fogli-gruppi" role="group" aria-label="Parti di ' + sezOra + '">';
+      gruppi.forEach(function (g) { h += '<button type="button" data-gr="' + g[0] + '" aria-pressed="' + (g[0] === grOra) + '">' + g[1] + '</button>'; });
+      h += '</div>';
+    }
     if (dentro.length > 1) {
       h += '<div class="fogli-striscia">';
       dentro.forEach(function (f) {
@@ -2659,7 +2707,7 @@ var VERSIONE_PAGINA = '6d641e6341';
     var cambiato = navFogli.__attuale !== attuale;
     navFogli.__h = h; navFogli.__attuale = attuale;
     navFogli.innerHTML = h;
-    var on = navFogli.querySelector('button[aria-pressed="true"]');
+    var on = navFogli.querySelector('.fogli-striscia button[aria-pressed="true"]');
     var st = navFogli.querySelector('.fogli-striscia');
     if (st) st.scrollLeft = cambiato && on ? on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2 : prima;
   };
@@ -2710,7 +2758,8 @@ var VERSIONE_PAGINA = '6d641e6341';
     if (attiva) {
       disegna();
       if (attuale < 0) return;
-      var dentro = lista.filter(function (f) { return f.sez === lista[attuale].sez; });
+      // Lo swipe sfoglia i fogli del gruppo aperto (Treni › Casse fatte, Persone › Dipendenti…), non cambia gruppo.
+      var dentro = lista.filter(function (f) { return f.sez === lista[attuale].sez && f.gr === lista[attuale].gr; });
       var dopo = dentro[dentro.indexOf(lista[attuale]) + (dx < 0 ? 1 : -1)];
       if (!dopo) return;
       apri(dopo); scivola(dx); mostraDove(dopo.nome);
@@ -6532,7 +6581,7 @@ function saluto(chi) {
     // "Da confermare" non c'è più: le casse le chiude il dipendente con la spunta "Cassa finita".
     conConferma = false;
     $('compilazioni').hidden = true;   // sostituita da Lavori → Oggi
-    ['lavori-oggi', 'lavori-storico'].forEach(function (id) { $(id).hidden = false; });
+    ['lavori-oggi', 'lavori-prima', 'lavori-storico'].forEach(function (id) { $(id).hidden = false; });
     $('lavori-conferma').hidden = !conConferma;
     var dataIt = function (d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
     var giornoNome = function (d) { return ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][new Date(d + 'T12:00').getDay()]; };
@@ -6644,6 +6693,73 @@ function saluto(chi) {
       cerca.addEventListener('input', function () { cercaGiorno = cerca.value; lista(); });
       lista();
     };
+    // ----- Giorni precedenti: cosa è stato fatto ieri (o un giorno prima), attività per attività -----
+    var boxP = $('lavori-prima');
+    var ieriDi = function (d) { var x = new Date(d + 'T12:00'); x.setDate(x.getDate() - 1); return iso(x); };
+    var giornoP = ieriDi(oggi()), datiP = null, caricatoP = '';
+    var caricaP = function () {
+      datiP = null; disegnaP();
+      var chiesto = giornoP;
+      google.script.run.withSuccessHandler(function (r) { if (chiesto !== giornoP) return; datiP = r; caricatoP = chiesto; disegnaP(); })
+        .withFailureHandler(function (e) { boxP.textContent = 'Non caricato: ' + e.message; }).lavoriGiorno(cred, giornoP);
+    };
+    var disegnaP = function () {
+      boxP.textContent = '';
+      var testa = nuovo('div', 'lav-testa', null, boxP);
+      nuovo('h2', '', 'Giorni precedenti', testa);
+      var nav = nuovo('div', 'lav-giorno', null, testa);
+      var sposta = function (n) { var d = new Date(giornoP + 'T12:00'); d.setDate(d.getDate() + n); if (iso(d) <= ieriDi(oggi())) { giornoP = iso(d); caricaP(); } };
+      bottone(nav, '‹', 'mini tondo', function () { sposta(-1); }).setAttribute('aria-label', 'Giorno prima');
+      var inp = document.createElement('input');
+      inp.type = 'date'; inp.value = giornoP; inp.max = ieriDi(oggi());
+      inp.setAttribute('aria-label', 'Giorno');
+      inp.addEventListener('change', function () { if (inp.value && inp.value <= ieriDi(oggi())) { giornoP = inp.value; caricaP(); } });
+      nav.appendChild(inp);
+      var dopo = bottone(nav, '›', 'mini tondo', function () { sposta(1); });
+      dopo.setAttribute('aria-label', 'Giorno dopo');
+      dopo.disabled = giornoP >= ieriDi(oggi());
+      if (!datiP) { nuovo('p', 'spiega', 'Carico…', boxP); return; }
+      var att = datiP.attivita.map(function (v) {
+        var chi = v.persone.filter(function (p) { return p.righe.length; });
+        return { v: v, chi: chi, ore: chi.reduce(function (t, p) { return t + (p.ore || 0); }, 0),
+          casse: chi.reduce(function (t, p) { return t + p.righe.filter(function (x) { return x.seriale; }).length; }, 0) };
+      }).filter(function (a) { return a.chi.length; });
+      var persone = {}, oreTot = 0, casseTot = 0;
+      att.forEach(function (a) { a.chi.forEach(function (p) { persone[p.nome] = 1; }); oreTot += a.ore; casseTot += a.casse; });
+      var np = Object.keys(persone).length;
+      nuovo('p', 'spiega', giornoNome(datiP.data).replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + dataIt(datiP.data) + ': ' +
+        (np ? np + (np === 1 ? ' persona' : ' persone') + ' · ' + ore(oreTot) + (casseTot ? ' · ' + casseTot + (casseTot === 1 ? ' cassa' : ' casse') : '') : 'nessun lavoro inviato') +
+        (datiP.conta.assente ? ' · ' + datiP.conta.assente + (datiP.conta.assente === 1 ? ' assente' : ' assenti') : '') + '.', boxP);
+      if (!att.length) { nuovo('p', 'lav-vuoto', 'In questo giorno non risulta niente.', boxP); return; }
+      att.forEach(function (a) {
+        var v = a.v;
+        var card = nuovo('details', 'lav-card giorno-prima', null, boxP);
+        if (v.colore) card.style.borderLeftColor = v.colore;
+        var sm = nuovo('summary', 'lav-card-testa', null, card);
+        nuovo('strong', '', v.commessa + ' – ' + v.nome, sm);
+        nuovo('span', 'lav-conta ok', a.chi.length + (a.chi.length === 1 ? ' pers.' : ' pers.') + (v.conOre || a.ore ? ' · ' + ore(a.ore) : '') + (a.casse ? ' · ' + a.casse + (a.casse === 1 ? ' cassa' : ' casse') : ''), sm);
+        if (v.reparto) nuovo('small', 'lav-rep', v.reparto, card);
+        a.chi.forEach(function (p) {
+          var riga = nuovo('div', 'lav-persona lav-s-inviato', null, card);
+          var c = nuovo('div', 'lav-chi', null, riga);
+          nuovo('span', 'lav-nome', bello(p.nome) + (p.aiuto ? ' (in aiuto)' : ''), c);
+          if (p.ore) nuovo('span', 'lav-stato', ore(p.ore), c);
+          p.righe.forEach(function (x) {
+            nuovo('div', 'elenco-lav', (x.seriale ? x.seriale + ' – ' : '') + (x.lavorazione || 'Lavorazione non scritta') + (x.ore && p.righe.length > 1 ? ' · ' + ore(x.ore) : '') + (x.note ? ' · Note: ' + x.note : ''), riga);
+          });
+        });
+      });
+    };
+    // Si carica la prima volta che si apre il foglio (e di nuovo se nel frattempo è cambiato il giorno).
+    var verificaP = function () {
+      if (boxP.classList.contains('fuori-sotto') || boxP.classList.contains('fuori-scheda')) return;
+      if (giornoP > ieriDi(oggi())) giornoP = ieriDi(oggi());
+      if (caricatoP !== giornoP && !boxP.__carica) { boxP.__carica = true; setTimeout(function () { boxP.__carica = false; }, 1500); caricaP(); }
+    };
+    new MutationObserver(verificaP).observe(boxP, { attributes: true, attributeFilter: ['class'] });
+    disegnaP();
+    setTimeout(verificaP, 800);
+
     var boxO = $('lavori-oggi');
     var disegnaOggi = function () {
       boxO.textContent = '';
@@ -11574,8 +11690,9 @@ function saluto(chi) {
       { id: 'registra', testo: 'Registra assenze', el: ['assenze'] }
     ] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT },
-    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-conferma', 'lavori-storico', 'calendario-lavoro', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
+    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-prima', 'lavori-conferma', 'lavori-storico', 'calendario-lavoro', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
       { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi'] },
+      { id: 'prima', testo: 'Giorni precedenti', el: ['lavori-prima'] },
       { id: 'storico-lav', testo: 'Storico', el: ['lavori-storico'] },
       { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] },
       { id: 'treni-vern', testo: 'Ore per treno', el: ['lavori-treni'] },
