@@ -1793,7 +1793,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
   </section>
 
   <section id="in-arrivo" class="scheda" hidden>
-    <h2>Assenze di oggi e dei prossimi giorni</h2>
+    <h2>Chi manca oggi e nei prossimi giorni</h2>
     <p class="riassunto-promemoria" id="riassunto-in-arrivo"></p>
     <p class="spiega piccola">Chi è assente oggi o lo sarà nei prossimi 14 giorni. In evidenza le assenze che iniziano entro una settimana.</p>
     <ul class="elenco-assenze" id="elenco-in-arrivo"></ul>
@@ -2359,7 +2359,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '9692598748';
+var VERSIONE_PAGINA = '02d73bac27';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2545,7 +2545,7 @@ var VERSIONE_PAGINA = '9692598748';
     return '';
   };
   // Nomi più chiari quando il foglio sta da solo nella striscia.
-  var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ferie:promemoria': 'Assenze', 'assenze:promemoria': 'Assenze', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
+  var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ferie:promemoria': 'Chi manca', 'assenze:promemoria': 'Chi manca', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
     'ferie:mie': 'Le mie ferie', 'ferie:ferie-tutti': 'Ferie dei dipendenti', 'attrezzi:miei': 'I miei attrezzi', 'assegna:chi': 'Chi fa cosa' };
   var $ = function (id) { return document.getElementById(id); };
   // Visibile anche se è una barra fissa (in basso sul telefono): lì offsetParent è vuoto.
@@ -2628,6 +2628,12 @@ var VERSIONE_PAGINA = '9692598748';
     }
     return { n: n, rosso: rosso };
   };
+  // Un Archivio che contiene solo il Mod. 25 (pagina del capo del personale) si chiama «Moduli 25».
+  var nomeSez = function (z) {
+    if (z.id !== 'archivio') return z.nome;
+    var dentro = lista.filter(function (f) { return f.sez === 'archivio'; });
+    return dentro.length && dentro.every(function (f) { return f.s === 'mod25'; }) ? 'Moduli 25' : z.nome;
+  };
   var disegna = function () {
     var nav = $('viste-capo');
     var pronta = window.navSchede && nav && !nav.hidden;
@@ -2677,7 +2683,7 @@ var VERSIONE_PAGINA = '9692598748';
       var tot = 0, rosso = false;
       schede.forEach(function (s) { var r = numeroDi(s); tot += r.n; rosso = rosso || r.rosso; });
       html += '<button type="button" data-sez="' + z.id + '" aria-pressed="' + (z.id === sezOra) + '"' + (rosso ? ' class="da-fare"' : '') + '>' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true">' + z.icona + '</svg><span>' + z.nome + '</span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + z.icona + '</svg><span>' + nomeSez(z) + '</span>' +
         (tot ? '<b class="num">' + tot + '</b>' : '') + '</button>';
     });
     if (navSez.__h !== html) { navSez.__h = html; navSez.innerHTML = html; }
@@ -2687,7 +2693,7 @@ var VERSIONE_PAGINA = '9692598748';
     var conGruppi = gruppi.length > 1;
     var dentro = conGruppi ? tutti.filter(function (f) { return f.gr === grOra; }) : tutti;
     var pos = dentro.indexOf(lista[attuale]);
-    var h = '<div class="fogli-testa"><strong>' + SEZIONI.filter(function (z) { return z.id === sezOra; })[0].nome + '</strong>' +
+    var h = '<div class="fogli-testa"><strong>' + nomeSez(SEZIONI.filter(function (z) { return z.id === sezOra; })[0]) + '</strong>' +
       (dentro.length > 1 ? '<span>' + (pos + 1) + ' di ' + dentro.length + '</span>' : '') + '</div>';
     if (conGruppi) {
       h += '<div class="fogli-gruppi" role="group" aria-label="Parti di ' + sezOra + '">';
