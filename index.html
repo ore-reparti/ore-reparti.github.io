@@ -1494,6 +1494,10 @@ html.natale body header.capo-cantiere::after{display:none !important}
 .albero-sfondo .s{animation:luce-natale 2.6s ease-in-out infinite}
 @media print{.albero-sfondo{display:none}}
 html.guida-tg-aperta .albero-sfondo{display:none}
+@media (min-width:900px){header .testata > .aggiorna-pag + .aiuto{margin-left:8px}}
+.albero-sfondo.albero-grande{position:fixed !important;left:50%;bottom:2vh;transform:translateX(-50%);width:auto !important;height:72vh;aspect-ratio:200/250;max-width:90vw;margin:0 !important;z-index:-1;opacity:.16;filter:none}
+.albero-sfondo.albero-grande svg{width:100%;height:100%}
+@media (max-width:899px){header .testata{position:relative;padding-right:46px}header .testata > .aiuto{position:absolute !important;right:0;width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;max-height:36px !important;margin:0 !important}header .testata > .aiuto:not(.aggiorna-pag){top:calc(50% - 41px)}header .testata > .aggiorna-pag{top:calc(50% + 5px);font-size:20px}}
 /* La pagina non si allarga mai oltre lo schermo (niente spostamento di lato sul telefono). */
 html, body{overflow-x:clip;max-width:100%}
 #elenco-dipendenti li .azioni{flex-wrap:wrap;max-width:100%}
@@ -2426,7 +2430,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '2d255240c9';
+var VERSIONE_PAGINA = '6fe1b85115';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2555,8 +2559,9 @@ var VERSIONE_PAGINA = '2d255240c9';
     albero.className = 'albero-sfondo';
     albero.setAttribute('aria-hidden', 'true');
     albero.innerHTML = '<svg viewBox="0 0 200 250" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="s" d="M100 14 L104.7 26.5 L118 27 L107.6 35.3 L111.2 48 L100 40.8 L88.8 48 L92.4 35.3 L82 27 L95.3 26.5 Z" fill="rgba(255,226,140,.55)" stroke="rgba(255,255,255,.9)" stroke-width="2.6"/><path d="M99 58 C93 74 82 86 64 95 C76 98 88 96 95 91 C84 113 66 128 44 138 C64 142 81 139 92 132 C80 157 58 176 30 188 C62 193 88 187 98 180" stroke="rgba(255,255,255,.85)" stroke-width="3.2"/><path d="M101 58 C108 75 119 87 136 95 C124 98 112 96 105 91 C116 112 134 127 157 137 C137 142 120 139 108 132 C121 157 143 176 171 187 C140 193 113 188 102 181" stroke="rgba(255,255,255,.85)" stroke-width="3.2"/><path d="M26 214 C70 206 128 207 178 213 M60 222 C92 218 120 219 150 222" stroke="rgba(255,255,255,.7)" stroke-width="2.4"/><g class="palline"><circle cx="90" cy="84" r="5" fill="#ffc9cf" stroke="#fff" stroke-width="1.4"/><circle cx="113" cy="106" r="5.5" fill="#ffe6a3" stroke="#fff" stroke-width="1.4"/><circle cx="78" cy="122" r="5.5" fill="#c9e6ff" stroke="#fff" stroke-width="1.4"/><circle cx="102" cy="138" r="6" fill="#ffc9cf" stroke="#fff" stroke-width="1.4"/><circle cx="132" cy="158" r="6" fill="#d8f5e6" stroke="#fff" stroke-width="1.4"/><circle cx="66" cy="168" r="6" fill="#ffe6a3" stroke="#fff" stroke-width="1.4"/><circle cx="98" cy="170" r="5.5" fill="#c9e6ff" stroke="#fff" stroke-width="1.4"/><circle cx="120" cy="126" r="4" fill="#e8d8ff" stroke="#fff" stroke-width="1.2"/></g></svg>';
-    var aiuto = document.querySelector('header .testata > .aiuto');
-    if (aiuto) aiuto.parentNode.insertBefore(albero, aiuto); else (document.querySelector('header .testata') || testata).appendChild(albero);
+    // Grande e tenue sullo sfondo di tutta l'app, dietro al contenuto.
+    albero.className = 'albero-sfondo albero-grande';
+    document.body.insertBefore(albero, document.body.firstChild);
     var zero = new Date(oggi.getFullYear(), m, g);
     var natale = new Date(m === 0 ? oggi.getFullYear() - 1 : oggi.getFullYear(), 11, 25);
     var giorni = Math.round((natale - zero) / 86400000);
