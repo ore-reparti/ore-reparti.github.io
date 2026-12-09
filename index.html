@@ -1505,9 +1505,21 @@ html.natale body header.capo-cantiere::after{display:none !important}
 @media print{.albero-sfondo{display:none}}
 html.guida-tg-aperta .albero-sfondo{display:none}
 @media (min-width:900px){header .testata > .aggiorna-pag + .aiuto{margin-left:8px}}
+/* Tira giù per aggiornare (telefono): il cerchio con ↻ scende dall'alto e, quando è pieno, lasciando si aggiorna. */
+html.tira-aggiorna, html.tira-aggiorna body { overscroll-behavior-y: contain; }
+html.tira-aggiorna header .testata > .aggiorna-pag { display: none !important; }
+.tira-indicatore {
+  position: fixed; top: -46px; left: 50%; width: 40px; height: 40px; border-radius: 50%; z-index: 9999; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; background: #fff; color: #2c7a7b; font-size: 22px; font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .22); transform: translate(-50%, 0); opacity: 0; transition: opacity .15s, transform .2s;
+}
+.tira-indicatore.vede, .tira-indicatore.gira { opacity: 1; transition: none; }
+.tira-indicatore.pronto, .tira-indicatore.gira { background: #2c7a7b; color: #fff; }
+.tira-indicatore.gira span { display: inline-block; animation: tira-gira .8s linear infinite; }
+@keyframes tira-gira { to { transform: rotate(360deg); } }
 .albero-sfondo.albero-grande{position:fixed !important;left:50%;bottom:2vh;transform:translateX(-50%);width:auto !important;height:72vh;aspect-ratio:200/250;max-width:90vw;margin:0 !important;z-index:-1;opacity:.16;filter:none}
 .albero-sfondo.albero-grande svg{width:100%;height:100%}
-@media (max-width:899px){header .testata{position:relative;padding-right:46px}header .testata > .aiuto{position:absolute !important;right:0;width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;max-height:36px !important;margin:0 !important}header .testata > .aiuto:not(.aggiorna-pag){top:calc(50% - 41px)}header .testata > .aggiorna-pag{top:calc(50% + 5px);font-size:20px}}
+@media (max-width:899px){header .testata{position:relative;padding-right:46px}header .testata > .aiuto{position:absolute !important;right:0;width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;max-height:36px !important;margin:0 !important}header .testata > .aiuto:not(.aggiorna-pag){top:calc(50% - 41px)}html.tira-aggiorna header .testata > .aiuto:not(.aggiorna-pag){top:calc(50% - 18px)}header .testata > .aggiorna-pag{top:calc(50% + 5px);font-size:20px}}
 /* La pagina non si allarga mai oltre lo schermo (niente spostamento di lato sul telefono). */
 html, body{overflow-x:clip;max-width:100%}
 #elenco-dipendenti li .azioni{flex-wrap:wrap;max-width:100%}
@@ -1670,6 +1682,60 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 .gl-assenti { font-size: 14px; margin: 4px 0 10px; }
 /* Messaggi in conversazioni */
 .msg-oggetto { width: 100%; box-sizing: border-box; margin: 6px 0; }
+/* Stile Telegram con i colori dell'app: testata verde petrolio, fondo grigio chiaro, nei gruppi il colore del reparto */
+.wa-nuovo > summary { cursor: pointer; font-weight: 700; font-size: 16px; color: #2c7a7b; list-style: none; }
+.wa-nuovo > summary::-webkit-details-marker { display: none; }
+.wa-nuovo[open] > summary { margin-bottom: 8px; }
+.wa-elenco { padding-left: 0 !important; padding-right: 0 !important; }
+.wa-elenco > h3, .wa-elenco > .spiega { padding: 0 14px; }
+.wa-filtri { display: flex; gap: 18px; padding: 0 14px; border-bottom: 1px solid #e5e5ea; margin: 4px 0 0; overflow-x: auto; }
+.wa-filtri button { border: 0; background: transparent; box-shadow: none; min-height: 0; margin: 0; padding: 8px 0 7px; border-radius: 0;
+  font: inherit; font-size: 14px; color: #6e6e73; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+.wa-filtri button.scelto { color: #2c7a7b; border-bottom-color: #2c7a7b; font-weight: 600; }
+.wa-riga { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; margin: 0; border: 0; border-radius: 0; background: transparent;
+  text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 0; box-shadow: none; }
+.wa-riga + .wa-riga .wa-corpo { border-top: 1px solid #e5e5ea; }
+.wa-riga:hover, .wa-riga:active { background: rgba(44, 122, 123, .06); }
+.wa-corpo { flex: 1; min-width: 0; padding: 6px 0; margin: -6px 0; }
+.wa-r1, .wa-r2 { display: flex; align-items: center; gap: 8px; }
+.wa-nome { flex: 1; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-r1 .wa-ora { flex: none; font-size: 12px; color: #6e6e73; }
+.wa-riga.nuova .wa-r1 .wa-ora { color: #ff3b30; font-weight: 700; }
+.wa-anteprima { flex: 1; min-width: 0; font-size: 14px; color: #6e6e73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-anteprima b { color: #2c7a7b; font-weight: 600; }
+.wa-riga.nuova .wa-anteprima { color: #1c1c1e; }
+.wa-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 17px; background: #38a3a5; }
+.wa-avatar.gruppo { font-size: 21px; }
+.wa-chat { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
+.wa-testa { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 6px; background: #17383c; color: #fff; }
+.wa-testa .wa-avatar { width: 40px; height: 40px; font-size: 15px; }
+.wa-indietro { border: 0; background: transparent; color: #fff; font-size: 24px; width: 36px; height: 36px; min-height: 0; padding: 0; box-shadow: none; cursor: pointer; }
+.wa-testa-testo { min-width: 0; display: flex; flex-direction: column; }
+.wa-testa-testo strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-testa-testo small { font-size: 12.5px; color: #9fd3d4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-sfondo { display: flex; flex-direction: column; gap: 5px; padding: 12px 10px; max-height: 62vh; min-height: 200px; overflow-y: auto; background: #f2f2f7; }
+.wa-giorno { align-self: center; margin: 8px 0 4px; padding: 3px 10px; border-radius: 10px; background: rgba(23, 56, 60, .55); color: #fff; font-size: 12px; }
+.wa-bolla { position: relative; align-self: flex-start; max-width: 82%; padding: 6px 9px 5px; border-radius: 14px 14px 14px 4px; background: #fff;
+  border: 1px solid #e5e5ea; font-size: 15px; line-height: 1.35; color: #1c1c1e; }
+.wa-bolla.mia { align-self: flex-end; background: #d7eeee; border-color: #c3e2e2; color: #16383b; border-radius: 14px 14px 4px 14px; }
+.wa-bolla.rep { border-left: 4px solid var(--rep, #8a8a8e); border-radius: 4px 14px 14px 4px; }
+.wa-bolla.nuova { box-shadow: 0 0 0 2px rgba(255, 59, 48, .45); }
+.wa-chi { font-size: 13px; font-weight: 700; margin-bottom: 1px; color: var(--rep, #2c7a7b); }
+.wa-chi small { font-weight: 500; opacity: .85; }
+.wa-testo { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wa-bolla .wa-ora { float: right; margin: 6px 0 -3px 10px; font-size: 11px; color: #8e8e93; white-space: nowrap; }
+.wa-bolla.mia .wa-ora { color: #2c7a7b; }
+.wa-spunte { display: inline-block; margin-left: 3px; vertical-align: -1px; color: #8e8e93; line-height: 0; }
+.wa-spunte svg { width: 17px; height: 11px; display: block; }
+.wa-spunte.letto { color: #53bdeb; }
+.wa-barra { display: flex; align-items: flex-end; gap: 8px; padding: 8px; background: #fff; border-top: 1px solid #e5e5ea; }
+.wa-campo { flex: 1; resize: none; min-height: 42px; max-height: 120px; padding: 10px 14px; border: 0 !important; border-radius: 21px !important;
+  background: #f2f2f7; font: inherit; font-size: 15px; line-height: 1.35; box-sizing: border-box; }
+.wa-invia { flex: none; width: 44px; height: 44px; min-height: 0; border: 0; border-radius: 50%; padding: 0; background: #2c7a7b; color: #fff;
+  font-size: 18px; cursor: pointer; box-shadow: none; }
+.wa-esito { padding: 0 12px 8px; margin: 0; }
+.wa-esito:empty { display: none; }
 .msg-conv { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
 .msg-conv > summary { list-style: none; cursor: pointer; }
 .msg-conv > summary::-webkit-details-marker { display: none; }
@@ -2440,7 +2506,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'fc4d3684f5';
+var VERSIONE_PAGINA = '0f76e71cb7';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -10002,7 +10068,31 @@ function saluto(chi) {
     var sezione = dentro ? null : $('messaggi-sezione');
     var box = dentro || $('contenuto-messaggi');
     if (sezione) sezione.hidden = false;
-    var nuovi = 0, sel = null, ta = null, scelto = '', aperta = '', ogg = null;
+    var nuovi = 0, sel = null, ta = null, scelto = '', aperta = '', ogg = null, ultimiDati = null, filtro = 'tutte';
+    // Stile WhatsApp: ora di oggi, «Ieri» o la data; iniziali e colore fisso per ogni nome.
+    var giornoIso = function (dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
+    var oggiIso = function () { return giornoIso(new Date()); };
+    var ieriIso = function () { var x = new Date(); x.setDate(x.getDate() - 1); return giornoIso(x); };
+    var quando = function (il) {
+      if (!il) return '';
+      var g = il.slice(0, 10);
+      return g === oggiIso() ? il.slice(11, 16) : g === ieriIso() ? 'Ieri' : il.slice(8, 10) + '/' + il.slice(5, 7);
+    };
+    var giornoTesto = function (g) {
+      return g === oggiIso() ? 'Oggi' : g === ieriIso() ? 'Ieri' : g.slice(8, 10) + '/' + g.slice(5, 7) + '/' + g.slice(0, 4);
+    };
+    var COLORI_NOMI = ['#2c7a7b', '#38a3a5', '#4a5ad6', '#2e9a72', '#d6409f', '#f08a4b', '#1b444a', '#5a6b76'];
+    var COLORI_REPARTI = { Verniciatura: '#4a5ad6', Carpenteria: '#2e9a72' };
+    var coloreNome = function (n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return COLORI_NOMI[h % COLORI_NOMI.length]; };
+    var avatar = function (c, padre) {
+      var gruppo = !!c.squadra || /,/.test(c.con);
+      var a = nuovo('div', 'wa-avatar', null, padre);
+      if (gruppo) { a.textContent = '👥'; a.classList.add('gruppo'); a.style.background = COLORI_REPARTI[c.squadra] || '#5a6b76'; return a; }
+      var parole = String(c.con || '?').split(/\s+/).filter(Boolean);
+      a.textContent = ((parole[0] || '?')[0] + (parole[1] ? parole[1][0] : '')).toUpperCase();
+      a.style.background = coloreNome(c.con || '');
+      return a;
+    };
     var dataOra = function (x) { return x ? x.slice(8, 10) + '/' + x.slice(5, 7) + ' alle ' + x.slice(11, 16) : ''; };
     var mettiNumero = function (n) {
       nuovi = n;
@@ -10020,12 +10110,18 @@ function saluto(chi) {
       google.script.run.withSuccessHandler(function () { mettiNumero(0); }).withFailureHandler(function () {}).messaggiLetti(cred);
     };
     var disegna = function (d) {
+      ultimiDati = d;
       box.textContent = '';
       mettiNumero(d.nuovi || 0);
       sel = ta = null;
+      var aprire = aperta && (d.conversazioni || []).filter(function (c) { return c.conv === aperta; })[0];
+      if (aprire) { disegnaChat(d, aprire); return; }
+      aperta = '';
       if (!d.soloLettura) {
-        var bs = nuovo('div', 'tit-blocco', null, box);
-        nuovo('h3', null, 'Scrivi', bs);
+        // «Nuovo messaggio» chiuso: si apre toccandolo (o da «Scrivi un messaggio» nella scheda di un dipendente).
+        var bs = nuovo('details', 'tit-blocco wa-nuovo', null, box);
+        if (scelto) bs.open = true;
+        nuovo('summary', null, '✏️ Nuovo messaggio', bs);
         sel = nuovo('select', 'tit-mese msg-a', null, bs);
         sel.setAttribute('aria-label', 'A chi');
         nuovo('option', null, 'A chi scrivi?', sel).value = '';
@@ -10083,51 +10179,113 @@ function saluto(chi) {
             var b = $('vista-messaggi');
             if (b) b.click();
             scelto = 'p:' + nome;
-            if (sel) { sel.value = scelto; aggiorna(); }
+            if (aperta) { aperta = ''; if (ultimiDati) disegna(ultimiDati); }
+            if (sel) { sel.value = scelto; aggiorna(); sel.closest('details').open = true; }
             window.scrollTo(0, 0);
             if (ta) ta.focus();
           };
         }
       }
-      // Le conversazioni: una riga per oggetto (con chi e l'ultima data); toccandola si apre il filo con la risposta in fondo.
-      var bl = nuovo('div', 'tit-blocco', null, box);
+      // Le conversazioni come su WhatsApp: una riga per conversazione (avatar, chi, ora, oggetto e ultimo messaggio).
+      var bl = nuovo('div', 'tit-blocco wa-elenco', null, box);
       nuovo('h3', null, 'Conversazioni', bl);
       var conv = d.conversazioni || [];
       if (!conv.length) nuovo('p', 'spiega', 'Ancora nessun messaggio.', bl);
-      conv.forEach(function (c) {
-        var det = nuovo('details', 'msg-conv' + (c.nuovi ? ' msg-nuovo' : ''), null, bl);
-        if (c.conv === aperta) det.open = true;
-        det.addEventListener('toggle', function () { if (det.open) aperta = c.conv; else if (aperta === c.conv) aperta = ''; });
-        var sm = nuovo('summary', null, null, det);
-        var t1 = nuovo('div', 'msg-conv-testa', null, sm);
-        nuovo('strong', 'msg-oggetto-t', c.oggetto || (c.messaggi[0] ? c.messaggi[0].testo.slice(0, 50) + (c.messaggi[0].testo.length > 50 ? '…' : '') : 'Messaggio'), t1);
-        if (c.nuovi) nuovo('span', 'msg-pallino', String(c.nuovi), t1);
-        nuovo('small', 'msg-chi', (c.con ? 'con ' + c.con : '') + ' · ' + c.messaggi.length + (c.messaggi.length === 1 ? ' messaggio' : ' messaggi') + ' · ' + dataOra(c.il), sm);
-        var filo = nuovo('div', 'msg-filo', null, det);
-        c.messaggi.forEach(function (m) {
-          var riga = nuovo('div', 'msg-bolla' + (m.mio ? ' mio' : '') + (m.nuovo ? ' msg-nuovo' : ''), null, filo);
-          nuovo('small', 'msg-chi', m.da + ' · ' + dataOra(m.il), riga);
-          nuovo('div', null, m.testo, riga);
+      // Linguette come su Telegram: compaiono solo se ci sono conversazioni di più tipi.
+      var NOMI_FILTRI = { tutte: 'Tutte', capi: 'Capi', squadre: 'Squadre', dipendenti: 'Dipendenti' };
+      var tipi = ['capi', 'squadre', 'dipendenti'].filter(function (t) { return conv.some(function (c) { return c.tipo === t; }); });
+      if (tipi.indexOf(filtro) === -1) filtro = 'tutte';
+      if (tipi.length > 1) {
+        var fil = nuovo('div', 'wa-filtri', null, bl);
+        ['tutte'].concat(tipi).forEach(function (t) {
+          var n = conv.filter(function (c) { return (t === 'tutte' || c.tipo === t) && c.nuovi; }).length;
+          var bt = nuovo('button', t === filtro ? 'scelto' : null, NOMI_FILTRI[t] + (n ? ' (' + n + ')' : ''), fil);
+          bt.type = 'button';
+          bt.addEventListener('click', function () { filtro = t; disegna(d); });
         });
-        if (c.puoRispondere) {
-          var rta = nuovo('textarea', 'msg-testo msg-risposta', null, det);
-          rta.maxLength = 1000;
-          rta.placeholder = c.squadra ? 'Rispondi ai capi (la squadra non la vede)' : 'Rispondi';
-          rta.setAttribute('aria-label', 'Risposta');
-          var raz = nuovo('div', 'tit-azioni', null, det);
-          var resito = nuovo('p', 'spiega', '', det);
-          var rb = bottone(raz, 'Rispondi', 'invia', function () {
-            if (!rta.value.trim()) { resito.textContent = 'Scrivi prima la risposta.'; return; }
-            rb.disabled = true;
-            aperta = c.conv;
-            google.script.run.withSuccessHandler(function (x) { disegna(x); })
-              .withFailureHandler(function (e) { rb.disabled = false; resito.textContent = e.message; })
-              .rispondiMessaggio(cred, c.conv, rta.value);
-          });
-        } else if (d.soloLettura) {
-          nuovo('p', 'spiega piccola', 'Messaggio a tutta la squadra: qui non si risponde.', det);
+        conv = conv.filter(function (c) { return filtro === 'tutte' || c.tipo === filtro; });
+      }
+      conv.forEach(function (c) {
+        var riga = nuovo('button', 'wa-riga' + (c.nuovi ? ' nuova' : ''), null, bl);
+        riga.type = 'button';
+        avatar(c, riga);
+        var corpo = nuovo('div', 'wa-corpo', null, riga);
+        var r1 = nuovo('div', 'wa-r1', null, corpo);
+        nuovo('strong', 'wa-nome', c.con || 'Messaggio', r1);
+        nuovo('span', 'wa-ora', quando(c.il), r1);
+        var r2 = nuovo('div', 'wa-r2', null, corpo);
+        var ultimoM = c.messaggi[c.messaggi.length - 1] || { testo: '' };
+        var anteprima = nuovo('span', 'wa-anteprima', null, r2);
+        if (c.oggetto) nuovo('b', null, c.oggetto + ' · ', anteprima);
+        anteprima.appendChild(document.createTextNode((ultimoM.mio ? 'Tu: ' : c.squadra || /,/.test(c.con) ? ultimoM.da + ': ' : '') + ultimoM.testo));
+        if (c.nuovi) nuovo('span', 'numero-titolo', String(c.nuovi), r2);
+        riga.addEventListener('click', function () {
+          aperta = c.conv; disegna(d); segnaLetti(); window.scrollTo(0, 0);
+          google.script.run.withFailureHandler(function () {}).messaggiLetti(cred, c.conv);
+        });
+      });
+    };
+    // Una conversazione aperta: testata con ←, fondo chiaro, bolle (le mie a destra, verdi), barra per rispondere in fondo.
+    var disegnaChat = function (d, c) {
+      var gruppo = !!c.squadra || /,/.test(c.con);
+      var chat = nuovo('div', 'wa-chat', null, box);
+      var testa = nuovo('div', 'wa-testa', null, chat);
+      var indietro = nuovo('button', 'wa-indietro', '←', testa);
+      indietro.type = 'button';
+      indietro.setAttribute('aria-label', 'Torna alle conversazioni');
+      indietro.addEventListener('click', function () { aperta = ''; disegna(ultimiDati || d); });
+      avatar(c, testa);
+      var tt = nuovo('div', 'wa-testa-testo', null, testa);
+      nuovo('strong', null, c.con || 'Messaggio', tt);
+      if (c.oggetto) nuovo('small', null, c.oggetto, tt);
+      var fondo = nuovo('div', 'wa-sfondo', null, chat);
+      var giornoPrima = '';
+      c.messaggi.forEach(function (m) {
+        var g = (m.il || '').slice(0, 10);
+        if (g && g !== giornoPrima) { nuovo('div', 'wa-giorno', giornoTesto(g), fondo); giornoPrima = g; }
+        var b = nuovo('div', 'wa-bolla' + (m.mio ? ' mia' : '') + (m.nuovo ? ' nuova' : ''), null, fondo);
+        if (gruppo && !m.mio) {
+          // Nei gruppi: nome e reparto di chi scrive, con il colore del reparto (come nella pagina Squadra).
+          b.classList.add('rep');
+          if (COLORI_REPARTI[m.rep]) b.style.setProperty('--rep', COLORI_REPARTI[m.rep]);
+          var chi = nuovo('div', 'wa-chi', m.da, b);
+          if (m.rep) nuovo('small', null, ' · ' + m.rep, chi);
+        }
+        nuovo('div', 'wa-testo', m.testo, b);
+        var ora = nuovo('span', 'wa-ora', (m.il || '').slice(11, 16), b);
+        // Spunte come su WhatsApp: ✓ inviato, ✓✓ arrivato, ✓✓ blu letto.
+        if (m.mio && m.spunte) {
+          var sp = nuovo('span', 'wa-spunte' + (m.spunte === 3 ? ' letto' : ''), null, ora);
+          sp.innerHTML = '<svg viewBox="0 0 17 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+            (m.spunte === 1 ? '<path d="M2.5 6 5.6 9 12.5 1.8"/>' : '<path d="M1 6 4.1 9 11 1.8"/><path d="M7.6 8.2 8.4 9 15.3 1.8"/>') + '</svg>';
+          sp.title = m.spunte === 3 ? 'Letto' : m.spunte === 2 ? 'Arrivato' : 'Inviato';
         }
       });
+      if (c.puoRispondere) {
+        var barra = nuovo('div', 'wa-barra', null, chat);
+        var rta = nuovo('textarea', 'wa-campo', null, barra);
+        rta.rows = 1;
+        rta.maxLength = 1000;
+        rta.placeholder = c.squadra ? 'Rispondi ai capi (la squadra non la vede)' : 'Scrivi un messaggio';
+        rta.setAttribute('aria-label', 'Risposta');
+        rta.addEventListener('input', function () { rta.style.height = 'auto'; rta.style.height = Math.min(rta.scrollHeight, 120) + 'px'; });
+        var invia = nuovo('button', 'wa-invia', '➤', barra);
+        invia.type = 'button';
+        invia.setAttribute('aria-label', 'Invia');
+        var resito = nuovo('p', 'spiega piccola wa-esito', '', chat);
+        invia.addEventListener('click', function () {
+          if (!rta.value.trim()) { rta.focus(); return; }
+          invia.disabled = true;
+          google.script.run.withSuccessHandler(function (x) { disegna(x); })
+            .withFailureHandler(function (e) { invia.disabled = false; resito.textContent = e.message; })
+            .rispondiMessaggio(cred, c.conv, rta.value);
+        });
+      } else {
+        nuovo('p', 'spiega piccola wa-esito', d.soloLettura ? 'Messaggio a tutta la squadra: qui non si risponde.' : 'In questa conversazione non puoi rispondere.', chat);
+      }
+      fondo.scrollTop = fondo.scrollHeight;
+      // Arrivati messaggi nuovi con la chat aperta: anche questi sono letti (spunte blu per chi li ha mandati).
+      if (c.nuovi && visibile()) google.script.run.withFailureHandler(function () {}).messaggiLetti(cred, c.conv);
     };
     var carica = function (vista) {
       if (dentro && !box.firstChild) box.textContent = 'Carico…';
@@ -10140,7 +10298,8 @@ function saluto(chi) {
     carica();
     // Ogni tanto si guarda se ne sono arrivati di nuovi (senza toccare quello che si sta scrivendo).
     setInterval(function () {
-      if (document.hidden || (ta && ta.value.trim()) || (document.activeElement && box.contains(document.activeElement))) return;
+      var campoChat = box.querySelector('.wa-campo');
+      if (document.hidden || (ta && ta.value.trim()) || (campoChat && campoChat.value.trim()) || (document.activeElement && box.contains(document.activeElement))) return;
       carica(visibile());
     }, 120000);
     return { ricarica: carica };
@@ -12900,6 +13059,51 @@ function saluto(chi) {
     ric.title = 'Aggiorna la pagina';
     ric.setAttribute('aria-label', 'Aggiorna la pagina');
     ric.addEventListener('click', function () { ric.disabled = true; location.reload(); });
+    // Sul telefono (e tablet) si aggiorna come su iPhone: in cima alla pagina si tira giù e si lascia. Il ↻ resta solo sul computer.
+    (function () {
+      if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
+      document.documentElement.classList.add('tira-aggiorna');
+      var ind = nuovo('div', 'tira-indicatore', null, document.body);
+      nuovo('span', null, '↻', ind);
+      var y0 = null, x0 = 0, d = 0, PRONTO = 70;
+      var bloccato = function (t) {
+        return t.closest && t.closest('input, textarea, select, canvas, [contenteditable=true], .guida-velo, dialog, .tira-no');
+      };
+      // Dentro un riquadro che scorre (tabelle, elenchi) e non è in cima: si scorre quello, non si aggiorna.
+      var dentroScorrimento = function (t) {
+        for (var e = t; e && e !== document.body && e !== document.documentElement; e = e.parentElement) if (e.scrollTop > 0) return true;
+        return false;
+      };
+      var azzera = function () { y0 = null; d = 0; ind.classList.remove('vede', 'pronto'); ind.style.transform = ''; };
+      document.addEventListener('touchstart', function (ev) {
+        if (ev.touches.length !== 1 || window.scrollY > 0 || bloccato(ev.target) || dentroScorrimento(ev.target) || ind.classList.contains('gira')) { y0 = null; return; }
+        y0 = ev.touches[0].clientY; x0 = ev.touches[0].clientX; d = 0;
+      }, { passive: true });
+      document.addEventListener('touchmove', function (ev) {
+        if (y0 === null) return;
+        var dy = ev.touches[0].clientY - y0, dx = Math.abs(ev.touches[0].clientX - x0);
+        if (dy <= 0 || window.scrollY > 0 || dx > dy) { azzera(); return; }
+        d = Math.min(dy / 2, 110);
+        ind.classList.add('vede');
+        ind.classList.toggle('pronto', d >= PRONTO);
+        ind.style.transform = 'translate(-50%, ' + d + 'px) rotate(' + Math.round(d * 3) + 'deg)';
+      }, { passive: true });
+      var fine = function () {
+        if (y0 === null) return;
+        if (d < PRONTO) { azzera(); return; }
+        // Se si sta scrivendo qualcosa, prima si chiede: aggiornando si perderebbe.
+        var scritto = [].some.call(document.querySelectorAll('textarea, input[type=text]'), function (e) {
+          return e.offsetParent && e.value.trim() && e.value !== e.defaultValue;
+        });
+        if (scritto && !confirm('Hai scritto qualcosa che non è ancora inviato: aggiorno lo stesso?')) { azzera(); return; }
+        y0 = null;
+        ind.classList.add('gira');
+        ind.style.transform = 'translate(-50%, ' + PRONTO + 'px)';
+        location.reload();
+      };
+      document.addEventListener('touchend', fine);
+      document.addEventListener('touchcancel', azzera);
+    })();
     var b = nuovo('button', 'aiuto', '?', t);
     b.type = 'button';
     b.id = 'aiuto';
