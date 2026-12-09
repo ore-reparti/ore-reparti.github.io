@@ -1823,6 +1823,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     </section>
     <section class="scheda">
       <div class="campo" id="accesso-operatore">
+        <p class="titolo-sezione saluto-accesso" id="saluto-operatore"></p>
         <label for="pin-operatore">Il tuo PIN</label>
         <div class="riga-aggiungi">
           <input id="pin-operatore" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
@@ -2214,7 +2215,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2366,7 +2367,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'ae4524d1d3';
+var VERSIONE_PAGINA = 'e829c2afd6';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3038,12 +3039,38 @@ var Notifiche = (function () {
   }
   return { offri: offri };
 })();
+// Buongiorno, Buon pomeriggio o Buonasera secondo l'ora.
+function buonSaluto() {
+  var ora = new Date().getHours();
+  return ora >= 5 && ora < 13 ? 'Buongiorno' : ora >= 13 && ora < 18 ? 'Buon pomeriggio' : 'Buonasera';
+}
+// Il nome di battesimo da un nome intero: «COGNOME NOME» (maiuscolo) → Nome, «Nome Cognome» → Nome. Ruoli («Capo del personale») no.
+function nomeDiBattesimo(chi) {
+  var t = String(chi || '').trim();
+  if (!t || /^(capo|titolare|gestione|accesso|avanzamenti)\b/i.test(t)) return '';
+  var bello = function (x) { return x.toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
+  var p = t.split(/\s+/);
+  if (t === t.toUpperCase()) return p.length > 1 ? bello(p.slice(1).join(' ')) : bello(t);
+  return p[0];
+}
+// Il nome di chi entra resta su questo telefono (solo qui, non sul server): la volta dopo il saluto è già per nome.
+function chiavePaginaSaluto() { return 'ld-nome:' + (location.search || '?operatore'); }
+function nomeRicordato() { try { return localStorage.getItem(chiavePaginaSaluto()) || ''; } catch (e) { return ''; } }
+function salutoAccesso() { var n = nomeRicordato(); return buonSaluto() + (n ? ' ' + n : ''); }
 function saluto(chi) {
   var el = document.getElementById('saluto');
   if (!el || !chi) return;
   var nome = String(chi);
   if (nome === nome.toUpperCase()) nome = nome.toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); });
-  var oggi = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  var battesimo = nomeDiBattesimo(chi);
+  try { if (battesimo) localStorage.setItem(chiavePaginaSaluto(), battesimo); } catch (e) {}
+  // Chi ha un soprannome (lo sa solo il server): la volta dopo il saluto usa quello.
+  if (battesimo) try {
+    google.script.run.withSuccessHandler(function (sop) {
+      if (sop) try { localStorage.setItem(chiavePaginaSaluto(), sop); } catch (e) {}
+    }).withFailureHandler(function () {}).soprannomeSaluto(String(chi));
+  } catch (e) {}
+  var oggi = buonSaluto() + ' · ' + new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
   // Il nome grande, la data piccola sotto (la testata diventa "con nome": LD Montaggi passa piccolo sopra).
   el.textContent = '';
   var n = document.createElement('span'); n.className = 'saluto-nome'; n.textContent = nome;
@@ -3055,6 +3082,8 @@ function saluto(chi) {
 }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  // Sopra il PIN del dipendente: Buongiorno (e il nome, se è già entrato da questo telefono).
+  document.addEventListener('DOMContentLoaded', function () { var s = $('saluto-operatore'); if (s) s.textContent = salutoAccesso(); });
 
   function mostraAvviso(id, testo, conferma) {
     $(id).textContent = testo;
@@ -3179,31 +3208,56 @@ function saluto(chi) {
           var ok = document.createElement('p');
           ok.textContent = 'Fatto: il tuo PIN è cambiato. Ora entra con il PIN nuovo.';
           box.appendChild(ok);
+          try { localStorage.removeItem(chiavePinGiorno()); } catch (e) {}
           setTimeout(function () { location.reload(); }, 1800);
         })
         .withFailureHandler(function (err) { sbaglio(err.message); })[opz.funzione || 'cambiaMioPin'](pin, n);
     });
   }
 
+  // Capi, Gestione Master, capo del personale e titolare: il PIN si mette una volta al giorno su questo telefono
+  // (si ricorda fino a mezzanotte, per questa pagina; se non va più si scorda e si richiede).
+  function chiavePinGiorno() { return 'ld-pin-giorno:' + (location.search || '?'); }
+  function giornoQui() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function pinDelGiorno() {
+    try {
+      var x = JSON.parse(localStorage.getItem(chiavePinGiorno()) || 'null');
+      if (x && x.pin && x.giorno === giornoQui()) return String(x.pin);
+      localStorage.removeItem(chiavePinGiorno());
+    } catch (e) {}
+    return '';
+  }
+
   function chiediAccesso(titolo, entra) {
     $('accesso').hidden = false;
-    $('titolo-accesso').textContent = titolo;
-    $('form-accesso').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      $('avviso-accesso').hidden = true;
-      var pin = $('pin-accesso').value.trim();
-      if (!pin) return;
+    // Chi è già entrato da questo telefono: «Buongiorno» con il suo nome, invece del nome della pagina.
+    $('titolo-accesso').textContent = nomeRicordato() ? salutoAccesso() : titolo;
+    var daSolo = false;
+    var prova = function (pin) {
       var bottone = $('entra');
       bottone.disabled = true;
       entra(pin, function () {
         bottone.disabled = false;
         $('accesso').hidden = true;
+        try { localStorage.setItem(chiavePinGiorno(), JSON.stringify({ pin: pin, giorno: giornoQui() })); } catch (e) {}
+        daSolo = false;
       }, function (err) {
         bottone.disabled = false;
         $('pin-accesso').value = '';
-        mostraAvviso('avviso-accesso', err.message);
+        try { localStorage.removeItem(chiavePinGiorno()); } catch (e) {}
+        mostraAvviso('avviso-accesso', daSolo ? 'Rimetti il tuo PIN.' : err.message);
+        daSolo = false;
       });
+    };
+    $('form-accesso').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      $('avviso-accesso').hidden = true;
+      var pin = $('pin-accesso').value.trim();
+      if (!pin) return;
+      prova(pin);
     });
+    var gia = pinDelGiorno();
+    if (gia) { daSolo = true; prova(gia); return; }
     $('pin-accesso').focus();
   }
 
@@ -9206,11 +9260,10 @@ function saluto(chi) {
   // Oggi (chi ha lavorato e su cosa, chi non ha inviato), Mese (calendario e riepilogo), Treni (ore e avanzamento).
   function avviaTitolare() {
     // Niente «Titolare»: lo si saluta secondo l'ora e, appena il server lo dice, per nome (i nomi non stanno nella pagina).
-    var ora = new Date().getHours();
-    var buon = ora >= 5 && ora < 13 ? 'Buongiorno' : ora >= 13 && ora < 18 ? 'Buon pomeriggio' : 'Buonasera';
+    var buon = buonSaluto();
     google.script.run.withSuccessHandler(function (nome) {
       var h = $('titolo-accesso');
-      if (nome && h && h.textContent === buon) h.textContent = buon + ' ' + nome;
+      if (nome && h && (h.textContent === buon || h.textContent === salutoAccesso())) h.textContent = buon + ' ' + nome;
     }).withFailureHandler(function () {}).titoloPagina('@titolare');
     chiediAccesso(buon, function (pin, ok, ko) {
       google.script.run
@@ -11423,6 +11476,7 @@ function saluto(chi) {
       .withSuccessHandler(function () {
         $('salva-pin').disabled = false;
         pinOperatore = nuovo;
+        ricordaDentro(nuovo);
         Notifiche.offri(nuovo);
         if (cambioObbligato) {
           cambioObbligato = false;
@@ -11460,6 +11514,10 @@ function saluto(chi) {
 
   function esci() {
     chiudiCambioPin();
+    // Chi esce (telefono in comune): il telefono si scorda il suo nome, il saluto torna senza nome.
+    try { localStorage.removeItem(chiavePaginaSaluto()); } catch (e) {}
+    scordaDentro();
+    if ($('saluto-operatore')) $('saluto-operatore').textContent = salutoAccesso();
     if (!(CONFIG.sezione && CONFIG.sezione.reparto)) mostraSquadra('');
     $('esiti-richieste').hidden = true;
     mostraRichiesteMie(false);
@@ -11548,6 +11606,27 @@ function saluto(chi) {
     window.squadraMia = sq;
   }
 
+  // «Resta dentro»: sul telefono personale del dipendente il PIN resta ricordato, così riaprendo l'app si entra subito.
+  // Si scorda con Esci, se il PIN non va più (cambiato) o dopo 30 giorni senza aprire l'app. Solo la pagina dei dipendenti.
+  var CHIAVE_DENTRO = 'ld-dentro';
+  var GIORNI_DENTRO = 30;
+  function paginaDipendenti() { return !window.paginaCapoCantiere && !(CONFIG.sezione && CONFIG.sezione.id); }
+  function ricordaDentro(pin) {
+    if (!paginaDipendenti()) return;
+    try { localStorage.setItem(CHIAVE_DENTRO, JSON.stringify({ pin: pin, fino: Date.now() + GIORNI_DENTRO * 864e5 })); } catch (e) {}
+  }
+  function scordaDentro() { try { localStorage.removeItem(CHIAVE_DENTRO); } catch (e) {} }
+  function pinRicordato() {
+    if (!paginaDipendenti()) return '';
+    try {
+      var x = JSON.parse(localStorage.getItem(CHIAVE_DENTRO) || 'null');
+      if (x && x.pin && x.fino > Date.now()) return String(x.pin);
+    } catch (e) {}
+    scordaDentro();
+    return '';
+  }
+  var entrataDaSola = false;
+
   function entraOperatore() {
     $('avviso').hidden = true;
     var pin = $('pin-operatore').value.trim();
@@ -11560,6 +11639,9 @@ function saluto(chi) {
     google.script.run
       .withSuccessHandler(function (r) {
         pinOperatore = pin;
+        entrataDaSola = false;
+        // Il PIN provvisorio non si ricorda: si ricorderà quello nuovo che sceglie.
+        if (r.pinDaCambiare) scordaDentro(); else ricordaDentro(pin);
         Notifiche.offri(pin);
         $('pin-operatore').value = '';
         $('accesso-operatore').hidden = true;
@@ -11580,6 +11662,8 @@ function saluto(chi) {
         messaggio('');
         $('entra-operatore').disabled = false;
         $('pin-operatore').value = '';
+        // Il PIN ricordato non va più (cambiato o tolto): si scorda e si chiede di nuovo.
+        if (entrataDaSola) { entrataDaSola = false; scordaDentro(); mostraAvviso('avviso', 'Rimetti il tuo PIN.'); return; }
         mostraAvviso('avviso', err.message);
       })
       .accediOperatore(pin);
@@ -12184,6 +12268,9 @@ function saluto(chi) {
         entraOperatore();
       }
     });
+    // Riaprendo l'app sul proprio telefono si entra da soli.
+    var giaDentro = pinRicordato();
+    if (giaDentro) { entrataDaSola = true; $('pin-operatore').value = giaDentro; entraOperatore(); }
 
     $('modulo').addEventListener('input', function (ev) {
       if (ev.target.classList.contains('invalido')) ev.target.classList.remove('invalido');
