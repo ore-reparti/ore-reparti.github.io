@@ -1695,6 +1695,43 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 html body .wa-filtri button:not(#_) { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none; outline: none;
   width: auto; height: auto; min-width: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 html body .wa-filtri button.scelto:not(#_) { border-bottom-color: #2c7a7b; }
+/* Consegna attrezzi in tre passi */
+.cs-da-firmare { border: 1px solid #f1d7ae; background: #fff8ec; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; display: flex; flex-direction: column; gap: 2px; }
+.cs-da-firmare small { color: #8a5a00; }
+.cs-da-firmare ul { margin: 6px 0 4px; padding-left: 20px; }
+.cs-passi { display: flex; gap: 6px; margin: 4px 0 12px; }
+.cs-passo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 7px 8px !important; border-radius: 10px !important; border: 1px solid #d1d1d6 !important;
+  background: #f2f2f7 !important; color: #6e6e73 !important; font-size: 13px; box-shadow: none !important; min-height: 0 !important; text-align: left; }
+.cs-passo b { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #d1d1d6; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.cs-passo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-passo.on { background: #2c7a7b !important; border-color: #2c7a7b !important; color: #fff !important; font-weight: 600; }
+.cs-passo.on b { background: #fff; color: #2c7a7b; }
+.cs-passo.fatto { background: #e3f2f2 !important; border-color: #b9dede !important; color: #16383b !important; }
+.cs-passo.fatto b { background: #2c7a7b; }
+.cs-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.cs-persona, .cs-consegna { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px !important; border-radius: 12px !important; border: 1px solid #e5e5ea !important;
+  background: #fff !important; color: #1c1c1e !important; text-align: left; font: inherit; box-shadow: none !important; min-height: 0 !important; cursor: pointer; }
+.cs-persona.scelta { border-color: #2c7a7b !important; background: #eef7f7 !important; }
+.cs-c-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cs-c-testo small { color: #6e6e73; font-size: 12.5px; }
+.att-scelta.scelta { border-color: #2c7a7b; background: #eef7f7; }
+.cs-libero { display: flex; gap: 6px; align-items: center; margin: 4px 0 6px; }
+.cs-libero input:first-child { flex: 1; min-width: 0; }
+.cs-libero input[type=number] { width: 64px; }
+.cs-piu-meno { display: flex; align-items: center; gap: 6px; flex: none; }
+.cs-piu-meno button { width: 34px; height: 34px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; font-size: 18px; }
+.cs-piu-meno span { min-width: 22px; text-align: center; font-weight: 600; }
+.cs-fondo { position: sticky; bottom: 0; display: flex; gap: 8px; justify-content: space-between; padding: 10px 0 4px; background: linear-gradient(rgba(255,255,255,0), #fff 30%); z-index: 2; }
+.cs-fondo .invia { flex: 1; }
+.cs-riepilogo { border: 1px solid #b9dede; background: #eef7f7; border-radius: 12px; padding: 10px 12px; }
+.cs-riepilogo ol { margin: 6px 0 0; padding-left: 20px; }
+.cs-fatta { border: 1px solid #b7e1c3; background: #eaf8ee; border-radius: 12px; padding: 12px; color: #1c4d2b; }
+.cs-fatta p { margin: 6px 0 10px; }
+.cs-azioni { display: flex; gap: 8px; flex-wrap: wrap; }
+.cs-consegne { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.cs-stato { flex: none; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 10px; }
+.cs-stato.attesa { background: #fff3e0; color: #b25000; }
+.cs-stato.ok { background: #eaf8ee; color: #1c6b3c; }
 .wa-elimina { margin-left: auto; flex: none; border: 0; background: transparent; color: #fff; font-size: 19px; width: 38px; height: 38px; min-height: 0; padding: 0;
   box-shadow: none; cursor: pointer; border-radius: 50%; opacity: .85; }
 .wa-elimina:hover { background: rgba(255, 255, 255, .12); opacity: 1; }
@@ -2360,7 +2397,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2512,7 +2549,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '46a211e8c4';
+var VERSIONE_PAGINA = 'dffd92c1bf';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -4308,90 +4345,17 @@ function saluto(chi) {
     var squadraDi = function (n) { var d = (D.dipendenti || []).filter(function (x) { return x.nome === n; })[0]; return d ? d.squadra : ''; };
     var titolo = function (box, t, spiega) { box.textContent = ''; nuovo('h2', '', t, box); if (spiega) nuovo('p', 'spiega', spiega, box); };
 
-    // ----- Verbale di consegna (PDF fatto qui nella pagina) -----
-    var caricaPdf = function () {
-      if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable) return Promise.resolve();
-      var js = caricaScriptPdf;
-      return js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
-        .then(function () { return js('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'); });
+    // ----- Verbale di consegna: lo fa il server, firmato con il PIN da chi consegna e dal dipendente («Ricevuto») -----
+    var scaricaVerbale = function (chiave, b) {
+      if (b) b.disabled = true;
+      google.script.run.withSuccessHandler(function (f) { if (b) b.disabled = false; scaricaBase64(f.nome, 'application/pdf', f.pdf); })
+        .withFailureHandler(function (e) { if (b) b.disabled = false; avviso(e.message); }).verbaleConsegna(cred, chiave);
     };
-    // Le righe del verbale: dai movimenti di consegna, con marca e numero di serie dall'elenco.
-    var righeVerbale = function (movs) {
-      var per = {};
-      D.attrezzi.forEach(function (a) { per[a.id] = a; });
-      return movs.map(function (m) {
-        var a = per[m.attrezzo] || {};
-        return { tipo: m.movimento === 'Consegna DPI' ? 'DPI' : 'Attrezzo', descrizione: a.descrizione || m.descrizione, marca: a.marca || '',
-          serie: a.serie || '', qta: m.qta || 1, data: m.data, ricevuto: m.ricevuto, da: m.da };
-      });
-    };
-    function verbale(nome, movs, bottoneUsato) {
-      if (!movs.length) { avviso('Niente da mettere nel verbale.'); return; }
-      if (bottoneUsato) bottoneUsato.disabled = true;
-      caricaPdf().then(function () {
-        var righe = righeVerbale(movs);
-        var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-        var W = 210, M = 16, y;
-        doc.setFillColor(31, 58, 77); doc.rect(0, 0, W, 26, 'F');
-        doc.setFillColor(217, 84, 30); doc.rect(0, 26, W, 1.6, 'F');
-        doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.text('LD MONTAGGI', M, 12);
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(11.5); doc.text('Verbale di consegna attrezzature e DPI', M, 20);
-        var date = righe.map(function (r) { return r.data.slice(0, 10); }).sort();
-        var dIt = function (s) { return s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4); };
-        doc.setTextColor(23, 36, 45); doc.setFontSize(11);
-        y = 38;
-        [['Dipendente', nome + (squadraDi(nome) ? '   (squadra ' + squadraDi(nome) + ')' : '')],
-         ['Data di consegna', date[0] === date[date.length - 1] ? dIt(date[0]) : 'dal ' + dIt(date[0]) + ' al ' + dIt(date[date.length - 1])],
-         ['Consegnato da', righe.map(function (r) { return r.da; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(', ') || '']].forEach(function (x) {
-          doc.setFont('helvetica', 'bold'); doc.text(x[0] + ':', M, y);
-          doc.setFont('helvetica', 'normal'); doc.text(x[1], M + 38, y);
-          y += 6.5;
-        });
-        doc.autoTable({
-          startY: y + 2, margin: { left: M, right: M },
-          head: [['N°', 'Tipo', 'Descrizione', 'Marca e modello', 'N° serie / taglia', 'Q.tà', 'Data']],
-          body: righe.map(function (r, i) { return [i + 1, r.tipo, r.descrizione, r.marca, r.serie, r.qta, dIt(r.data.slice(0, 10))]; }),
-          styles: { fontSize: 9.5, cellPadding: 2, textColor: [23, 36, 45] },
-          headStyles: { fillColor: [31, 58, 77], textColor: 255 },
-          columnStyles: { 0: { cellWidth: 9 }, 1: { cellWidth: 18 }, 5: { cellWidth: 12, halign: 'right' }, 6: { cellWidth: 22 } }
-        });
-        y = doc.lastAutoTable.finalY + 9;
-        doc.setFontSize(10);
-        var testo = 'Il/La sottoscritto/a dichiara di aver ricevuto in buono stato gli attrezzi e i dispositivi di protezione individuale (DPI) sopra elencati, ' +
-          'di essere stato/a informato/a sul loro corretto utilizzo e si impegna a: custodirli con cura; usarli solo per l\'attività lavorativa e secondo le istruzioni; ' +
-          'non cederli ad altri; segnalare subito guasti, smarrimenti o usura; restituire gli attrezzi quando richiesto e comunque alla fine del rapporto di lavoro ' +
-          '(D.Lgs. 81/2008, artt. 20 e 78).';
-        var linee = doc.splitTextToSize(testo, W - 2 * M);
-        if (y + linee.length * 4.6 + 40 > 285) { doc.addPage(); y = 20; }
-        doc.text(linee, M, y);
-        y += linee.length * 4.6 + 5;
-        var conf = righe.filter(function (r) { return r.ricevuto; }).map(function (r) { return r.ricevuto; }).sort();
-        if (conf.length === righe.length) {
-          doc.setTextColor(28, 107, 60);
-          doc.text('Ricevuto confermato dal dipendente con il suo PIN nell\'app il ' + dIt(conf[conf.length - 1].slice(0, 10)) + ' alle ' + conf[conf.length - 1].slice(11, 16) + '.', M, y);
-          doc.setTextColor(23, 36, 45);
-          y += 8;
-        }
-        y = Math.max(y + 10, 250);
-        doc.text('Luogo e data ______________________', M, y);
-        y += 14;
-        doc.text('Il consegnatario', M, y); doc.text('Il dipendente', W / 2 + 6, y);
-        doc.line(M, y + 12, M + 70, y + 12); doc.line(W / 2 + 6, y + 12, W - M, y + 12);
-        var nomeFile = 'Verbale consegna - ' + nome + ' - ' + date[date.length - 1] + '.pdf';
-        doc.save(nomeFile);
-        if (bottoneUsato) bottoneUsato.disabled = false;
-      }).catch(function (e) { if (bottoneUsato) bottoneUsato.disabled = false; avviso(e.message); });
-    }
-    // Le consegne ancora valide di un dipendente: attrezzi che ha adesso e DPI ricevuti.
-    function consegneDi(nome) {
-      var adesso = {};
-      D.attrezzi.forEach(function (a) { if (a.a === nome) adesso[a.movimento] = true; });
-      return D.movimenti.filter(function (m) { return m.nome === nome && (adesso[m.id] || m.movimento === 'Consegna DPI'); }).reverse();
-    }
+    var pezzi = function (c) { var n = c.righe.reduce(function (t, r) { return t + (Number(r.qta) || 1); }, 0); return n + (n === 1 ? ' cosa' : ' cose'); };
 
     function disegnaChi() {
       var box = $('att-chi');
-      titolo(box, 'Chi ha cosa', 'In arancione quelli non ancora confermati. Tocca un attrezzo per farlo rientrare.');
+      titolo(box, 'Chi ha cosa', 'In arancione quello che il dipendente non ha ancora confermato. Tocca un attrezzo per farlo rientrare, una consegna per il suo verbale.');
       var per = {};
       D.attrezzi.forEach(function (a) { if (a.a) (per[a.a] = per[a.a] || []).push(a); });
       var dpiDi = {};
@@ -4418,9 +4382,8 @@ function saluto(chi) {
         var h = nuovo('h3', '', null, div);
         nuovo('span', 'att-pallino ' + (squadraDi(n) || '').toLowerCase(), null, h);
         nuovo('span', '', n, h);
-        var b = bottone(h, 'Consegna', 'mini', function () { scelto = n; mostraSotto('consegna'); disegnaConsegna(); });
+        var b = bottone(h, 'Consegna', 'mini', function () { azzeraConsegna(); scelto = n; passo = 2; mostraSotto('consegna'); disegnaConsegna(); });
         b.style.marginLeft = 'auto';
-        bottone(h, 'Verbale', 'mini', function (x) { verbale(n, consegneDi(n), x); });
         bottone(h, 'Storico', 'mini', function () { filtro.nome = n; disegnaStorico(); mostraSotto('storico-att'); });
         suoi.forEach(function (a) {
           var c = nuovo('span', 'att-chip' + (a.ricevuto ? '' : ' da-confermare'), nomeAtt(a) + ' ', div);
@@ -4429,6 +4392,20 @@ function saluto(chi) {
         });
         var d = dpiSuoi;
         if (d.length) nuovo('p', 'spiega piccola', 'DPI: ' + d.slice(0, 4).map(function (m) { return m.descrizione + ' ×' + m.qta + ' (' + dataIt(m.data) + ')'; }).join(', ') + (d.length > 4 ? '…' : ''), div);
+        // Le consegne, ognuna con il suo verbale: tocca per scaricarlo.
+        var cons = (D.consegne || []).filter(function (c) { return c.nome === n; });
+        if (cons.length && (!q || perNome)) {
+          var cl = nuovo('div', 'cs-consegne', null, div);
+          cons.slice(0, 6).forEach(function (c) {
+            var r = nuovo('button', 'cs-consegna', null, cl);
+            r.type = 'button';
+            var t = nuovo('span', 'cs-c-testo', 'Consegna ' + dataIt(c.data) + ' · ' + pezzi(c), r);
+            nuovo('small', '', (c.numero ? 'Verbale N. ' + c.numero : 'Verbale') + ' · tocca per scaricarlo', t);
+            nuovo('span', 'cs-stato ' + (c.daFirmare ? 'attesa' : 'ok'), c.daFirmare ? 'Da firmare' : 'Firmato', r);
+            r.onclick = function () { scaricaVerbale(c.chiave, r); };
+          });
+          if (cons.length > 6) nuovo('p', 'spiega piccola', 'Le consegne di prima sono nello Storico.', cl);
+        }
       });
       if (q && !trovati) nuovo('p', 'spiega piccola', 'Nessuno ha un attrezzo con questa ricerca.', cont);
       };
@@ -4452,82 +4429,170 @@ function saluto(chi) {
       p.scrollIntoView({ block: 'center' });
     }
 
+    // ----- Consegna in tre passi: 1 chi riceve · 2 cosa gli dai · 3 riepilogo e firma (con il PIN di chi consegna) -----
+    var passo = 1, spunte = {}, quanti = {}, liberi = [], fatta = null, cercaCons = '', notaCons = '';
+    function azzeraConsegna() { passo = 1; scelto = ''; spunte = {}; quanti = {}; liberi = []; fatta = null; notaCons = ''; }
+    var perId = function (id) { return D.attrezzi.filter(function (a) { return a.id === id; })[0]; };
+    var sceltiAtt = function () { return Object.keys(spunte).filter(function (k) { return spunte[k] && perId(k); }); };
+    var sceltiDpi = function () { return Object.keys(quanti).filter(function (k) { return Number(quanti[k]) > 0 && perId(k); }); };
+    var contaScelti = function () {
+      return sceltiAtt().length + liberi.reduce(function (t, x) { return t + x.qta; }, 0) + sceltiDpi().reduce(function (t, k) { return t + Number(quanti[k]); }, 0);
+    };
+    var cose = function (n) { return n + (n === 1 ? ' cosa' : ' cose'); };
     function disegnaConsegna() {
       var box = $('att-consegna');
-      titolo(box, 'Consegna', 'Scegli il dipendente e cosa gli dai: lui conferma con "Ricevuto".');
+      box.textContent = '';
+      nuovo('h2', '', 'Consegna', box);
+      if (fatta) {
+        var ok = nuovo('div', 'cs-fatta', null, box);
+        nuovo('strong', '', 'Consegnato a ' + fatta.nome + '.', ok);
+        nuovo('p', '', 'Verbale N. ' + fatta.numero + ': firmato da te con il tuo PIN. ' + fatta.nome + ' lo firma quando preme «Ricevuto» nella sua pagina; poi va da solo nella cartella dei moduli.', ok);
+        var az = nuovo('div', 'cs-azioni', null, ok);
+        var bv = bottone(az, 'Scarica il verbale', '', function () { scaricaVerbale(fatta.chiave, bv); });
+        bottone(az, 'Nuova consegna', 'invia', function () { azzeraConsegna(); disegnaConsegna(); });
+        return;
+      }
+      var pa = nuovo('div', 'cs-passi', null, box);
+      var n = contaScelti();
+      [scelto ? scelto : 'Chi riceve', n ? cose(n) : 'Cosa gli dai', 'Riepilogo e firma'].forEach(function (t, i) {
+        var b = nuovo('button', 'cs-passo' + (passo === i + 1 ? ' on' : passo > i + 1 ? ' fatto' : ''), null, pa);
+        b.type = 'button';
+        nuovo('b', '', String(i + 1), b);
+        nuovo('span', '', t, b);
+        b.disabled = i + 1 > passo;
+        b.onclick = function () { passo = i + 1; disegnaConsegna(); };
+      });
+      if (passo === 1) passoChi(box); else if (passo === 2) passoCosa(box); else passoFirma(box);
+    }
+    function passoChi(box) {
+      nuovo('p', 'spiega', 'A chi consegni? Tocca il dipendente.', box);
+      var cer = nuovo('input', 'sq-cerca', null, box);
+      cer.type = 'search'; cer.placeholder = 'Cerca il nome'; cer.value = cercaCons; cer.style.width = '100%';
+      var lista = nuovo('div', 'cs-lista', null, box);
+      var dis = function () {
+        lista.textContent = '';
+        var q = cercaCons.toLowerCase();
+        D.dipendenti.filter(function (d) { return !q || d.nome.toLowerCase().indexOf(q) !== -1; }).forEach(function (d) {
+          var b = nuovo('button', 'cs-persona' + (d.nome === scelto ? ' scelta' : ''), null, lista);
+          b.type = 'button';
+          nuovo('span', 'att-pallino ' + (d.squadra || '').toLowerCase(), null, b);
+          var t = nuovo('span', 'cs-c-testo', d.nome, b);
+          var hc = D.attrezzi.filter(function (a) { return a.a === d.nome; }).length;
+          var df = (D.consegne || []).filter(function (c) { return c.nome === d.nome && c.daFirmare; }).length;
+          nuovo('small', '', [d.squadra, hc ? hc + (hc === 1 ? ' attrezzo in carico' : ' attrezzi in carico') : 'niente in carico', df ? df + ' da firmare' : ''].filter(Boolean).join(' · '), t);
+          b.onclick = function () { if (scelto !== d.nome) { spunte = {}; quanti = {}; liberi = []; } scelto = d.nome; passo = 2; disegnaConsegna(); window.scrollTo(0, 0); };
+        });
+        if (!lista.firstChild) nuovo('p', 'spiega piccola', 'Nessun dipendente con questo nome.', lista);
+      };
+      cer.oninput = function () { cercaCons = cer.value.trim(); dis(); };
+      dis();
+    }
+    function passoCosa(box) {
+      nuovo('p', 'spiega', 'Spunta gli attrezzi, scegli quanti DPI e aggiungi quelli senza codice. Poi «Avanti».', box);
       var f = nuovo('div', 'att-form', null, box);
-      var sel = nuovo('select', '', null, nuovo('label', '', 'Dipendente', f));
-      nuovo('option', '', 'Scegli il dipendente', sel).value = '';
-      D.dipendenti.forEach(function (d) { var o = nuovo('option', '', d.nome + (d.squadra ? ' · ' + d.squadra : ''), sel); o.value = d.nome; });
-      sel.value = scelto;
-      sel.onchange = function () { scelto = sel.value; };
       var categorie = D.attrezzi.filter(function (a) { return a.tipo === 'Attrezzo'; }).map(function (a) { return a.categoria || 'Senza categoria'; })
         .filter(function (c, i, a) { return a.indexOf(c) === i; }).sort();
       var cat = nuovo('select', '', null, nuovo('label', '', 'Categoria', f));
       nuovo('option', '', 'Tutte le categorie', cat).value = '';
       categorie.forEach(function (c) { nuovo('option', '', c, cat).value = c; });
       cat.value = catAtt;
-      cat.onchange = function () { catAtt = cat.value; dis(); };
       var cer = nuovo('input', '', null, nuovo('label', '', 'Cerca', f));
       cer.type = 'search'; cer.placeholder = 'es. martello, codice, marca, n° serie'; cer.value = cerca;
       var lista = nuovo('div', '', null, box);
-      var spunte = {}, quanti = {};
-      var spunteN = function () { return Object.keys(spunte).filter(function (k) { return spunte[k]; }).length; };
+      var avanti = null;
+      var aggiornaAvanti = function () { var k = contaScelti(); avanti.textContent = k ? 'Avanti · ' + cose(k) : 'Avanti'; };
       var dis = function () {
         lista.textContent = '';
         var q = cerca.toLowerCase();
         var va = function (a) { return !q || testoAtt(a).indexOf(q) !== -1; };
-        var liberi = D.attrezzi.filter(function (a) { return a.tipo === 'Attrezzo' && !a.a && a.stato === 'Disponibile' && va(a) && (!catAtt || (a.categoria || 'Senza categoria') === catAtt); });
-        var tanti = liberi.length > 80 && !spunteN();
-        if (tanti) { nuovo('h3', 'titoletto', 'Attrezzi disponibili (' + liberi.length + ')', lista); nuovo('p', 'spiega piccola', 'Sono tanti: scegli la categoria o cerca il codice o la descrizione.', lista); liberi = []; }
-        var dpi = D.attrezzi.filter(function (a) { return a.tipo === 'DPI' && a.stato !== 'Dismesso' && va(a); });
-        if (!tanti) nuovo('h3', 'titoletto', 'Attrezzi disponibili (' + liberi.length + ')', lista);
-        if (!tanti && !liberi.length) nuovo('p', 'spiega piccola', 'Nessun attrezzo disponibile' + (q ? ' con questa ricerca.' : '.'), lista);
-        liberi.forEach(function (a) {
-          var r = nuovo('label', 'att-scelta', null, lista);
+        var liberiAtt = D.attrezzi.filter(function (a) { return a.tipo === 'Attrezzo' && !a.a && a.stato === 'Disponibile' && va(a) && (!catAtt || (a.categoria || 'Senza categoria') === catAtt); });
+        // Quelli già spuntati restano sempre in cima, anche cambiando ricerca.
+        var spuntati = sceltiAtt().map(perId).filter(function (a) { return liberiAtt.indexOf(a) === -1; });
+        var tanti = liberiAtt.length > 80;
+        nuovo('h3', 'titoletto', 'Attrezzi con codice' + (tanti ? '' : ' (' + liberiAtt.length + ' disponibili)'), lista);
+        var riga = function (a) {
+          var r = nuovo('label', 'att-scelta' + (spunte[a.id] ? ' scelta' : ''), null, lista);
           var c = nuovo('input', '', null, r); c.type = 'checkbox'; c.checked = !!spunte[a.id];
-          c.onchange = function () { spunte[a.id] = c.checked; };
+          c.onchange = function () { spunte[a.id] = c.checked; r.classList.toggle('scelta', c.checked); aggiornaAvanti(); };
           var t = nuovo('span', 'att-testo', nomeAtt(a), r);
           nuovo('small', '', [a.categoria, a.marca].filter(Boolean).join(' · '), t);
+        };
+        spuntati.forEach(riga);
+        if (tanti) nuovo('p', 'spiega piccola', 'Sono ' + liberiAtt.length + ': scegli la categoria o cerca il codice o la descrizione.', lista);
+        else if (!liberiAtt.length) nuovo('p', 'spiega piccola', 'Nessun attrezzo disponibile' + (q ? ' con questa ricerca.' : '.'), lista);
+        else liberiAtt.forEach(riga);
+        // Senza codice: martelli, chiavi… si scrivono e si contano.
+        nuovo('h3', 'titoletto', 'Attrezzi senza codice', lista);
+        nuovo('p', 'spiega piccola', 'Per martelli, chiavi, cacciaviti…: scrivi cosa è e quanti. Si aggiungono da soli all\'elenco, uno per pezzo.', lista);
+        liberi.forEach(function (x, i) {
+          var r = nuovo('div', 'att-scelta scelta', null, lista);
+          nuovo('span', 'att-testo', x.descrizione + ' ×' + x.qta, r);
+          bottone(r, 'Togli', 'mini', function () { liberi.splice(i, 1); dis(); aggiornaAvanti(); });
         });
+        var rl = nuovo('div', 'cs-libero', null, lista);
+        var dl = nuovo('input', '', null, rl); dl.placeholder = 'es. Martello'; dl.maxLength = 120; dl.setAttribute('aria-label', 'Attrezzo senza codice');
+        var ql = nuovo('input', '', null, rl); ql.type = 'number'; ql.min = 1; ql.max = 50; ql.value = 1; ql.setAttribute('aria-label', 'Quanti');
+        bottone(rl, 'Aggiungi', 'mini', function () {
+          var t = dl.value.trim();
+          if (!t) { dl.focus(); return; }
+          liberi.push({ descrizione: t, qta: Math.max(1, Math.min(50, Math.round(Number(ql.value) || 1))) });
+          dis(); aggiornaAvanti();
+        });
+        // DPI con − e +.
+        var dpi = D.attrezzi.filter(function (a) { return a.tipo === 'DPI' && a.stato !== 'Dismesso' && va(a); });
         nuovo('h3', 'titoletto', 'DPI', lista);
-        if (!dpi.length) nuovo('p', 'spiega piccola', 'Nessun DPI in elenco: aggiungili in Elenco.', lista);
+        if (!dpi.length) nuovo('p', 'spiega piccola', 'Nessun DPI' + (q ? ' con questa ricerca.' : ' in elenco: aggiungili in Elenco.'), lista);
         dpi.forEach(function (a) {
-          var r = nuovo('div', 'att-scelta', null, lista);
+          var r = nuovo('div', 'att-scelta' + (Number(quanti[a.id]) > 0 ? ' scelta' : ''), null, lista);
           var t = nuovo('span', 'att-testo', nomeAtt(a), r);
           nuovo('small', '', 'in magazzino: ' + a.qta + (a.categoria ? ' · ' + a.categoria : ''), t);
-          var n = nuovo('input', '', null, r); n.type = 'number'; n.min = 0; n.max = a.qta; n.placeholder = '0'; n.value = quanti[a.id] || '';
-          n.oninput = function () { quanti[a.id] = n.value; };
+          var pm = nuovo('div', 'cs-piu-meno', null, r);
+          var val = nuovo('span', '', String(Number(quanti[a.id]) || 0), pm);
+          var cambia = function (d) {
+            var v = Math.max(0, Math.min(a.qta, (Number(quanti[a.id]) || 0) + d));
+            quanti[a.id] = v; val.textContent = String(v); r.classList.toggle('scelta', v > 0); aggiornaAvanti();
+          };
+          var meno = nuovo('button', '', '−', pm); meno.type = 'button'; meno.setAttribute('aria-label', 'Uno in meno'); meno.onclick = function () { cambia(-1); };
+          pm.insertBefore(meno, val);
+          var piu = nuovo('button', '', '+', pm); piu.type = 'button'; piu.setAttribute('aria-label', 'Uno in più'); piu.onclick = function () { cambia(1); };
         });
       };
+      cat.onchange = function () { catAtt = cat.value; dis(); };
       cer.oninput = function () { cerca = cer.value.trim(); dis(); };
       dis();
+      var fondo = nuovo('div', 'cs-fondo', null, box);
+      bottone(fondo, '← Indietro', '', function () { passo = 1; disegnaConsegna(); });
+      avanti = bottone(fondo, 'Avanti', 'invia', function () {
+        if (!contaScelti()) { avviso('Spunta almeno un attrezzo, aggiungine uno senza codice o scegli un DPI.'); return; }
+        passo = 3; disegnaConsegna(); window.scrollTo(0, 0);
+      });
+      aggiornaAvanti();
+    }
+    function passoFirma(box) {
+      var rie = nuovo('div', 'cs-riepilogo', null, box);
+      nuovo('strong', '', 'Consegni a ' + scelto, rie);
+      var ol = nuovo('ol', '', null, rie);
+      sceltiAtt().forEach(function (id) { nuovo('li', '', nomeAtt(perId(id)), ol); });
+      liberi.forEach(function (x) { nuovo('li', '', x.descrizione + ' ×' + x.qta + ' (senza codice)', ol); });
+      sceltiDpi().forEach(function (id) { nuovo('li', '', nomeAtt(perId(id)) + ' ×' + quanti[id], ol); });
       var nota = nuovo('input', '', null, nuovo('label', '', 'Nota (facoltativa)', nuovo('div', 'att-form', null, box)));
-      var b = nuovo('button', 'invia', 'Consegna', box);
-      b.type = 'button';
-      b.onclick = function () {
-        if (!scelto) { avviso('Scegli il dipendente.'); return; }
-        var ids = Object.keys(spunte).filter(function (k) { return spunte[k]; });
-        var dpi = Object.keys(quanti).filter(function (k) { return Number(quanti[k]) > 0; }).map(function (k) { return { id: k, qta: Number(quanti[k]) }; });
-        if (!ids.length && !dpi.length) { avviso('Spunta almeno un attrezzo o scrivi la quantità di un DPI.'); return; }
+      nota.value = notaCons; nota.maxLength = 200;
+      nota.oninput = function () { notaCons = nota.value; };
+      nuovo('p', 'spiega', 'Premendo «Consegna e firma» firmi il verbale con il tuo PIN. ' + scelto + ' lo firma quando preme «Ricevuto» nella sua pagina.', box);
+      var fondo = nuovo('div', 'cs-fondo', null, box);
+      bottone(fondo, '← Indietro', '', function () { passo = 2; disegnaConsegna(); });
+      var b = bottone(fondo, 'Consegna e firma', 'invia', function () {
         b.disabled = true; b.textContent = 'Salvo…';
         var chi = scelto;
-        chiama('consegnaAttrezzi', { nome: chi, attrezzi: ids, dpi: dpi, nota: nota.value },
-          'Consegnato a ' + chi + ': ' + (ids.length ? ids.length + (ids.length === 1 ? ' attrezzo' : ' attrezzi') : '') + (ids.length && dpi.length ? ' e ' : '') +
-          (dpi.length ? dpi.length + ' DPI' : '') + '. Ora lo conferma dalla sua pagina.')
-          .then(function () {
-            scelto = '';
-            // Il verbale di questa consegna: i movimenti appena registrati per lui.
-            var suoi = D.movimenti.filter(function (m) { return m.nome === chi && /^Consegna/.test(m.movimento); });
-            var ultima = suoi.length ? suoi[0].data : '';
-            var lotto = suoi.filter(function (m) { return m.data === ultima; }).reverse();
-            var av = $('avviso-attrezzi');
-            var bv = nuovo('button', 'azione mini', 'Scarica il verbale', av);
-            bv.type = 'button'; bv.style.marginLeft = '8px';
-            bv.onclick = function () { verbale(chi, lotto, bv); };
+        chiama('consegnaAttrezzi', { nome: chi, attrezzi: sceltiAtt(), liberi: liberi, nota: notaCons,
+          dpi: sceltiDpi().map(function (k) { return { id: k, qta: Number(quanti[k]) }; }) })
+          .then(function (r) {
+            azzeraConsegna();
+            fatta = r.consegnata || { nome: chi, numero: '', chiave: '' };
+            disegnaConsegna();
             window.scrollTo(0, 0);
-          }, function () { b.disabled = false; b.textContent = 'Consegna'; });
-      };
+          }, function () { b.disabled = false; b.textContent = 'Consegna e firma'; });
+      });
     }
 
     function disegnaElenco() {
@@ -8999,19 +9064,42 @@ function saluto(chi) {
     var box = $('contenuto-attrezzi-mie');
     var avviso = function (testo, ok) { mostraAvviso('avviso-attrezzi-mie', testo, ok); window.scrollTo(0, 0); };
     var dataIt = function (s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; };
+    var mioVerbale = function (chiave, b) {
+      b.disabled = true;
+      google.script.run.withSuccessHandler(function (f) { b.disabled = false; scaricaBase64(f.nome, 'application/pdf', f.pdf); })
+        .withFailureHandler(function (e) { b.disabled = false; avviso(e.message); }).mioVerbaleConsegna(pinOperatore, chiave);
+    };
     var disegna = function (r) {
       box.textContent = '';
       var conA = parte !== 'dpi', conD = parte !== 'attrezzi';
       var daConf = (conA ? r.inCarico.filter(function (a) { return !a.ricevuto; }).map(function (a) { return a.movimento; }) : [])
         .concat(conD ? r.dpi.filter(function (m) { return !m.ricevuto; }).map(function (m) { return m.id; }) : []);
       segnaBadgeAttrezzi(r);
-      if (daConf.length) {
-        var c = nuovo('div', 'avviso', 'Ti hanno consegnato ' + (daConf.length === 1 ? 'una cosa' : daConf.length + ' cose') + ' da confermare: controlla e premi Ricevuto.', box);
-        c.style.display = 'block';
-        var b = bottone(box, 'Ricevuto tutto', 'invia', function () {
+      // Ogni consegna ancora da confermare: controlla e firma il verbale con il tuo PIN («Ricevuto, firmo»).
+      var consegne = r.consegne || [];
+      var vale = function (c) { return c.righe.some(function (x) { return x.tipo === 'DPI' ? conD : conA; }); };
+      consegne.filter(function (c) { return c.daFirmare && vale(c); }).forEach(function (c) {
+        var k = nuovo('div', 'cs-da-firmare', null, box);
+        nuovo('strong', '', 'Consegna del ' + dataIt(c.data) + ' alle ' + c.data.slice(11, 16), k);
+        nuovo('small', '', 'Da ' + c.da + (c.numero ? ' · verbale N. ' + c.numero : ''), k);
+        var ol = nuovo('ul', '', null, k);
+        c.righe.forEach(function (x) { nuovo('li', '', x.descrizione + (x.qta > 1 ? ' ×' + x.qta : ''), ol); });
+        nuovo('p', 'spiega piccola', 'Controlla di aver ricevuto tutto. Premendo «Ricevuto, firmo» firmi il verbale con il tuo PIN.', k);
+        var az = nuovo('div', 'cs-azioni', null, k);
+        var b = bottone(az, 'Ricevuto, firmo', 'invia', function () {
           b.disabled = true;
+          var ids = c.righe.filter(function (x) { return !x.ricevuto; }).map(function (x) { return x.id; });
+          google.script.run.withSuccessHandler(function (x) { disegna(x); avviso('Grazie: verbale firmato.', true); })
+            .withFailureHandler(function (e) { b.disabled = false; avviso(e.message); }).confermaRicevuto(pinOperatore, ids);
+        });
+        var bv = bottone(az, 'Vedi il verbale', '', function () { mioVerbale(c.chiave, bv); });
+      });
+      if (!consegne.length && daConf.length) {
+        // Consegne di prima senza raggruppamento: conferma tutto insieme.
+        var b2 = bottone(box, 'Ricevuto tutto', 'invia', function () {
+          b2.disabled = true;
           google.script.run.withSuccessHandler(function (x) { disegna(x); avviso('Grazie: consegna confermata.', true); })
-            .withFailureHandler(function (e) { b.disabled = false; avviso(e.message); }).confermaRicevuto(pinOperatore, daConf);
+            .withFailureHandler(function (e) { b2.disabled = false; avviso(e.message); }).confermaRicevuto(pinOperatore, daConf);
         });
       }
       if (conA) nuovo('h3', 'titoletto', 'Attrezzi in carico a te (' + r.inCarico.length + ')', box);
@@ -9030,6 +9118,20 @@ function saluto(chi) {
         nuovo('small', '', dataIt(m.data), t);
         nuovo('span', 'att-etichetta' + (m.ricevuto ? ' ok' : ' attesa'), m.ricevuto ? 'Ricevuto' : 'Da confermare', nuovo('div', 'att-azioni', null, riga));
       });
+      // I verbali delle consegne: firmati da chi consegna e da te.
+      var firmati = (r.consegne || []).filter(function (c) { return !c.daFirmare && vale(c); });
+      if (firmati.length) {
+        nuovo('h3', 'titoletto', 'I tuoi verbali di consegna', box);
+        var cl = nuovo('div', 'cs-consegne', null, box);
+        firmati.slice(0, 10).forEach(function (c) {
+          var bt = nuovo('button', 'cs-consegna', null, cl);
+          bt.type = 'button';
+          var t = nuovo('span', 'cs-c-testo', 'Consegna del ' + dataIt(c.data), bt);
+          nuovo('small', '', (c.numero ? 'Verbale N. ' + c.numero + ' · ' : '') + 'tocca per scaricarlo', t);
+          nuovo('span', 'cs-stato ok', 'Firmato', bt);
+          bt.onclick = function () { mioVerbale(c.chiave, bt); };
+        });
+      }
       nuovo('h3', 'titoletto', 'Storico: cosa ti è stato consegnato e quando', box);
       var storico = r.storico.filter(function (m) { var d = m.movimento === 'Consegna DPI'; return d ? conD : conA; });
       if (!storico.length) nuovo('p', 'spiega', 'Ancora niente.', box);
