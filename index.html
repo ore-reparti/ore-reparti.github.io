@@ -775,11 +775,13 @@
   .chip { border: 0; background: rgba(118, 118, 128, .12); color: var(--inchiostro); font-weight: 600; }
   .chip[aria-pressed=true].chip-malattia, .chip.piccolo.chip-malattia { background: rgba(255, 59, 48, .14); color: #d70015; border: 0; }
   .chip[aria-pressed=true].chip-ferie, .chip.piccolo.chip-ferie { background: rgba(59, 130, 246, .15); color: #1d4ed8; border: 0; }
+  .chip[aria-pressed=true].chip-congedo, .chip.piccolo.chip-congedo { background: rgba(214, 64, 159, .15); color: #a3237a; border: 0; }
   .chip[aria-pressed=true].chip-permesso, .chip.piccolo.chip-permesso { background: rgba(255, 159, 10, .18); color: #c93400; border: 0; }
   .lavorate { background: #2c7a7b; }
   .straordinario { background: #af52de; }
   .permessi { background: #ff9f0a; }
   .ferie { background: #3b82f6; }
+  .congedo { background: #d6409f; }
   .malattia { background: #ff3b30; }
   .punto { border-radius: 50%; }
   .barra-pista { height: 10px; background: rgba(118, 118, 128, .12); }
@@ -842,6 +844,8 @@
   .cal-numero { font-size: 11px; font-weight: 600; color: var(--tenue); }
   .cal-voce { font-size: 10px; line-height: 1.25; color: #fff; border-radius: 4px; padding: 1px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cal-voce.ferie { background: #3b82f6; }
+  .cal-voce.congedo { background: #d6409f; }
+  .cal-voce.altra { background: #7a8790; }
   .cal-voce.permessi { background: #ff9f0a; }
   .cal-voce.malattia { background: #ff3b30; }
   .filtri-riepilogo { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 8px; }
@@ -997,6 +1001,8 @@
     -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
   /* Guida: il "?" nella testata e la finestra con i passaggi (o la visita guidata). */
   .aiuto { flex: none; margin-left: auto; width: 40px; height: 40px; min-width: 40px; min-height: 40px; max-height: 40px; aspect-ratio: 1; border-radius: 50%; border: 2.5px solid #f08a4b; background: #1b444a; color: #fff;
+  .aiuto.aggiorna-pag { font-size: 22px; line-height: 1; padding: 0 0 2px; }
+  .aiuto.aggiorna-pag + .aiuto { margin-left: 8px; }
     font-size: 19px; font-weight: 800; line-height: 1; padding: 0; box-shadow: 0 3px 10px rgba(16, 41, 44, .22); cursor: pointer; transition: transform .15s; }
   .aiuto:active { transform: scale(.93); }
   .guida-velo { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 30, 34, .45); display: flex; align-items: flex-end; justify-content: center; padding: 12px;
@@ -1647,7 +1653,38 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 .gl-nome { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: #16383b; }
 .gl-riga { font-size: 14px; margin: 2px 0 0 10px; }
 .gl-riga small, .lm-voce small { display: block; color: #5a6b76; }
-.gl-assenti { font-size: 14px; margin-top: 8px; }
+.gl-assenti { font-size: 14px; margin: 4px 0 10px; }
+/* Messaggi in conversazioni */
+.msg-oggetto { width: 100%; box-sizing: border-box; margin: 6px 0; }
+.msg-conv { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
+.msg-conv > summary { list-style: none; cursor: pointer; }
+.msg-conv > summary::-webkit-details-marker { display: none; }
+.msg-conv-testa { display: flex; align-items: center; gap: 8px; }
+.msg-oggetto-t { font-size: 15px; }
+.msg-pallino { background: #ff3b30; color: #fff; border-radius: 9px; min-width: 18px; height: 18px; padding: 0 5px; font: 700 11px/18px system-ui; text-align: center; }
+.msg-filo { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.msg-bolla { max-width: 85%; align-self: flex-start; background: rgba(255, 255, 255, .75); border-radius: 14px 14px 14px 4px; padding: 6px 10px; }
+.msg-bolla.mio { align-self: flex-end; background: rgba(44, 122, 123, .16); border-radius: 14px 14px 4px 14px; }
+.msg-bolla.msg-nuovo { box-shadow: 0 0 0 2px rgba(255, 59, 48, .35); }
+.msg-risposta { min-height: 60px; }
+.gl-titolo { display: block; font-weight: 700; font-size: 13px; color: #16383b; margin-bottom: 5px; }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.gl-chip { font-size: 12.5px; font-weight: 600; color: #fff; border-radius: 999px; padding: 3px 10px; }
+.gl-chip.ferie { background: #3b82f6; }
+.gl-chip.congedo { background: #d6409f; }
+.gl-chip.malattia { background: #ff3b30; }
+.gl-chip.permessi { background: #ff9f0a; }
+.gl-chip.altra { background: #7a8790; }
+.gl-assenti .legenda { margin-top: 6px; font-size: 11.5px; }
+/* Le due liste del giorno: chiuse, si vede solo il numero; toccando si aprono. */
+.gl-lista { font-size: 14px; margin-top: 8px; }
+.gl-lista > summary { cursor: pointer; font-weight: 600; display: inline-block; padding: 5px 14px; border-radius: 999px; list-style: none; }
+.gl-lista > summary::-webkit-details-marker { display: none; }
+.gl-lista > summary::after { content: ' ▾'; }
+.gl-lista[open] > summary::after { content: ' ▴'; }
+.gl-inviati > summary { background: rgba(44, 122, 123, .14); color: #1e5257; }
+.gl-inviati[open] { margin-bottom: 4px; }
+.gl-inviati .gl-inviato { margin-top: 6px; }
 .gl-mancano { font-size: 14px; margin-top: 8px; color: #c62828; }
 .gl-mancano summary { cursor: pointer; font-weight: 600; display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(198, 40, 40, .1); list-style: none; }
 .gl-mancano summary::-webkit-details-marker { display: none; }
@@ -1996,7 +2033,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <p class="spiega piccola">Straordinario: sabato, domenica, feste e le ore oltre le 8.</p>
     <div class="grafico" id="grafico-ore"></div>
     <h3>Ferie e malattia, in giorni</h3>
-    <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto malattia"></span>Malattia</div>
+    <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto congedo"></span>Congedo parentale <span class="punto malattia"></span>Malattia</div>
     <div class="grafico" id="grafico-giorni"></div>
   </details>
 
@@ -2022,7 +2059,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <select id="mese-calendario"></select>
     <p class="spiega piccola" id="avviso-calendario" hidden></p>
     <h3>Calendario del mese</h3>
-    <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto permessi"></span>Permesso <span class="punto malattia"></span>Malattia</div>
+    <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto congedo"></span>Congedo <span class="punto permessi"></span>Permesso <span class="punto malattia"></span>Malattia</div>
     <p class="spiega piccola">Tocca un giorno per vedere chi ha lavorato, dove e cosa ha fatto.</p>
     <div class="calendario" id="calendario-assenze"></div>
     <div id="giorno-lavoro" class="giorno-lavoro" hidden></div>
@@ -2237,7 +2274,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2389,7 +2426,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'c080917e54';
+var VERSIONE_PAGINA = 'c935413e2d';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3064,6 +3101,10 @@ var Notifiche = (function () {
   }
   return { offri: offri };
 })();
+// La classe del colore di un tipo di assenza: ferie blu, malattia rosso, permesso arancio, congedo parentale rosa.
+function classeAssenza(t) {
+  return t === 'Ferie' ? 'ferie' : t === 'Malattia' ? 'malattia' : t === 'Permesso' ? 'permessi' : t === 'Congedo parentale' ? 'congedo' : 'altra';
+}
 // Buongiorno, Buon pomeriggio o Buonasera secondo l'ora.
 function buonSaluto() {
   var ora = new Date().getHours();
@@ -3167,12 +3208,12 @@ function saluto(chi) {
         var ore = String(x.ore).replace('.', ',') + ' h';
         return (adesso ? 'Permesso oggi' : 'Permesso il ' + g(x.dal)) + ' (' + ore + ')';
       }
-      var parola = x.tipo === 'Ferie' ? 'ferie' : 'assente';
+      var parola = x.tipo === 'Ferie' ? 'ferie' : x.tipo === 'Congedo parentale' ? 'congedo' : 'assente';
       if (adesso) {
         oggiTutto = true;
-        return (x.tipo === 'Ferie' ? 'In ferie' : 'Assente') + (x.al === a.oggi ? ' oggi' : ' fino al ' + g(x.al));
+        return (parola === 'ferie' ? 'In ferie' : parola === 'congedo' ? 'In congedo parentale' : 'Assente') + (x.al === a.oggi ? ' oggi' : ' fino al ' + g(x.al));
       }
-      return (parola === 'ferie' ? 'Ferie' : 'Assente') + (x.dal === x.al ? ' il ' + g(x.dal) : ' dal ' + g(x.dal) + ' al ' + g(x.al));
+      return (parola === 'ferie' ? 'Ferie' : parola === 'congedo' ? 'Congedo parentale' : 'Assente') + (x.dal === x.al ? ' il ' + g(x.dal) : ' dal ' + g(x.dal) + ' al ' + g(x.al));
     });
     return { oggi: oggiTutto, testo: parti.join(' · ') };
   }
@@ -6607,9 +6648,9 @@ function saluto(chi) {
       // Ferie, permessi e malattie
       var fer = riquadro('Ferie, permessi e malattia (' + d.oggi.slice(0, 4) + ')', box);
       var conta = nuovo('div', 'lav-riassunto', null, fer);
-      ['Ferie', 'Permesso', 'Malattia', 'Ingiustificata'].forEach(function (t) {
+      ['Ferie', 'Permesso', 'Malattia', 'Congedo parentale', 'Ingiustificata'].forEach(function (t) {
         var c = d.contaAnno[t];
-        if (!c && t === 'Ingiustificata') return;
+        if (!c && (t === 'Ingiustificata' || t === 'Congedo parentale')) return;
         var testo = !c ? '0 gg' : [c.giorni ? c.giorni + ' gg' : '', c.ore ? ore(c.ore) : ''].filter(Boolean).join(' + ') || '0 gg';
         nuovo('span', 'lav-num' + (t === 'Malattia' && c ? ' no' : ''), null, conta).innerHTML = '<b>' + testo + '</b> ' + (t === 'Permesso' ? 'permessi' : t.toLowerCase());
       });
@@ -7606,10 +7647,10 @@ function saluto(chi) {
   }
 
   // Modulo per malattia, ferie o permesso; con l'elenco dei dipendenti quando lo usa un capo reparto.
-  var NOMI_TIPI = { Malattia: 'Malattia', Ferie: 'Ferie', Permesso: 'Permesso', Ingiustificata: 'Non giustificata' };
+  var NOMI_TIPI = { Malattia: 'Malattia', Ferie: 'Ferie', Permesso: 'Permesso', 'Congedo parentale': 'Congedo parentale', Ingiustificata: 'Non giustificata' };
   function moduloAssenza(contenitore, dipendenti, invia, elencoTipi) {
     contenitore.textContent = '';
-    elencoTipi = elencoTipi || ['Ferie', 'Permesso'];
+    elencoTipi = elencoTipi || ['Ferie', 'Permesso', 'Congedo parentale'];
     var tipo = elencoTipi[0];
     var crea = function (tag, classe, testo) {
       var e = document.createElement(tag);
@@ -7797,7 +7838,7 @@ function saluto(chi) {
     disegna($('grafico-ore'), [{ campo: 'ordinarie', classe: 'lavorate', nome: 'Ordinarie', corto: 'ord.' },
       { campo: 'straordinario', classe: 'straordinario', nome: 'Straordinario', corto: 'str.' },
       { campo: 'permessi', classe: 'permessi', nome: 'Permesso', corto: 'perm.' }], 'h');
-    disegna($('grafico-giorni'), [{ campo: 'ferie', classe: 'ferie', nome: 'Ferie', corto: 'ferie' },
+    disegna($('grafico-giorni'), [{ campo: 'ferie', classe: 'ferie', nome: 'Ferie', corto: 'ferie' }, { campo: 'congedo', classe: 'congedo', nome: 'Congedo parentale', corto: 'congedo' },
       { campo: 'malattia', classe: 'malattia', nome: 'Malattia', corto: 'mal.' }], 'gg');
   }
 
@@ -7956,7 +7997,7 @@ function saluto(chi) {
   }
 
   function avviaAssenze(cred, tipiGestiti) {
-    tipiGestiti = tipiGestiti || ['Ferie', 'Permesso'];
+    tipiGestiti = tipiGestiti || ['Ferie', 'Permesso', 'Congedo parentale'];
     var credServer = cred.sezioneId || cred.personale ? cred : { pin: cred.pin };
     $('assenze').hidden = false;
     var adesso = new Date();
@@ -8205,7 +8246,9 @@ function saluto(chi) {
     el('span', '', 'Con la presente il sottoscritto', riga);
     campo(riga, r.nome, 'largo');
     el('span', '', 'presenta la propria richiesta di:', riga);
-    var ferie = r.tipo === 'Ferie';
+    // Il congedo parentale va nella parte FERIE del modulo, con «Congedo parentale» come motivo.
+    var ferie = r.tipo !== 'Permesso';
+    var motivoF = r.tipo === 'Congedo parentale' ? 'Congedo parentale' + (r.motivo ? ' – ' + r.motivo : '') : r.motivo;
     var sezione = function (titolo, scelta) {
       var s = el('div', 'm-sezione');
       var h = el('h4', '', null, s);
@@ -8229,7 +8272,7 @@ function saluto(chi) {
     campo(tot, ferie ? String(r.giorni) : '');
     var motF = el('div', 'm-riga', null, s1);
     el('span', '', 'Motivo:', motF);
-    campo(motF, ferie ? r.motivo : '', 'pieno');
+    campo(motF, ferie ? motivoF : '', 'pieno');
     var s2 = sezione('MODIFICA PERIODO FERIE', false);
     el('p', 'm-nb', 'N.B.: Per motivi aziendali da richiedere solo in casi eccezionali e compatibilmente con le esigenze operative della società:', s2);
     [['Periodo precedentemente richiesto ed autorizzato:'], ['Nuovo periodo:']].forEach(function (t) {
@@ -8366,8 +8409,8 @@ function saluto(chi) {
       return c;
     };
     var tipi = crea('div', 'chip-tipi');
-    ['Ferie', 'Permesso'].forEach(function (t) {
-      var b = crea('button', 'chip chip-' + t.toLowerCase(), t);
+    ['Ferie', 'Permesso', 'Congedo parentale'].forEach(function (t) {
+      var b = crea('button', 'chip chip-' + (t === 'Congedo parentale' ? 'congedo' : t.toLowerCase()), t);
       b.type = 'button';
       b.setAttribute('aria-pressed', t === tipo ? 'true' : 'false');
       b.addEventListener('click', function () {
@@ -8471,7 +8514,7 @@ function saluto(chi) {
         if (r.stato === 'Approvata') bottone(padre, 'Scarica PDF', '', function (b) { scaricaPdf(r, false, null, b); });
         // Approvata ma non ancora cominciata: si può annullare (l'assenza si cancella e lo sanno capi e personale).
         if (r.stato === 'Approvata' && r.dal >= oggi()) {
-          var ba = bottone(padre, r.tipo === 'Permesso' ? 'Annulla il permesso' : 'Annulla le ferie', 'pericolo', function () {});
+          var ba = bottone(padre, r.tipo === 'Permesso' ? 'Annulla il permesso' : r.tipo === 'Congedo parentale' ? 'Annulla il congedo' : 'Annulla le ferie', 'pericolo', function () {});
           conPrimaConferma(ba, 'Annulla', function () {
             google.script.run
               .withSuccessHandler(function (n) { avviso((r.tipo === 'Permesso' ? 'Permesso annullato' : 'Ferie annullate') + ': lo sanno il tuo capo e il personale.', true); disegna(n); })
@@ -9101,7 +9144,7 @@ function saluto(chi) {
 
   /* ----- Pagina del capo del personale ----- */
 
-  var COLORI_TORTA = [['presenza', 'Presenze', '#2c7a7b'], ['ferie', 'Ferie', '#3b82f6'], ['permessi', 'Permessi', '#ff9f0a'],
+  var COLORI_TORTA = [['presenza', 'Presenze', '#2c7a7b'], ['ferie', 'Ferie', '#3b82f6'], ['congedo', 'Congedo parentale', '#d6409f'], ['permessi', 'Permessi', '#ff9f0a'],
     ['malattia', 'Malattia', '#ff3b30'], ['ingiustificate', 'Non giustificate', '#8e8e93']];
 
   function disegnaTorta(tot) {
@@ -9150,9 +9193,9 @@ function saluto(chi) {
 
   function numeriRiga(t) {
     var n = function (v) { return formatta(Math.round(v * 10) / 10); };
-    return [n(t.presenza), n(t.ferie), n(t.permessi), n(t.malattia), n(t.ingiustificate), n(t.ore), n(t.straordinario)];
+    return [n(t.presenza), n(t.ferie), n(t.congedo || 0), n(t.permessi), n(t.malattia), n(t.ingiustificate), n(t.ore), n(t.straordinario)];
   }
-  var INTESTAZIONI_NUMERI = ['Presenze', 'Ferie', 'Permessi', 'Malattia', 'Non giust.', 'Ore', 'di cui straord.'];
+  var INTESTAZIONI_NUMERI = ['Presenze', 'Ferie', 'Congedo par.', 'Permessi', 'Malattia', 'Non giust.', 'Ore', 'di cui straord.'];
   var NOMI_MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 
   function avviaRiepilogoPersonale(cred, dipendenti) {
@@ -9535,7 +9578,7 @@ function saluto(chi) {
     var avvisoM = nuovo('p', 'spiega', '', zone.mese);
     nuovo('h3', null, 'Calendario', zone.mese);
     var leg = nuovo('div', 'legenda', null, zone.mese);
-    leg.innerHTML = '<span class="punto ferie"></span>Ferie <span class="punto permessi"></span>Permesso <span class="punto malattia"></span>Malattia';
+    leg.innerHTML = '<span class="punto ferie"></span>Ferie <span class="punto congedo"></span>Congedo <span class="punto permessi"></span>Permesso <span class="punto malattia"></span>Malattia';
     nuovo('p', 'spiega piccola', 'Tocca un giorno per vedere chi ha lavorato, dove e cosa ha fatto.', zone.mese);
     // Il calendario e il riepilogo del mese sono gli stessi della scheda dei capi: si spostano qui.
     ['calendario-assenze', 'giorno-lavoro'].forEach(function (id) { zone.mese.appendChild($(id)); });
@@ -9646,7 +9689,7 @@ function saluto(chi) {
       var ba = nuovo('div', 'tit-blocco', null, boxS);
       nuovo('h3', null, 'Ferie, malattie e permessi', ba);
       var nessuno = true;
-      [['Ferie', 'Ferie'], ['Malattia', 'Malattia'], ['Permesso', 'Permessi']].forEach(function (t) {
+      [['Ferie', 'Ferie'], ['Congedo parentale', 'Congedo parentale'], ['Malattia', 'Malattia'], ['Permesso', 'Permessi']].forEach(function (t) {
         var el = r.assenze[t[0]] || [];
         if (!el.length) return;
         nessuno = false;
@@ -9789,7 +9832,7 @@ function saluto(chi) {
     var sezione = dentro ? null : $('messaggi-sezione');
     var box = dentro || $('contenuto-messaggi');
     if (sezione) sezione.hidden = false;
-    var nuovi = 0, sel = null, ta = null, scelto = '';
+    var nuovi = 0, sel = null, ta = null, scelto = '', aperta = '', ogg = null;
     var dataOra = function (x) { return x ? x.slice(8, 10) + '/' + x.slice(5, 7) + ' alle ' + x.slice(11, 16) : ''; };
     var mettiNumero = function (n) {
       nuovi = n;
@@ -9834,13 +9877,20 @@ function saluto(chi) {
         var aggiorna = function () {
           spiega.textContent = /^q:/.test(sel.value)
             ? 'Arriva con una notifica a tutti quelli della squadra e lo trovano nei loro messaggi; ' + d.capo + ' e i capi della squadra ne ricevono copia.'
-            : /^p:/.test(sel.value) ? 'Arriva con una notifica e lo trova nei suoi messaggi. Il dipendente legge, non risponde.'
+            : /^p:/.test(sel.value) ? 'Arriva con una notifica e lo trova nei suoi messaggi. Il dipendente può risponderti.'
               : sel.value ? 'Arriva con una notifica e resta qui, nei messaggi.' : '';
         };
         sel.addEventListener('change', aggiorna);
         if (scelto) { sel.value = scelto; aggiorna(); }
+        // L'oggetto, come nelle mail: dà il nome alla conversazione.
+        ogg = nuovo('input', 'msg-oggetto', null, bs);
+        ogg.type = 'text';
+        ogg.maxLength = 80;
+        ogg.placeholder = 'Oggetto (per esempio: Ferie di Natale)';
+        ogg.setAttribute('aria-label', 'Oggetto');
         ta = nuovo('textarea', 'msg-testo', null, bs);
         ta.maxLength = 1000;
+        ta.placeholder = 'Messaggio';
         ta.setAttribute('aria-label', 'Messaggio');
         var az = nuovo('div', 'tit-azioni', null, bs);
         var esito = nuovo('p', 'spiega', '', bs);
@@ -9852,9 +9902,9 @@ function saluto(chi) {
               : /^p:/.test(sel.value) ? { dipendente: sel.value.slice(2) } : { a: [sel.value.slice(2)] };
           if (dest.squadra && !confirm('Mando il messaggio a tutta la squadra ' + dest.squadra + '?')) return;
           manda.disabled = true;
-          google.script.run.withSuccessHandler(function (x) { scelto = ''; disegna(x); alert('Messaggio mandato.'); })
+          google.script.run.withSuccessHandler(function (x) { scelto = ''; aperta = (x.conversazioni && x.conversazioni[0] || {}).conv || ''; disegna(x); alert('Messaggio mandato.'); })
             .withFailureHandler(function (e) { manda.disabled = false; esito.textContent = e.message; })
-            .mandaMessaggio(cred, dest, ta.value);
+            .mandaMessaggio(cred, dest, ta.value, ogg.value);
         });
         // Dalla scheda di un dipendente: «Scrivi un messaggio» apre qui con lui già scelto.
         if (sezione) {
@@ -9869,13 +9919,44 @@ function saluto(chi) {
           };
         }
       }
+      // Le conversazioni: una riga per oggetto (con chi e l'ultima data); toccandola si apre il filo con la risposta in fondo.
       var bl = nuovo('div', 'tit-blocco', null, box);
-      nuovo('h3', null, d.soloLettura ? 'Ricevuti' : 'Messaggi', bl);
-      if (!d.messaggi.length) nuovo('p', 'spiega', 'Ancora nessun messaggio.', bl);
-      d.messaggi.forEach(function (m) {
-        var riga = nuovo('div', 'tit-nota-riga' + (m.nuovo ? ' msg-nuovo' : ''), null, bl);
-        nuovo('small', 'msg-chi', (m.mio ? 'Tu → ' + m.a : m.da + ' → ' + (m.a.indexOf('Squadra') === 0 ? m.a : 'te')) + ' · ' + dataOra(m.il), riga);
-        nuovo('div', null, m.testo, riga);
+      nuovo('h3', null, 'Conversazioni', bl);
+      var conv = d.conversazioni || [];
+      if (!conv.length) nuovo('p', 'spiega', 'Ancora nessun messaggio.', bl);
+      conv.forEach(function (c) {
+        var det = nuovo('details', 'msg-conv' + (c.nuovi ? ' msg-nuovo' : ''), null, bl);
+        if (c.conv === aperta) det.open = true;
+        det.addEventListener('toggle', function () { if (det.open) aperta = c.conv; else if (aperta === c.conv) aperta = ''; });
+        var sm = nuovo('summary', null, null, det);
+        var t1 = nuovo('div', 'msg-conv-testa', null, sm);
+        nuovo('strong', 'msg-oggetto-t', c.oggetto || (c.messaggi[0] ? c.messaggi[0].testo.slice(0, 50) + (c.messaggi[0].testo.length > 50 ? '…' : '') : 'Messaggio'), t1);
+        if (c.nuovi) nuovo('span', 'msg-pallino', String(c.nuovi), t1);
+        nuovo('small', 'msg-chi', (c.con ? 'con ' + c.con : '') + ' · ' + c.messaggi.length + (c.messaggi.length === 1 ? ' messaggio' : ' messaggi') + ' · ' + dataOra(c.il), sm);
+        var filo = nuovo('div', 'msg-filo', null, det);
+        c.messaggi.forEach(function (m) {
+          var riga = nuovo('div', 'msg-bolla' + (m.mio ? ' mio' : '') + (m.nuovo ? ' msg-nuovo' : ''), null, filo);
+          nuovo('small', 'msg-chi', m.da + ' · ' + dataOra(m.il), riga);
+          nuovo('div', null, m.testo, riga);
+        });
+        if (c.puoRispondere) {
+          var rta = nuovo('textarea', 'msg-testo msg-risposta', null, det);
+          rta.maxLength = 1000;
+          rta.placeholder = c.squadra ? 'Rispondi ai capi (la squadra non la vede)' : 'Rispondi';
+          rta.setAttribute('aria-label', 'Risposta');
+          var raz = nuovo('div', 'tit-azioni', null, det);
+          var resito = nuovo('p', 'spiega', '', det);
+          var rb = bottone(raz, 'Rispondi', 'invia', function () {
+            if (!rta.value.trim()) { resito.textContent = 'Scrivi prima la risposta.'; return; }
+            rb.disabled = true;
+            aperta = c.conv;
+            google.script.run.withSuccessHandler(function (x) { disegna(x); })
+              .withFailureHandler(function (e) { rb.disabled = false; resito.textContent = e.message; })
+              .rispondiMessaggio(cred, c.conv, rta.value);
+          });
+        } else if (d.soloLettura) {
+          nuovo('p', 'spiega piccola', 'Messaggio a tutta la squadra: qui non si risponde.', det);
+        }
       });
     };
     var carica = function (vista) {
@@ -9951,7 +10032,7 @@ function saluto(chi) {
           $('richieste').querySelector('.titolo-compilazioni').textContent = 'Ferie e permessi';
           $('richieste').open = true;
           saluto('Capo del personale');
-          avviaAssenze(cred, ['Malattia', 'Ferie', 'Permesso', 'Ingiustificata']);
+          avviaAssenze(cred, ['Malattia', 'Ferie', 'Permesso', 'Congedo parentale', 'Ingiustificata']);
           $('assenze').querySelector('summary').textContent = 'Assenze';
           $('richieste').querySelector('.spiega.piccola').textContent =
             'Le richieste di ferie e permessi di tutti i dipendenti. Quelle della Verniciatura le approvi tu (Approva e poi Conferma), oppure il capo cantiere o i responsabili della Verniciatura; per le altre è scritto chi le approva. I moduli approvati si scaricano in PDF.';
@@ -10058,7 +10139,7 @@ function saluto(chi) {
       if (assenti.length <= 3) {
         assenti.forEach(function (a) {
           var e = document.createElement('span');
-          e.className = 'cal-voce ' + (a.tipo === 'Ferie' ? 'ferie' : a.tipo === 'Malattia' ? 'malattia' : 'permessi');
+          e.className = 'cal-voce ' + classeAssenza(a.tipo);
           e.textContent = a.nome.split(' ')[0];
           e.title = a.nome + ' – ' + a.tipo + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '');
           cella.appendChild(e);
@@ -10066,10 +10147,10 @@ function saluto(chi) {
       } else {
         var conta = {};
         assenti.forEach(function (a) { conta[a.tipo] = (conta[a.tipo] || 0) + 1; });
-        ['Ferie', 'Malattia', 'Permesso', 'Ingiustificata'].concat(Object.keys(conta)).filter(function (t, i, l) { return conta[t] && l.indexOf(t) === i; })
+        ['Ferie', 'Congedo parentale', 'Malattia', 'Permesso', 'Ingiustificata'].concat(Object.keys(conta)).filter(function (t, i, l) { return conta[t] && l.indexOf(t) === i; })
           .forEach(function (t) {
             var e = document.createElement('span');
-            e.className = 'cal-voce ' + (t === 'Ferie' ? 'ferie' : t === 'Malattia' ? 'malattia' : 'permessi');
+            e.className = 'cal-voce ' + classeAssenza(t);
             // Solo il numero: il colore dice il tipo (blu ferie, rosso malattia, arancio permesso).
             e.textContent = conta[t];
             e.style.textAlign = 'center';
@@ -10118,10 +10199,29 @@ function saluto(chi) {
     var perPersona = {};
     righe.forEach(function (r) { (perPersona[r[1]] = perPersona[r[1]] || []).push(r); });
     var nomi = Object.keys(perPersona).sort();
+    // Prima gli assenti (colorati per tipo), poi due liste che si aprono: chi ha inviato e chi no.
+    var assenti = assenze.filter(function (a) { return a.dal <= iso && a.al >= iso && !(a.tipo !== 'Permesso' && (giorno === 0 || giorno === 6)); });
+    if (assenti.length) {
+      var as = nuovo('div', 'gl-assenti', null, box);
+      nuovo('span', 'gl-titolo', 'Assenti (' + assenti.length + ')', as);
+      var chips = nuovo('div', 'gl-chips', null, as);
+      assenti.slice().sort(function (a, b) { return a.tipo === b.tipo ? (a.nome < b.nome ? -1 : 1) : (a.tipo < b.tipo ? -1 : 1); }).forEach(function (a) {
+        var c = nuovo('span', 'gl-chip ' + classeAssenza(a.tipo),
+          a.nome + (a.tipo === 'Permesso' ? ' · ' + formatta(a.ore) + ' h' : ''), chips);
+        c.title = a.tipo;
+      });
+      var leg = nuovo('div', 'legenda', null, as);
+      leg.innerHTML = '<span class="punto ferie"></span>Ferie <span class="punto congedo"></span>Congedo <span class="punto malattia"></span>Malattia <span class="punto permessi"></span>Permesso';
+    }
     if (!nomi.length) nuovo('p', 'spiega piccola', 'Nessun lavoro inviato in questo giorno.', box);
-    if (nomi.length) nuovo('p', 'gl-inviato', 'Hanno inviato (' + nomi.length + '): tocca un nome per vedere cosa ha fatto.', box);
+    var listaInv = null;
+    if (nomi.length) {
+      listaInv = nuovo('details', 'gl-lista gl-inviati', null, box);
+      nuovo('summary', null, 'Hanno inviato (' + nomi.length + ')', listaInv);
+      nuovo('p', 'gl-inviato', 'Tocca un nome per vedere cosa ha fatto.', listaInv);
+    }
     nomi.forEach(function (n) {
-      var d = nuovo('details', 'gl-persona', null, box);
+      var d = nuovo('details', 'gl-persona', null, listaInv);
       var t = nuovo('summary', 'gl-nome', null, d);
       nuovo('span', null, n, t);
       var h = perPersona[n].reduce(function (a, r) { return a + r[5]; }, 0);
@@ -10132,12 +10232,6 @@ function saluto(chi) {
         if (r[6]) nuovo('small', null, r[6], riga);
       });
     });
-    var assenti = assenze.filter(function (a) { return a.dal <= iso && a.al >= iso && !(a.tipo !== 'Permesso' && (giorno === 0 || giorno === 6)); });
-    if (assenti.length) {
-      nuovo('div', 'gl-assenti', 'Assenti: ' + assenti.map(function (a) {
-        return a.nome + ' (' + a.tipo.toLowerCase() + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '') + ')';
-      }).join(', '), box);
-    }
     // Chi ha un lavoro assegnato e non ha inviato niente (giorni feriali fino a oggi, esclusi gli assenti per l'intera giornata).
     if (giorno !== 0 && giorno !== 6 && iso <= oggi()) {
       var fuori = {};
@@ -10147,7 +10241,7 @@ function saluto(chi) {
       });
       if (mancano.length) {
         // Chiuso: solo il numero; toccandolo si apre l'elenco dei nomi.
-        var dm = nuovo('details', 'gl-mancano', null, box);
+        var dm = nuovo('details', 'gl-lista gl-mancano', null, box);
         nuovo('summary', null, 'Non hanno inviato (' + mancano.length + ')', dm);
         var ul = nuovo('ul', null, null, dm);
         mancano.forEach(function (n) { nuovo('li', null, n, ul); });
@@ -12630,6 +12724,12 @@ function saluto(chi) {
   (function () {
     var t = document.querySelector('header .testata');
     if (!t) return;
+    // Accanto al "?": ricarica la pagina con i dati nuovi (il PIN ricordato fa rientrare da soli).
+    var ric = nuovo('button', 'aiuto aggiorna-pag', '↻', t);
+    ric.type = 'button';
+    ric.title = 'Aggiorna la pagina';
+    ric.setAttribute('aria-label', 'Aggiorna la pagina');
+    ric.addEventListener('click', function () { ric.disabled = true; location.reload(); });
     var b = nuovo('button', 'aiuto', '?', t);
     b.type = 'button';
     b.id = 'aiuto';
