@@ -2207,7 +2207,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMiaRichiesta", "annullaPrestito", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2359,7 +2359,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '40a80b970e';
+var VERSIONE_PAGINA = 'e15f1f3b35';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8119,7 +8119,7 @@ function saluto(chi) {
     el('div', 'm-conferma-chi', 'LD Montaggi New Srl – Il capo reparto', cc);
     el('div', 'm-conferma-testo', r.stato === 'Approvata' ? 'Approvata elettronicamente da ' + r.gestita + quando(r.decisa) + ' con PIN personale'
       : r.stato === 'Respinta' ? 'Respinta elettronicamente da ' + r.gestita + quando(r.decisa) + ' con PIN personale'
-        : r.stato === 'Annullata' ? 'Annullata dal dipendente' : 'In attesa di approvazione', cc);
+        : r.stato === 'Annullata' ? (r.gestita && r.gestita !== r.nome ? 'Annullata da ' + r.gestita + quando(r.decisa) : 'Annullata dal dipendente') : 'In attesa di approvazione', cc);
     el('div', 'm-validita', testoValidita());
     var piede = el('div', 'm-piede');
     el('span', '', 'Mod. 34 rev.00 Ed.00', piede);
@@ -8156,7 +8156,7 @@ function saluto(chi) {
       }
       testo.appendChild(r1);
       var r2 = document.createElement('span');
-      r2.textContent = 'N. ' + (r.codice || r.numero) + (perCapo ? ' · ' + descriviRichiesta(r) : '') + (r.gestita ? ' · ' + r.stato.toLowerCase() + ' da ' + r.gestita : '');
+      r2.textContent = 'N. ' + (r.codice || r.numero) + (perCapo ? ' · ' + descriviRichiesta(r) : '') + (r.gestita ? ' · ' + r.stato.toLowerCase() + (r.gestita === r.nome ? ' dal dipendente' : ' da ' + r.gestita) : '');
       testo.appendChild(r2);
       var bottoni = document.createElement('div');
       bottoni.className = 'azioni-richiesta';
@@ -8312,6 +8312,16 @@ function saluto(chi) {
       elencoRichieste($('elenco-richieste-mie'), voci, false, function (r, padre) {
         bottone(padre, 'Modulo', '', function () { apriModulo(r, false); });
         if (r.stato === 'Approvata') bottone(padre, 'Scarica PDF', '', function (b) { scaricaPdf(r, false, null, b); });
+        // Approvata ma non ancora cominciata: si può annullare (l'assenza si cancella e lo sanno capi e personale).
+        if (r.stato === 'Approvata' && r.dal >= oggi()) {
+          var ba = bottone(padre, r.tipo === 'Permesso' ? 'Annulla il permesso' : 'Annulla le ferie', 'pericolo', function () {});
+          conPrimaConferma(ba, 'Annulla', function () {
+            google.script.run
+              .withSuccessHandler(function (n) { avviso((r.tipo === 'Permesso' ? 'Permesso annullato' : 'Ferie annullate') + ': lo sanno il tuo capo e il personale.', true); disegna(n); })
+              .withFailureHandler(function (err) { ba.disabled = false; avviso(err.message); })
+              .annullaMiaRichiesta(pinOperatore, r.id);
+          });
+        }
         if (r.stato === 'Da firmare') {
           var b = bottone(padre, 'Annulla', 'pericolo', function () {});
           conPrimaConferma(b, 'Annulla', function () {
@@ -8823,6 +8833,32 @@ function saluto(chi) {
       }
       voci.forEach(function (a) {
         ul.appendChild(rigaMalattia(a, false, function (a, bottoni) {
+          var settimanaFa = iso(new Date(Date.now() - 7 * 86400000));
+          // Allungare: nuova data di fine (finché la malattia non è finita da più di una settimana).
+          if (a.al >= settimanaFa) {
+            var fineM = document.createElement('input');
+            fineM.type = 'date'; fineM.className = 'data-piccola';
+            var dopo = new Date(a.al + 'T12:00'); dopo.setDate(dopo.getDate() + 1);
+            fineM.value = fineM.min = iso(dopo);
+            fineM.setAttribute('aria-label', 'Nuova data di fine');
+            bottone(bottoni, 'Allunga', '', function (b) {
+              if (!fineM.parentNode) { bottoni.appendChild(fineM); b.textContent = 'Salva nuova fine'; return; }
+              b.disabled = true;
+              google.script.run
+                .withSuccessHandler(function (n) { avviso('Malattia allungata fino al ' + fineM.value.slice(8, 10) + '/' + fineM.value.slice(5, 7) + '/' + fineM.value.slice(0, 4) + ': lo sanno il personale e il tuo capo.', true); disegna(n); })
+                .withFailureHandler(function (err) { b.disabled = false; avviso(err.message); })
+                .allungaMiaMalattia(pinOperatore, a.id, fineM.value);
+            });
+          }
+          if (a.dal >= settimanaFa) {
+            var am = bottone(bottoni, 'Annulla', 'pericolo', function () {});
+            conPrimaConferma(am, 'Annulla', function () {
+              google.script.run
+                .withSuccessHandler(function (n) { avviso('Malattia annullata: lo sanno il personale e il tuo capo.', true); disegna(n); })
+                .withFailureHandler(function (err) { am.disabled = false; avviso(err.message); })
+                .annullaMiaMalattia(pinOperatore, a.id);
+            });
+          }
           if (a.certificato === 'Ricevuto') return;
           var aperto = null;
           bottone(bottoni, 'Allega certificato', '', function () {
@@ -9133,6 +9169,13 @@ function saluto(chi) {
             bottoni.appendChild(fine);
             b.textContent = 'Salva nuova fine';
           }
+        });
+        var ann = bottone(bottoni, 'Annulla malattia', 'pericolo', function () {});
+        conPrimaConferma(ann, 'Annulla malattia', function () {
+          google.script.run
+            .withSuccessHandler(function (n) { avviso('Malattia di ' + a.nome + ' annullata: tolta dalle assenze.', true); ridisegna(n); })
+            .withFailureHandler(function (err) { ann.disabled = false; avviso(err.message); })
+            .annullaMalattiaPersonale(cred, a.id);
         });
       }));
     });
@@ -9996,6 +10039,16 @@ function saluto(chi) {
       elencoRichieste($('elenco-richieste'), d.richieste, true, function (r, padre) {
         bottone(padre, 'Modulo', '', function () { apriModulo(r, true, credServer); });
         if (r.stato === 'Approvata') bottone(padre, 'Scarica PDF', '', function (b) { scaricaPdf(r, true, credServer, b); });
+        // Il capo del personale può annullare una richiesta già approvata, anche cominciata: l'assenza si cancella.
+        if (r.annullabile && !soloLettura) {
+          var an = bottone(padre, 'Annulla', 'pericolo', function () {});
+          conPrimaConferma(an, 'Annulla', function () {
+            google.script.run
+              .withSuccessHandler(function (n) { avviso('Richiesta N. ' + (r.codice || r.numero) + ' annullata: tolta dalle assenze. ' + r.nome + ' e i suoi capi ricevono un avviso.', true); disegna(n); })
+              .withFailureHandler(function (err) { an.disabled = false; avviso(err.message); })
+              .annullaRichiestaApprovata(credServer, r.id);
+          });
+        }
         if (r.stato !== 'Da firmare') return;
         // Ognuno approva solo le richieste del proprio reparto: le altre si vedono, con chi le approva.
         if (soloLettura || !r.approvabile) {
