@@ -1793,7 +1793,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
   </section>
 
   <section id="in-arrivo" class="scheda" hidden>
-    <h2>Promemoria ferie e permessi</h2>
+    <h2>Assenze di oggi e dei prossimi giorni</h2>
     <p class="riassunto-promemoria" id="riassunto-in-arrivo"></p>
     <p class="spiega piccola">Chi è assente oggi o lo sarà nei prossimi 14 giorni. In evidenza le assenze che iniziano entro una settimana.</p>
     <ul class="elenco-assenze" id="elenco-in-arrivo"></ul>
@@ -2359,7 +2359,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'e15f1f3b35';
+var VERSIONE_PAGINA = '9692598748';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2520,6 +2520,8 @@ var VERSIONE_PAGINA = 'e15f1f3b35';
   var DOVE = {
     'messaggi': 'messaggi',
     'lavoro': 'oggi', 'assegna': 'oggi', 'ore:oggi': 'oggi', 'ore:prima': 'oggi', 'riepilogo': 'oggi',
+    // Il promemoria delle assenze (chi manca oggi e nei prossimi giorni) si guarda ogni mattina: sta in Oggi.
+    'ferie:promemoria': 'oggi', 'assenze:promemoria': 'oggi',
     'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
     'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'targhette': 'treni',
     'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
@@ -2543,7 +2545,7 @@ var VERSIONE_PAGINA = 'e15f1f3b35';
     return '';
   };
   // Nomi più chiari quando il foglio sta da solo nella striscia.
-  var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
+  var NOMI = { 'ore:oggi': 'Lavori di oggi', 'ferie:promemoria': 'Assenze', 'assenze:promemoria': 'Assenze', 'ore:storico-lav': 'Storico lavori', 'attrezzi:storico-att': 'Storico attrezzi',
     'ferie:mie': 'Le mie ferie', 'ferie:ferie-tutti': 'Ferie dei dipendenti', 'attrezzi:miei': 'I miei attrezzi', 'assegna:chi': 'Chi fa cosa' };
   var $ = function (id) { return document.getElementById(id); };
   // Visibile anche se è una barra fissa (in basso sul telefono): lì offsetParent è vuoto.
@@ -9803,7 +9805,7 @@ function saluto(chi) {
 
   // Promemoria in cima: chi è assente adesso o nei prossimi giorni.
   function mostraInArrivo(voci) {
-    $('in-arrivo').hidden = !voci.length;
+    $('in-arrivo').hidden = false;
     var adesso = voci.filter(function (a) { return a.dal <= oggi(); }).length;
     var vicine = voci.filter(function (a) {
       var p = a.dal.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), o = new Date();
