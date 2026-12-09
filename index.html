@@ -1967,10 +1967,21 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
   </details>
 
   <details id="assenze" class="scheda" hidden>
-    <summary>Assenze e ore per dipendente</summary>
+    <summary>Assenze</summary>
     <div id="avviso-assenze" class="avviso" role="alert" hidden></div>
     <label for="mese-assenze">Mese</label>
     <select id="mese-assenze"></select>
+    <button type="button" id="titolo-registra-assenza" class="tasto-registra-assenza azione" aria-expanded="false">➕ Registra un'assenza</button>
+    <div id="zona-registra-assenza" hidden><div id="modulo-assenza-capo"></div></div>
+    <h3>Assenze del mese</h3>
+    <ul class="elenco-assenze" id="elenco-assenze"></ul>
+  </details>
+
+  <!-- Presenze dei dipendenti: le ore e i giorni di ferie e malattia del mese, a parte dalle assenze da registrare. -->
+  <details id="presenze-dip" class="scheda" hidden>
+    <summary>Presenze dipendenti</summary>
+    <label for="mese-presenze">Mese</label>
+    <select id="mese-presenze"></select>
     <h3>Ore del mese</h3>
     <p class="spiega piccola">Valori in ore.</p>
     <div class="legenda"><span class="punto lavorate"></span>Ordinarie <span class="punto straordinario"></span>Straordinario <span class="punto permessi"></span>Permesso</div>
@@ -1979,10 +1990,6 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <h3>Ferie e malattia, in giorni</h3>
     <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto malattia"></span>Malattia</div>
     <div class="grafico" id="grafico-giorni"></div>
-    <button type="button" id="titolo-registra-assenza" class="tasto-registra-assenza azione" aria-expanded="false">➕ Registra un'assenza</button>
-    <div id="zona-registra-assenza" hidden><div id="modulo-assenza-capo"></div></div>
-    <h3>Assenze del mese</h3>
-    <ul class="elenco-assenze" id="elenco-assenze"></ul>
   </details>
 
   <!-- Il calendario del lavoro: a parte dalle assenze da registrare, con il suo mese. -->
@@ -2359,7 +2366,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '02d73bac27';
+var VERSIONE_PAGINA = 'bba8eb0114';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7883,8 +7890,14 @@ function saluto(chi) {
         .withFailureHandler(function (err) { $('grafico-ore').textContent = ''; avviso(err.message); })
         .assenzeDelMese(credServer, $('mese-assenze').value);
     };
-    $('mese-assenze').addEventListener('change', carica);
+    $('mese-assenze').addEventListener('change', function () { $('mese-presenze').value = $('mese-assenze').value; carica(); });
     $('assenze').addEventListener('toggle', function () { if ($('assenze').open && !moduloPronto) carica(); });
+    // Presenze dipendenti: stessi dati del mese, con il suo selettore che resta allineato a quello delle assenze.
+    $('presenze-dip').hidden = false;
+    $('mese-presenze').innerHTML = $('mese-assenze').innerHTML;
+    $('mese-presenze').value = $('mese-assenze').value;
+    $('mese-presenze').addEventListener('change', function () { $('mese-assenze').value = $('mese-presenze').value; carica(); });
+    $('presenze-dip').addEventListener('toggle', function () { if ($('presenze-dip').open && !moduloPronto) carica(); });
 
     // Il calendario del lavoro: una scheda a parte, con il suo mese (stessi dati delle assenze).
     $('calendario-lavoro').hidden = false;
@@ -9792,7 +9805,7 @@ function saluto(chi) {
           $('richieste').open = true;
           saluto('Capo del personale');
           avviaAssenze(cred, ['Malattia', 'Ferie', 'Permesso', 'Ingiustificata']);
-          $('assenze').querySelector('summary').textContent = 'Registra assenze e grafici';
+          $('assenze').querySelector('summary').textContent = 'Assenze';
           $('richieste').querySelector('.spiega.piccola').textContent =
             'Le richieste di ferie e permessi di tutti i dipendenti. Quelle della Verniciatura le approvi tu (Approva e poi Conferma), oppure il capo cantiere o i responsabili della Verniciatura; per le altre è scritto chi le approva. I moduli approvati si scaricano in PDF.';
           // Una scheda per argomento: Malattie, Ferie e permessi, Assenze, Riepilogo.
@@ -11745,10 +11758,11 @@ function saluto(chi) {
       { id: 'attivita', testo: 'Attività', el: ['attivita-assegna'] },
       { id: 'prestiti', testo: 'Aiuti temporanei', el: ['prestiti'] }
     ] },
-    { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste', 'in-arrivo', 'assenze'], sotto: [
+    { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste', 'in-arrivo', 'assenze', 'presenze-dip'], sotto: [
       { id: 'promemoria', testo: 'Promemoria', el: ['in-arrivo'] },
       { id: 'richieste', testo: 'Richieste', el: ['richieste'] },
-      { id: 'registra', testo: 'Registra assenze', el: ['assenze'] }
+      { id: 'registra', testo: 'Assenze', el: ['assenze'] },
+      { id: 'presenze', testo: 'Presenze dipendenti', el: ['presenze-dip'] }
     ] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT },
     { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-prima', 'lavori-conferma', 'lavori-storico', 'calendario-lavoro', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
@@ -11786,9 +11800,10 @@ function saluto(chi) {
     { id: 'riepilogo', testo: 'Riepilogo', sezioni: ['riepilogo-personale'] },
     { id: 'malattie', testo: 'Malattie', sezioni: ['malattie-personale'] },
     { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste'] },
-    { id: 'assenze', testo: 'Assenze', sezioni: ['in-arrivo', 'assenze', 'calendario-lavoro'], sotto: [
+    { id: 'assenze', testo: 'Assenze', sezioni: ['in-arrivo', 'assenze', 'presenze-dip', 'calendario-lavoro'], sotto: [
       { id: 'promemoria', testo: 'Promemoria', el: ['in-arrivo'] },
-      { id: 'registra', testo: 'Registra assenze e grafici', el: ['assenze'] },
+      { id: 'registra', testo: 'Assenze', el: ['assenze'] },
+      { id: 'presenze', testo: 'Presenze dipendenti', el: ['presenze-dip'] },
       { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] }
     ] },
     { id: 'mod25', testo: 'Mod. 25 Autocontrollo', sezioni: ['mod25'] }
