@@ -2512,7 +2512,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '7407d0f099';
+var VERSIONE_PAGINA = '46a211e8c4';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2560,7 +2560,9 @@ var VERSIONE_PAGINA = '7407d0f099';
     var misura = function () {
       L = window.innerWidth; A = window.innerHeight;
       c.width = L * r; c.height = A * r; x.setTransform(r, 0, 0, r, 0, 0);
-      var quanti = Math.round(Math.min(90, Math.max(30, L * A / 14000)));
+      // Sul telefono meno fiocchi: la neve non deve rallentare il resto.
+      var tocco = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      var quanti = Math.round(Math.min(tocco ? 40 : 90, Math.max(tocco ? 22 : 30, L * A / (tocco ? 20000 : 14000))));
       while (fiocchi.length < quanti) fiocchi.push(nuovo(true));
       fiocchi.length = quanti;
     };
@@ -2572,8 +2574,14 @@ var VERSIONE_PAGINA = '7407d0f099';
         o: 0.45 + z * 0.45, f: Math.random() * 6.28, d: 0.004 + Math.random() * 0.012,
         t: k < 0.62 ? 'tondo' : k < 0.92 ? 'stella' : 'oro', a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.02 };
     };
-    var passo = function () {
+    // Leggera: 30 disegni al secondo invece di 60, e ferma mentre si tocca, si scorre o si cambia scheda (riparte da sola).
+    var ultimo = 0, fermaFino = 0;
+    var pausa = function () { fermaFino = Date.now() + 700; };
+    ['touchstart', 'touchmove', 'wheel', 'scroll', 'click'].forEach(function (ev) { window.addEventListener(ev, pausa, { passive: true, capture: true }); });
+    var passo = function (ts) {
       if (!corre) return;
+      if (Date.now() < fermaFino || ts - ultimo < 32) { requestAnimationFrame(passo); return; }
+      ultimo = ts;
       x.clearRect(0, 0, L, A);
       var ferma = document.documentElement.classList.contains('guida-tg-aperta');
       if (!ferma) {
