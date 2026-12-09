@@ -1993,6 +1993,21 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <div class="grafico" id="grafico-giorni"></div>
   </details>
 
+  <!-- Feste, ponti e chiusure (solo capo cantiere): in quei giorni i dipendenti non ricevono il promemoria per inviare il lavoro. -->
+  <details id="giorni-chiusi" class="scheda" hidden>
+    <summary>Feste e ponti</summary>
+    <p class="spiega">In questi giorni i dipendenti non ricevono il promemoria per inviare il lavoro. Le feste nazionali ci sono già; aggiungi ponti, chiusure e feste locali.
+      Un ponte da lunedì a venerdì (non di festa) mette in automatico un giorno di ferie a tutti; togliendo il ponte, quelle ferie si tolgono.</p>
+    <form id="form-giorno-chiuso" class="riga-aggiungi" style="flex-wrap: wrap; gap: 8px;">
+      <input id="giorno-chiuso-data" type="date" required aria-label="Giorno">
+      <select id="giorno-chiuso-tipo" aria-label="Tipo"><option>Ponte</option><option>Festa</option><option>Chiuso</option></select>
+      <input id="giorno-chiuso-nota" type="text" maxlength="60" placeholder="Nota (facoltativa)" aria-label="Nota">
+      <button class="invia" type="submit">Aggiungi</button>
+    </form>
+    <p class="avviso" id="avviso-giorni-chiusi" hidden></p>
+    <ul class="elenco-assenze" id="elenco-giorni-chiusi"></ul>
+  </details>
+
   <!-- Il calendario del lavoro: a parte dalle assenze da registrare, con il suo mese. -->
   <details id="calendario-lavoro" class="scheda" hidden>
     <summary>Calendario del lavoro</summary>
@@ -2215,7 +2230,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "vediCertificato", "vediResoconto"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2367,7 +2382,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'e829c2afd6';
+var VERSIONE_PAGINA = 'bae050ad0f';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -6418,6 +6433,7 @@ function saluto(chi) {
             $('apri-archivio').hidden = false;
           }
           avviaAssenze(cred);
+          avviaGiorniChiusi(cred);
           avviaRichieste(cred, dati.richieste);
           mostraInArrivo(dati.inArrivo || []);
           if (dati.attivitaReport && dati.attivitaReport.length) avviaReport(cred, dati.report, dati.attivitaReport, true, dati.persone, true);
@@ -7873,6 +7889,55 @@ function saluto(chi) {
   }
 
   // Solo per il capo cantiere e i capi reparto: le assenze le gestiscono loro.
+  // Feste e ponti: la lista del capo cantiere (le feste nazionali non si tolgono, i giorni aggiunti sì).
+  function avviaGiorniChiusi(cred) {
+    $('giorni-chiusi').hidden = false;
+    var GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+    var quando = function (iso) {
+      var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12);
+      return GIORNI[d.getDay()] + ' ' + p[2] + '/' + p[1] + '/' + p[0];
+    };
+    var avviso = function (t, ok) { var a = $('avviso-giorni-chiusi'); a.textContent = t || ''; a.hidden = !t; a.classList.toggle('conferma', !!ok); };
+    var disegna = function (r) {
+      if (r.ferie !== undefined) avviso(r.ferie ? 'Ponte segnato: un giorno di ferie a ' + r.ferie + (r.ferie === 1 ? ' dipendente.' : ' dipendenti.') : 'Ponte segnato. Cade di sabato, di domenica o in una festa: niente ferie.', true);
+      if (r.tolte !== undefined) avviso('Tolte le ferie del ponte a ' + r.tolte + (r.tolte === 1 ? ' dipendente.' : ' dipendenti.'), true);
+      var ul = $('elenco-giorni-chiusi');
+      ul.textContent = '';
+      r.giorni.forEach(function (g) {
+        var li = document.createElement('li');
+        if (g.data < r.oggi) li.style.opacity = '0.55';
+        var t = document.createElement('span');
+        t.textContent = quando(g.data) + ' · ' + g.tipo + (g.nota ? ' · ' + g.nota : '') + (g.nazionale ? ' (nazionale)' : '');
+        li.appendChild(t);
+        if (g.togli) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'azione'; b.textContent = 'Togli'; b.style.marginLeft = '8px';
+          b.addEventListener('click', function () {
+            if (g.tipo === 'Ponte' && !confirm('Togli il ponte del ' + quando(g.data) + '? Si tolgono anche le ferie messe in automatico.')) return;
+            b.disabled = true;
+            google.script.run.withSuccessHandler(disegna)
+              .withFailureHandler(function (e) { b.disabled = false; avviso(e.message); })
+              .togliGiornoChiuso(cred, g.data);
+          });
+          li.appendChild(b);
+        }
+        ul.appendChild(li);
+      });
+    };
+    $('form-giorno-chiuso').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      avviso('');
+      var b = this.querySelector('button');
+      b.disabled = true; b.textContent = 'Salvo…';
+      var fine = function () { b.disabled = false; b.textContent = 'Aggiungi'; };
+      google.script.run
+        .withSuccessHandler(function (r) { fine(); $('giorno-chiuso-data').value = ''; $('giorno-chiuso-nota').value = ''; disegna(r); })
+        .withFailureHandler(function (e) { fine(); avviso(e.message); })
+        .aggiungiGiornoChiuso(cred, $('giorno-chiuso-data').value, $('giorno-chiuso-tipo').value, $('giorno-chiuso-nota').value);
+    });
+    google.script.run.withSuccessHandler(disegna).withFailureHandler(function (e) { avviso(e.message); }).giorniChiusi(cred);
+  }
+
   function avviaAssenze(cred, tipiGestiti) {
     tipiGestiti = tipiGestiti || ['Ferie', 'Permesso'];
     var credServer = cred.sezioneId || cred.personale ? cred : { pin: cred.pin };
@@ -11852,11 +11917,12 @@ function saluto(chi) {
       { id: 'attivita', testo: 'Attività', el: ['attivita-assegna'] },
       { id: 'prestiti', testo: 'Aiuti temporanei', el: ['prestiti'] }
     ] },
-    { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste', 'in-arrivo', 'assenze', 'presenze-dip'], sotto: [
+    { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste', 'in-arrivo', 'assenze', 'presenze-dip', 'giorni-chiusi'], sotto: [
       { id: 'promemoria', testo: 'Promemoria', el: ['in-arrivo'] },
       { id: 'richieste', testo: 'Richieste', el: ['richieste'] },
       { id: 'registra', testo: 'Assenze', el: ['assenze'] },
-      { id: 'presenze', testo: 'Presenze dipendenti', el: ['presenze-dip'] }
+      { id: 'presenze', testo: 'Presenze dipendenti', el: ['presenze-dip'] },
+      { id: 'chiusi', testo: 'Feste e ponti', el: ['giorni-chiusi'] }
     ] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT },
     { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-prima', 'lavori-conferma', 'lavori-storico', 'calendario-lavoro', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
