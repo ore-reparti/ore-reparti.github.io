@@ -609,7 +609,7 @@
   .chip { flex: 1; min-height: 42px; border-radius: 999px; border: 1.5px solid var(--bordo); background: var(--carta);
     font-weight: 600; font-size: 14px; color: var(--tenue); }
   .chip[aria-pressed=true].chip-malattia, .chip.piccolo.chip-malattia { background: #fde2e1; border-color: #f2a7a2; color: #9b2c22; }
-  .chip[aria-pressed=true].chip-ferie, .chip.piccolo.chip-ferie { background: #dff3e4; border-color: #9fd3ad; color: #1c6b3c; }
+  .chip[aria-pressed=true].chip-ferie, .chip.piccolo.chip-ferie { background: #e3edfd; border-color: #a9c4f5; color: #1d4ed8; }
   .chip[aria-pressed=true].chip-permesso, .chip.piccolo.chip-permesso { background: #fff1cc; border-color: #f0cf6b; color: #855d00; }
   .chip.piccolo { flex: none; min-height: 0; padding: 4px 10px; font-size: 12px; border-width: 1px; }
   .due-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -628,7 +628,7 @@
   .permessi { background: #f0b429; }
   .straordinario { background: #7048e8; }
   .spiega.piccola { font-size: 12px; margin-bottom: 10px; }
-  .ferie { background: #2f9e5b; }
+  .ferie { background: #2f6fd6; }
   .malattia { background: #d64545; }
   .grafico { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
   .barra-riga { display: grid; grid-template-columns: minmax(90px, 34%) 1fr 104px; gap: 8px; align-items: center; }
@@ -774,12 +774,12 @@
   /* Chip e grafici con i colori di sistema */
   .chip { border: 0; background: rgba(118, 118, 128, .12); color: var(--inchiostro); font-weight: 600; }
   .chip[aria-pressed=true].chip-malattia, .chip.piccolo.chip-malattia { background: rgba(255, 59, 48, .14); color: #d70015; border: 0; }
-  .chip[aria-pressed=true].chip-ferie, .chip.piccolo.chip-ferie { background: rgba(52, 199, 89, .16); color: #248a3d; border: 0; }
+  .chip[aria-pressed=true].chip-ferie, .chip.piccolo.chip-ferie { background: rgba(59, 130, 246, .15); color: #1d4ed8; border: 0; }
   .chip[aria-pressed=true].chip-permesso, .chip.piccolo.chip-permesso { background: rgba(255, 159, 10, .18); color: #c93400; border: 0; }
   .lavorate { background: #2c7a7b; }
   .straordinario { background: #af52de; }
   .permessi { background: #ff9f0a; }
-  .ferie { background: #34c759; }
+  .ferie { background: #3b82f6; }
   .malattia { background: #ff3b30; }
   .punto { border-radius: 50%; }
   .barra-pista { height: 10px; background: rgba(118, 118, 128, .12); }
@@ -841,7 +841,7 @@
   .cal-giorno.oggi { box-shadow: inset 0 0 0 2px var(--primario); }
   .cal-numero { font-size: 11px; font-weight: 600; color: var(--tenue); }
   .cal-voce { font-size: 10px; line-height: 1.25; color: #fff; border-radius: 4px; padding: 1px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cal-voce.ferie { background: #34c759; }
+  .cal-voce.ferie { background: #3b82f6; }
   .cal-voce.permessi { background: #ff9f0a; }
   .cal-voce.malattia { background: #ff3b30; }
   .filtri-riepilogo { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 8px; }
@@ -1516,6 +1516,9 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
 #nav-sezioni button { position: relative; border: 0; background: none; border-radius: 18px; min-height: 52px; padding: 6px 2px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font: 600 11.5px/1.1 -apple-system, system-ui, sans-serif; color: #4b6a6e; cursor: pointer; }
 #nav-sezioni button svg { width: 24px; height: 24px; flex: none; }
+#nav-sezioni button > span:not(.num) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Con 7 sezioni o più (per esempio con il Calendario) le scritte si stringono per non accavallarsi. */
+#nav-sezioni:has(> button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden]) ~ button:not([hidden])) button { font-size: 9px; letter-spacing: -.04em; padding-left: 0; padding-right: 0; }
 #nav-sezioni button[aria-pressed=true] { background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%); color: #fff; }
 #nav-sezioni .num { position: absolute; top: 3px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3b30; color: #fff; font: 700 11px/18px system-ui; text-align: center; }
 #nav-sezioni button.da-fare:not([aria-pressed=true]) { color: #b3261e; }
@@ -1632,6 +1635,8 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 /* ----- Calendario: lavoro del giorno e del mese ----- */
 .cal-giorno.con-lavoro { cursor: pointer; }
 .cal-giorno.scelto { box-shadow: inset 0 0 0 2px #f08a4b; }
+.barra-nome-apre { border: 0; background: none; padding: 0; font: inherit; color: #1f6f70; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(31, 111, 112, .35); text-underline-offset: 2px; }
+.cal-festa { font-size: 9px; font-weight: 700; color: #8a5a00; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-lavoro { font-size: 10.5px; font-weight: 600; color: #1e5257; background: rgba(44, 122, 123, .14); border-radius: 999px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .giorno-lavoro, .lm-voce { background: rgba(255, 255, 255, .72); border-radius: 18px; padding: 10px 14px; margin: 8px 0; }
 .giorno-lavoro h4 { margin: 0 0 6px; font-size: 16px; color: #16383b; }
@@ -2382,7 +2387,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '74be117b99';
+var VERSIONE_PAGINA = 'bd1f237577';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2532,6 +2537,7 @@ var VERSIONE_PAGINA = '74be117b99';
 (function () {
   var SEZIONI = [
     { id: 'oggi', nome: 'Oggi', icona: '<path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+    { id: 'calendario', nome: 'Calendario', icona: '<rect x="3" y="4" width="18" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18 M8 2v4 M16 2v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="13.5" r="1.3" fill="currentColor"/><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor"/><circle cx="8" cy="17.5" r="1.3" fill="currentColor"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor"/>' },
     { id: 'messaggi', nome: 'Messaggi', icona: '<path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4.5 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
     { id: 'persone', nome: 'Persone', icona: '<circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6 M16 5.5a3 3 0 010 5.6 M18 14c2 .8 3 3 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
     { id: 'treni', nome: 'Treni', icona: '<rect x="5" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h14 M8 21l2-4 M16 21l-2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/>' },
@@ -2548,7 +2554,9 @@ var VERSIONE_PAGINA = '74be117b99';
     'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
     'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'targhette': 'treni',
     'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
-    'ore': 'archivio', 'mod25': 'archivio'
+    'ore': 'archivio', 'mod25': 'archivio',
+    // Il calendario del mese (assenze, feste, ponti e lavoro di ogni giorno) ha una sezione tutta sua.
+    'ore:calendario': 'calendario', 'assenze:calendario': 'calendario'
   };
   // Le sezioni con tanta roba si dividono in gruppi (bottoni in alto); la striscia mostra solo i fogli del gruppo.
   var GRUPPI = {
@@ -7754,9 +7762,16 @@ function saluto(chi) {
       voci.forEach(function (v) {
         var riga = document.createElement('div');
         riga.className = 'barra-riga';
-        var nome = document.createElement('span');
+        // Toccando il nome si apre la sua scheda dipendente (se chi guarda la può vedere).
+        var nome = document.createElement(window.apriSchedaPersona ? 'button' : 'span');
         nome.className = 'barra-nome';
         nome.textContent = v.nome;
+        if (window.apriSchedaPersona) {
+          nome.type = 'button';
+          nome.classList.add('barra-nome-apre');
+          nome.title = 'Apri la scheda di ' + v.nome;
+          nome.addEventListener('click', function () { window.apriSchedaPersona(v.nome); });
+        }
         var pista = document.createElement('span');
         pista.className = 'barra-pista';
         v.valori.forEach(function (n, i) {
@@ -8030,7 +8045,7 @@ function saluto(chi) {
       google.script.run
         .withSuccessHandler(function (r) {
           $('avviso-calendario').hidden = true;
-          disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.assegnati || r.dipendenti || []);
+          disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.assegnati || r.dipendenti || [], r.chiusi);
           disegnaLavoroMese(r.lavoro || []);
         })
         .withFailureHandler(function (err) { $('avviso-calendario').textContent = err.message; })
@@ -9084,7 +9099,7 @@ function saluto(chi) {
 
   /* ----- Pagina del capo del personale ----- */
 
-  var COLORI_TORTA = [['presenza', 'Presenze', '#2c7a7b'], ['ferie', 'Ferie', '#34c759'], ['permessi', 'Permessi', '#ff9f0a'],
+  var COLORI_TORTA = [['presenza', 'Presenze', '#2c7a7b'], ['ferie', 'Ferie', '#3b82f6'], ['permessi', 'Permessi', '#ff9f0a'],
     ['malattia', 'Malattia', '#ff3b30'], ['ingiustificate', 'Non giustificate', '#8e8e93']];
 
   function disegnaTorta(tot) {
@@ -9528,7 +9543,7 @@ function saluto(chi) {
       avvisoM.textContent = 'Carico…';
       google.script.run.withSuccessHandler(function (r) {
         avvisoM.textContent = '';
-        disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.assegnati || []);
+        disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.assegnati || [], r.chiusi);
         disegnaLavoroMese(r.lavoro || []);
       }).withFailureHandler(function (e) { avvisoM.textContent = 'Non caricato: ' + e.message; }).titolareMese(pin, selM.value);
     }
@@ -9925,6 +9940,8 @@ function saluto(chi) {
           disegnaMalattiePersonale(cred, d.malattie);
           mostraInArrivo(d.inArrivo || []);
           avviaRiepilogoPersonale(cred, d.dipendenti);
+          // Anche il capo del personale ha le schede dei dipendenti (tutti).
+          avviaSchedaPersona(cred, (d.dipendenti || []).map(function (n) { return { nome: typeof n === 'string' ? n : n.nome, gestibile: true }; }));
           avviaRichieste(cred, d.richieste);
           // Per il capo del personale: malattie, subito sotto ferie e permessi (aperta), poi promemoria e riepilogo.
           $('malattie-personale').insertAdjacentElement('afterend', $('richieste'));
@@ -9997,7 +10014,8 @@ function saluto(chi) {
   }
 
   // Calendario del mese con le assenze, giorno per giorno.
-  function disegnaCalendario(mese, assenze, lavoro, dipendenti) {
+  function disegnaCalendario(mese, assenze, lavoro, dipendenti, chiusi) {
+    chiusi = chiusi || {};
     var zona = $('calendario-assenze');
     zona.textContent = '';
     lavoro = lavoro || [];
@@ -10019,19 +10037,44 @@ function saluto(chi) {
       var iso = mese + '-' + ('0' + d).slice(-2);
       var giorno = new Date(+p[0], +p[1] - 1, d).getDay();
       var cella = document.createElement('div');
-      cella.className = 'cal-giorno' + (giorno === 0 || giorno === 6 ? ' festivo' : '') + (iso === oggi() ? ' oggi' : '');
+      var chiuso = chiusi[iso];
+      cella.className = 'cal-giorno' + (giorno === 0 || giorno === 6 || (chiuso && chiuso.tipo === 'Festa') ? ' festivo' : '') + (iso === oggi() ? ' oggi' : '');
       var n = document.createElement('span');
       n.className = 'cal-numero';
       n.textContent = d;
       cella.appendChild(n);
-      assenze.filter(function (a) { return a.dal <= iso && a.al >= iso && !(a.tipo !== 'Permesso' && (giorno === 0 || giorno === 6)); })
-        .forEach(function (a) {
+      // Festa, ponte o chiusura: il nome del giorno in piccolo (per esempio «Immacolata» o «Ponte»).
+      if (chiuso) {
+        var fz = document.createElement('span');
+        fz.className = 'cal-festa';
+        fz.textContent = chiuso.tipo === 'Festa' && chiuso.nota ? chiuso.nota : chiuso.tipo;
+        fz.title = chiuso.tipo + (chiuso.nota ? ' · ' + chiuso.nota : '');
+        cella.appendChild(fz);
+      }
+      var assenti = assenze.filter(function (a) { return a.dal <= iso && a.al >= iso && !(a.tipo !== 'Permesso' && (giorno === 0 || giorno === 6)); });
+      // Pochi assenti: i nomi. Tanti (per esempio un ponte): una riga per tipo con il numero; i nomi si vedono toccando il giorno.
+      if (assenti.length <= 3) {
+        assenti.forEach(function (a) {
           var e = document.createElement('span');
           e.className = 'cal-voce ' + (a.tipo === 'Ferie' ? 'ferie' : a.tipo === 'Malattia' ? 'malattia' : 'permessi');
           e.textContent = a.nome.split(' ')[0];
           e.title = a.nome + ' – ' + a.tipo + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '');
           cella.appendChild(e);
         });
+      } else {
+        var conta = {};
+        assenti.forEach(function (a) { conta[a.tipo] = (conta[a.tipo] || 0) + 1; });
+        ['Ferie', 'Malattia', 'Permesso', 'Ingiustificata'].concat(Object.keys(conta)).filter(function (t, i, l) { return conta[t] && l.indexOf(t) === i; })
+          .forEach(function (t) {
+            var e = document.createElement('span');
+            e.className = 'cal-voce ' + (t === 'Ferie' ? 'ferie' : t === 'Malattia' ? 'malattia' : 'permessi');
+            // Solo il numero: il colore dice il tipo (blu ferie, rosso malattia, arancio permesso).
+            e.textContent = conta[t];
+            e.style.textAlign = 'center';
+            e.title = conta[t] + ' ' + t.toLowerCase() + ': tocca il giorno per i nomi';
+            cella.appendChild(e);
+          });
+      }
       var delGiorno = perGiorno[iso] || [];
       if (delGiorno.length) {
         var persone = {};
@@ -11966,7 +12009,10 @@ function saluto(chi) {
       { id: 'presenze', testo: 'Presenze dipendenti', el: ['presenze-dip'] },
       { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] }
     ] },
-    { id: 'mod25', testo: 'Mod. 25 Autocontrollo', sezioni: ['mod25'] }
+    { id: 'mod25', testo: 'Mod. 25 Autocontrollo', sezioni: ['mod25'] },
+    { id: 'dipendenti', testo: 'Dipendenti', sezioni: ['scheda-persona'], sotto: [
+      { id: 'schede', testo: 'Schede', el: ['scheda-persona'] }
+    ] }
   ];
   // La pagina di chi carica i report.
   var SCHEDE_REPORT = [
