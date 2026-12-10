@@ -1729,17 +1729,35 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 .rub-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 0; border-radius: 999px; background: #e1f2f2; color: #1b5e5f; font-size: 13.5px; font-weight: 600; }
 .rub-x { font-size: 16px; line-height: 1; opacity: .7; }
 .rubrica input.rub-cerca { display: block; width: calc(100% - 20px); margin: 10px; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; border: 1px solid #dfe5e8; background: #f6f8f9; font-size: 15px; }
-.rub-lista { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.rub-titolo { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px 4px; background: #f6f8f9; font-size: 12.5px; font-weight: 700; color: #3c4f58; text-transform: uppercase; letter-spacing: .04em; }
-.rub-nota { font-size: 11.5px; font-weight: 500; color: #8e9aa3; text-transform: none; letter-spacing: 0; }
-.rub-riga { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px; border: 0; border-top: 1px solid #f0f2f4; background: #fff; text-align: left; color: inherit; font: inherit; border-radius: 0; }
-.rub-riga.on { background: #eef8f8; }
-.rub-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
-.rub-av.rub-tutti, .rub-av.rub-squadra { background: #5a6b76; }
-.rub-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 15px; font-weight: 600; }
-.rub-sotto { font-size: 12.5px; font-weight: 400; color: #7a8a94; }
-.rub-spunta { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #c5d0d5; box-sizing: border-box; }
-.rub-riga.on .rub-spunta { border-color: #2c7a7b; background: #2c7a7b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.rubrica { max-width: 640px; }
+.rub-schede { display: flex; gap: 4px; margin: 10px 10px 0; padding: 4px; border-radius: 999px; background: #eef2f3; }
+.rub-schede[hidden] { display: none; }
+.rubrica button.rub-scheda { flex: 1; min-height: 36px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; color: #5a6b76; font-size: 14px; font-weight: 600; box-shadow: none; }
+.rubrica button.rub-scheda[aria-selected=true] { background: #fff; color: #17383c; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.rub-lista { padding: 0 10px 10px; }
+.rub-gruppo[hidden] { display: none; }
+.rub-titolo { margin: 4px 2px 6px; font-size: 12.5px; font-weight: 700; color: #3c4f58; text-transform: uppercase; letter-spacing: .04em; }
+.rub-titolo[hidden] { display: none; }
+.rub-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+@media (max-width: 560px) {
+  .rub-lista { padding: 0 8px 10px; }
+  .rub-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .rubrica button.rub-riga { gap: 6px; padding: 7px 7px; min-height: 50px; border-radius: 14px !important; }
+  .rubrica button.rub-riga.on { padding: 6px 6px; }
+  .rub-av { width: 26px; height: 26px; font-size: 10.5px; }
+  .rub-n { font-size: 13px; }
+  .rub-sotto { font-size: 11.5px; }
+}
+.rubrica button.rub-riga { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 54px; padding: 8px 10px; border: 1px solid #dfe5e8; border-radius: 12px; background: #fff; text-align: left; color: inherit; font: inherit; box-shadow: none; }
+.rubrica button.rub-riga[hidden] { display: none; }
+.rubrica button.rub-riga.on { border: 2px solid #2c7a7b; background: #eef8f8; padding: 7px 9px; }
+.rub-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 700; }
+.rub-av.rub-squadra { background: #5a6b76; }
+.rub-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rub-n { font-size: 14px; font-weight: 600; line-height: 1.2; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.rub-sotto { font-size: 12px; font-weight: 400; color: #7a8a94; line-height: 1.25; }
+.rubrica button.rub-tutti { margin: 10px 2px 0; padding: 0; min-height: 0; border: 0; background: none; color: #2c7a7b; font-size: 14px; font-weight: 700; box-shadow: none; }
+.rub-nota { margin: 8px 2px 0; font-size: 12.5px; color: #7a8a94; }
 .wa-elenco { padding-left: 0 !important; padding-right: 0 !important; }
 .wa-elenco > h3, .wa-elenco > .spiega { padding: 0 14px; }
 .wa-filtri { display: flex; gap: 18px; padding: 0 14px; border-bottom: 1px solid #e5e5ea; margin: 4px 0 0; overflow-x: auto; }
@@ -2629,7 +2647,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'd01dc77edf';
+var VERSIONE_PAGINA = '80895e0fc1';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -10502,58 +10520,84 @@ function saluto(chi) {
         var scelta = { capi: [], squadra: '', dipendente: '' };
         var rub = nuovo('div', 'rubrica', null, bs);
         var aChi = nuovo('div', 'rub-a', null, rub);
+        // Tre schede: si vede un gruppo alla volta (la ricerca guarda in tutti).
+        var schedeRub = nuovo('div', 'rub-schede', null, rub);
+        schedeRub.setAttribute('role', 'tablist');
         var cerca = nuovo('input', 'rub-cerca', null, rub);
         cerca.type = 'search';
         cerca.placeholder = 'Cerca un nome';
         cerca.setAttribute('aria-label', 'Cerca nella rubrica');
         var lista = nuovo('div', 'rub-lista', null, rub);
-        var righe = [], gruppi = [];
+        var righe = [], gruppi = [], gruppoAttivo = '';
         var iniziali = function (n) { var p = String(n || '?').split(/\s+/).filter(Boolean); return ((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); };
-        var gruppo = function (titolo, nota) {
-          var g = nuovo('div', 'rub-gruppo', null, lista);
-          var h = nuovo('div', 'rub-titolo', null, g);
-          nuovo('span', null, titolo, h);
-          if (nota) nuovo('span', 'rub-nota', nota, h);
+        var mostraGruppi = function () {
+          var q = cerca.value.trim().toLowerCase();
+          gruppi.forEach(function (g) {
+            var vis = 0;
+            righe.forEach(function (x) { if (x.g !== g.el) return; x.el.hidden = !!q && x.testo.indexOf(q) === -1; if (!x.el.hidden) vis++; });
+            // Cercando si vedono tutti i gruppi che hanno qualcuno; senza ricerca solo quello scelto.
+            g.el.hidden = q ? !vis : g.id !== gruppoAttivo;
+            g.titolo.hidden = !q;
+            g.tasto.setAttribute('aria-selected', !q && g.id === gruppoAttivo ? 'true' : 'false');
+          });
+        };
+        var gruppo = function (id, titolo, nota) {
+          var t = nuovo('button', 'rub-scheda', titolo, schedeRub);
+          t.type = 'button';
+          t.setAttribute('role', 'tab');
+          var el = nuovo('div', 'rub-gruppo', null, lista);
+          var h = nuovo('div', 'rub-titolo', titolo, el);
+          var griglia = nuovo('div', 'rub-griglia', null, el);
+          var g = { id: id, el: el, titolo: h, tasto: t, griglia: griglia, nota: nuovo('p', 'rub-nota', nota, el) };
+          t.addEventListener('click', function () { gruppoAttivo = id; cerca.value = ''; mostraGruppi(); });
           gruppi.push(g);
+          if (!gruppoAttivo) gruppoAttivo = id;
           return g;
         };
         var nomeDi = {};
         var riga = function (g, nome, sotto, tipo, chiave, avatar) {
-          var r = nuovo('button', 'rub-riga', null, g);
+          var r = nuovo('button', 'rub-riga', null, g.griglia);
           r.type = 'button';
           var av = nuovo('span', 'rub-av rub-' + tipo, null, r);
           if (avatar) av.innerHTML = avatar; else { av.textContent = iniziali(nome); av.style.background = coloreNome(nome); }
           var tx = nuovo('span', 'rub-nome', null, r);
-          nuovo('span', null, nome, tx);
+          nuovo('span', 'rub-n', nome, tx);
           if (sotto) nuovo('span', 'rub-sotto', sotto, tx);
-          nuovo('span', 'rub-spunta', null, r).setAttribute('aria-hidden', 'true');
           r.addEventListener('click', function () { scegli(tipo, chiave); });
-          righe.push({ el: r, g: g, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave });
+          righe.push({ el: r, g: g.el, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave });
           nomeDi[tipo + ':' + chiave] = nome;
         };
         var icoGruppo = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.6c2.6.2 4.8 2 4.8 4.9"/></svg>';
-        var gC = gruppo('Capi', 'anche più di uno');
-        if (d.capi.length > 1) riga(gC, 'Tutti i capi', d.capi.length + ' persone', 'tutti', 'tutti', icoGruppo);
-        d.capi.forEach(function (c) { riga(gC, c.nome, '', 'capo', c.chiave); });
+        var gC = gruppo('capi', 'Capi', 'Puoi sceglierne più di uno.');
+        d.capi.forEach(function (c) { riga(gC, c.nome, c.ruolo || '', 'capo', c.chiave); });
+        var tuttiCapi = null;
+        if (d.capi.length > 1) {
+          tuttiCapi = nuovo('button', 'rub-tutti', 'Scegli tutti i capi', null);
+          tuttiCapi.type = 'button';
+          gC.el.insertBefore(tuttiCapi, gC.nota);
+          tuttiCapi.addEventListener('click', function () { scegli('tutti', 'tutti'); });
+        }
         if (d.squadre.length) {
-          var gS = gruppo('Squadre', 'arriva a tutti');
+          var gS = gruppo('squadre', 'Squadre', 'Arriva con una notifica a tutti quelli della squadra.');
           d.squadre.forEach(function (q) { riga(gS, 'Squadra ' + q.nome, q.persone + ' persone', 'squadra', q.nome, icoGruppo); });
         }
         if (dipRub.length) {
-          var gD = gruppo('Dipendenti', 'uno alla volta');
-          dipRub.forEach(function (p) { riga(gD, p.nome, '', 'dip', p.chiave); });
+          var gD = gruppo('dip', 'Dipendenti', 'Uno alla volta: lo trova nei suoi messaggi e può risponderti.');
+          dipRub.forEach(function (p) { riga(gD, p.nome, p.ruolo || '', 'dip', p.chiave); });
         }
+        schedeRub.hidden = gruppi.length < 2;
         var spiega = nuovo('p', 'spiega piccola', '', bs);
         var vuota = function () { return !scelta.capi.length && !scelta.squadra && !scelta.dipendente; };
         var segna = function () {
           var tutti = scelta.capi.length === chiaviCapi.length && chiaviCapi.length > 1;
           righe.forEach(function (x) {
-            var on = x.tipo === 'capo' ? scelta.capi.indexOf(x.chiave) !== -1 : x.tipo === 'tutti' ? tutti
+            var on = x.tipo === 'capo' ? scelta.capi.indexOf(x.chiave) !== -1
               : x.tipo === 'squadra' ? scelta.squadra === x.chiave : scelta.dipendente === x.chiave;
             x.el.classList.toggle('on', on);
             x.el.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
-          // In cima, chi è scelto: un'etichetta per ognuno, con la × per toglierlo.
+          if (tuttiCapi) tuttiCapi.textContent = tutti ? 'Togli tutti i capi' : 'Scegli tutti i capi';
+          // In cima, chi è scelto: un'etichetta per ognuno; toccandola si toglie.
           aChi.textContent = '';
           nuovo('span', 'rub-a-et', 'A:', aChi);
           var etichetta = function (testo, togli) {
@@ -10564,7 +10608,7 @@ function saluto(chi) {
             e.setAttribute('aria-label', 'Togli ' + testo);
             e.addEventListener('click', togli);
           };
-          if (vuota()) nuovo('span', 'rub-vuoto', 'scegli qui sotto', aChi);
+          if (vuota()) nuovo('span', 'rub-vuoto', 'tocca un nome qui sotto', aChi);
           else if (tutti) etichetta('Tutti i capi', function () { scelta.capi = []; segna(); });
           else scelta.capi.forEach(function (k) { etichetta(nomeDi['capo:' + k] || k, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== k; }); segna(); }); });
           if (scelta.squadra) etichetta('Squadra ' + scelta.squadra, function () { scelta.squadra = ''; segna(); });
@@ -10587,17 +10631,15 @@ function saluto(chi) {
           }
           segna();
         };
-        cerca.addEventListener('input', function () {
-          var q = cerca.value.trim().toLowerCase();
-          righe.forEach(function (x) { x.el.hidden = !!q && (x.tipo === 'tutti' || x.testo.indexOf(q) === -1); });
-          gruppi.forEach(function (g) { g.hidden = !g.querySelector('.rub-riga:not([hidden])'); });
-        });
+        cerca.addEventListener('input', mostraGruppi);
+        mostraGruppi();
         // Per «Scrivi un messaggio» dalla scheda di un dipendente: lui già scelto.
         var preimposta = function (v) {
           var k = String(v || '').replace(/^p:/, '');
           if (!k) return;
-          if (chiaviCapi.indexOf(k) !== -1) scelta = { capi: [k], squadra: '', dipendente: '' };
-          else scelta = { capi: [], squadra: '', dipendente: k };
+          if (chiaviCapi.indexOf(k) !== -1) { scelta = { capi: [k], squadra: '', dipendente: '' }; gruppoAttivo = 'capi'; }
+          else { scelta = { capi: [], squadra: '', dipendente: k }; gruppoAttivo = 'dip'; }
+          mostraGruppi();
           segna();
           bs.open = true;
         };
@@ -10780,12 +10822,23 @@ function saluto(chi) {
     };
     if (sezione) window.messaggiVisti = function () { carica(true); };
     carica();
-    // Ogni tanto si guarda se ne sono arrivati di nuovi (senza toccare quello che si sta scrivendo).
-    setInterval(function () {
+    // Si guarda se ne sono arrivati di nuovi (senza toccare quello che si sta scrivendo):
+    // ogni 30 secondi con la pagina aperta, appena si torna sulla pagina e appena arriva una notifica.
+    var ultimoGiro = Date.now();
+    var controllaNuovi = function (subito) {
       var campoChat = box.querySelector('.wa-campo');
       if (document.hidden || (ta && ta.value.trim()) || (campoChat && campoChat.value.trim()) || (document.activeElement && box.contains(document.activeElement))) return;
+      if (!subito && Date.now() - ultimoGiro < 25000) return;
+      if (Date.now() - ultimoGiro < 4000) return;
+      ultimoGiro = Date.now();
       carica(visibile());
-    }, 120000);
+    };
+    setInterval(function () { controllaNuovi(false); }, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) controllaNuovi(true); });
+    window.addEventListener('focus', function () { controllaNuovi(true); });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data && e.data.ldPush && /^messaggio/.test(e.data.ldPush.tag || '')) controllaNuovi(true);
+    });
     return { ricarica: carica };
   }
 
