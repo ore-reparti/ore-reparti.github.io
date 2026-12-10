@@ -321,7 +321,19 @@
   .att-scelta input[type=number] { width: 70px; font: inherit; padding: 4px 6px; border: 1px solid var(--bordo); border-radius: 8px; }
   .att-scelta .att-testo { flex: 1; }
   .att-scelta .att-testo small { display: block; color: var(--tenue); font-size: 13px; }
-  #abb-mie, #msg-mie { display: none; }
+  #abb-mie, #msg-mie, #inviato-mie { display: none; }
+  #modulo.in-inviato #inviato-mie { display: block; }
+  #modulo.in-inviato #attivita, #modulo.in-inviato #scheda-note, #modulo.in-inviato #barra-modulo,
+  #modulo.in-inviato #campo-data { display: none !important; }
+  .inv-giorno { border: 1px solid #dde6e6; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; background: #fff; }
+  .inv-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .inv-testa strong { text-transform: capitalize; }
+  .inv-testa small { color: var(--tenue); }
+  .inv-giorno ul { margin: 6px 0 4px; padding-left: 18px; }
+  .inv-giorno li { margin: 2px 0; }
+  .inv-giorno li small { color: var(--tenue); display: block; }
+  .inv-fin { color: #0f6b4f; font-weight: 600; }
+  .inv-totale { font-weight: 700; margin: 4px 0 12px; }
   #modulo.in-msg #msg-mie { display: block; }
   #modulo.in-msg #attivita, #modulo.in-msg #scheda-note, #modulo.in-msg #barra-modulo,
   #modulo.in-msg #campo-data { display: none !important; }
@@ -2029,6 +2041,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
       </div>
       <nav class="viste-capo viste-operatore" id="viste-operatore" aria-label="Sezioni" hidden>
         <button type="button" id="vista-mio-lavoro" aria-pressed="true"><span class="icona-scheda" data-icona="lavoro" aria-hidden="true"></span><span>Lavoro <span class="badge-scheda" id="badge-lavoro" hidden></span></span></button>
+        <button type="button" id="vista-mio-inviato" aria-pressed="false"><span class="icona-scheda" data-icona="riepilogo" aria-hidden="true"></span><span>Lavoro inviato</span></button>
         <button type="button" id="vista-mie-richieste" aria-pressed="false"><span class="icona-scheda" data-icona="ferie" aria-hidden="true"></span><span>Ferie e permessi</span></button>
         <button type="button" id="vista-mia-malattia" aria-pressed="false"><span class="icona-scheda" data-icona="malattie" aria-hidden="true"></span><span>Malattia</span></button>
         <button type="button" id="vista-miei-attrezzi" aria-pressed="false"><span class="icona-scheda" data-icona="attrezzi" aria-hidden="true"></span><span>Attrezzi in carico <span class="badge-scheda" id="badge-attrezzi" hidden></span></span></button>
@@ -2036,12 +2049,12 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
         <button type="button" id="vista-mio-abb" aria-pressed="false"><span class="icona-scheda" data-icona="abbigliamento" aria-hidden="true"></span><span>Abbigliamento</span></button>
         <button type="button" id="vista-miei-msg" aria-pressed="false" hidden><span class="icona-scheda" data-icona="messaggi" aria-hidden="true"></span><span>Messaggi<span class="badge-scheda" id="badge-msg" hidden></span></span></button>
       </nav>
-      <div class="da-inviare" id="banner-da-inviare" hidden></div>
-      <div class="correzione" id="banner-correzione" hidden>
-        <span id="testo-correzione">Stai correggendo un invio.</span>
-        <button type="button" class="azione" id="annulla-correzione">Annulla</button>
-      </div>
       <div class="campo" id="campo-data">
+        <div class="da-inviare" id="banner-da-inviare" hidden></div>
+        <div class="correzione" id="banner-correzione" hidden>
+          <span id="testo-correzione">Stai correggendo un invio.</span>
+          <button type="button" class="azione" id="annulla-correzione">Annulla</button>
+        </div>
         <button type="button" class="link-correggi" id="apri-correzioni">✎ Hai sbagliato? Correggi il lavoro di oggi o di ieri</button>
         <div id="lista-correzioni" hidden></div>
         <label for="data">Data del turno</label>
@@ -2074,6 +2087,11 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
       <h2>Messaggi</h2>
       <p class="spiega">I messaggi dei capi a te e alla tua squadra.</p>
       <div id="contenuto-msg-mie"></div>
+    </section>
+    <section class="scheda" id="inviato-mie">
+      <h2>Lavoro inviato</h2>
+      <p class="spiega">Quello che hai mandato negli ultimi 30 giorni, giorno per giorno. Il lavoro di oggi e di ieri lo puoi ancora correggere; per i giorni prima chiedi al capo reparto.</p>
+      <div id="contenuto-inviato-mie"></div>
     </section>
     <section class="scheda" id="abb-mie">
       <h2>Abbigliamento da lavoro</h2>
@@ -2417,7 +2435,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2569,7 +2587,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'd5a31aae64';
+var VERSIONE_PAGINA = '27c1e94331';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5658,13 +5676,15 @@ function saluto(chi) {
   // le note si leggono per colonne. Il numero è quello della colonna N°, la descrizione tutto quello che sta nella colonna Description
   // alla sua altezza (anche su più righe). Senza la tabella: nessuna nota (si usa l'altra lettura).
   function puntiDaTabella(pagine) {
-    var punti = [];
+    var punti = [], chiuse = 0;
     (pagine || []).forEach(function (voci) {
       var testa = function (re) { return voci.filter(function (v) { return re.test(v.s); })[0]; };
       var hDesc = testa(/^(description|descrizione)$/i), hOwner = testa(/^(owner|responsabile)$/i);
       var hN = testa(/^N°$|^N\.?$|^Item$/i);
       if (!hDesc || !hOwner || !hN) return;
       var hSup = testa(/^(supplier|fornitore)$/i), hTipo = testa(/^(type|tipo)$/i), hPri = testa(/^(priority|priorità)$/i);
+      // La colonna della chiusura del cliente («Date of closing»): una nota con la data lì è già chiusa e non si prende.
+      var hChiusa = testa(/^(date of closing|date of|closing|data (di )?chiusura|chiusura)$/i);
       // La tabella comincia sotto le intestazioni (tutte: alcune sono su due righe).
       var sotto = Math.min(hN.y, hDesc.y, hOwner.y) - 5;
       var numeri = voci.filter(function (v) { return /^\d{1,3}$/.test(v.s) && v.y < sotto && Math.abs(v.x - hN.x) < 25; })
@@ -5683,17 +5703,53 @@ function saluto(chi) {
           .sort(function (a, b) { return b.y - a.y || a.x - b.x; });
         var testo = mie.filter(function (v) { return colonna(v, colDesc, fineDesc); }).map(function (v) { return v.s; }).join(' ').replace(/\s+/g, ' ').trim();
         if (!testo) return;
+        if (hChiusa && mie.some(function (v) { return v.x >= hChiusa.x - 20 && /\d{1,2}\/\d{1,2}\/\d{2,4}/.test(v.s); })) { chiuse++; return; }
         var dopoTipo = hTipo ? hTipo.x - 25 : Infinity, dopoSup = hSup ? hSup.x - 10 : Infinity, dopoPri = hPri ? hPri.x - 5 : Infinity;
         var tipo = mie.filter(function (v) { return colonna(v, dopoTipo, dopoSup); }).map(function (v) { return v.s; }).join(' ');
         var fornitore = mie.filter(function (v) { return colonna(v, dopoSup, dopoPri); }).map(function (v) { return v.s; }).join(' ');
         // Carrozza e lato, se la nota comincia così (per esempio «DM1 FARO … LATO A …»).
         var car = (testo.match(/^([A-Z]{1,3}\d{1,2})\s(?![A-Z]{1,3}\d{1,2}\b)/) || [])[1] || '';
         var lato = (testo.match(/\bLATO ([AB])\b(?! E [AB])/) || [])[1] || '';
+        // Report Hitachi: «DM1 - B - …», «DM1- B - …», «DM1 A- …», «N.G - …»: carrozza e lato davanti, poi la nota.
+        var ml = testo.match(/^([A-Z]{1,3}\d{1,2}|N\.?\s?G\.?)\s*(?:-\s*([AB](?:\s*\/\s*[AB])?)\s*-|([AB](?:\s*\/\s*[AB])?)\s*-|-)\s*(.+)$/);
+        if (ml) { car = ml[1].replace(/\s/g, ''); lato = (ml[2] || ml[3] || '').replace(/\s/g, '') || lato; testo = ml[4]; }
         punti.push({ n: Number(n.s), carrozza: car, lato: lato, testo: testo + (tipo ? ' (' + tipo + (fornitore ? ' · ' + fornitore : '') + ')' : ''),
           chi: '', scelto: false });
       });
     });
+    punti.chiuse = chiuse;
     return punti;
+  }
+
+  // RNC Hitachi a tabella (es. «RNC-200329155 … Cassa ETR DM8-0015»): ID, DATA, Montaggio, Fase, Tipo cassa, Descrizione,
+  // Nat Difetto, Tipo Difetto, fornitore. Di solito è la smascheratura della cassa ETR 1000.
+  function puntiDaRnc(pagine, testo) {
+    var punti = [];
+    (pagine || []).forEach(function (voci) {
+      var testa = function (re) { return voci.filter(function (v) { return re.test(v.s); })[0]; };
+      var hId = testa(/^ID$/), hCassa = testa(/^tipo cassa$/i), hDesc = testa(/^descrizione$/i), hNat = testa(/^nat\.? difetto$/i);
+      if (!hId || !hDesc || !hNat) return;
+      var hTipo = testa(/^tipo difetto$/i), hForn = testa(/^fornitore$/i), hChiusa = testa(/^(data (di )?chiusura|chiusura|date of closing)$/i);
+      var sotto = hDesc.y - 4;
+      var numeri = voci.filter(function (v) { return /^\d{1,3}$/.test(v.s) && v.y < sotto && Math.abs(v.x - hId.x) < 20; });
+      var inizioDesc = hCassa ? hCassa.x + 35 : hDesc.x - 200;
+      numeri.forEach(function (n) {
+        var mie = voci.filter(function (v) { return v !== n && Math.abs(v.y - n.y) < 4; });
+        var tra = function (da, a) { return mie.filter(function (v) { return v.x >= da && v.x < a; }).map(function (v) { return v.s; }).join(' ').trim(); };
+        var desc = tra(inizioDesc, hNat.x - 10).replace(/^\d{1,3}\s*[-–.)]?\s*/, '').trim();
+        if (!desc) return;
+        if (hChiusa && mie.some(function (v) { return v.x >= hChiusa.x - 20 && /\d{1,2}\/\d{1,2}\/\d{2,4}/.test(v.s); })) return;
+        var car = hCassa ? tra(hCassa.x - 15, hCassa.x + 35).toUpperCase() : '';
+        var tipo = hTipo ? tra(hTipo.x - 20, hForn ? hForn.x - 15 : hTipo.x + 60) : '';
+        var lato = /\b(DX|SX)\s*[-/]\s*(DX|SX)\b/i.test(desc) ? 'A/B' : /\bDX\b/i.test(desc) ? '' : '';
+        punti.push({ n: Number(n.s), carrozza: car, lato: lato, testo: desc + (tipo ? ' (' + tipo + ')' : ''), chi: '', scelto: false });
+      });
+    });
+    var t = String(testo || '');
+    var rnc = (t.match(/RNC[-\s]?(\d{6,})/i) || [])[1] || '';
+    var cassa = t.match(/\b([A-Z]{1,3}\d)\s*\/\s*0*(\d{1,4})\s*\/\s*[A-Z]{2}\b/);
+    return { punti: punti.sort(function (a, b) { return a.n - b.n; }), titolo: rnc ? 'RNC ' + rnc : '',
+      treno: cassa ? cassa[1] + ' ' + ('000' + cassa[2]).slice(-4) : '', ispezione: punti.length ? 'Smascheratura' : '' };
   }
 
 
@@ -5760,6 +5816,7 @@ function saluto(chi) {
     persone = persone || [];
     $('report-cliente').hidden = false;
     var nuovoReport = null;
+    var apriModificaReport = null;
     var aperto = {};
     var assegnatiA = function (commessa, attivita, riserva) {
       var b = Array.prototype.filter.call(document.querySelectorAll('.blocco-assegna'), function (x) {
@@ -5939,6 +5996,7 @@ function saluto(chi) {
           });
         });
       }
+      if (!r.chiuso) bottone(azioni, '✎ Modifica', '', function () { if (apriModificaReport) apriModificaReport(r); });
       if (r.conFile) bottone(azioni, 'Apri il PDF', '', function (b) { apriPdfReport(cred, r.id, b); });
       bottone(azioni, 'Scarica la lista', '', function () { scaricaLista(r); });
       bottone(azioni, r.chiuso ? 'Riapri' : 'Chiudi il report', '', function (b) {
@@ -6132,7 +6190,41 @@ function saluto(chi) {
     var selIsp = $('report-ispezione');
     var ispezioneScelta = function () { return selIsp.value.trim(); };
 
+    // Modifica di un report già caricato: lo stesso modulo, riempito con il report.
+    var modificaReport = null;
+    var esciModifica = function () {
+      modificaReport = null;
+      sel.disabled = false;
+      $('salva-report').textContent = 'Salva e manda ai dipendenti';
+      $('report-a-mano').hidden = false;
+      $('report-squadra').parentNode.hidden = !puoAssegnare;
+      var lf = $('report-file').closest('label');
+      if (lf && lf.firstChild && lf.firstChild.nodeType === 3) lf.firstChild.nodeValue = 'PDF del cliente ';
+    };
+    apriModificaReport = function (r) {
+      var i = attivitaPagina.map(function (a) { return a.commessa + '|' + a.nome; }).indexOf(r.commessa + '|' + r.attivita);
+      if (i === -1) { avvisoReport('Questa attività non è in questa pagina.'); return; }
+      modificaReport = { id: r.id, squadra: r.squadra || [] };
+      sel.value = String(i);
+      sel.disabled = true;
+      $('carica-report').hidden = false;
+      $('report-treno').value = r.treno || '';
+      $('report-titolo').value = r.titolo || '';
+      selIsp.value = r.ispezione || '';
+      $('report-file').value = '';
+      $('report-a-mano').hidden = true;
+      $('report-squadra').parentNode.hidden = true;
+      var lf = $('report-file').closest('label');
+      if (lf && lf.firstChild && lf.firstChild.nodeType === 3) lf.firstChild.nodeValue = 'PDF aggiornato dal cliente (facoltativo) ';
+      nuovoReport = { file: null, punti: r.punti.map(function (p) { return { n: p.n, carrozza: p.carrozza, lato: p.lato, testo: p.testo, chi: p.chi, scelto: true, fatto: !!p.fattoDa }; }) };
+      $('salva-report').textContent = 'Salva le modifiche';
+      $('esito-lettura').textContent = 'Stai modificando il report' + (r.titolo ? ' ' + r.titolo : '') + ': correggi i punti, aggiungine o togli la spunta a quelli da eliminare. ' +
+        'Se il cliente ti ha dato il report aggiornato, caricalo qui sopra: si aggiungono le note nuove e quelle già chiuse dal cliente non si prendono.';
+      disegnaControllo();
+      $('carica-report').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
     $('nuovo-report').addEventListener('click', function () {
+      if (modificaReport) { esciModifica(); $('carica-report').hidden = true; }
       $('carica-report').hidden = !$('carica-report').hidden;
       if (!$('carica-report').hidden) {
         nuovoReport = { punti: [], file: null };
@@ -6147,7 +6239,7 @@ function saluto(chi) {
         $('report-treno').focus();
       }
     });
-    $('annulla-report').addEventListener('click', function () { $('carica-report').hidden = true; nuovoReport = null; });
+    $('annulla-report').addEventListener('click', function () { $('carica-report').hidden = true; nuovoReport = null; esciModifica(); });
 
     $('report-file').addEventListener('change', function () {
       var f = $('report-file').files[0];
@@ -6162,17 +6254,35 @@ function saluto(chi) {
         nuovoReport.file = { tipo: 'application/pdf', dati: btoa(bin) };
         testoDelPdf(buffer.slice(0)).then(function (pdf) {
           var letto = puntiDaTesto(pdf.testo);
-          // Report a tabella (Rock): se lì le note sono di più, valgono quelle.
-          var tab = puntiDaTabella(pdf.pagine);
-          if (tab.length > letto.punti.length) letto.punti = tab;
+          // Report a tabella (Rock / Hitachi): se lì le note sono di più, valgono quelle. Le note già chiuse dal cliente
+          // (con la data di chiusura) non si prendono.
+          var tab = puntiDaTabella(pdf.pagine), chiuse = tab.chiuse || 0;
+          if (tab.length && tab.length + chiuse >= letto.punti.length) letto.punti = tab; else chiuse = 0;
+          // RNC della cassa (smascheratura ETR 1000).
+          var rnc = puntiDaRnc(pdf.pagine, pdf.testo);
+          if (rnc.punti.length > letto.punti.length) { letto = rnc; chiuse = 0; }
           if (letto.treno && !$('report-treno').value) $('report-treno').value = letto.treno;
           if (!$('report-titolo').value) $('report-titolo').value = letto.titolo || f.name.replace(/\.pdf$/i, '');
           if (letto.ispezione && !selIsp.value) selIsp.value = letto.ispezione;
+          var testoChiuse = chiuse ? ' ' + (chiuse === 1 ? '1 nota è già chiusa' : chiuse + ' note sono già chiuse') + ' dal cliente: non le ho prese.' : '';
+          if (modificaReport) {
+            // Report aggiornato dal cliente: restano i punti che ci sono già; si aggiungono solo le note nuove (da spuntare).
+            leggiControllo();
+            var gia = {};
+            nuovoReport.punti.forEach(function (p) { gia[p.n] = true; });
+            var nuove = letto.punti.filter(function (p) { return !gia[p.n]; });
+            nuovoReport.punti = nuovoReport.punti.concat(nuove).sort(function (a, b) { return a.n - b.n; });
+            $('esito-lettura').textContent = (nuove.length
+              ? 'Nel PDF ci sono ' + nuove.length + (nuove.length === 1 ? ' nota nuova' : ' note nuove') + ': spunta quelle da lavorare.'
+              : 'Nel PDF non ci sono note nuove.') + testoChiuse + ' Le note che c\'erano già restano come sono. Il PDF allegato viene sostituito con questo.';
+            disegnaControllo();
+            return;
+          }
           nuovoReport.punti = letto.punti;
-          $('esito-lettura').textContent = letto.punti.length
-            ? 'Ho trovato ' + letto.punti.length + ' punti' + (letto.ispezione ? ' (ispezione ' + letto.ispezione.toLowerCase() + ')' : '') +
+          $('esito-lettura').textContent = (letto.punti.length
+            ? 'Ho trovato ' + letto.punti.length + ' punti aperti' + (letto.ispezione ? ' (ispezione ' + letto.ispezione.toLowerCase() + ')' : '') +
               '. Spunta solo le note da lavorare per LD Montaggi (all\'inizio nessuna è spuntata), correggi se serve e scegli a chi mandarle.'
-            : 'Non ho trovato punti in questo PDF: aggiungili a mano qui sotto.';
+            : 'Non ho trovato punti aperti in questo PDF: aggiungili a mano qui sotto.') + testoChiuse;
           if (!letto.punti.length) nuovoReport.punti = [{ n: 1, carrozza: '', lato: '', testo: '', chi: '', scelto: true }];
           disegnaControllo();
         }).catch(function (err) {
@@ -6193,8 +6303,9 @@ function saluto(chi) {
     });
 
     var attivitaScelta = function () { return attivitaPagina[+sel.value]; };
-    var squadraNuova = function () { return squadraDi($('report-squadra')); };
+    var squadraNuova = function () { return modificaReport ? modificaReport.squadra : squadraDi($('report-squadra')); };
     var mostraSquadra = function () {
+      if (modificaReport) return;
       var a = attivitaScelta();
       $('report-squadra').parentNode.hidden = !puoAssegnare;
       if (!a || !puoAssegnare) return;
@@ -6209,7 +6320,9 @@ function saluto(chi) {
     // Raccoglie le correzioni fatte nell'elenco di controllo.
     function leggiControllo() {
       nuovoReport.punti = Array.prototype.map.call(document.querySelectorAll('#punti-nuovi .punto-nuovo'), function (li) {
+        var prima = nuovoReport.punti.filter(function (q) { return q.n === Number(li.dataset.n); })[0];
         return {
+          fatto: !!(prima && prima.fatto),
           n: Number(li.dataset.n), carrozza: li.querySelector('.p-carrozza').value.trim().toUpperCase(),
           lato: li.querySelector('.p-lato').value.trim().toUpperCase(), testo: li.querySelector('.p-testo').value.trim(),
           chi: li.querySelector('.scelta-chi') ? li.querySelector('.scelta-chi').value : '', scelto: li.querySelector('.p-scelto').checked
@@ -6275,8 +6388,8 @@ function saluto(chi) {
           ck.type = 'checkbox';
           ck.checked = p.scelto !== false;
           ck.addEventListener('change', contaScelti);
-          nuovo('span', 'punto-n', 'N. ' + p.n, etichetta);
-          etichetta.title = 'Da lavorare';
+          nuovo('span', 'punto-n', 'N. ' + p.n + (p.fatto ? ' ✓ fatto' : ''), etichetta);
+          etichetta.title = modificaReport ? 'Tieni (senza spunta si elimina)' : 'Da lavorare';
           var c = nuovo('input', 'p-carrozza', null, riga);
           c.value = p.carrozza; c.placeholder = 'Carrozza'; c.maxLength = 12; c.setAttribute('aria-label', 'Carrozza');
           var l = nuovo('input', 'p-lato', null, riga);
@@ -6329,6 +6442,30 @@ function saluto(chi) {
       var b = $('salva-report');
       b.disabled = true;
       b.textContent = 'Salvo…';
+      if (modificaReport) {
+        var idMod = modificaReport.id;
+        google.script.run
+          .withSuccessHandler(function (res) {
+            b.disabled = false;
+            esciModifica();
+            elenco = res.report;
+            $('carica-report').hidden = true;
+            aperto[idMod] = true;
+            disegna();
+            avvisoReport('Report aggiornato' + (res.aggiunti ? ': ' + res.aggiunti + (res.aggiunti === 1 ? ' nota nuova' : ' note nuove') : '') +
+              (res.tolti ? (res.aggiunti ? ', ' : ': ') + res.tolti + (res.tolti === 1 ? ' tolta' : ' tolte') : '') + '.', true);
+          })
+          .withFailureHandler(function (err) {
+            b.disabled = false;
+            b.textContent = 'Salva le modifiche';
+            $('esito-lettura').textContent = 'Non salvato: ' + err.message;
+          })
+          .modificaReport(cred, idMod, {
+            treno: $('report-treno').value.trim(), titolo: $('report-titolo').value.trim(), ispezione: ispezioneScelta(), file: nuovoReport.file,
+            punti: scelti.map(function (p) { return { n: p.n, carrozza: p.carrozza, lato: p.lato, testo: p.testo, chi: p.chi }; })
+          });
+        return;
+      }
       google.script.run
         .withSuccessHandler(function (res) {
           b.disabled = false;
@@ -12549,6 +12686,50 @@ function saluto(chi) {
   setInterval(aggiornaBadgeApp, 5000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { ultimoBadgeApp = -1; aggiornaBadgeApp(); } });
 
+  // ----- Lavoro inviato: il dipendente rivede quello che ha mandato (e corregge oggi e ieri) -----
+  function spegniInviato() {
+    $('modulo').classList.remove('in-inviato');
+    $('vista-mio-inviato').setAttribute('aria-pressed', 'false');
+  }
+  function mostraInviato() {
+    ['vista-mio-lavoro', 'vista-mie-richieste', 'vista-mia-malattia', 'vista-miei-attrezzi', 'vista-miei-dpi', 'vista-mio-abb', 'vista-miei-msg'].forEach(function (id) { if ($(id)) $(id).setAttribute('aria-pressed', 'false'); });
+    $('modulo').classList.remove('in-richieste', 'in-malattia', 'in-attrezzi', 'in-abb', 'in-msg');
+    $('modulo').classList.add('in-inviato');
+    $('vista-mio-inviato').setAttribute('aria-pressed', 'true');
+    var box = $('contenuto-inviato-mie');
+    box.textContent = 'Carico il tuo lavoro…';
+    google.script.run.withSuccessHandler(function (elenco) {
+      box.textContent = '';
+      if (!elenco.length) { nuovo('p', 'spiega', 'Negli ultimi 30 giorni non hai inviato lavoro.', box); return; }
+      var tot = 0;
+      elenco.forEach(function (c) { c.righe.forEach(function (r) { tot += Number(r.ore) || 0; }); });
+      nuovo('p', 'inv-totale', 'Totale ultimi 30 giorni: ' + formatta(tot) + ' h in ' + elenco.length + (elenco.length === 1 ? ' invio' : ' invii'), box);
+      elenco.forEach(function (c) {
+        var g = nuovo('div', 'inv-giorno', null, box);
+        var oreC = c.righe.reduce(function (t, r) { return t + (Number(r.ore) || 0); }, 0);
+        var testa = nuovo('div', 'inv-testa', null, g);
+        nuovo('strong', '', giornoLungo(c.data) + '/' + c.data.slice(0, 4), testa);
+        nuovo('small', '', [c.turno ? 'turno ' + c.turno.replace('-', '–') : '', c.stabilimento, oreC ? formatta(oreC) + ' h' : ''].filter(Boolean).join(' · '), testa);
+        var ul = nuovo('ul', '', null, g);
+        c.righe.forEach(function (r) {
+          var li = nuovo('li', '', null, ul);
+          li.appendChild(document.createTextNode(r.seriale + (r.ore ? ' · ' + formatta(r.ore) + ' h' : '') + ' '));
+          if (r.finita) nuovo('span', 'inv-fin', '· cassa finita', li);
+          nuovo('small', '', r.commessa + ' – ' + r.attivita + (r.lavorazione ? ' · ' + r.lavorazione : ''), li);
+        });
+        if (c.note) nuovo('p', 'spiega piccola', 'Note: ' + c.note, g);
+        if (c.inviato) nuovo('p', 'spiega piccola', 'Inviato il ' + c.inviato.slice(8, 10) + '/' + c.inviato.slice(5, 7) + ' alle ' + c.inviato.slice(11, 16), g);
+        if (c.correggibile) {
+          bottone(g, '✎ Correggi', 'mini', function () {
+            spegniInviato();
+            $('vista-mio-lavoro').click();
+            caricaCompilazione(c);
+          });
+        }
+      });
+    }).withFailureHandler(function (e) { box.textContent = e.message; }).mieCompilazioni(pinOperatore, 30);
+  }
+
   // ----- Correzione di un invio -----
   var correggendo = null, ultimoInvio = null;
   var it = function (d) { var p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d; };
@@ -12632,6 +12813,7 @@ function saluto(chi) {
         // Il capo cantiere non compila le ore: niente "Lavoro", si apre su ferie e permessi.
         if (window.paginaCapoCantiere) {
           $('vista-mio-lavoro').hidden = true;
+          $('vista-mio-inviato').hidden = true;
           var sp = $('richieste-mie').querySelector('.spiega');
           if (sp) sp.textContent = 'Parte con il tuo PIN; vale quando la approva il capo del personale.';
           if (!$('modulo').classList.contains('in-malattia') && !$('modulo').classList.contains('in-attrezzi') && !$('modulo').classList.contains('in-abb')) mostraRichiesteMie(true);
@@ -12797,7 +12979,7 @@ function saluto(chi) {
         { id: 'mie-ferie', testo: 'Le mie ferie', icona: 'ferie' });
       aggiungiMie('attrezzi', 'miei', 'I miei', opzioni.bottoniCose || ['vista-miei-attrezzi', 'vista-miei-dpi', 'vista-mio-abb'],
         { id: 'mie-cose', testo: opzioni.testoCose || 'DPI e abbigliamento', icona: 'attrezzi' });
-      if (!opzioni.senzaOre) presenti.push({ id: 'lavoro', testo: 'Il mio lavoro', icona: '', sezioni: [], lavoro: true, bottoni: ['vista-mio-lavoro'] });
+      if (!opzioni.senzaOre) presenti.push({ id: 'lavoro', testo: 'Il mio lavoro', icona: '', sezioni: [], lavoro: true, bottoni: ['vista-mio-lavoro', 'vista-mio-inviato'] });
     }
     var iniziale = presenti.map(function (x) { return x.id; });
     var tutte = [];
@@ -13051,6 +13233,12 @@ function saluto(chi) {
     $('vista-mio-abb').addEventListener('click', function () {
       if (!$('modulo').classList.contains('in-abb')) mostraAbbMio();
     });
+    $('vista-mio-inviato').addEventListener('click', function () { mostraInviato(); });
+    // Ogni altra scheda spegne «Lavoro inviato» (prima del suo gestore).
+    $('viste-operatore').addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button');
+      if (b && b.id !== 'vista-mio-inviato' && $('modulo').classList.contains('in-inviato')) spegniInviato();
+    }, true);
     $('vista-miei-attrezzi').addEventListener('click', function () {
       if (!$('modulo').classList.contains('in-attrezzi') || parteAttrezzi === 'dpi') mostraAttrezziMiei(true, 'attrezzi');
     });
