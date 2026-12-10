@@ -2535,7 +2535,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2687,7 +2687,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '7ab9733641';
+var VERSIONE_PAGINA = 'f523e0160d';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -6506,7 +6506,7 @@ function saluto(chi) {
       nuovoReport.punti.forEach(function (p) { if (p.chi && nomi.indexOf(p.chi) === -1) p.chi = ''; });
       $('controllo-punti').hidden = false;
       $('chi-assegnati').textContent = !puoAssegnare
-        ? 'Le note vanno a chi è assegnato a ' + a.commessa + ' – ' + a.nome + '. La squadra e chi fa cosa li decidono il responsabile della Verniciatura o il capo cantiere. Spunta le note assegnate a LD Montaggi: quelle senza spunta non vengono mandate a nessuno.'
+        ? 'Le note vanno a chi è assegnato a ' + a.commessa + ' – ' + a.nome + '. La squadra e chi fa cosa li decide il responsabile della Verniciatura. Spunta le note assegnate a LD Montaggi: quelle senza spunta non vengono mandate a nessuno.'
         : (squadra.length
         ? 'Squadra: ' + squadra.join(', ') + '. Con "Tutta la squadra" la nota la vede ognuno di loro.'
         : nomi.length ? 'Nessuna squadra scelta: le note vanno agli assegnati a ' + a.commessa + ' – ' + a.nome + ' (' + nomi.join(', ') + ').'
@@ -6636,7 +6636,7 @@ function saluto(chi) {
           disegna();
           if (window.vaiSottoscheda) vaiSottoscheda('treni');
           avvisoReport('Report salvato: ' + scelti.length + (scelti.length === 1 ? ' nota mandata' : ' note mandate') +
-            (puoAssegnare ? ' alla squadra, che le vede in Il mio lavoro.' : ' a chi è assegnato all\'attività. Il responsabile della Verniciatura o il capo cantiere possono scegliere la squadra e chi fa cosa.') +
+            (puoAssegnare ? ' alla squadra, che le vede in Il mio lavoro.' : ' a chi è assegnato all\'attività. Il responsabile della Verniciatura può scegliere la squadra e chi fa cosa.') +
             testoAggiunti(res.aggiunti), true);
         })
         .withFailureHandler(function (err) {
@@ -6893,33 +6893,82 @@ function saluto(chi) {
 
   // Pagina di chi entra solo negli avanzamenti: entra con il PIN degli avanzamenti e vedono solo gli Avanzamenti,
   // nella pagina di LD Montaggi come tutti gli altri. Le schede degli avanzamenti: in fondo sul telefono, a pillole al computer.
+  // Pagina di chi segue gli avanzamenti: come quella di Gestione Master (Oggi, Calendario, Messaggi, Treni, Magazzino; al computer
+  // la colonna a sinistra, sul telefono la barra in basso). Gli avanzamenti li usano come sempre; il resto lo guardano soltanto:
+  // ogni chiamata che non è degli avanzamenti o dei messaggi passa dal server in sola lettura (comeAvanzamenti).
+  function instradaLetture(pin) {
+    // Va al server in sola lettura solo ciò che parte con le credenziali della pagina; la loro parte di
+    // dipendente (ferie, malattia) usa il PIN come per tutti. Il PIN si cambia negli avanzamenti: è lo stesso.
+    var avvolgi = function (r) {
+      return new Proxy({}, {
+        get: function (t, n) {
+          if (typeof n !== 'string') return undefined;
+          if (/^with/.test(n)) return function (f) { return avvolgi(r[n](f)); };
+          return function () {
+            var a = Array.prototype.slice.call(arguments);
+            var p = String(pinOperatore || pin).replace(/^av:/, '');
+            if (n === 'cambiaMioPin') { a[0] = p; return r.av_cambiaMioPin.apply(r, a); }
+            if (a[0] && typeof a[0] === 'object' && a[0].avanzamenti) {
+              a[0] = { avanzamenti: true, pin: p };
+              return r.comeAvanzamenti(p, n, a);
+            }
+            // La loro parte di dipendente: il PIN va col segno «av:», vale solo per loro.
+            if (!/^av_/.test(n) && typeof a[0] === 'string' && /^\d{4,8}$/.test(a[0])) a[0] = 'av:' + a[0];
+            return r[n].apply(r, a);
+          };
+        }
+      });
+    };
+    google.script.run = avvolgi(google.script.run);
+  }
+  // Una funzione: SOTTO_REPORT è scritto più avanti nella pagina.
+  function schedeAvApp() { return [
+    { id: 'messaggi', testo: 'Messaggi', sezioni: ['messaggi-sezione'] },
+    { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT.filter(function (x) { return x.id === 'treni'; }) },
+    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-prima', 'calendario-lavoro', 'lavori-treni'], sotto: [
+      { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi'] },
+      { id: 'prima', testo: 'Giorni precedenti', el: ['lavori-prima'] },
+      { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] },
+      { id: 'treni-vern', testo: 'Ore per treno', el: ['lavori-treni'] }
+    ] },
+    { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
+    { id: 'attrezzi', testo: 'Attrezzature', sezioni: ['attrezzature'], sotto: [
+      { id: 'chi-ha', testo: 'Chi ha cosa', el: ['att-chi'] },
+      { id: 'consegna', testo: 'Consegna', el: ['att-consegna'] },
+      { id: 'storico-att', testo: 'Storico', el: ['att-storico'] },
+      { id: 'elenco', testo: 'Elenco', el: ['att-elenco'] },
+      { id: 'abbigliamento', testo: 'Richieste abbigliamento', el: ['att-abb'] }
+    ] }
+  ]; }
   function avviaPaginaAvanzamenti() {
     chiediAccesso(CONFIG.sezione.titolo, function (pin, ok, ko) {
       google.script.run
-        .withSuccessHandler(function (dati) {
+        .withSuccessHandler(function (r) {
           var persona = CONFIG.persona;
-          if (persona && dati && dati.nome !== persona.nome) { ko(new Error('Questo è il link di ' + persona.titolo + ': entra con il suo PIN.')); return; }
+          if (persona && r.nome !== persona.nome) { ko(new Error('Questo è il link di ' + persona.titolo + ': entra con il suo PIN.')); return; }
           ok();
-          document.documentElement.classList.add('pagina-avanzamenti');
+          window.paginaAvApp = true;
+          document.documentElement.classList.add('pagina-av-app');
           saluto(persona ? persona.titolo : CONFIG.sezione.titolo);
-          avviaAvanzamenti(null, { avCred: pin, primi: dati });
-          window.apriAvanzamenti();
-          // Messaggi con gli altri capi: l'ultima scheda della barra degli avanzamenti.
-          avviaMessaggiAvanzamenti(pin);
-          // Il PIN degli avanzamenti lo cambiano da soli, da qui.
-          var riga = document.createElement('div');
-          riga.className = 'av-mio-pin';
-          var bp = document.createElement('button');
-          bp.type = 'button'; bp.className = 'azione'; bp.textContent = 'Cambia il mio PIN';
-          bp.addEventListener('click', function () {
-            cambioPinPrimoAccesso(pin, { titolo: 'Cambia il tuo PIN', testo: 'Scegli un PIN nuovo, da 4 a 8 cifre, e ricordatelo: da ora entrerai con quello.', funzione: 'av_cambiaMioPin', annulla: true });
-          });
-          riga.appendChild(bp);
-          var sez = $('avanzamenti-carp');
-          sez.parentNode.insertBefore(riga, sez.nextSibling);
+          instradaLetture(pin);
+          var cred = { avanzamenti: true, pin: pin };
+          avviaLavori(cred, false);
+          $('lavori-storico').hidden = true;
+          avviaAssenze(cred);
+          // Del modulo assenze serve solo il calendario: assenze e presenze non si toccano da qui.
+          $('assenze').hidden = true; $('presenze-dip').hidden = true;
+          if (r.attivitaReport && r.attivitaReport.length) avviaReport(cred, r.report, r.attivitaReport, false, r.persone, false);
+          $('nuovo-report').hidden = true; if ($('carica-report')) $('carica-report').hidden = true;
+          avviaAvanzamenti(null, { avCred: pin, primi: r.primi });
+          avviaAttrezzature(cred);
+          avviaMessaggi(cred);
+          // La loro parte di dipendente: ferie, permessi, malattia; lì c'è anche «Cambia PIN».
+          avviaLavoroCapo(pin);
+          $('apri-cambio-pin').hidden = false;
+          avviaSchede(true, schedeAvApp(), { cred: cred, ordine: null, senzaOre: true });
         })
         .withFailureHandler(ko)
-        .av_accedi(pin);
+        .accediAppAvanzamenti(pin);
     });
   }
 
@@ -6992,7 +7041,7 @@ function saluto(chi) {
           $('vista-miei-dpi').hidden = true;
           var tAtt = $('vista-miei-attrezzi').querySelector('span:not(.icona-scheda)');
           if (tAtt && tAtt.firstChild) tAtt.firstChild.nodeValue = 'DPI ';
-          saluto(dati.nomeCapoCantiere || 'Capo cantiere');
+          saluto(dati.nomeCapoCantiere || '');
           avviaLavoroCapo(pin);
           avviaMessaggi(cred);
           avviaSchede(true, null, { cred: cred, ordine: dati.ordineSchede, senzaOre: true,
@@ -7694,7 +7743,7 @@ function saluto(chi) {
 
     // ----- Treni Verniciatura: le ore di ogni treno, divise per attività -----
     var boxT = $('lavori-treni');
-    if (CONFIG.sezione && CONFIG.sezione.reparto !== 'Verniciatura') return;   // solo capo cantiere e Verniciatura
+    if (CONFIG.sezione && CONFIG.sezione.reparto !== 'Verniciatura' && !window.paginaAvApp) return;   // solo capo cantiere, Verniciatura e avanzamenti
     boxT.hidden = false;
     var treni = null, chiudiFoglioT = null, datiTreni = {}, ft = { q: '', stato: '', commessa: '', aperto: '', archivio: false };
     // Il modulo per un lavoro extra: attività di Verniciatura, descrizione, ore, data, chi l'ha fatto.
@@ -10220,7 +10269,7 @@ function saluto(chi) {
           ok();
           saluto(d.nome || 'Titolare');
           CONFIG.nonSelezionabili = d.nonSelezionabili || [];
-          paginaTitolare(pin, d.oggi || oggi(), d.capo || 'il capo cantiere');
+          paginaTitolare(pin, d.oggi || oggi(), d.capo || '');
           // Primo accesso col PIN dato dal capo cantiere: ne sceglie subito uno suo.
           if (d.pinDaCambiare) cambioPinPrimoAccesso(pin, { funzione: 'cambiaPinTitolare',
             testo: 'Primo accesso: il PIN che le hanno dato è provvisorio. Ne scelga uno suo (da 4 a 8 cifre) e lo ricordi: da ora entrerà con quello.' });
@@ -11144,7 +11193,7 @@ function saluto(chi) {
           avviaAssenze(cred, ['Malattia', 'Ferie', 'Permesso', 'Congedo parentale', 'Ingiustificata']);
           $('assenze').querySelector('summary').textContent = 'Assenze';
           $('richieste').querySelector('.spiega.piccola').textContent =
-            'Le richieste di ferie e permessi di tutti i dipendenti. Quelle della Verniciatura le approvi tu (Approva e poi Conferma), oppure il capo cantiere o i responsabili della Verniciatura; per le altre è scritto chi le approva. I moduli approvati si scaricano in PDF.';
+            'Le richieste di ferie e permessi di tutti i dipendenti. Quelle della Verniciatura le approvi tu (Approva e poi Conferma), oppure i responsabili della Verniciatura; per le altre è scritto chi le approva. I moduli approvati si scaricano in PDF.';
           // Una scheda per argomento: Malattie, Ferie e permessi, Assenze, Riepilogo.
           avviaMod25(cred);
           if (d.io) avviaLavoroCapo(pin);
@@ -11451,7 +11500,7 @@ function saluto(chi) {
         if (soloLettura || !r.approvabile) {
           var chi = document.createElement('span');
           chi.className = 'chi-approva';
-          chi.textContent = 'La approvano: ' + (r.approvatori || 'il capo cantiere');
+          chi.textContent = 'La approvano: ' + (r.approvatori || 'il responsabile');
           padre.appendChild(chi);
           return;
         }
@@ -12299,7 +12348,7 @@ function saluto(chi) {
           bottone.disabled = false;
           bottone.classList.remove('conferma');
           bottone.textContent = 'Cambia il mio PIN';
-          mostraPin([{ nome: 'Capo cantiere', pin: r.pin }]);
+          mostraPin([{ nome: 'Il tuo PIN', pin: r.pin }]);
         })
         .withFailureHandler(function (err) {
           var bottone = $('cambia-master');
@@ -12317,7 +12366,7 @@ function saluto(chi) {
           .withSuccessHandler(function (r) {
             cred.pin = r.pin;
             $('zona-master-a-mano').textContent = '';
-            mostraPin([{ nome: 'Capo cantiere', pin: r.pin }]);
+            mostraPin([{ nome: 'Il tuo PIN', pin: r.pin }]);
           })
           .withFailureHandler(function (err) {
             mostraErroreMano(err.message);
@@ -13891,7 +13940,7 @@ function saluto(chi) {
   // Ognuno vede solo la sua parte: il dipendente le sue schede, i capi anche le loro.
   var GUIDA = {
     "accesso": { t: "Come entrare", p: [
-      "Scrivi il tuo <b>PIN personale</b> e premi <b>Entra</b>. Il PIN te lo dà il capo cantiere: non darlo a nessuno.",
+      "Scrivi il tuo <b>PIN personale</b> e premi <b>Entra</b>. Il PIN te lo dà il tuo capo: non darlo a nessuno.",
       "Se lo sbagli troppe volte l'app si blocca per qualche minuto: aspetta e riprova.",
       "Metti l'icona sul telefono. iPhone (Safari): <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b> o <b>Installa app</b>."] },
     "mio-lavoro": { t: "Lavoro: scrivi il tuo turno", p: [
@@ -13943,7 +13992,7 @@ function saluto(chi) {
       "<b>Richieste</b>: quelle da approvare hanno il numerino rosso. Aprile e premi <b>Approva</b> o <b>Rifiuta</b>.",
       "<b>Promemoria</b>: chi è assente nei prossimi giorni.",
       "<b>Registra assenze</b>: per segnare a mano un'assenza o vedere il mese. Straordinario: sabato, domenica, feste e le ore oltre le 8; permesso: uscita anticipata o entrata posticipata.",
-      "Chi approva: Verniciatura il capo cantiere, i responsabili della Verniciatura o il capo del personale; Foratura il suo responsabile, il capo cantiere o il responsabile della Carpenteria; il resto della Carpenteria il capo cantiere o il suo responsabile.",
+      "Chi approva: Verniciatura i responsabili della Verniciatura o il capo del personale; Foratura il suo responsabile o il responsabile della Carpenteria; il resto della Carpenteria il suo responsabile.",
       "Approvata o respinta, il dipendente lo vede al suo prossimo accesso."] },
     "report": { t: "Ispezioni del cliente", p: [
       "<b>Carica un report</b>: scegli l'attività e il PDF del cliente; l'app legge treno, ispezione e note. Spunta quelle da lavorare e premi <b>Salva e manda ai dipendenti</b>.",
