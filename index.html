@@ -317,6 +317,8 @@
   .att-form input, .att-form select, .att-form textarea { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--bordo); border-radius: 10px; color: var(--inchiostro); background: #fff; }
   .att-due { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .att-scelta { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: .5px solid #e5e5ea; }
+  .cs-cat { margin: 14px 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tenue); }
+  .cs-scelti { color: #1f6f5c !important; font-weight: 600; }
   .att-scelta input[type=checkbox] { width: 20px; height: 20px; }
   .att-scelta input[type=number] { width: 70px; font: inherit; padding: 4px 6px; border: 1px solid var(--bordo); border-radius: 8px; }
   .att-scelta .att-testo { flex: 1; }
@@ -2661,7 +2663,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'cc22ae099e';
+var VERSIONE_PAGINA = '50450b0668';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -4609,30 +4611,44 @@ function saluto(chi) {
       categorie.forEach(function (c) { nuovo('option', '', c, cat).value = c; });
       cat.value = catAtt;
       var cer = nuovo('input', '', null, nuovo('label', '', 'Cerca', f));
-      cer.type = 'search'; cer.placeholder = 'es. martello, codice, marca, n° serie'; cer.value = cerca;
+      cer.type = 'search'; cer.placeholder = 'es. trapano, flex, 4472 (anche più insieme)'; cer.value = cerca;
       var lista = nuovo('div', '', null, box);
       var avanti = null;
       var aggiornaAvanti = function () { var k = contaScelti(); avanti.textContent = k ? 'Avanti · ' + cose(k) : 'Avanti'; };
       var dis = function () {
         lista.textContent = '';
-        var q = cerca.toLowerCase();
-        var va = function (a) { return !q || testoAtt(a).indexOf(q) !== -1; };
+        // Più ricerche insieme separate da virgola: «trapano, flex, 4472» trova tutti e tre.
+        var qq = cerca.toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        var q = qq.join(',');
+        var va = function (a) { if (!qq.length) return true; var t = testoAtt(a); return qq.some(function (x) { return t.indexOf(x) !== -1; }); };
         var liberiAtt = D.attrezzi.filter(function (a) { return a.tipo === 'Attrezzo' && !a.a && a.stato === 'Disponibile' && va(a) && (!catAtt || (a.categoria || 'Senza categoria') === catAtt); });
         // Quelli già spuntati restano sempre in cima, anche cambiando ricerca.
         var spuntati = sceltiAtt().map(perId).filter(function (a) { return liberiAtt.indexOf(a) === -1; });
-        var tanti = liberiAtt.length > 80;
-        nuovo('h3', 'titoletto', 'Attrezzi con codice' + (tanti ? '' : ' (' + liberiAtt.length + ' disponibili)'), lista);
+        nuovo('h3', 'titoletto', 'Attrezzi con codice (' + liberiAtt.length + ' disponibili)', lista);
+        if (sceltiAtt().length) nuovo('p', 'spiega piccola cs-scelti', 'Spuntati: ' + sceltiAtt().length + ' · restano in cima anche se cambi ricerca o categoria.', lista);
         var riga = function (a) {
           var r = nuovo('label', 'att-scelta' + (spunte[a.id] ? ' scelta' : ''), null, lista);
           var c = nuovo('input', '', null, r); c.type = 'checkbox'; c.checked = !!spunte[a.id];
-          c.onchange = function () { spunte[a.id] = c.checked; r.classList.toggle('scelta', c.checked); aggiornaAvanti(); };
+          c.onchange = function () {
+            spunte[a.id] = c.checked; r.classList.toggle('scelta', c.checked); aggiornaAvanti();
+            // Cercando: spuntati tutti quelli trovati, la ricerca si svuota ed è pronta per il prossimo (gli spuntati restano in cima).
+            if (c.checked && cerca && liberiAtt.every(function (x) { return spunte[x.id]; })) { cerca = ''; cer.value = ''; dis(); cer.focus(); }
+          };
           var t = nuovo('span', 'att-testo', nomeAtt(a), r);
           nuovo('small', '', [a.categoria, a.marca].filter(Boolean).join(' · '), t);
         };
         spuntati.forEach(riga);
-        if (tanti) nuovo('p', 'spiega piccola', 'Sono ' + liberiAtt.length + ': scegli la categoria o cerca il codice o la descrizione.', lista);
-        else if (!liberiAtt.length) nuovo('p', 'spiega piccola', 'Nessun attrezzo disponibile' + (q ? ' con questa ricerca.' : '.'), lista);
-        else liberiAtt.forEach(riga);
+        if (!liberiAtt.length) nuovo('p', 'spiega piccola', 'Nessun attrezzo disponibile' + (q ? ' con questa ricerca.' : '.'), lista);
+        else if (q || catAtt) liberiAtt.forEach(riga);
+        else {
+          // Tutti, divisi per categoria: si scorre e si spuntano quanti se ne vuole.
+          var perCat = {};
+          liberiAtt.forEach(function (a) { var k = a.categoria || 'Senza categoria'; (perCat[k] = perCat[k] || []).push(a); });
+          Object.keys(perCat).sort().forEach(function (k) {
+            nuovo('p', 'cs-cat', k + ' (' + perCat[k].length + ')', lista);
+            perCat[k].forEach(riga);
+          });
+        }
         // Senza codice: martelli, chiavi… si scrivono e si contano.
         nuovo('h3', 'titoletto', 'Attrezzi senza codice', lista);
         nuovo('p', 'spiega piccola', 'Per martelli, chiavi, cacciaviti…: scrivi cosa è e quanti. Si aggiungono da soli all\'elenco, uno per pezzo.', lista);
