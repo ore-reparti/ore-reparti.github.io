@@ -154,6 +154,11 @@
   .elenco-punti > li.problema { background: #fff4e5; border-left: 4px solid #ff9500; padding-left: 8px; padding-right: 6px; border-radius: 8px; }
   .punto-problema { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; color: #b25e00; }
   button.problema-si { color: #b25e00; border-color: #ffb35c; }
+  /* Lavorata ma da concludere: gialla, con il promemoria di cosa manca. */
+  .elenco-punti > li.da-concludere { background: #fffbe0; border-left: 4px solid #e6b800; padding-left: 8px; padding-right: 6px; border-radius: 8px; }
+  .punto-concludere { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; color: #8a6d00; }
+  button.concludere-si { color: #8a6d00; border-color: #e6c84d; }
+  .box-foto .foto-scorri { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; font-size: 13px; }
   .punto-nuova { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: #ff3b30; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; vertical-align: 1px; }
   .form-problema { flex-basis: 100%; width: 100%; margin-top: 8px; padding: 10px; border-radius: 12px; background: #fff8ef; border: 1px solid #ffd5a3; }
   .form-problema input { width: 100%; margin: 6px 0 8px; }
@@ -2535,7 +2540,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2687,7 +2692,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'f523e0160d';
+var VERSIONE_PAGINA = 'c408af3aa7';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5267,6 +5272,7 @@ function saluto(chi) {
       return pagina;
     };
     setTimeout(scaricaPagina, 4000);
+    window.avScaricaPagina = scaricaPagina;
     var primiDati = null;
     // I dati li prende la cornice una volta sola; dopo li chiede da sé.
     window.avPrimiDati = function () { var p = primiDati; primiDati = null; return p; };
@@ -5288,7 +5294,8 @@ function saluto(chi) {
       });
       html.then(function (html) {
         // La pagina sa già chi è entrato: niente PIN da riscrivere, e la sua intestazione non serve.
-        var dati = '<script>window.AV_CRED = ' + JSON.stringify(avCred).replace(/</g, '\\u003c') + ';<\/script>' +
+        var dati = '<script>window.AV_CRED = ' + JSON.stringify(avCred).replace(/</g, '\\u003c') + ';' +
+          (opz.senza ? 'window.AV_SENZA = ' + JSON.stringify(opz.senza) + ';' : '') + '<\/script>' +
           '<style>' + STILE_AV_DENTRO + '</style>';
         cornice.onload = function () { collegaSchedeAv(cornice); collegaRegistraAv(cornice); try { if (window.agganciaSwipe) window.agganciaSwipe(cornice.contentDocument); } catch (e) {} };
         cornice.srcdoc = html.replace(/<head>/i, '<head>' + dati);
@@ -5746,7 +5753,7 @@ function saluto(chi) {
   }
 
   // La foto di un punto, a tutto schermo.
-  function vediFoto(cred, id, n, b, titolo) {
+  function vediFoto(cred, id, n, b, titolo, i, elimina) {
     var testo = b.textContent;
     b.disabled = true;
     b.textContent = 'Apro…';
@@ -5762,14 +5769,27 @@ function saluto(chi) {
         var img = nuovo('img', '', null, box);
         img.src = 'data:' + f.tipo + ';base64,' + f.dati;
         img.alt = titolo;
+        // Più foto sullo stesso punto: ‹ › per passare dall'una all'altra.
+        if (f.totale > 1) {
+          var sc = nuovo('div', 'foto-scorri', null, box);
+          var vai = function (j) { velo.remove(); vediFoto(cred, id, n, b, titolo, (j + f.totale) % f.totale, elimina); };
+          bottone(sc, '‹', 'mini', function () { vai(f.i - 1); });
+          nuovo('span', '', 'Foto ' + (f.i + 1) + ' di ' + f.totale, sc);
+          bottone(sc, '›', 'mini', function () { vai(f.i + 1); });
+        }
         var az = nuovo('div', 'azioni-sposta', null, box);
         bottone(az, 'Scarica', '', function () { scaricaBase64(f.nome, f.tipo, f.dati); });
+        if (elimina) bottone(az, 'Elimina foto', '', function () {
+          if (!confirm('Elimino questa foto dal punto ' + n + '?')) return;
+          velo.remove();
+          elimina(f.i);
+        });
         var chiudi = bottone(az, 'Chiudi', '', function () { velo.remove(); });
         velo.addEventListener('click', function (ev) { if (ev.target === velo) velo.remove(); });
         chiudi.focus();
       })
       .withFailureHandler(function (err) { b.disabled = false; b.textContent = testo; alert(err.message); })
-      .fotoPunto(cred, id, n);
+      .fotoPunto(cred, id, n, i || 0);
   }
 
   // pdf.js si carica solo quando serve (il responsabile sceglie un PDF), con il lettore nella pagina stessa.
@@ -6112,8 +6132,9 @@ function saluto(chi) {
       var sm = nuovo('summary', '', null, box);
       nuovo('span', 'report-titolo', (r.ispezione || 'Ispezione') + ' · ' + r.commessa + ' – ' + r.attivita, sm);
       var probR = r.punti.filter(function (p) { return !p.fattoDa && p.problema; }).length;
+      var concR = r.punti.filter(function (p) { return !p.fattoDa && p.daConcludere; }).length;
       nuovo('span', 'report-sotto', (r.titolo ? r.titolo + ' · ' : '') + fatti + ' fatti su ' + r.punti.length +
-        (probR ? ' · ⚠ ' + probR + ' con problema' : '') + (r.chiuso ? ' · chiuso il ' + quandoBreve(r.chiuso) : ''), sm);
+        (probR ? ' · ⚠ ' + probR + ' con problema' : '') + (concR ? ' · ⏳ ' + concR + ' da concludere' : '') + (r.chiuso ? ' · chiuso il ' + quandoBreve(r.chiuso) : ''), sm);
       var barra = nuovo('span', 'barra-punti', null, sm);
       nuovo('span', '', null, barra).style.width = (r.punti.length ? Math.round(fatti / r.punti.length * 100) : 0) + '%';
 
@@ -6169,18 +6190,20 @@ function saluto(chi) {
         nuovo('h4', 'carrozza', nomeCarrozza(g.carrozza) + ' · ' + (daFare ? daFare + ' da fare' : 'tutto fatto') + (chiG.length ? ' · a ' + chiG.join(', ') : ''), box);
         var ul = nuovo('ul', 'elenco-punti', null, box);
         g.punti.forEach(function (p) {
-          var li = nuovo('li', p.fattoDa ? 'fatto' : p.problema ? 'problema' : '', null, ul);
+          var li = nuovo('li', p.fattoDa ? 'fatto' : p.problema ? 'problema' : p.daConcludere ? 'da-concludere' : '', null, ul);
           var t = nuovo('div', 'punto-testo', null, li);
           nuovo('span', 'punto-n', p.n + (p.lato ? ' · lato ' + p.lato : ''), t);
           nuovo('span', '', p.testo, t);
-          nuovo('span', 'punto-stato', (p.fattoDa ? '✓ Fatto da ' + p.fattoDa + ' il ' + quandoBreve(p.fattoIl) : 'Da fare') +
-            (p.conFoto ? ' · con foto' : ''), t);
+          nuovo('span', 'punto-stato', (p.fattoDa ? '✓ Fatto da ' + p.fattoDa + ' il ' + quandoBreve(p.fattoIl) : p.daConcludere ? 'Lavorata, da concludere' : 'Da fare') +
+            (p.conFoto ? ' · ' + (p.nFoto > 1 ? p.nFoto + ' foto' : 'con foto') : ''), t);
           if (p.problema) nuovo('span', 'punto-problema', '⚠ Non si può fare: ' + p.problema + ' — ' + p.problemaDa + ' il ' + quandoBreve(p.problemaIl), t);
+          if (p.daConcludere) nuovo('span', 'punto-concludere', '⏳ Da concludere: ' + p.daConcludere + ' — ' + p.daConcludereDa + ' il ' + quandoBreve(p.daConcludereIl), t);
           if (p.momDa) nuovo('span', 'punto-stato sul-mom', 'Caricata sul MOM da ' + p.momDa + ' il ' + quandoBreve(p.momIl), t);
           var lato = nuovo('div', 'punto-azioni', null, li);
           if (p.conFoto) {
-            bottone(lato, 'Vedi foto', 'mini', function (b) {
-              vediFoto(cred, r.id, p.n, b, nomeReport(r) + ' · punto ' + p.n + (p.fattoDa ? ' · ' + p.fattoDa : ''));
+            bottone(lato, p.nFoto > 1 ? 'Vedi ' + p.nFoto + ' foto' : 'Vedi foto', 'mini', function (b) {
+              vediFoto(cred, r.id, p.n, b, nomeReport(r) + ' · punto ' + p.n + (p.fattoDa ? ' · ' + p.fattoDa : ''), 0,
+                !r.chiuso && (puoAssegnare || puoMom) ? function (i) { chiama(null, 'eliminaFotoPunto', [r.id, p.n, i], function () { avvisoReport('Foto eliminata dal punto ' + p.n + '.', true); }); } : null);
             });
           }
           if (!r.chiuso && !puoAssegnare && p.chi) nuovo('span', 'punto-stato', 'A ' + p.chi, t);
@@ -6192,14 +6215,14 @@ function saluto(chi) {
               lato.appendChild(chi);
             }
             if (p.problema) bottone(lato, 'Risolto', 'mini', function (b) { chiama(b, 'cambiaPunto', [r.id, p.n, { problema: '' }]); });
+            if (p.daConcludere) bottone(lato, 'Togli «da concludere»', 'mini', function (b) { chiama(b, 'cambiaPunto', [r.id, p.n, { daConcludere: '' }]); });
             bottone(lato, p.fattoDa ? 'Da rifare' : 'Fatto', 'mini', function (b) {
               chiama(b, 'cambiaPunto', [r.id, p.n, { fatto: !p.fattoDa }]);
             });
             // I responsabili della Verniciatura, chi carica i report e il capo cantiere scattano o allegano la foto del punto.
             if (puoAssegnare || puoMom) {
               bottoniFoto(lato, p.conFoto, function (foto, ripristina) {
-                chiama(null, 'allegaFotoPuntoCapo', [r.id, p.n, foto], function () { avvisoReport('Foto allegata al punto ' + p.n + '.', true); });
-                setTimeout(ripristina, 15000);
+                chiama(null, 'allegaFotoPuntoCapo', [r.id, p.n, foto], function () { avvisoReport('Foto allegata al punto ' + p.n + '.', true); ripristina(); });
               }, function (msg) { avvisoReport(msg); });
             }
           }
@@ -6657,22 +6680,33 @@ function saluto(chi) {
   // Due tasti per la foto di un punto: Scatta apre subito la fotocamera, Galleria sceglie una foto già fatta.
   function bottoniFoto(padre, haFoto, invia, errore) {
     var tasti = [];
-    [['📷 Scatta', true], [haFoto ? 'Cambia dalla galleria' : '🖼 Galleria', false]].forEach(function (x) {
+    [['📷 Scatta', true], ['🖼 Galleria', false]].forEach(function (x) {
       var scegli = nuovo('input', '', null, padre);
       scegli.type = 'file';
       scegli.accept = 'image/*';
       if (x[1]) scegli.setAttribute('capture', 'environment');
+      else scegli.multiple = true;
       scegli.hidden = true;
       var b = bottone(padre, x[0], 'mini', function () { scegli.click(); });
       tasti.push(b);
       scegli.addEventListener('change', function () {
-        var file = scegli.files[0];
+        // Dalla galleria se ne possono scegliere più d'una: partono una dopo l'altra.
+        var file = Array.prototype.slice.call(scegli.files || [], 0, 8);
         scegli.value = '';
-        if (!file) return;
+        if (!file.length) return;
         var ripristina = function () { tasti.forEach(function (t) { t.disabled = false; }); b.textContent = x[0]; };
         tasti.forEach(function (t) { t.disabled = true; });
-        b.textContent = 'Invio…';
-        leggiFoto(file, function (foto) { invia(foto, ripristina); }, function (msg) { ripristina(); errore(msg); });
+        var k = 0;
+        var prossima = function () {
+          if (k >= file.length) { ripristina(); return; }
+          prossima.ultima = false;
+          b.textContent = file.length > 1 ? 'Invio ' + (k + 1) + '/' + file.length + '…' : 'Invio…';
+          var f = file[k++];
+          var dopo = k < file.length ? prossima : ripristina;
+          dopo.ultima = k >= file.length;
+          leggiFoto(f, function (foto) { invia(foto, dopo); }, function (msg) { ripristina(); errore(msg); });
+        };
+        prossima();
       });
     });
   }
@@ -6818,29 +6852,59 @@ function saluto(chi) {
           var chiave = r.id + '|' + p.n;
           var nuova = !p.fattoDa && !visti[chiave];
           if (nuova) nuove.push(chiave);
-          var li = nuovo('li', p.fattoDa ? 'fatto' : p.problema ? 'problema' : '', null, ul);
+          var li = nuovo('li', p.fattoDa ? 'fatto' : p.problema ? 'problema' : p.daConcludere ? 'da-concludere' : '', null, ul);
           var t = nuovo('div', 'punto-testo', null, li);
           var num = nuovo('span', 'punto-n', p.n + (p.lato ? ' · lato ' + p.lato : ''), t);
           if (nuova) nuovo('span', 'punto-nuova', 'Nuova', num);
           nuovo('span', '', p.testo, t);
           if (p.fattoDa || p.conFoto) {
             nuovo('span', 'punto-stato', (p.fattoDa ? '✓ Fatto' + (p.fattoDa === io ? '' : ' da ' + p.fattoDa) + ' il ' + quandoBreve(p.fattoIl) : '') +
-              (p.conFoto ? (p.fattoDa ? ' · ' : '') + 'foto allegata' : ''), t);
+              (p.conFoto ? (p.fattoDa ? ' · ' : '') + (p.nFoto > 1 ? p.nFoto + ' foto allegate' : 'foto allegata') : ''), t);
           }
           if (p.problema) nuovo('span', 'punto-problema', '⚠ Non si può fare: ' + p.problema + (p.problemaDa && p.problemaDa !== io ? ' (' + p.problemaDa + ')' : ''), t);
+          if (p.daConcludere) nuovo('span', 'punto-concludere', '⏳ Da concludere: ' + p.daConcludere + (p.daConcludereDa && p.daConcludereDa !== io ? ' (' + p.daConcludereDa + ')' : ''), t);
           var az = nuovo('div', 'punto-azioni', null, li);
           if (p.conFoto) {
-            bottone(az, 'Vedi foto', 'mini', function (b) { vediFoto(pinOperatore, r.id, p.n, b, nomeReport(r) + ' · punto ' + p.n); });
+            bottone(az, p.nFoto > 1 ? 'Vedi ' + p.nFoto + ' foto' : 'Vedi foto', 'mini', function (b) { vediFoto(pinOperatore, r.id, p.n, b, nomeReport(r) + ' · punto ' + p.n); });
           }
           var mio = !p.fattoDa || p.fattoDa === io;
           if (!mio) return;
           // Foto: Scatta apre subito la fotocamera del telefono, Galleria sceglie una foto già fatta.
-          bottoniFoto(az, p.conFoto, function (foto, ripristina) {
+          bottoniFoto(az, p.conFoto, function (foto, avanti) {
+            var ripristina = avanti;
             google.script.run
-              .withSuccessHandler(aggiorna)
+              // Più foto dalla galleria: la pagina si ridisegna dopo l'ultima.
+              .withSuccessHandler(function (x) { avanti(); if (avanti.ultima) aggiorna(x); })
               .withFailureHandler(function (err) { ripristina(); mostraAvviso('avviso', err.message); })
               .allegaFotoPunto(pinOperatore, r.id, p.n, foto);
           }, function (msg) { mostraAvviso('avviso', msg); });
+          // Lavorata ma non finita: «Da concludere» con il promemoria di cosa manca; il capo lo vede in giallo.
+          if (!p.fattoDa && !p.problema) {
+            if (p.daConcludere && (!p.daConcludereDa || p.daConcludereDa === io)) {
+              var tc = bottone(az, 'Togli «da concludere»', 'mini', function () {
+                tc.disabled = true;
+                google.script.run.withSuccessHandler(aggiorna).withFailureHandler(errore(tc)).segnaDaConcludere(pinOperatore, r.id, p.n, '');
+              });
+            } else if (!p.daConcludere) {
+              bottone(az, 'Da concludere', 'mini concludere-si', function () {
+                if (li.querySelector('.form-problema')) { li.querySelector('.form-problema').remove(); return; }
+                var fc = nuovo('div', 'form-problema', null, li);
+                nuovo('p', 'spiega piccola', 'L\'hai lavorata ma non è finita: cosa manca?', fc);
+                var notaC = nuovo('input', '', null, fc);
+                notaC.type = 'text'; notaC.maxLength = 200; notaC.placeholder = 'Es. manca la seconda mano';
+                var rigaC = nuovo('div', 'azioni-sposta', null, fc);
+                var inviaC = nuovo('button', 'invia', 'Salva', rigaC);
+                inviaC.type = 'button';
+                bottone(rigaC, 'Annulla', '', function () { fc.remove(); });
+                inviaC.addEventListener('click', function () {
+                  if (!notaC.value.trim()) { notaC.focus(); return; }
+                  inviaC.disabled = true;
+                  google.script.run.withSuccessHandler(aggiorna).withFailureHandler(errore(inviaC)).segnaDaConcludere(pinOperatore, r.id, p.n, notaC.value.trim());
+                });
+                notaC.focus();
+              });
+            }
+          }
           // Problema: non si può fare. Una nota breve (con le scelte più comuni); il capo lo vede in arancione.
           if (!p.fattoDa) {
             if (p.problema && (!p.problemaDa || p.problemaDa === io)) {
@@ -6937,9 +7001,36 @@ function saluto(chi) {
       { id: 'consegna', testo: 'Consegna', el: ['att-consegna'] },
       { id: 'storico-att', testo: 'Storico', el: ['att-storico'] },
       { id: 'elenco', testo: 'Elenco', el: ['att-elenco'] },
-      { id: 'abbigliamento', testo: 'Richieste abbigliamento', el: ['att-abb'] }
+      { id: 'abbigliamento', testo: 'Abbigliamento', el: ['att-abb-av'] }
     ] }
   ]; }
+  // Le consegne dell'abbigliamento (con firma) nel Magazzino: la stessa pagina degli Avanzamenti, aperta solo su quella scheda.
+  function avviaAbbMagazzino(pin) {
+    var sez = document.createElement('section');
+    sez.id = 'att-abb-av';
+    sez.className = 'scheda';
+    var cornice = document.createElement('iframe');
+    cornice.title = 'Abbigliamento';
+    cornice.setAttribute('allowtransparency', 'true');
+    cornice.style.cssText = 'display:block;width:100%;height:calc(100dvh - 140px);min-height:480px;border:0;background:transparent';
+    sez.appendChild(cornice);
+    $('att-abb').parentNode.insertBefore(sez, $('att-abb').nextSibling);
+    $('att-abb').hidden = true;
+    var caricata = false, guarda = null;
+    var carica = function () {
+      if (caricata || !window.avScaricaPagina) return;
+      caricata = true;
+      clearInterval(guarda);
+      window.avScaricaPagina().then(function (html) {
+        var dati = '<script>window.AV_CRED = ' + JSON.stringify(pin).replace(/</g, '\\u003c') + '; window.AV_SOLO = "abb";<\/script>' +
+          '<style>' + STILE_AV_DENTRO + '</style>';
+        cornice.srcdoc = html.replace(/<head>/i, '<head>' + dati);
+      }, function () { caricata = false; });
+    };
+    // Si carica la prima volta che si vede.
+    // Un controllo leggero ogni 2 secondi (non a ogni modifica della pagina: la neve si muove di continuo).
+    guarda = setInterval(function () { if (!sez.hidden && sez.offsetParent) carica(); }, 2000);
+  }
   function avviaPaginaAvanzamenti() {
     chiediAccesso(CONFIG.sezione.titolo, function (pin, ok, ko) {
       google.script.run
@@ -6959,8 +7050,9 @@ function saluto(chi) {
           $('assenze').hidden = true; $('presenze-dip').hidden = true;
           if (r.attivitaReport && r.attivitaReport.length) avviaReport(cred, r.report, r.attivitaReport, false, r.persone, false);
           $('nuovo-report').hidden = true; if ($('carica-report')) $('carica-report').hidden = true;
-          avviaAvanzamenti(null, { avCred: pin, primi: r.primi });
+          avviaAvanzamenti(null, { avCred: pin, primi: r.primi, senza: ['abb'] });
           avviaAttrezzature(cred);
+          avviaAbbMagazzino(pin);
           avviaMessaggi(cred);
           // La loro parte di dipendente: ferie, permessi, malattia; lì c'è anche «Cambia PIN».
           avviaLavoroCapo(pin);
