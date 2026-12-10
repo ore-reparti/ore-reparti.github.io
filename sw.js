@@ -1,6 +1,6 @@
 // La pagina si prende sempre fresca dal sito (così si vede subito l'ultima versione); la copia salvata
 // serve solo se manca la rete o il sito non risponde entro 4 secondi. I dati arrivano sempre dal server.
-var CACHE = 'ld-montaggi-4ce9561dec';
+var CACHE = 'ld-montaggi-8439d83822';
 var FILE = ['./index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png', './icona-maskable.png'];
 
 self.addEventListener('install', function (e) {
@@ -9,7 +9,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (chiavi) {
-    return Promise.all(chiavi.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(chiavi.filter(function (k) { return k !== CACHE && k !== 'ld-numerino'; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -61,7 +61,14 @@ self.addEventListener('push', function (e) {
   var avvisaPagine = self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (pagine) {
     pagine.forEach(function (p) { p.postMessage({ ldPush: d }); });
   }).catch(function () {});
-  e.waitUntil(Promise.all([self.registration.showNotification(d.titolo || 'LD Montaggi', opzioni), avvisaPagine]));
+  // Il numerino sull'icona dell'app: uno in più a ogni notifica (aprendo l'app si rimette giusto).
+  var numerino = self.navigator && 'setAppBadge' in self.navigator ? caches.open('ld-numerino').then(function (c) {
+    return c.match('n').then(function (r) { return r ? r.text() : '0'; }).then(function (t) {
+      var n = (parseInt(t, 10) || 0) + 1;
+      return Promise.all([c.put('n', new Response(String(n))), self.navigator.setAppBadge(n)]);
+    });
+  }).catch(function () {}) : Promise.resolve();
+  e.waitUntil(Promise.all([self.registration.showNotification(d.titolo || 'LD Montaggi', opzioni), avvisaPagine, numerino]));
 });
 
 self.addEventListener('notificationclick', function (e) {

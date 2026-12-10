@@ -1695,6 +1695,18 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 html body .wa-filtri button:not(#_) { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none; outline: none;
   width: auto; height: auto; min-width: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 html body .wa-filtri button.scelto:not(#_) { border-bottom-color: #2c7a7b; }
+/* Sollecito: lavoro non inviato */
+.da-inviare { display: flex; flex-direction: column; gap: 6px; background: #fff8ec; border: 1px solid #f1d7ae; color: #8a5a00; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: .92em; }
+.da-inviare.urgente { background: #fdecec; border-color: #f3b9b9; color: #9b1c1c; }
+.giorni-da-inviare { display: flex; flex-wrap: wrap; gap: 6px; }
+.giorni-da-inviare button { border: 1px solid currentColor; background: #fff; color: inherit; border-radius: 999px; padding: 5px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+/* Correzione di un invio */
+.correzione { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #fff8ec; border: 1px solid #f1d7ae; color: #8a5a00; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: .92em; }
+.link-correggi { background: none; border: 0; padding: 0 0 10px; color: #0f6b6b; font: inherit; font-size: .9em; text-decoration: underline; cursor: pointer; display: block; }
+#lista-correzioni { margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; font-size: .92em; }
+.voce-correzione { text-align: left; background: #fff; border: 1px solid #d8e2e2; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; font: inherit; }
+.voce-correzione small { color: #5b6b6b; }
+#esito #correggi-invio { margin-right: 8px; }
 /* Consegna attrezzi in tre passi */
 .cs-da-firmare { border: 1px solid #f1d7ae; background: #fff8ec; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; display: flex; flex-direction: column; gap: 2px; }
 .cs-da-firmare small { color: #8a5a00; }
@@ -2024,7 +2036,14 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
         <button type="button" id="vista-mio-abb" aria-pressed="false"><span class="icona-scheda" data-icona="abbigliamento" aria-hidden="true"></span><span>Abbigliamento</span></button>
         <button type="button" id="vista-miei-msg" aria-pressed="false" hidden><span class="icona-scheda" data-icona="messaggi" aria-hidden="true"></span><span>Messaggi<span class="badge-scheda" id="badge-msg" hidden></span></span></button>
       </nav>
+      <div class="da-inviare" id="banner-da-inviare" hidden></div>
+      <div class="correzione" id="banner-correzione" hidden>
+        <span id="testo-correzione">Stai correggendo un invio.</span>
+        <button type="button" class="azione" id="annulla-correzione">Annulla</button>
+      </div>
       <div class="campo" id="campo-data">
+        <button type="button" class="link-correggi" id="apri-correzioni">✎ Hai sbagliato? Correggi un invio dei giorni scorsi</button>
+        <div id="lista-correzioni" hidden></div>
         <label for="data">Data del turno</label>
         <input id="data" type="date">
         <div class="campo-stab" id="campo-stab">
@@ -2035,7 +2054,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
           </div>
         </div>
         <div class="campo-stab" id="campo-turno">
-          <span class="etichetta-stab">Turno</span>
+          <span class="etichetta-stab">Turno di questo giorno <small>(sceglilo ogni volta)</small></span>
           <div class="chip-tipi" id="scelta-turno">
             <button type="button" class="chip" data-turno="6-14" aria-pressed="false">6–14</button>
             <button type="button" class="chip" data-turno="14-22" aria-pressed="false">14–22</button>
@@ -2376,8 +2395,9 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 
   <section id="esito" class="scheda esito" hidden>
     <h2>Compilazione inviata</h2>
-    <p>Grazie. Per correggere un dato avvisa il capo reparto.</p>
+    <p>Grazie. Hai sbagliato qualcosa? Premi «Correggi» e rimandalo: vale quello nuovo.</p>
     <ul id="esito-righe"></ul>
+    <button class="azione" id="correggi-invio" type="button">✎ Correggi</button>
     <button class="nuova" id="nuova" type="button">Nuova compilazione</button>
   </section>
 </main>
@@ -2397,7 +2417,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2549,7 +2569,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'dffd92c1bf';
+var VERSIONE_PAGINA = '73ea37dcb6';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -12313,6 +12333,8 @@ function saluto(chi) {
         $('operatore-attivo').hidden = false;
         $('viste-operatore').hidden = false;
         disegnaAttivita(r.attivita);
+        lavoroMancante = (r.attivita && r.attivita.length && r.lavoro) ? r.lavoro : null;
+        mostraDaInviare();
         mostraEsiti(r.esiti || []);
         // I messaggi dei capi (a lui e alla sua squadra) in una scheda sua; chi è tra i capi dei messaggi li scrive anche.
         if (!$('vista-messaggi')) avviaMessaggiMiei(pin);
@@ -12422,17 +12444,23 @@ function saluto(chi) {
     var b = document.querySelector('#scelta-turno [aria-pressed=true]');
     return b ? b.dataset.turno : '';
   }
+  // Il turno cambia: si sceglie ogni giorno. Resta scelto solo per la stessa data (per un secondo invio dello stesso turno).
+  function rimettiTurno() {
+    var salvato = {};
+    try { salvato = JSON.parse(localStorage.getItem('turno-del-giorno') || '{}') || {}; } catch (e) { salvato = {}; }
+    var t = salvato.data && salvato.data === $('data').value ? salvato.turno : '';
+    document.querySelectorAll('#scelta-turno button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.turno === t ? 'true' : 'false'); });
+  }
   (function () {
-    var salvato = '';
-    try { salvato = localStorage.getItem('turno') || ''; } catch (e) { salvato = ''; }
     document.querySelectorAll('#scelta-turno button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.dataset.turno === salvato ? 'true' : 'false');
       b.addEventListener('click', function () {
         document.querySelectorAll('#scelta-turno button').forEach(function (y) { y.setAttribute('aria-pressed', y === b ? 'true' : 'false'); });
         $('campo-turno').classList.remove('campo-mancante');
-        try { localStorage.setItem('turno', b.dataset.turno); } catch (e) {}
+        try { localStorage.setItem('turno-del-giorno', JSON.stringify({ data: $('data').value, turno: b.dataset.turno })); } catch (e) {}
       });
     });
+    $('data').addEventListener('change', rimettiTurno);
+    rimettiTurno();
   })();
   (function () {
     var salvato = '';
@@ -12447,7 +12475,128 @@ function saluto(chi) {
     });
   })();
 
-  function mostraEsito(dati) {
+  // ----- Sollecito: chi non ha inviato il lavoro lo vede in cima al modulo (e nel numerino sull'icona) -----
+  var lavoroMancante = null;
+  var giorniSett = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  function giornoLungo(iso) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12); return giorniSett[d.getDay()] + ' ' + p[2] + '/' + p[1]; }
+  function quantiDaInviare() {
+    if (!lavoroMancante) return 0;
+    return lavoroMancante.mancano.length + (!lavoroMancante.oggiInviato && new Date().getHours() >= 12 ? 1 : 0);
+  }
+  function segnaInviato(data) {
+    if (!lavoroMancante) return;
+    lavoroMancante.mancano = lavoroMancante.mancano.filter(function (d) { return d !== data; });
+    if (data === lavoroMancante.oggi) lavoroMancante.oggiInviato = true;
+    mostraDaInviare();
+  }
+  function mostraDaInviare() {
+    var box = $('banner-da-inviare');
+    box.textContent = '';
+    var m = lavoroMancante;
+    var oggiDaFare = m && !m.oggiInviato && new Date().getHours() >= 12;
+    box.hidden = !m || (!m.mancano.length && !oggiDaFare);
+    if (box.hidden) { aggiornaBadgeApp(); return; }
+    box.classList.toggle('urgente', m.mancano.length > 0);
+    var t = document.createElement('strong');
+    t.textContent = m.mancano.length
+      ? (m.mancano.length === 1 ? '⚠️ Non hai inviato il lavoro di un giorno' : '⚠️ Non hai inviato il lavoro di ' + m.mancano.length + ' giorni')
+      : '⏰ Ricordati di inviare il lavoro di oggi prima di andare via';
+    box.appendChild(t);
+    if (m.mancano.length) {
+      var p = document.createElement('span');
+      p.textContent = 'Tocca il giorno per compilarlo:';
+      box.appendChild(p);
+      var giorni = document.createElement('div');
+      giorni.className = 'giorni-da-inviare';
+      m.mancano.forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = giornoLungo(d);
+        b.addEventListener('click', function () {
+          $('data').value = d;
+          $('data').dispatchEvent(new Event('change'));
+          modificato();
+          $('campo-data').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+        giorni.appendChild(b);
+      });
+      box.appendChild(giorni);
+    }
+    aggiornaBadgeApp();
+  }
+
+  // Il numerino sull'icona dell'app (telefono con l'app sulla schermata Home): le cose da fare,
+  // cioè i numeri rossi delle schede più il lavoro da inviare. Dove il telefono non lo permette, non succede niente.
+  var ultimoBadgeApp = -1;
+  function aggiornaBadgeApp() {
+    if (!('setAppBadge' in navigator)) return;
+    var n = quantiDaInviare(), visti = {};
+    document.querySelectorAll('button[id^="vista-"]').forEach(function (b) {
+      if (b.hidden || b.closest('[hidden]')) return;
+      var badge = b.querySelector('.badge-scheda');
+      if (!badge || badge.hidden) return;
+      var k = badge.id || b.id;
+      if (visti[k]) return;
+      visti[k] = true;
+      n += parseInt(badge.textContent, 10) || 0;
+    });
+    if (n === ultimoBadgeApp) return;
+    ultimoBadgeApp = n;
+    try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(function () {}); } catch (e) {}
+    // Il conto da cui riparte il service worker quando arriva una notifica.
+    try { caches.open('ld-numerino').then(function (c) { return c.put('n', new Response(String(n))); }).catch(function () {}); } catch (e) {}
+  }
+  setInterval(aggiornaBadgeApp, 5000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { ultimoBadgeApp = -1; aggiornaBadgeApp(); } });
+
+  // ----- Correzione di un invio -----
+  var correggendo = null, ultimoInvio = null;
+  var it = function (d) { var p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d; };
+  function apriCorrezione(id, data) {
+    correggendo = id;
+    idCompilazione = nuovoId();
+    $('testo-correzione').textContent = 'Stai correggendo l\'invio del ' + it(data) + ': sistema i dati e premi Invia. Vale quello nuovo, il vecchio si cancella.';
+    $('banner-correzione').hidden = false;
+    $('lista-correzioni').hidden = true;
+  }
+  function chiudiCorrezione() {
+    correggendo = null;
+    $('banner-correzione').hidden = true;
+  }
+  // Rimette nel modulo un invio dei giorni scorsi.
+  function caricaCompilazione(c) {
+    $('data').value = c.data;
+    var premi = function (sel, attr, val) {
+      // Senza valore (invii vecchi senza turno) non resta scelto niente: si sceglie di nuovo.
+      document.querySelectorAll(sel + ' button').forEach(function (b) { b.setAttribute('aria-pressed', val && b.dataset[attr] === val ? 'true' : 'false'); });
+    };
+    premi('#scelta-stab', 'stab', c.stabilimento);
+    premi('#scelta-turno', 'turno', c.turno);
+    $('note').value = c.note || '';
+    var usate = 0;
+    document.querySelectorAll('#attivita .blocco').forEach(function (b) {
+      var sue = c.righe.filter(function (r) { return r.commessa === b.dataset.commessa && r.attivita === b.dataset.attivita; });
+      var zona = b.querySelector('.righe'), conOre = !b.classList.contains('senza-ore');
+      var conFinita = !!zona.querySelector('.finita');
+      zona.textContent = '';
+      b.querySelector('.lavorazione').value = sue.length ? sue[0].lavorazione : '';
+      (sue.length ? sue : [null]).forEach(function (r) {
+        var riga = creaRiga(zona, conOre, conFinita);
+        if (!r) return;
+        riga.querySelector('.seriale').value = r.seriale;
+        if (conOre && riga.querySelector('.ore')) riga.querySelector('.ore').value = r.ore ? formatta(r.ore) : '';
+        if (riga.querySelector('.finita')) riga.querySelector('.finita').checked = !!r.finita;
+      });
+      usate += sue.length;
+    });
+    aggiornaTotali();
+    apriCorrezione(c.id, c.data);
+    if (usate < c.righe.length) mostraAvviso('avviso', 'Alcune righe di questo invio sono di attività che non hai più assegnate: se le rimandi così, si cancellano. Se servono, chiedi al capo reparto.');
+    window.scrollTo(0, 0);
+  }
+
+  function mostraEsito(dati, corretto) {
+    $('esito').querySelector('h2').textContent = corretto ? 'Correzione inviata' : 'Compilazione inviata';
     var lista = $('esito-righe');
     lista.textContent = '';
     dati.righe.forEach(function (r) {
@@ -12890,6 +13039,7 @@ function saluto(chi) {
     $('viste-operatore').classList.add('schede-capo');
 
     $('data').value = dataTurno();
+    rimettiTurno();
     $('data').max = oggi();
 
     $('esci').addEventListener('click', esci);
@@ -12956,22 +13106,66 @@ function saluto(chi) {
         bottone.disabled = false;
         bottone.textContent = 'Invia';
       };
-      google.script.run
+      var corr = correggendo;
+      var run = google.script.run
         .withSuccessHandler(function () {
           fine();
-          mostraEsito(dati);
+          ultimoInvio = dati.id;
+          chiudiCorrezione();
+          segnaInviato(dati.data);
+          mostraEsito(dati, !!corr);
         })
         .withFailureHandler(function (err) {
           fine();
           mostraAvviso('avviso', 'Invio non riuscito, i dati sono ancora qui: riprova. Dettaglio: ' + err.message);
-        })
-        .inviaCompilazione(dati);
+        });
+      if (corr) run.correggiCompilazione(dati, corr); else run.inviaCompilazione(dati);
+    });
+
+    // Correggere un invio: quello appena mandato (i dati sono ancora nel modulo) o uno dei giorni scorsi.
+    $('correggi-invio').addEventListener('click', function () {
+      if (!ultimoInvio) return;
+      apriCorrezione(ultimoInvio, $('data').value);
+      $('esito').hidden = true;
+      $('modulo').hidden = false;
+      window.scrollTo(0, 0);
+    });
+    $('annulla-correzione').addEventListener('click', function () { chiudiCorrezione(); });
+    $('apri-correzioni').addEventListener('click', function () {
+      var box = $('lista-correzioni');
+      if (!box.hidden) { box.hidden = true; return; }
+      box.hidden = false;
+      box.textContent = 'Carico i tuoi invii…';
+      google.script.run.withSuccessHandler(function (elenco) {
+        box.textContent = '';
+        if (!elenco.length) { box.textContent = 'Nessun invio negli ultimi 7 giorni.'; return; }
+        var p = document.createElement('p');
+        p.className = 'spiega';
+        p.textContent = 'Tocca l\'invio da correggere: torna nel modulo, lo sistemi e premi Invia.';
+        box.appendChild(p);
+        elenco.forEach(function (c) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'voce-correzione';
+          var tot = c.righe.reduce(function (t, r) { return t + (Number(r.ore) || 0); }, 0);
+          var forte = document.createElement('strong');
+          forte.textContent = it(c.data) + (c.turno ? ' · turno ' + c.turno.replace('-', '–') : '') + (tot ? ' · ' + formatta(tot) + ' h' : '');
+          var piccolo = document.createElement('small');
+          piccolo.textContent = c.righe.map(function (r) { return r.seriale + (r.finita ? ' (finita)' : ''); }).join(', ');
+          b.appendChild(forte); b.appendChild(piccolo);
+          b.addEventListener('click', function () { caricaCompilazione(c); });
+          box.appendChild(b);
+        });
+      }).withFailureHandler(function (e) { box.textContent = e.message; }).mieCompilazioni(pinOperatore);
     });
 
     $('nuova').addEventListener('click', function () {
+      chiudiCorrezione();
+      ultimoInvio = null;
       idCompilazione = nuovoId();
       $('note').value = '';
       $('data').value = dataTurno();
+      rimettiTurno();
       $('esito').hidden = true;
       $('modulo').hidden = false;
       if (perCapo) {
