@@ -56,6 +56,16 @@
   .riga label { font-size: 13px; margin: 0; }
   .riga input, .riga select.seriale { margin-top: 4px; }
   .tr-unisci, .tr-nuovo { margin: 8px 0; }
+  .tr-pillole { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .tr-pillola { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer;
+    background: rgba(255, 255, 255, .82); color: var(--primario); border: 1px solid rgba(44, 122, 123, .28); box-shadow: 0 1px 3px rgba(16, 41, 44, .08); transition: transform .12s; }
+  .tr-pillola:active { transform: scale(.96); }
+  .tr-pillola.principale { background: var(--primario); color: #fff; border-color: var(--primario); }
+  .tr-pil-ic { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(44, 122, 123, .12); font-size: 14px; line-height: 1; }
+  .tr-pillola.principale .tr-pil-ic { background: rgba(255, 255, 255, .22); font-size: 18px; }
+  .tr-foglio { display: block; }
+  .tr-foglio .tr-ore-ordine.nel-foglio { background: transparent; border: 0; padding: 0; margin: 0; }
+  .tr-foglio .tr-ore-ordine.nel-foglio > summary { display: none; }
   .tr-elimina { margin: 4px 0 8px; color: #b3261e; }
   .tr-unisci-form, .tr-nuovo-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
   .tr-unisci-form select, .tr-nuovo-form select, .tr-nuovo-form input { width: auto; flex: 1 1 140px; }
@@ -2677,7 +2687,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '0e8b47b4d9';
+var VERSIONE_PAGINA = '687ed1f30d';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7686,7 +7696,7 @@ function saluto(chi) {
     var boxT = $('lavori-treni');
     if (CONFIG.sezione && CONFIG.sezione.reparto !== 'Verniciatura') return;   // solo capo cantiere e Verniciatura
     boxT.hidden = false;
-    var treni = null, datiTreni = {}, ft = { q: '', stato: '', commessa: '', aperto: '', archivio: false };
+    var treni = null, chiudiFoglioT = null, datiTreni = {}, ft = { q: '', stato: '', commessa: '', aperto: '', archivio: false };
     // Il modulo per un lavoro extra: attività di Verniciatura, descrizione, ore, data, chi l'ha fatto.
     var formExtra = function (padre, commessa, treno) {
       var f = nuovo('div', 'tr-extra-form', null, padre);
@@ -7804,35 +7814,51 @@ function saluto(chi) {
         var bt = bottone(seg, o[1], '', function () { ft.archivio = o[0]; ft.stato = ''; disegnaTreni(); });
         bt.setAttribute('aria-pressed', String(ft.archivio === o[0]));
       });
-      if (datiTreni.puoOre && !ft.archivio) formOre(boxT);
-      if (datiTreni.puoExtra && !ft.archivio) {
-        var nuovoEx = nuovo('details', 'tr-extra tr-extra-nuovo', null, boxT);
-        nuovo('summary', '', '⭐ + Lavoro extra su un treno', nuovoEx);
-        formExtra(nuovoEx, '', '');
-      }
-      // I treni nuovi: i dipendenti li scelgono da questo elenco (non li scrivono più a mano).
-      if (datiTreni.puoChiudere && !ft.archivio && (datiTreni.commesseTreno || []).length) {
-        var nt = nuovo('details', 'tr-extra tr-nuovo', null, boxT);
-        nuovo('summary', '', '🚆 + Nuovo treno', nt);
-        nuovo('p', 'spiega piccola', 'I dipendenti scelgono il treno da un elenco: un treno nuovo aggiungilo qui prima che ci lavorino.', nt);
-        var ntf = nuovo('div', 'tr-nuovo-form', null, nt);
-        var ntc = document.createElement('select');
-        nuovo('option', '', 'Commessa…', ntc).value = '';
-        datiTreni.commesseTreno.forEach(function (cm) { nuovo('option', '', cm, ntc).value = cm; });
-        if (datiTreni.commesseTreno.length === 1) ntc.value = datiTreni.commesseTreno[0];
-        ntf.appendChild(ntc);
-        var ntn = document.createElement('input'); ntn.placeholder = 'N° treno (es. 114)'; ntn.maxLength = 40; ntn.autocapitalize = 'characters'; ntf.appendChild(ntn);
-        var ntEl = nuovo('small', 'tr-elenco-nomi', '', nt);
-        var mostraEl = function () {
-          var el = (datiTreni.elencoTreni || {})[ntc.value] || [];
-          ntEl.textContent = ntc.value ? (el.length ? 'Treni già in elenco: ' + el.join(', ') : 'Nessun treno in elenco per questa commessa.') : '';
+      // In cima: i comandi come pulsanti a pillola; ognuno apre il suo modulo in una finestra (dal basso sul telefono).
+      if (chiudiFoglioT) { chiudiFoglioT(); chiudiFoglioT = null; }
+      if (!ft.archivio) {
+        var pil = nuovo('div', 'tr-pillole', null, boxT);
+        var foglio = function (titolo, riempi) {
+          chiudiFoglioT = finestraGuida(titolo, '', function (p) { p.className = 'guida-piede tr-foglio'; riempi(p); });
         };
-        ntc.addEventListener('change', mostraEl); mostraEl();
-        var ntb = bottone(ntf, 'Aggiungi il treno', 'invia', function () {
-          if (!ntc.value) { alert('Scegli la commessa.'); return; }
-          ntb.disabled = true; ntb.textContent = 'Salvo…';
-          google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; disegnaTreni(); })
-            .withFailureHandler(function (e2) { ntb.disabled = false; ntb.textContent = 'Aggiungi il treno'; alert(e2.message); }).aggiungiTreno(cred, ntc.value, ntn.value);
+        var pillola = function (testo, icona, classe, azione) {
+          var bt = bottone(pil, '', 'tr-pillola' + (classe ? ' ' + classe : ''), azione);
+          nuovo('span', 'tr-pil-ic', icona, bt); nuovo('span', '', testo, bt);
+          return bt;
+        };
+        if (datiTreni.puoChiudere && (datiTreni.commesseTreno || []).length) pillola('Nuovo treno', '+', 'principale', function () {
+          foglio('🚆 Nuovo treno', function (padre) {
+            nuovo('p', 'spiega piccola', 'I dipendenti scelgono il treno da un elenco: un treno nuovo aggiungilo qui prima che ci lavorino.', padre);
+            var ntf = nuovo('div', 'tr-nuovo-form', null, padre);
+            var ntc = document.createElement('select');
+            nuovo('option', '', 'Commessa…', ntc).value = '';
+            datiTreni.commesseTreno.forEach(function (cm) { nuovo('option', '', cm, ntc).value = cm; });
+            if (datiTreni.commesseTreno.length === 1) ntc.value = datiTreni.commesseTreno[0];
+            ntf.appendChild(ntc);
+            var ntn = document.createElement('input'); ntn.placeholder = 'N° treno (es. 114)'; ntn.maxLength = 40; ntn.autocapitalize = 'characters'; ntf.appendChild(ntn);
+            var ntEl = nuovo('small', 'tr-elenco-nomi', '', padre);
+            var mostraEl = function () {
+              var el = (datiTreni.elencoTreni || {})[ntc.value] || [];
+              ntEl.textContent = ntc.value ? (el.length ? 'Treni già in elenco: ' + el.join(', ') : 'Nessun treno in elenco per questa commessa.') : '';
+            };
+            ntc.addEventListener('change', mostraEl); mostraEl();
+            var ntb = bottone(ntf, 'Aggiungi il treno', 'invia', function () {
+              if (!ntc.value) { alert('Scegli la commessa.'); return; }
+              ntb.disabled = true; ntb.textContent = 'Salvo…';
+              google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; disegnaTreni(); })
+                .withFailureHandler(function (e2) { ntb.disabled = false; ntb.textContent = 'Aggiungi il treno'; alert(e2.message); }).aggiungiTreno(cred, ntc.value, ntn.value);
+            });
+          });
+        });
+        if (datiTreni.puoExtra) pillola('Lavoro extra', '★', '', function () {
+          foglio('⭐ Lavoro extra su un treno', function (padre) { formExtra(padre, '', ''); });
+        });
+        if (datiTreni.puoOre) pillola('Ore dell\'ordine', '⏱', '', function () {
+          foglio('⚙️ Ore dell\'ordine per treno', function (padre) {
+            formOre(padre);
+            var d0 = padre.querySelector('details.tr-ore-ordine');
+            if (d0) { d0.open = true; d0.classList.add('nel-foglio'); }
+          });
         });
       }
       var f = nuovo('div', 'lav-filtri', null, boxT);
