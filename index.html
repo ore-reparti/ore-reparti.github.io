@@ -2042,7 +2042,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
         <button type="button" class="azione" id="annulla-correzione">Annulla</button>
       </div>
       <div class="campo" id="campo-data">
-        <button type="button" class="link-correggi" id="apri-correzioni">✎ Hai sbagliato? Correggi un invio dei giorni scorsi</button>
+        <button type="button" class="link-correggi" id="apri-correzioni">✎ Hai sbagliato? Correggi il lavoro di oggi o di ieri</button>
         <div id="lista-correzioni" hidden></div>
         <label for="data">Data del turno</label>
         <input id="data" type="date">
@@ -2569,7 +2569,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '73ea37dcb6';
+var VERSIONE_PAGINA = 'd5a31aae64';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -13138,7 +13138,7 @@ function saluto(chi) {
       box.textContent = 'Carico i tuoi invii…';
       google.script.run.withSuccessHandler(function (elenco) {
         box.textContent = '';
-        if (!elenco.length) { box.textContent = 'Nessun invio negli ultimi 7 giorni.'; return; }
+        if (!elenco.length) { box.textContent = 'Nessun invio di oggi o di ieri da correggere. Per i giorni prima chiedi al capo reparto.'; return; }
         var p = document.createElement('p');
         p.className = 'spiega';
         p.textContent = 'Tocca l\'invio da correggere: torna nel modulo, lo sistemi e premi Invia.';
