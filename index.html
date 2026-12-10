@@ -54,7 +54,11 @@
     padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(23, 36, 45, .2);
   }
   .riga label { font-size: 13px; margin: 0; }
-  .riga input { margin-top: 4px; }
+  .riga input, .riga select.seriale { margin-top: 4px; }
+  .tr-unisci, .tr-nuovo { margin: 8px 0; }
+  .tr-unisci-form, .tr-nuovo-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .tr-unisci-form select, .tr-nuovo-form select, .tr-nuovo-form input { width: auto; flex: 1 1 140px; }
+  .tr-elenco-nomi { display: block; margin-top: 6px; color: #5f6b7a; }
   .senza-ore .col-seriale { grid-column: span 2; }
   .tr-segmenti { display: flex; gap: 6px; margin: 4px 0 12px; }
   .tr-segmenti button { flex: 1; }
@@ -2520,7 +2524,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaReport", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareIspezioni", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2672,7 +2676,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '05bc1c2fa3';
+var VERSIONE_PAGINA = '734bd07141';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7701,7 +7705,7 @@ function saluto(chi) {
         var a = att[+sa.value];
         if (!a) { alert('Scegli l\'attività.'); return; }
         ok.disabled = true; ok.textContent = 'Salvo…';
-        google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; ft.aperto = a.commessa + '|' + (treno || String(tr.value).toUpperCase().replace(/^\s*(TRENO|TR\.?|N\.?|N°)\s*/, '').replace(/\s+/g, '')); disegnaTreni(); })
+        google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; ft.aperto = a.commessa + '|' + (treno || String(tr.value).toUpperCase().replace(/^\s*(TRENO|TR\.|TR(?=\s*\d)|N°|N\.|N(?=\s*\d))\s*/, '').replace(/\s+/g, '').replace(/[\/_\\]+/g, '-')); disegnaTreni(); })
           .withFailureHandler(function (e2) { ok.disabled = false; ok.textContent = 'Aggiungi al treno'; alert(e2.message); })
           .aggiungiExtra(cred, { commessa: a.commessa, attivita: a.nome, treno: treno || tr.value, descrizione: de.value, ore: or.value, data: da.value, chi: chi.value });
       });
@@ -7804,6 +7808,31 @@ function saluto(chi) {
         var nuovoEx = nuovo('details', 'tr-extra tr-extra-nuovo', null, boxT);
         nuovo('summary', '', '⭐ + Lavoro extra su un treno', nuovoEx);
         formExtra(nuovoEx, '', '');
+      }
+      // I treni nuovi: i dipendenti li scelgono da questo elenco (non li scrivono più a mano).
+      if (datiTreni.puoChiudere && !ft.archivio && (datiTreni.commesseTreno || []).length) {
+        var nt = nuovo('details', 'tr-extra tr-nuovo', null, boxT);
+        nuovo('summary', '', '🚆 + Nuovo treno', nt);
+        nuovo('p', 'spiega piccola', 'I dipendenti scelgono il treno da un elenco: un treno nuovo aggiungilo qui prima che ci lavorino.', nt);
+        var ntf = nuovo('div', 'tr-nuovo-form', null, nt);
+        var ntc = document.createElement('select');
+        nuovo('option', '', 'Commessa…', ntc).value = '';
+        datiTreni.commesseTreno.forEach(function (cm) { nuovo('option', '', cm, ntc).value = cm; });
+        if (datiTreni.commesseTreno.length === 1) ntc.value = datiTreni.commesseTreno[0];
+        ntf.appendChild(ntc);
+        var ntn = document.createElement('input'); ntn.placeholder = 'N° treno (es. 114)'; ntn.maxLength = 40; ntn.autocapitalize = 'characters'; ntf.appendChild(ntn);
+        var ntEl = nuovo('small', 'tr-elenco-nomi', '', nt);
+        var mostraEl = function () {
+          var el = (datiTreni.elencoTreni || {})[ntc.value] || [];
+          ntEl.textContent = ntc.value ? (el.length ? 'Treni già in elenco: ' + el.join(', ') : 'Nessun treno in elenco per questa commessa.') : '';
+        };
+        ntc.addEventListener('change', mostraEl); mostraEl();
+        var ntb = bottone(ntf, 'Aggiungi il treno', 'invia', function () {
+          if (!ntc.value) { alert('Scegli la commessa.'); return; }
+          ntb.disabled = true; ntb.textContent = 'Salvo…';
+          google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; disegnaTreni(); })
+            .withFailureHandler(function (e2) { ntb.disabled = false; ntb.textContent = 'Aggiungi il treno'; alert(e2.message); }).aggiungiTreno(cred, ntc.value, ntn.value);
+        });
       }
       var f = nuovo('div', 'lav-filtri', null, boxT);
       var q = document.createElement('input'); q.type = 'search'; q.placeholder = 'Numero treno…'; q.value = ft.q; q.className = 'lav-cerca'; f.appendChild(q);
@@ -7919,6 +7948,29 @@ function saluto(chi) {
               }
             });
             if (puoEx) formExtra(bx, x.commessa, x.treno);
+          }
+          // Treni scritti in modo diverso (es. 521/181 e 521-181): il capo cantiere sposta tutto in quello giusto.
+          if (datiTreni.puoUnire) {
+            var altri = ((datiTreni.elencoTreni || {})[x.commessa] || []).concat(treni.filter(function (y) { return y.commessa === x.commessa; }).map(function (y) { return y.treno; }))
+              .filter(function (t, i, a) { return t !== x.treno && a.indexOf(t) === i; }).sort(function (p1, p2) { return p1.localeCompare(p2, 'it', { numeric: true }); });
+            if (altri.length) {
+              var un = nuovo('details', 'tr-unisci', null, card);
+              nuovo('summary', '', '🔀 Unisci a un altro treno', un);
+              nuovo('p', 'spiega piccola', 'Se questo treno è lo stesso di un altro scritto in modo diverso: le ore, i lavori extra e i report passano tutti sul treno scelto, e «' + x.treno + '» sparisce.', un);
+              var unf = nuovo('div', 'tr-unisci-form', null, un);
+              var uns = document.createElement('select');
+              nuovo('option', '', 'Il treno giusto…', uns).value = '';
+              altri.forEach(function (t) { nuovo('option', '', 'Treno ' + t, uns).value = t; });
+              unf.appendChild(uns);
+              var unb = bottone(unf, 'Unisci', 'invia', function () {
+                if (!uns.value) { alert('Scegli il treno giusto.'); return; }
+                if (!confirm('Sposto tutto il treno ' + x.treno + ' di ' + x.commessa + ' dentro il treno ' + uns.value + '?\n\nLe ore, i lavori extra e i report passano su ' + uns.value + ' e «' + x.treno + '» sparisce dall\'elenco.')) return;
+                unb.disabled = true; unb.textContent = 'Unisco…';
+                var dest = uns.value;
+                google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; ft.aperto = x.commessa + '|' + dest; disegnaTreni(); alert('Fatto: ' + (rr.unite || 0) + ' righe di lavoro spostate sul treno ' + dest + '.'); })
+                  .withFailureHandler(function (e2) { unb.disabled = false; unb.textContent = 'Unisci'; alert(e2.message); }).unisciTreni(cred, x.commessa, x.treno, dest);
+              });
+            }
           }
           // Treno finito → archivio; dall'archivio solo il capo cantiere lo riapre.
           var fine = nuovo('div', 'tr-fine', null, card);
@@ -12280,14 +12332,40 @@ function saluto(chi) {
     return etichetta;
   }
 
-  function creaRiga(contenitore, conOre, conFinita) {
+  // Il numero del treno ripulito come fa il server ("Treno 105", "TR105" = "105"; "521/181" = "521-181").
+  function numeroTrenoPulito(v) {
+    return String(v || '').toUpperCase().replace(/^\s*(TRENO|TR\.|TR(?=\s*\d)|N°|N\.|N(?=\s*\d))\s*/, '').replace(/\s+/g, '').replace(/[\/_\\]+/g, '-').trim();
+  }
+  // Mette un valore nel campo del seriale: nella tendina dei treni sceglie il treno uguale (se manca, lo aggiunge da correggere).
+  function mettiSeriale(campo, v) {
+    if (campo.tagName !== 'SELECT') { campo.value = v; return; }
+    var n = numeroTrenoPulito(v);
+    if (!n) { campo.value = ''; return; }
+    if (!Array.prototype.some.call(campo.options, function (o) { return o.value === n; })) {
+      var o = document.createElement('option'); o.value = n; o.textContent = 'Treno ' + n + ' (non in elenco)'; campo.appendChild(o);
+    }
+    campo.value = n;
+  }
+
+  function creaRiga(contenitore, conOre, conFinita, treni) {
     var riga = document.createElement('div');
     riga.className = 'riga';
 
-    var seriale = document.createElement('input');
-    seriale.className = 'seriale';
-    seriale.maxLength = 40;
-    seriale.autocapitalize = 'characters';
+    // Attività a treno: il treno si sceglie dall'elenco dei treni aperti della commessa, non si scrive.
+    var conTreni = Array.isArray(treni);
+    var seriale;
+    if (conTreni) {
+      seriale = document.createElement('select');
+      seriale.className = 'seriale';
+      var vuota = document.createElement('option'); vuota.value = ''; vuota.textContent = treni.length ? 'Scegli il treno…' : 'Nessun treno aperto: chiedi al capo'; seriale.appendChild(vuota);
+      treni.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = 'Treno ' + t; seriale.appendChild(o); });
+      seriale.addEventListener('change', modificato);
+    } else {
+      seriale = document.createElement('input');
+      seriale.className = 'seriale';
+      seriale.maxLength = 40;
+      seriale.autocapitalize = 'characters';
+    }
 
     var rimuovi = document.createElement('button');
     rimuovi.type = 'button';
@@ -12298,12 +12376,12 @@ function saluto(chi) {
       if (contenitore.children.length > 1) {
         riga.remove();
       } else {
-        riga.querySelectorAll('input').forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
+        riga.querySelectorAll('input, select').forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
       }
       modificato();
     });
 
-    riga.appendChild(campoRiga(conOre ? 'Seriale cassa / N° treno' : 'Seriale cassa', seriale, 'col-seriale'));
+    riga.appendChild(campoRiga(conTreni ? 'Treno' : conOre ? 'Seriale cassa / N° treno' : 'Seriale cassa', seriale, 'col-seriale'));
     if (conOre) {
       var ore = document.createElement('input');
       ore.className = 'ore';
@@ -12447,9 +12525,9 @@ function saluto(chi) {
       var riga = Array.prototype.filter.call(righe.children, function (r) {
         var o = r.querySelector('.ore');
         return !r.querySelector('.seriale').value.trim() && !(o && o.value.trim());
-      })[0] || creaRiga(righe, attivita.ore, attivita.cassaFinita);
+      })[0] || creaRiga(righe, attivita.ore, attivita.cassaFinita, attivita.treni);
       var s = riga.querySelector('.seriale'), o = riga.querySelector('.ore'), f = riga.querySelector('.finita');
-      if (x.seriale) { s.value = x.seriale; segna(s); }
+      if (x.seriale) { mettiSeriale(s, x.seriale); segna(s); }
       if (o && x.ore > 0 && x.ore <= 24) { o.value = formatta(x.ore); segna(o); }
       if (f && x.finita) { f.checked = true; segna(f.parentNode); }
     });
@@ -12578,6 +12656,7 @@ function saluto(chi) {
       scheda.className = 'scheda blocco' + (attivita.ore ? '' : ' senza-ore');
       scheda.dataset.commessa = attivita.commessa;
       scheda.dataset.attivita = attivita.nome;
+      scheda._treni = attivita.treni;
       scheda.style.backgroundColor = attivita.colore;
 
       var titolo = document.createElement('h2');
@@ -12624,14 +12703,14 @@ function saluto(chi) {
       var righe = document.createElement('div');
       righe.className = 'righe';
       scheda.appendChild(righe);
-      creaRiga(righe, attivita.ore, attivita.cassaFinita);
+      creaRiga(righe, attivita.ore, attivita.cassaFinita, attivita.treni);
 
       var aggiungi = document.createElement('button');
       aggiungi.type = 'button';
       aggiungi.className = 'aggiungi';
-      aggiungi.textContent = '+ Aggiungi cassa / treno';
+      aggiungi.textContent = attivita.treni ? '+ Aggiungi treno' : '+ Aggiungi cassa / treno';
       aggiungi.addEventListener('click', function () {
-        creaRiga(righe, attivita.ore, attivita.cassaFinita).querySelector('.seriale').focus();
+        creaRiga(righe, attivita.ore, attivita.cassaFinita, attivita.treni).querySelector('.seriale').focus();
       });
       scheda.appendChild(aggiungi);
 
@@ -13152,9 +13231,9 @@ function saluto(chi) {
       zona.textContent = '';
       b.querySelector('.lavorazione').value = sue.length ? sue[0].lavorazione : '';
       (sue.length ? sue : [null]).forEach(function (r) {
-        var riga = creaRiga(zona, conOre, conFinita);
+        var riga = creaRiga(zona, conOre, conFinita, b._treni);
         if (!r) return;
-        riga.querySelector('.seriale').value = r.seriale;
+        mettiSeriale(riga.querySelector('.seriale'), r.seriale);
         if (conOre && riga.querySelector('.ore')) riga.querySelector('.ore').value = r.ore ? formatta(r.ore) : '';
         if (riga.querySelector('.finita')) riga.querySelector('.finita').checked = !!r.finita;
       });
