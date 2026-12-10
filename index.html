@@ -1770,6 +1770,15 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 .rub-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .rub-n { font-size: 14px; font-weight: 600; line-height: 1.2; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .rub-sotto { font-size: 12px; font-weight: 400; color: #7a8a94; line-height: 1.25; }
+.wa-avviso-tit { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; padding: 11px 14px; border-radius: 14px; background: #fff4e5; border: 1px solid #f0b45c; color: #7a4100; font-size: 14.5px; line-height: 1.35; }
+.wa-avviso-tit[hidden] { display: none; }
+.wa-avviso-tit > span:first-child { font-size: 20px; }
+@keyframes rubScuoti { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.rubrica button.rub-riga.rub-scuoti { animation: rubScuoti .25s ease; }
+/* Il titolare: al primo tocco giallo, al secondo rosso; scelto resta rosso. */
+.rubrica button.rub-riga.rub-tit1 { background: #fff6c2 !important; border: 2px solid #e8b800 !important; }
+.rubrica button.rub-riga.rub-tit2 { background: #ffe0dd !important; border: 2px solid #d93025 !important; }
+.rubrica button.rub-riga.rub-titolare.on { background: #ffe0dd !important; border: 2px solid #d93025 !important; }
 .rubrica button.rub-tutti { margin: 10px 2px 0; padding: 0; min-height: 0; border: 0; background: none; color: #2c7a7b; font-size: 14px; font-weight: 700; box-shadow: none; }
 .rub-nota { margin: 8px 2px 0; font-size: 12.5px; color: #7a8a94; }
 .wa-elenco { padding-left: 0 !important; padding-right: 0 !important; }
@@ -2663,7 +2672,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '50450b0668';
+var VERSIONE_PAGINA = '2c6d47b5ec';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -10604,6 +10613,10 @@ function saluto(chi) {
           '<span class="wa-nuovo-t"><span class="wa-t-chiuso">Scrivi</span><span class="wa-t-aperto">Nuovo messaggio</span></span>' +
           '<span class="wa-nuovo-fr" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>';
         var chiaviCapi = d.capi.map(function (c) { return c.chiave; });
+        // Il titolare: per sceglierlo va toccato tre volte (niente messaggi partiti per sbaglio) e non entra in «tutti i capi».
+        var tit = d.capi.filter(function (c) { return c.ruolo === 'Titolare'; })[0] || null;
+        var chiaviTutti = chiaviCapi.filter(function (k) { return !tit || k !== tit.chiave; });
+        var tocchiTit = 0, timerTit = null;
         // Chi è già tra i capi non si ripete tra i dipendenti.
         var dipRub = (d.dipendenti || []).filter(function (p) { return chiaviCapi.indexOf(p.chiave) === -1; });
         var scelta = { capi: [], squadra: '', dipendente: '' };
@@ -10653,7 +10666,8 @@ function saluto(chi) {
           nuovo('span', 'rub-n', nome, tx);
           if (sotto) nuovo('span', 'rub-sotto', sotto, tx);
           r.addEventListener('click', function () { scegli(tipo, chiave); });
-          righe.push({ el: r, g: g.el, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave });
+          if (tit && tipo === 'capo' && chiave === tit.chiave) r.classList.add('rub-titolare');
+          righe.push({ el: r, g: g.el, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave, sotto: r.querySelector('.rub-sotto'), sottoTesto: sotto || '' });
           nomeDi[tipo + ':' + chiave] = nome;
         };
         var icoGruppo = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.6c2.6.2 4.8 2 4.8 4.9"/></svg>';
@@ -10675,10 +10689,18 @@ function saluto(chi) {
           dipRub.forEach(function (p) { riga(gD, p.nome, p.ruolo || '', 'dip', p.chiave); });
         }
         schedeRub.hidden = gruppi.length < 2;
+        var avvisoTit = nuovo('div', 'wa-avviso-tit', null, bs);
+        avvisoTit.setAttribute('role', 'alert');
+        avvisoTit.hidden = true;
         var spiega = nuovo('p', 'spiega piccola', '', bs);
         var vuota = function () { return !scelta.capi.length && !scelta.squadra && !scelta.dipendente; };
         var segna = function () {
-          var tutti = scelta.capi.length === chiaviCapi.length && chiaviCapi.length > 1;
+          var senzaTit = scelta.capi.filter(function (k) { return !tit || k !== tit.chiave; });
+          var tutti = senzaTit.length === chiaviTutti.length && chiaviTutti.length > 1;
+          var conTit = !!tit && scelta.capi.indexOf(tit.chiave) !== -1;
+          avvisoTit.hidden = !conTit;
+          if (conTit) avvisoTit.innerHTML = '<span aria-hidden="true">⚠️</span><span>Stai scrivendo a <b></b>: il messaggio arriva a lui.</span>';
+          if (conTit) avvisoTit.querySelector('b').textContent = tit.nome;
           righe.forEach(function (x) {
             var on = x.tipo === 'capo' ? scelta.capi.indexOf(x.chiave) !== -1
               : x.tipo === 'squadra' ? scelta.squadra === x.chiave : scelta.dipendente === x.chiave;
@@ -10698,8 +10720,10 @@ function saluto(chi) {
             e.addEventListener('click', togli);
           };
           if (vuota()) nuovo('span', 'rub-vuoto', 'tocca un nome qui sotto', aChi);
-          else if (tutti) etichetta('Tutti i capi', function () { scelta.capi = []; segna(); });
-          else scelta.capi.forEach(function (k) { etichetta(nomeDi['capo:' + k] || k, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== k; }); segna(); }); });
+          else if (tutti) {
+            etichetta('Tutti i capi', function () { scelta.capi = scelta.capi.filter(function (x) { return tit && x === tit.chiave; }); segna(); });
+            if (conTit) etichetta(tit.nome, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== tit.chiave; }); segna(); });
+          } else scelta.capi.forEach(function (k) { etichetta(nomeDi['capo:' + k] || k, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== k; }); segna(); }); });
           if (scelta.squadra) etichetta('Squadra ' + scelta.squadra, function () { scelta.squadra = ''; segna(); });
           if (scelta.dipendente) etichetta(nomeDi['dip:' + scelta.dipendente] || scelta.dipendente, function () { scelta.dipendente = ''; segna(); });
           spiega.textContent = scelta.squadra
@@ -10711,7 +10735,28 @@ function saluto(chi) {
         var scegli = function (tipo, chiave) {
           if (tipo === 'capo' || tipo === 'tutti') {
             scelta.squadra = scelta.dipendente = '';
-            if (tipo === 'tutti') scelta.capi = scelta.capi.length === chiaviCapi.length ? [] : chiaviCapi.slice();
+            var tieniTit = !!tit && scelta.capi.indexOf(tit.chiave) !== -1;
+            if (tipo === 'tutti') {
+              var giaTutti = chiaviTutti.every(function (k) { return scelta.capi.indexOf(k) !== -1; });
+              scelta.capi = (giaTutti ? [] : chiaviTutti.slice()).concat(tieniTit ? [tit.chiave] : []);
+            } else if (tit && chiave === tit.chiave && !tieniTit) {
+              // Tre tocchi per sceglierlo: i primi due avvisano soltanto.
+              tocchiTit++;
+              clearTimeout(timerTit);
+              var rT = righe.filter(function (x) { return x.tipo === 'capo' && x.chiave === tit.chiave; })[0];
+              if (tocchiTit < 3) {
+                if (rT && rT.sotto) rT.sotto.textContent = 'Tocca ancora ' + (3 - tocchiTit) + (3 - tocchiTit === 1 ? ' volta' : ' volte');
+                if (rT) {
+                  rT.el.classList.remove('rub-scuoti', 'rub-tit1', 'rub-tit2'); void rT.el.offsetWidth;
+                  rT.el.classList.add('rub-scuoti', tocchiTit === 1 ? 'rub-tit1' : 'rub-tit2');
+                }
+                timerTit = setTimeout(function () { tocchiTit = 0; if (rT) { rT.el.classList.remove('rub-tit1', 'rub-tit2'); if (rT.sotto) rT.sotto.textContent = rT.sottoTesto; } }, 3000);
+                return;
+              }
+              tocchiTit = 0;
+              if (rT) { rT.el.classList.remove('rub-tit1', 'rub-tit2'); if (rT.sotto) rT.sotto.textContent = rT.sottoTesto; }
+              scelta.capi = scelta.capi.concat(chiave);
+            }
             else scelta.capi = scelta.capi.indexOf(chiave) !== -1 ? scelta.capi.filter(function (x) { return x !== chiave; }) : scelta.capi.concat(chiave);
           } else if (tipo === 'squadra') {
             scelta = { capi: [], squadra: scelta.squadra === chiave ? '' : chiave, dipendente: '' };
