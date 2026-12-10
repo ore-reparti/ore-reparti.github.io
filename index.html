@@ -2672,7 +2672,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '2c6d47b5ec';
+var VERSIONE_PAGINA = '05bc1c2fa3';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -10671,10 +10671,11 @@ function saluto(chi) {
           nomeDi[tipo + ':' + chiave] = nome;
         };
         var icoGruppo = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.6c2.6.2 4.8 2 4.8 4.9"/></svg>';
-        var gC = gruppo('capi', 'Capi', 'Puoi sceglierne più di uno.');
+        var gC = gruppo('capi', 'Capi', 'Tocca i capi a cui scrivere, uno per uno: puoi sceglierne più di uno.');
         d.capi.forEach(function (c) { riga(gC, c.nome, c.ruolo || '', 'capo', c.chiave); });
         var tuttiCapi = null;
-        if (d.capi.length > 1) {
+        // «Scegli tutti i capi» non c'è più: i capi si scelgono uno per uno.
+        if (false) {
           tuttiCapi = nuovo('button', 'rub-tutti', 'Scegli tutti i capi', null);
           tuttiCapi.type = 'button';
           gC.el.insertBefore(tuttiCapi, gC.nota);
@@ -10696,7 +10697,7 @@ function saluto(chi) {
         var vuota = function () { return !scelta.capi.length && !scelta.squadra && !scelta.dipendente; };
         var segna = function () {
           var senzaTit = scelta.capi.filter(function (k) { return !tit || k !== tit.chiave; });
-          var tutti = senzaTit.length === chiaviTutti.length && chiaviTutti.length > 1;
+          var tutti = false;
           var conTit = !!tit && scelta.capi.indexOf(tit.chiave) !== -1;
           avvisoTit.hidden = !conTit;
           if (conTit) avvisoTit.innerHTML = '<span aria-hidden="true">⚠️</span><span>Stai scrivendo a <b></b>: il messaggio arriva a lui.</span>';
