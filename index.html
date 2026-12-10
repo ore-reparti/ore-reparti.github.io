@@ -1104,7 +1104,7 @@
     html.pagina-avanzamenti #avanzamenti-carp:not([hidden]) { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 28px; align-items: start; overflow: visible; }
     html.pagina-avanzamenti #av-schede:not([hidden]) { grid-column: 1; position: sticky; top: 96px; margin: 0; display: flex; flex-direction: column; gap: 6px !important;
       padding: 10px !important; overflow: visible; border-radius: 22px !important; }
-    html.pagina-avanzamenti #cornice-avanzamenti { grid-column: 2; }
+    html.pagina-avanzamenti #cornice-avanzamenti { grid-column: 2; } html.pagina-avanzamenti #av-messaggi { grid-column: 2; }
     html.pagina-avanzamenti #av-schede button:not(#_) { flex: none; min-height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: flex-start; gap: 12px;
       border-radius: 14px !important; font-size: 15px; text-align: left; }
     html.pagina-avanzamenti #av-schede button:not([aria-pressed=true]):not(#_) { background: transparent !important; border-color: transparent !important; }
@@ -1706,6 +1706,40 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 .wa-nuovo > summary { cursor: pointer; font-weight: 700; font-size: 16px; color: #2c7a7b; list-style: none; }
 .wa-nuovo > summary::-webkit-details-marker { display: none; }
 .wa-nuovo[open] > summary { margin-bottom: 8px; }
+/* «Nuovo messaggio» come un tasto, e la rubrica a gruppi per scegliere a chi. */
+.wa-nuovo > summary.wa-nuovo-tasto { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%); color: #fff; font-size: 15px; font-weight: 700; }
+.wa-nuovo-ic { display: flex; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .22); align-items: center; justify-content: center; }
+.wa-nuovo-t { flex: 1; }
+.wa-nuovo-fr { display: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .22); align-items: center; justify-content: center; }
+.wa-nuovo[open] .wa-nuovo-fr { display: flex; }
+.wa-t-aperto, .wa-nuovo[open] .wa-t-chiuso { display: none; }
+.wa-nuovo[open] .wa-t-aperto { display: inline; }
+/* Chiuso: niente riquadro, solo il tasto tondo che resta sopra la barra in basso. */
+.wa-nuovo:not([open]) { display: none !important; }
+.wa-pill { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; gap: 8px; min-height: 0; padding: 13px 20px 13px 16px; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, #2c7a7b 0%, #38a3a5 100%); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 10px 24px rgba(20, 70, 72, .35), 0 2px 6px rgba(20, 70, 72, .2); }
+.wa-pill[hidden] { display: none; }
+.wa-pill .wa-nuovo-ic { width: auto; height: auto; background: none; }
+.wa-pill:active { transform: scale(.96); }
+@media (min-width: 900px) { .wa-pill { right: 32px; bottom: 32px; } }
+.rubrica { border: 1px solid #e3e8ea; border-radius: 14px; background: #fff; overflow: hidden; margin-bottom: 10px; }
+.rub-a { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #eceff2; min-height: 44px; box-sizing: border-box; }
+.rub-a-et { color: #5a6b76; font-weight: 600; }
+.rub-vuoto { color: #8e9aa3; font-size: 14px; }
+.rub-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 0; border-radius: 999px; background: #e1f2f2; color: #1b5e5f; font-size: 13.5px; font-weight: 600; }
+.rub-x { font-size: 16px; line-height: 1; opacity: .7; }
+.rubrica input.rub-cerca { display: block; width: calc(100% - 20px); margin: 10px; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; border: 1px solid #dfe5e8; background: #f6f8f9; font-size: 15px; }
+.rub-lista { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.rub-titolo { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px 4px; background: #f6f8f9; font-size: 12.5px; font-weight: 700; color: #3c4f58; text-transform: uppercase; letter-spacing: .04em; }
+.rub-nota { font-size: 11.5px; font-weight: 500; color: #8e9aa3; text-transform: none; letter-spacing: 0; }
+.rub-riga { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px; border: 0; border-top: 1px solid #f0f2f4; background: #fff; text-align: left; color: inherit; font: inherit; border-radius: 0; }
+.rub-riga.on { background: #eef8f8; }
+.rub-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
+.rub-av.rub-tutti, .rub-av.rub-squadra { background: #5a6b76; }
+.rub-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 15px; font-weight: 600; }
+.rub-sotto { font-size: 12.5px; font-weight: 400; color: #7a8a94; }
+.rub-spunta { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #c5d0d5; box-sizing: border-box; }
+.rub-riga.on .rub-spunta { border-color: #2c7a7b; background: #2c7a7b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
 .wa-elenco { padding-left: 0 !important; padding-right: 0 !important; }
 .wa-elenco > h3, .wa-elenco > .spiega { padding: 0 14px; }
 .wa-filtri { display: flex; gap: 18px; padding: 0 14px; border-bottom: 1px solid #e5e5ea; margin: 4px 0 0; overflow-x: auto; }
@@ -2595,7 +2629,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'dbf1919338';
+var VERSIONE_PAGINA = 'd01dc77edf';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5100,6 +5134,48 @@ function saluto(chi) {
     disegna();
     new MutationObserver(disegna).observe(nav, { subtree: true, childList: true, attributes: true, characterData: true });
   }
+  // Pagina dei soli Avanzamenti: «Messaggi» in fondo alla barra delle sue schede. Aperta, prende il posto degli avanzamenti.
+  var msgAv = null;
+  function avviaMessaggiAvanzamenti(pin) {
+    var carp = $('avanzamenti-carp'), cornice = $('cornice-avanzamenti');
+    var box = document.createElement('div');
+    box.id = 'av-messaggi';
+    box.hidden = true;
+    carp.appendChild(box);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'av-tasto-msg';
+    b.innerHTML = '<span class="ic-tab">' + svgIcona('messaggi') + '</span><span class="et-lunga">Messaggi</span><span class="et-corta">Messaggi</span>';
+    var badge = nuovo('span', 'conta', null, b);
+    badge.hidden = true;
+    var aperti = false;
+    var mostra = function (si) {
+      aperti = si;
+      box.hidden = !si;
+      cornice.style.display = si ? 'none' : '';
+      b.setAttribute('aria-pressed', si ? 'true' : 'false');
+      var barra = $('av-schede');
+      if (barra) barra.querySelectorAll('button').forEach(function (x) { if (x !== b) x.setAttribute('aria-pressed', si ? 'false' : (x.dataset.vero || 'false')); });
+      if (si) { msgAv.ricarica(true); window.scrollTo(0, 0); }
+    };
+    b.addEventListener('click', function () { if (!aperti) mostra(true); });
+    // La barra si ridisegna da sola: il tasto si rimette in fondo; un clic sulle altre schede chiude i messaggi.
+    var attacca = function () {
+      var barra = $('av-schede');
+      if (!barra) return;
+      barra.querySelectorAll('button').forEach(function (x) {
+        if (x === b || x.dataset.msgAv) return;
+        x.dataset.msgAv = '1';
+        x.dataset.vero = x.getAttribute('aria-pressed') || 'false';
+        if (aperti) x.setAttribute('aria-pressed', 'false');
+        x.addEventListener('click', function () { if (aperti) mostra(false); });
+      });
+      if (barra.lastElementChild !== b) barra.appendChild(b);
+    };
+    attacca();
+    new MutationObserver(function () { attacca(); }).observe(carp, { subtree: true, childList: true });
+    msgAv = avviaMessaggi({ avanzamenti: true, pin: pin }, box, { badge: badge, soloSeVisto: true });
+  }
   // opz.avCred: per chi entra solo negli avanzamenti il suo PIN degli avanzamenti; opz.primi: i dati già chiesti all'accesso.
   function avviaAvanzamenti(cred, opz) {
     opz = opz || {};
@@ -6212,6 +6288,9 @@ function saluto(chi) {
     apriModificaReport = function (r) {
       var i = attivitaPagina.map(function (a) { return a.commessa + '|' + a.nome; }).indexOf(r.commessa + '|' + r.attivita);
       if (i === -1) { avvisoReport('Questa attività non è in questa pagina.'); return; }
+      // Il modulo sta nella sottoscheda «Carica un report»: se si è in «Ispezioni per treno» resterebbe nascosto.
+      var sbCarica = document.querySelector('#sotto-schede button[data-sotto="carica"]');
+      if (sbCarica && sbCarica.getAttribute('aria-pressed') !== 'true') sbCarica.click();
       modificaReport = { id: r.id, squadra: r.squadra || [] };
       sel.value = String(i);
       sel.disabled = true;
@@ -6753,6 +6832,8 @@ function saluto(chi) {
           saluto(persona ? persona.titolo : CONFIG.sezione.titolo);
           avviaAvanzamenti(null, { avCred: pin, primi: dati });
           window.apriAvanzamenti();
+          // Messaggi con gli altri capi: l'ultima scheda della barra degli avanzamenti.
+          avviaMessaggiAvanzamenti(pin);
           // Il PIN degli avanzamenti lo cambiano da soli, da qui.
           var riga = document.createElement('div');
           riga.className = 'av-mio-pin';
@@ -6792,6 +6873,11 @@ function saluto(chi) {
           }
           // Chi carica i report lavora anche lui: Il mio lavoro, ferie, permessi e malattia.
           if (dati.io) avviaLavoroCapo(pin);
+          // E scrive e riceve i messaggi come i capi reparto.
+          if (dati.io) {
+            avviaMessaggi(cred);
+            schede = schede.concat(SCHEDE.filter(function (x) { return x.id === 'messaggi'; }));
+          }
           if (dati.io || dati.assegnazioni) avviaSchede(!!dati.io, schede, { cred: cred, ordine: dati.ordineSchede });
         })
         .withFailureHandler(ko)
@@ -9737,8 +9823,8 @@ function saluto(chi) {
       $('rp-dettaglio').textContent = 'Carico…';
       google.script.run
         .withSuccessHandler(function (r) {
-          var tot = { presenza: 0, ferie: 0, permessi: 0, malattia: 0, ingiustificate: 0, lavorativi: 0, ore: 0, straordinario: 0 };
-          r.persone.forEach(function (p) { Object.keys(tot).forEach(function (k) { tot[k] += p.totale[k]; }); });
+          var tot = { presenza: 0, ferie: 0, congedo: 0, permessi: 0, malattia: 0, ingiustificate: 0, lavorativi: 0, ore: 0, straordinario: 0 };
+          r.persone.forEach(function (p) { Object.keys(tot).forEach(function (k) { tot[k] += p.totale[k] || 0; }); });
           disegnaTorta(tot);
           $('rp-nota').textContent = 'Giorni dal lunedì al venerdì fino a oggi: ' + tot.lavorativi + '. Un permesso conta come parte di giornata (8 ore = 1 giorno).';
           var dett = $('rp-dettaglio');
@@ -10350,6 +10436,7 @@ function saluto(chi) {
     var box = dentro || $('contenuto-messaggi');
     if (sezione) sezione.hidden = false;
     var nuovi = 0, sel = null, ta = null, scelto = '', aperta = '', ogg = null, ultimiDati = null, filtro = 'tutte';
+    var pillola = null, aggiornaPillola = null;
     // Stile WhatsApp: ora di oggi, «Ieri» o la data; iniziali e colore fisso per ogni nome.
     var giornoIso = function (dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
     var oggiIso = function () { return giornoIso(new Date()); };
@@ -10395,6 +10482,7 @@ function saluto(chi) {
       box.textContent = '';
       mettiNumero(d.nuovi || 0);
       sel = ta = null;
+      if (pillola) pillola.hidden = true;
       var aprire = aperta && (d.conversazioni || []).filter(function (c) { return c.conv === aperta; })[0];
       if (aprire) { disegnaChat(d, aprire); return; }
       aperta = '';
@@ -10402,33 +10490,138 @@ function saluto(chi) {
         // «Nuovo messaggio» chiuso: si apre toccandolo (o da «Scrivi un messaggio» nella scheda di un dipendente).
         var bs = nuovo('details', 'tit-blocco wa-nuovo', null, box);
         if (scelto) bs.open = true;
-        nuovo('summary', null, '✏️ Nuovo messaggio', bs);
-        sel = nuovo('select', 'tit-mese msg-a', null, bs);
-        sel.setAttribute('aria-label', 'A chi');
-        nuovo('option', null, 'A chi scrivi?', sel).value = '';
-        var gc = nuovo('optgroup', null, null, sel);
-        gc.label = 'Capi';
-        d.capi.forEach(function (c) { nuovo('option', null, c.nome, gc).value = 'k:' + c.chiave; });
-        nuovo('option', null, 'Tutti i capi', gc).value = 'tutti';
+        // «Nuovo messaggio»: chiuso è un tasto tondo «Scrivi» in basso a destra (come WhatsApp);
+        // aperto, in cima, la rubrica a gruppi (Capi, Squadre, Dipendenti).
+        var sm = nuovo('summary', 'wa-nuovo-tasto', null, bs);
+        sm.innerHTML = '<span class="wa-nuovo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>' +
+          '<span class="wa-nuovo-t"><span class="wa-t-chiuso">Scrivi</span><span class="wa-t-aperto">Nuovo messaggio</span></span>' +
+          '<span class="wa-nuovo-fr" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>';
+        var chiaviCapi = d.capi.map(function (c) { return c.chiave; });
+        // Chi è già tra i capi non si ripete tra i dipendenti.
+        var dipRub = (d.dipendenti || []).filter(function (p) { return chiaviCapi.indexOf(p.chiave) === -1; });
+        var scelta = { capi: [], squadra: '', dipendente: '' };
+        var rub = nuovo('div', 'rubrica', null, bs);
+        var aChi = nuovo('div', 'rub-a', null, rub);
+        var cerca = nuovo('input', 'rub-cerca', null, rub);
+        cerca.type = 'search';
+        cerca.placeholder = 'Cerca un nome';
+        cerca.setAttribute('aria-label', 'Cerca nella rubrica');
+        var lista = nuovo('div', 'rub-lista', null, rub);
+        var righe = [], gruppi = [];
+        var iniziali = function (n) { var p = String(n || '?').split(/\s+/).filter(Boolean); return ((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); };
+        var gruppo = function (titolo, nota) {
+          var g = nuovo('div', 'rub-gruppo', null, lista);
+          var h = nuovo('div', 'rub-titolo', null, g);
+          nuovo('span', null, titolo, h);
+          if (nota) nuovo('span', 'rub-nota', nota, h);
+          gruppi.push(g);
+          return g;
+        };
+        var nomeDi = {};
+        var riga = function (g, nome, sotto, tipo, chiave, avatar) {
+          var r = nuovo('button', 'rub-riga', null, g);
+          r.type = 'button';
+          var av = nuovo('span', 'rub-av rub-' + tipo, null, r);
+          if (avatar) av.innerHTML = avatar; else { av.textContent = iniziali(nome); av.style.background = coloreNome(nome); }
+          var tx = nuovo('span', 'rub-nome', null, r);
+          nuovo('span', null, nome, tx);
+          if (sotto) nuovo('span', 'rub-sotto', sotto, tx);
+          nuovo('span', 'rub-spunta', null, r).setAttribute('aria-hidden', 'true');
+          r.addEventListener('click', function () { scegli(tipo, chiave); });
+          righe.push({ el: r, g: g, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave });
+          nomeDi[tipo + ':' + chiave] = nome;
+        };
+        var icoGruppo = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.6c2.6.2 4.8 2 4.8 4.9"/></svg>';
+        var gC = gruppo('Capi', 'anche più di uno');
+        if (d.capi.length > 1) riga(gC, 'Tutti i capi', d.capi.length + ' persone', 'tutti', 'tutti', icoGruppo);
+        d.capi.forEach(function (c) { riga(gC, c.nome, '', 'capo', c.chiave); });
         if (d.squadre.length) {
-          var gs = nuovo('optgroup', null, null, sel);
-          gs.label = 'Squadre (tutti i dipendenti)';
-          d.squadre.forEach(function (q) { nuovo('option', null, 'Squadra ' + q.nome + ' (' + q.persone + ' persone)', gs).value = 'q:' + q.nome; });
+          var gS = gruppo('Squadre', 'arriva a tutti');
+          d.squadre.forEach(function (q) { riga(gS, 'Squadra ' + q.nome, q.persone + ' persone', 'squadra', q.nome, icoGruppo); });
         }
-        if ((d.dipendenti || []).length) {
-          var gd = nuovo('optgroup', null, null, sel);
-          gd.label = 'Un dipendente';
-          d.dipendenti.forEach(function (p) { nuovo('option', null, p.nome, gd).value = 'p:' + p.chiave; });
+        if (dipRub.length) {
+          var gD = gruppo('Dipendenti', 'uno alla volta');
+          dipRub.forEach(function (p) { riga(gD, p.nome, '', 'dip', p.chiave); });
         }
         var spiega = nuovo('p', 'spiega piccola', '', bs);
-        var aggiorna = function () {
-          spiega.textContent = /^q:/.test(sel.value)
+        var vuota = function () { return !scelta.capi.length && !scelta.squadra && !scelta.dipendente; };
+        var segna = function () {
+          var tutti = scelta.capi.length === chiaviCapi.length && chiaviCapi.length > 1;
+          righe.forEach(function (x) {
+            var on = x.tipo === 'capo' ? scelta.capi.indexOf(x.chiave) !== -1 : x.tipo === 'tutti' ? tutti
+              : x.tipo === 'squadra' ? scelta.squadra === x.chiave : scelta.dipendente === x.chiave;
+            x.el.classList.toggle('on', on);
+            x.el.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          // In cima, chi è scelto: un'etichetta per ognuno, con la × per toglierlo.
+          aChi.textContent = '';
+          nuovo('span', 'rub-a-et', 'A:', aChi);
+          var etichetta = function (testo, togli) {
+            var e = nuovo('button', 'rub-chip', null, aChi);
+            e.type = 'button';
+            nuovo('span', null, testo, e);
+            nuovo('span', 'rub-x', '×', e).setAttribute('aria-hidden', 'true');
+            e.setAttribute('aria-label', 'Togli ' + testo);
+            e.addEventListener('click', togli);
+          };
+          if (vuota()) nuovo('span', 'rub-vuoto', 'scegli qui sotto', aChi);
+          else if (tutti) etichetta('Tutti i capi', function () { scelta.capi = []; segna(); });
+          else scelta.capi.forEach(function (k) { etichetta(nomeDi['capo:' + k] || k, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== k; }); segna(); }); });
+          if (scelta.squadra) etichetta('Squadra ' + scelta.squadra, function () { scelta.squadra = ''; segna(); });
+          if (scelta.dipendente) etichetta(nomeDi['dip:' + scelta.dipendente] || scelta.dipendente, function () { scelta.dipendente = ''; segna(); });
+          spiega.textContent = scelta.squadra
             ? 'Arriva con una notifica a tutti quelli della squadra e lo trovano nei loro messaggi; ' + d.capo + ' e i capi della squadra ne ricevono copia.'
-            : /^p:/.test(sel.value) ? 'Arriva con una notifica e lo trova nei suoi messaggi. Il dipendente può risponderti.'
-              : sel.value ? 'Arriva con una notifica e resta qui, nei messaggi.' : '';
+            : scelta.dipendente ? 'Arriva con una notifica e lo trova nei suoi messaggi. Il dipendente può risponderti.'
+              : scelta.capi.length ? 'Arriva con una notifica e resta qui, nei messaggi.' : '';
         };
-        sel.addEventListener('change', aggiorna);
-        if (scelto) { sel.value = scelto; aggiorna(); }
+        // I capi si sommano; una squadra o un dipendente si mandano da soli.
+        var scegli = function (tipo, chiave) {
+          if (tipo === 'capo' || tipo === 'tutti') {
+            scelta.squadra = scelta.dipendente = '';
+            if (tipo === 'tutti') scelta.capi = scelta.capi.length === chiaviCapi.length ? [] : chiaviCapi.slice();
+            else scelta.capi = scelta.capi.indexOf(chiave) !== -1 ? scelta.capi.filter(function (x) { return x !== chiave; }) : scelta.capi.concat(chiave);
+          } else if (tipo === 'squadra') {
+            scelta = { capi: [], squadra: scelta.squadra === chiave ? '' : chiave, dipendente: '' };
+          } else {
+            scelta = { capi: [], squadra: '', dipendente: scelta.dipendente === chiave ? '' : chiave };
+          }
+          segna();
+        };
+        cerca.addEventListener('input', function () {
+          var q = cerca.value.trim().toLowerCase();
+          righe.forEach(function (x) { x.el.hidden = !!q && (x.tipo === 'tutti' || x.testo.indexOf(q) === -1); });
+          gruppi.forEach(function (g) { g.hidden = !g.querySelector('.rub-riga:not([hidden])'); });
+        });
+        // Per «Scrivi un messaggio» dalla scheda di un dipendente: lui già scelto.
+        var preimposta = function (v) {
+          var k = String(v || '').replace(/^p:/, '');
+          if (!k) return;
+          if (chiaviCapi.indexOf(k) !== -1) scelta = { capi: [k], squadra: '', dipendente: '' };
+          else scelta = { capi: [], squadra: '', dipendente: k };
+          segna();
+          bs.open = true;
+        };
+        sel = { preimposta: preimposta };
+        // Il tasto tondo «Scrivi» sta fuori dal riquadro (che è sfocato e lo terrebbe dentro di sé):
+        // si vede solo quando i messaggi sono a schermo e il modulo è chiuso.
+        if (!pillola) {
+          pillola = document.createElement('button');
+          pillola.type = 'button';
+          pillola.className = 'wa-pill';
+          pillola.hidden = true;
+          pillola.innerHTML = sm.querySelector('.wa-nuovo-ic').outerHTML + '<span>Scrivi</span>';
+          document.body.appendChild(pillola);
+          new MutationObserver(function () { if (aggiornaPillola) aggiornaPillola(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
+        }
+        pillola.onclick = function () { bs.open = true; bs.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+        aggiornaPillola = function () {
+          var mostra = bs.isConnected && !bs.open && box.offsetParent !== null && visibile();
+          if (pillola.hidden === mostra) pillola.hidden = !mostra;
+        };
+        bs.addEventListener('toggle', aggiornaPillola);
+        aggiornaPillola();
+        segna();
+        if (scelto) preimposta(scelto);
         // L'oggetto, come nelle mail: dà il nome alla conversazione.
         ogg = nuovo('input', 'msg-oggetto', null, bs);
         ogg.type = 'text';
@@ -10442,11 +10635,9 @@ function saluto(chi) {
         var az = nuovo('div', 'tit-azioni', null, bs);
         var esito = nuovo('p', 'spiega', '', bs);
         var manda = bottone(az, 'Manda', 'invia', function () {
-          if (!sel.value) { esito.textContent = 'Scegli a chi scrivi.'; return; }
+          if (vuota()) { esito.textContent = 'Scegli a chi scrivi dalla rubrica.'; return; }
           if (!ta.value.trim()) { esito.textContent = 'Scrivi prima il messaggio.'; return; }
-          var dest = sel.value === 'tutti' ? { a: d.capi.map(function (c) { return c.chiave; }) }
-            : /^q:/.test(sel.value) ? { squadra: sel.value.slice(2) }
-              : /^p:/.test(sel.value) ? { dipendente: sel.value.slice(2) } : { a: [sel.value.slice(2)] };
+          var dest = scelta.squadra ? { squadra: scelta.squadra } : scelta.dipendente ? { dipendente: scelta.dipendente } : { a: scelta.capi.slice() };
           if (dest.squadra && !confirm('Mando il messaggio a tutta la squadra ' + dest.squadra + '?')) return;
           manda.disabled = true;
           google.script.run.withSuccessHandler(function (x) { scelto = ''; aperta = (x.conversazioni && x.conversazioni[0] || {}).conv || ''; disegna(x); alert('Messaggio mandato.'); })
@@ -10461,7 +10652,7 @@ function saluto(chi) {
             if (b) b.click();
             scelto = 'p:' + nome;
             if (aperta) { aperta = ''; if (ultimiDati) disegna(ultimiDati); }
-            if (sel) { sel.value = scelto; aggiorna(); sel.closest('details').open = true; }
+            if (sel) sel.preimposta(scelto);
             window.scrollTo(0, 0);
             if (ta) ta.focus();
           };
