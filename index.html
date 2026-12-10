@@ -156,6 +156,7 @@
   button.problema-si { color: #b25e00; border-color: #ffb35c; }
   /* Lavorata ma da concludere: gialla, con il promemoria di cosa manca. */
   .elenco-punti > li.da-concludere { background: #fffbe0; border-left: 4px solid #e6b800; padding-left: 8px; padding-right: 6px; border-radius: 8px; }
+  #promemoria-concludere.vuoto { display: none; }
   .punto-concludere { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; color: #8a6d00; }
   button.concludere-si { color: #8a6d00; border-color: #e6c84d; }
   .box-foto .foto-scorri { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; font-size: 13px; }
@@ -1118,39 +1119,6 @@
     -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%); }
   #av-schede[hidden] { display: none; }
   #av-schede .ic-tab, #av-schede .et-corta { display: none; }
-  .av-mio-pin { display: flex; justify-content: center; margin: 12px 0 4px; }
-  /* Pagina di chi entra solo negli avanzamenti: le schede come le altre pagine */
-  html.pagina-avanzamenti #avanzamenti-carp { margin-top: 0; }
-  /* Al computer: le schede nella colonna a sinistra, come le sezioni delle altre pagine; gli avanzamenti a destra. */
-  @media (min-width: 900px) {
-    html.pagina-avanzamenti #avanzamenti-carp:not([hidden]) { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 28px; align-items: start; overflow: visible; }
-    html.pagina-avanzamenti #av-schede:not([hidden]) { grid-column: 1; position: sticky; top: 96px; margin: 0; display: flex; flex-direction: column; gap: 6px !important;
-      padding: 10px !important; overflow: visible; border-radius: 22px !important; }
-    html.pagina-avanzamenti #cornice-avanzamenti { grid-column: 2; } html.pagina-avanzamenti #av-messaggi { grid-column: 2; }
-    html.pagina-avanzamenti #av-schede button:not(#_) { flex: none; min-height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: flex-start; gap: 12px;
-      border-radius: 14px !important; font-size: 15px; text-align: left; }
-    html.pagina-avanzamenti #av-schede button:not([aria-pressed=true]):not(#_) { background: transparent !important; border-color: transparent !important; }
-    html.pagina-avanzamenti #av-schede .ic-tab { display: block; width: 22px; height: 22px; flex: none; }
-    html.pagina-avanzamenti #av-schede .conta { margin-left: auto; }
-  }
-  @media (max-width: 899px) {
-    html.pagina-avanzamenti #av-schede:not([hidden]) {
-      position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40; margin: 0;
-      display: flex; gap: 2px; padding: 5px; overflow: visible; border-radius: 26px !important;
-      background: rgba(255, 255, 255, .72) !important; -webkit-backdrop-filter: blur(14px) saturate(180%) !important; backdrop-filter: blur(14px) saturate(180%) !important;
-      border: 1px solid rgba(255, 255, 255, .75) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 10px 30px rgba(20, 40, 70, .22) !important; }
-    html.pagina-avanzamenti #av-schede button:not(#_) {
-      position: relative; flex: 1 1 0 !important; min-width: 0; min-height: 54px; padding: 4px 2px !important; margin: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      border-radius: 20px !important; font-size: 10px !important; letter-spacing: -.2px; line-height: 1.1; white-space: nowrap; touch-action: manipulation; }
-    html.pagina-avanzamenti #av-schede button:not([aria-pressed=true]):not(#_) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
-    html.pagina-avanzamenti #av-schede .ic-tab { display: block; width: 22px; height: 22px; }
-    html.pagina-avanzamenti #av-schede .et-lunga { display: none; }
-    html.pagina-avanzamenti #av-schede .et-corta { display: block; overflow: hidden; text-overflow: clip; max-width: 100%; }
-    html.pagina-avanzamenti #av-schede .conta { position: absolute; top: 2px; right: calc(50% - 22px); min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; margin: 0; }
-    html.pagina-avanzamenti #cornice-avanzamenti { height: calc(100dvh - 100px); }
-    html.pagina-avanzamenti main { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
-  }
   #av-schede::-webkit-scrollbar { display: none; }
   #av-schede button { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; color: #17383c;
     background: rgba(255, 255, 255, .38); border: 1px solid rgba(255, 255, 255, .7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 8px rgba(20, 60, 70, .10); }
@@ -2095,9 +2063,9 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <ul class="elenco-assenze" id="elenco-in-arrivo"></ul>
   </section>
 
+  <section id="promemoria-concludere" class="scheda" hidden></section>
   <section id="lavori-oggi" class="scheda" hidden></section>
   <section id="lavori-prima" class="scheda" hidden></section>
-  <section id="lavori-conferma" class="scheda" hidden></section>
   <section id="lavori-storico" class="scheda" hidden></section>
   <section id="lavori-treni" class="scheda" hidden></section>
   <section id="mod25" class="scheda" hidden></section>
@@ -2692,7 +2660,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'c408af3aa7';
+var VERSIONE_PAGINA = '59b8a74a33';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2857,6 +2825,7 @@ var VERSIONE_PAGINA = 'c408af3aa7';
     { id: 'treni', nome: 'Treni', icona: '<rect x="5" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h14 M8 21l2-4 M16 21l-2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/>' },
     { id: 'magazzino', nome: 'Magazzino', icona: '<path d="M3 9l9-5 9 5v11H3z M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
     { id: 'archivio', nome: 'Archivio', icona: '<rect x="3" y="4" width="18" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v11h14V9 M10 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+    { id: 'avanzamenti', nome: 'Avanzamenti', icona: '<path d="M4 20h16 M7 20v-6 M12 20V8 M17 20v-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' },
     { id: 'altro', nome: 'Altro', icona: '<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>' }
   ];
   // In che sezione va ogni scheda (o «scheda:sottoscheda»); quello che non c'è va in «Altro».
@@ -2872,6 +2841,11 @@ var VERSIONE_PAGINA = 'c408af3aa7';
     // Il calendario del mese (assenze, feste, ponti e lavoro di ogni giorno) ha una sezione tutta sua.
     'ore:calendario': 'calendario', 'assenze:calendario': 'calendario'
   };
+  // Pagina di chi fa gli avanzamenti: è il loro lavoro, hanno una sezione tutta loro ed è la prima.
+  var DOVE_AV = { 'avanzamenti': 'avanzamenti' };
+  var dove = function (k) { return (window.paginaAvApp && DOVE_AV[k]) || DOVE[k]; };
+  var ORDINE_AV = ['avanzamenti', 'magazzino', 'treni', 'oggi', 'calendario', 'messaggi', 'persone', 'archivio', 'altro'];
+  var ordineSezioni = function () { return window.paginaAvApp ? ORDINE_AV : SEZIONI.map(function (z) { return z.id; }); };
   // Le sezioni con tanta roba si dividono in gruppi (bottoni in alto); la striscia mostra solo i fogli del gruppo.
   var GRUPPI = {
     treni: [['ispezioni', 'Ispezioni'], ['casse', 'Casse fatte'], ['avanzamenti', 'Avanzamenti'], ['targhette', 'Targhette']],
@@ -2880,6 +2854,8 @@ var VERSIONE_PAGINA = 'c408af3aa7';
   // Le parti di Avanzamenti che servono a inserire le casse fatte; le altre stanno in «Avanzamenti».
   var AV_CASSE = ['Inserisci', 'Da avanzare', 'Inserimento a MOM', 'Registro'];
   var gruppoDi = function (f) {
+    // Lì in Treni c'è poco (ispezioni e ore per treno): niente gruppi.
+    if (window.paginaAvApp) return '';
     if (f.sez === 'treni') {
       if (f.s === 'report') return 'ispezioni';
       if (f.s === 'targhette') return 'targhette';
@@ -2909,13 +2885,13 @@ var VERSIONE_PAGINA = 'c408af3aa7';
       var parti = (x.sotto || []).filter(function (s) { var e = $(s.el[0]); return s.sempre || (e && !e.hidden); });
       var av = x.id === 'avanzamenti' ? [].slice.call(document.querySelectorAll('#av-schede button')) : [];
       if (av.length > 1) {
-        av.forEach(function (b, i) { out.push({ s: x.id, av: i, nome: nomeTasto(b), sez: DOVE[x.id] || 'altro' }); });
+        av.forEach(function (b, i) { out.push({ s: x.id, av: i, nome: nomeTasto(b), sez: dove(x.id) || 'altro' }); });
       } else if (parti.length < 2) {
-        out.push({ s: x.id, t: null, nome: x.testo, sez: DOVE[x.id] || 'altro' });
+        out.push({ s: x.id, t: null, nome: x.testo, sez: dove(x.id) || 'altro' });
       } else {
         parti.forEach(function (p) {
           var k = x.id + ':' + p.id;
-          out.push({ s: x.id, t: p.id, nome: NOMI[k] || p.testo, sez: DOVE[k] || DOVE[x.id] || 'altro' });
+          out.push({ s: x.id, t: p.id, nome: NOMI[k] || p.testo, sez: dove(k) || dove(x.id) || 'altro' });
         });
       }
     });
@@ -2926,7 +2902,7 @@ var VERSIONE_PAGINA = 'c408af3aa7';
         if (x) f.nome += ' · ' + x.testo;
       }
     });
-    var ordine = SEZIONI.map(function (z) { return z.id; });
+    var ordine = ordineSezioni();
     var posGr = function (f) { var g = GRUPPI[f.sez] || []; for (var k = 0; k < g.length; k++) if (g[k][0] === f.gr) return k; return 0; };
     out.forEach(function (f, i) { f.i = i; f.gr = gruppoDi(f); });
     out.sort(function (a, b) { return (ordine.indexOf(a.sez) - ordine.indexOf(b.sez)) || (posGr(a) - posGr(b)) || (a.i - b.i); });
@@ -2983,7 +2959,9 @@ var VERSIONE_PAGINA = 'c408af3aa7';
     var nav = $('viste-capo');
     var pronta = window.navSchede && nav && !nav.hidden;
     lista = pronta ? calcola() : [];
-    var sezioniUsate = SEZIONI.filter(function (z) { return lista.some(function (f) { return f.sez === z.id; }); });
+    var ord = ordineSezioni();
+    var sezioniUsate = SEZIONI.filter(function (z) { return lista.some(function (f) { return f.sez === z.id; }); })
+      .sort(function (a, b) { return ord.indexOf(a.id) - ord.indexOf(b.id); });
     attiva = sezioniUsate.length >= 2;
     document.documentElement.classList.toggle('nav-nuova', attiva);
     if (!attiva) return;
@@ -3116,16 +3094,6 @@ var VERSIONE_PAGINA = 'c408af3aa7';
       var dopo = dentro[dentro.indexOf(lista[attuale]) + (dx < 0 ? 1 : -1)];
       if (!dopo) return;
       apri(dopo); scivola(dx); mostraDove(dopo.nome);
-      return;
-    }
-    // Pagina dei soli Avanzamenti: lo swipe passa alla scheda accanto della sua barra.
-    var barraAv = $('av-schede');
-    if (document.documentElement.classList.contains('pagina-avanzamenti') && barraAv && !barraAv.hidden) {
-      var ta = [].slice.call(barraAv.querySelectorAll('button'));
-      var ia = ta.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
-      var ba = ia < 0 ? null : ta[ia + (dx < 0 ? 1 : -1)];
-      if (!ba) return;
-      ba.click(); scivola(dx); mostraDove(nomeTasto(ba));
       return;
     }
     var barra = $('viste-operatore');
@@ -3627,7 +3595,7 @@ function saluto(chi) {
           $('attestati').parentNode.insertBefore($('attestati'), $('esito'));
           avviaAttestati(cred);
           avviaCompilazioni(cred);
-          avviaLavori(cred, !!dati.avanzamenti);
+          avviaLavori(cred);
           avviaAssenze(cred);
           avviaRichieste(cred, dati.richieste);
           mostraInArrivo(dati.inArrivo || []);
@@ -5211,48 +5179,6 @@ function saluto(chi) {
     disegna();
     new MutationObserver(disegna).observe(nav, { subtree: true, childList: true, attributes: true, characterData: true });
   }
-  // Pagina dei soli Avanzamenti: «Messaggi» in fondo alla barra delle sue schede. Aperta, prende il posto degli avanzamenti.
-  var msgAv = null;
-  function avviaMessaggiAvanzamenti(pin) {
-    var carp = $('avanzamenti-carp'), cornice = $('cornice-avanzamenti');
-    var box = document.createElement('div');
-    box.id = 'av-messaggi';
-    box.hidden = true;
-    carp.appendChild(box);
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.id = 'av-tasto-msg';
-    b.innerHTML = '<span class="ic-tab">' + svgIcona('messaggi') + '</span><span class="et-lunga">Messaggi</span><span class="et-corta">Messaggi</span>';
-    var badge = nuovo('span', 'conta', null, b);
-    badge.hidden = true;
-    var aperti = false;
-    var mostra = function (si) {
-      aperti = si;
-      box.hidden = !si;
-      cornice.style.display = si ? 'none' : '';
-      b.setAttribute('aria-pressed', si ? 'true' : 'false');
-      var barra = $('av-schede');
-      if (barra) barra.querySelectorAll('button').forEach(function (x) { if (x !== b) x.setAttribute('aria-pressed', si ? 'false' : (x.dataset.vero || 'false')); });
-      if (si) { msgAv.ricarica(true); window.scrollTo(0, 0); }
-    };
-    b.addEventListener('click', function () { if (!aperti) mostra(true); });
-    // La barra si ridisegna da sola: il tasto si rimette in fondo; un clic sulle altre schede chiude i messaggi.
-    var attacca = function () {
-      var barra = $('av-schede');
-      if (!barra) return;
-      barra.querySelectorAll('button').forEach(function (x) {
-        if (x === b || x.dataset.msgAv) return;
-        x.dataset.msgAv = '1';
-        x.dataset.vero = x.getAttribute('aria-pressed') || 'false';
-        if (aperti) x.setAttribute('aria-pressed', 'false');
-        x.addEventListener('click', function () { if (aperti) mostra(false); });
-      });
-      if (barra.lastElementChild !== b) barra.appendChild(b);
-    };
-    attacca();
-    new MutationObserver(function () { attacca(); }).observe(carp, { subtree: true, childList: true });
-    msgAv = avviaMessaggi({ avanzamenti: true, pin: pin }, box, { badge: badge, soloSeVisto: true });
-  }
   // opz.avCred: per chi entra solo negli avanzamenti il suo PIN degli avanzamenti; opz.primi: i dati già chiesti all'accesso.
   function avviaAvanzamenti(cred, opz) {
     opz = opz || {};
@@ -5987,6 +5913,37 @@ function saluto(chi) {
   // Sezione "Report del cliente": responsabili, il capo cantiere e chi carica i report.
   // puoAssegnare = false per chi carica solo i report: squadra e "a chi" li decidono
   // i capi reparto e il capo cantiere.
+  // In «Oggi»: le note lavorate ma da concludere ferme da 3 giorni o più, così non si dimenticano.
+  var GIORNI_PROMEMORIA_CONCLUDERE = 3;
+  function promemoriaConcludere(elenco) {
+    var box = $('promemoria-concludere');
+    if (!box) return;
+    var limite = Date.now() - GIORNI_PROMEMORIA_CONCLUDERE * 864e5;
+    var ferme = [];
+    (elenco || []).forEach(function (r) {
+      if (r.chiuso) return;
+      r.punti.forEach(function (p) {
+        if (p.fattoDa || !p.daConcludere || !p.daConcludereIl) return;
+        var t = new Date(String(p.daConcludereIl).replace(' ', 'T')).getTime();
+        if (t <= limite) ferme.push({ r: r, p: p, giorni: Math.floor((Date.now() - t) / 864e5) });
+      });
+    });
+    box.textContent = '';
+    box.hidden = false;
+    box.classList.toggle('vuoto', !ferme.length);
+    if (!ferme.length) return;
+    ferme.sort(function (a, b) { return b.giorni - a.giorni; });
+    nuovo('h2', '', '⏳ Note da concludere ferme da ' + GIORNI_PROMEMORIA_CONCLUDERE + ' giorni o più (' + ferme.length + ')', box);
+    nuovo('p', 'spiega piccola', 'Lavorate ma non finite: le trovi in giallo in Treni › Ispezioni.', box);
+    var ul = nuovo('ul', 'elenco-punti', null, box);
+    ferme.slice(0, 30).forEach(function (x) {
+      var li = nuovo('li', 'da-concludere', null, ul);
+      var t = nuovo('div', 'punto-testo', null, li);
+      nuovo('span', 'punto-n', 'Treno ' + x.r.treno + ' · ' + (x.r.ispezione || 'Ispezione') + ' · ' + x.r.commessa + ' · punto ' + x.p.n, t);
+      nuovo('span', '', x.p.testo, t);
+      nuovo('span', 'punto-concludere', '⏳ ' + x.p.daConcludere + ' — ' + x.p.daConcludereDa + ', da ' + x.giorni + (x.giorni === 1 ? ' giorno' : ' giorni'), t);
+    });
+  }
   function avviaReport(cred, iniziali, attivitaPagina, puoMom, persone, puoAssegnare) {
     var elenco = iniziali || [];
     persone = persone || [];
@@ -6091,6 +6048,7 @@ function saluto(chi) {
     };
 
     function disegna() {
+      promemoriaConcludere(elenco);
       var aperti = elenco.filter(function (r) { return !r.chiuso; });
       var chiusi = elenco.filter(function (r) { return r.chiuso; });
       var daFare = 0, conProblema = 0;
@@ -6987,15 +6945,15 @@ function saluto(chi) {
   }
   // Una funzione: SOTTO_REPORT è scritto più avanti nella pagina.
   function schedeAvApp() { return [
+    { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
     { id: 'messaggi', testo: 'Messaggi', sezioni: ['messaggi-sezione'] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT.filter(function (x) { return x.id === 'treni'; }) },
-    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-prima', 'calendario-lavoro', 'lavori-treni'], sotto: [
-      { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi'] },
+    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'promemoria-concludere', 'lavori-prima', 'calendario-lavoro', 'lavori-treni'], sotto: [
+      { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi', 'promemoria-concludere'] },
       { id: 'prima', testo: 'Giorni precedenti', el: ['lavori-prima'] },
       { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] },
       { id: 'treni-vern', testo: 'Ore per treno', el: ['lavori-treni'] }
     ] },
-    { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
     { id: 'attrezzi', testo: 'Attrezzature', sezioni: ['attrezzature'], sotto: [
       { id: 'chi-ha', testo: 'Chi ha cosa', el: ['att-chi'] },
       { id: 'consegna', testo: 'Consegna', el: ['att-consegna'] },
@@ -7043,7 +7001,7 @@ function saluto(chi) {
           saluto(persona ? persona.titolo : CONFIG.sezione.titolo);
           instradaLetture(pin);
           var cred = { avanzamenti: true, pin: pin };
-          avviaLavori(cred, false);
+          avviaLavori(cred);
           $('lavori-storico').hidden = true;
           avviaAssenze(cred);
           // Del modulo assenze serve solo il calendario: assenze e presenze non si toccano da qui.
@@ -7057,7 +7015,7 @@ function saluto(chi) {
           // La loro parte di dipendente: ferie, permessi, malattia; lì c'è anche «Cambia PIN».
           avviaLavoroCapo(pin);
           $('apri-cambio-pin').hidden = false;
-          avviaSchede(true, schedeAvApp(), { cred: cred, ordine: null, senzaOre: true });
+          avviaSchede(true, schedeAvApp(), { cred: cred, ordine: null, senzaOre: true, apri: 'avanzamenti' });
         })
         .withFailureHandler(ko)
         .accediAppAvanzamenti(pin);
@@ -7108,7 +7066,7 @@ function saluto(chi) {
           var cred = { pin: pin };
           mostraAssegnazioni(dati, cred, 'Assegnazioni di tutti i reparti');
           avviaCompilazioni(cred);
-          avviaLavori(cred, !!dati.avanzamenti);
+          avviaLavori(cred);
           avviaMod25(cred);
           avviaResoconti(cred);
           avviaRegistro(cred, dati.registro);
@@ -7347,12 +7305,10 @@ function saluto(chi) {
     };
   }
 
-  function avviaLavori(cred, conConferma) {
-    // "Da confermare" non c'è più: le casse le chiude il dipendente con la spunta "Cassa finita".
-    conConferma = false;
+  // "Da confermare" non c'è più: le casse le chiude il dipendente con la spunta "Cassa finita".
+  function avviaLavori(cred) {
     $('compilazioni').hidden = true;   // sostituita da Lavori → Oggi
     ['lavori-oggi', 'lavori-prima', 'lavori-storico'].forEach(function (id) { $(id).hidden = false; });
-    $('lavori-conferma').hidden = !conConferma;
     var dataIt = function (d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
     var giornoNome = function (d) { return ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][new Date(d + 'T12:00').getDay()]; };
     var ore = function (n) { return String(Math.round(n * 100) / 100).replace('.', ',') + ' h'; };
@@ -7710,57 +7666,6 @@ function saluto(chi) {
         .withFailureHandler(function (e) { boxO.textContent = 'Lavori non caricati: ' + e.message; }).lavoriGiorno(cred, giorno);
     };
     carica();
-
-    // ----- Da confermare -----
-    var boxC = $('lavori-conferma'), conferme = null;
-    var disegnaConferma = function (msg, ok) {
-      boxC.textContent = '';
-      nuovo('h2', '', 'Da confermare', boxC);
-      nuovo('p', 'spiega', 'Le casse che i dipendenti hanno dichiarato e che non sono ancora registrate negli avanzamenti. Conferma quando il lavoro è finito: la cassa passa agli addetti agli avanzamenti (se va avanzata). Ignora se era una prova o un errore.', boxC);
-      legendaPassi(boxC);
-      if (msg) { var a = nuovo('div', 'avviso' + (ok ? ' conferma' : ''), msg, boxC); a.style.display = 'block'; }
-      if (!conferme) { nuovo('p', 'spiega', 'Carico…', boxC); return; }
-      if (!conferme.length) { nuovo('p', 'lav-vuoto', '✓ Niente da confermare.', boxC); return; }
-      conferme.forEach(function (g) {
-        var card = nuovo('div', 'lav-card', null, boxC);
-        var t = nuovo('div', 'lav-card-testa', null, card);
-        nuovo('strong', '', g.commessa + ' – ' + g.attivita, t);
-        passoLavoro({ stato: 'dichiarata' }, t);
-        var ser = nuovo('div', 'lav-conf-cassa', null, card);
-        nuovo('span', 'lav-ser grande', (g.treno ? 'Treno ' : 'Cassa ') + g.seriale, ser);
-        nuovo('small', '', (g.dal === g.al ? 'il ' + dataIt(g.dal) : 'dal ' + dataIt(g.dal) + ' al ' + dataIt(g.al)) + ' · ' + g.giorni + (g.giorni === 1 ? ' giorno' : ' giorni') +
-          (g.ore ? ' · ' + ore(g.ore) : '') + ' · ' + g.operatori.join(', '), ser);
-        if (g.lavorazioni.length) nuovo('div', 'lav-lavorazione', g.lavorazioni.join(' · '), card);
-        var az = nuovo('div', 'lav-azioni', null, card);
-        var lab = nuovo('label', 'lav-data-conf', 'Finita il ', az);
-        var d = document.createElement('input');
-        d.type = 'date'; d.value = g.al; d.min = g.dal; d.max = oggi();
-        lab.appendChild(d);
-        var ok = bottone(az, 'Conferma', 'invia', function () {
-          ok.disabled = no.disabled = true;
-          google.script.run.withSuccessHandler(function () { caricaConferme('Confermata: ' + g.commessa + ' – ' + g.attivita + ', ' + g.seriale + '.', true); carica(); })
-            .withFailureHandler(function (e) { ok.disabled = no.disabled = false; disegnaConferma(e.message); })
-            .av_confermaDichiarata({ ld: cred }, g.chiave, d.value || g.al, '');
-        });
-        var no = bottone(az, 'Ignora', 'mini', function () {
-          if (!confirm('Ignoro ' + g.seriale + '? Non verrà registrata negli avanzamenti (ricompare solo con nuove dichiarazioni).')) return;
-          ok.disabled = no.disabled = true;
-          google.script.run.withSuccessHandler(function () { caricaConferme('Ignorata: ' + g.seriale + '.', true); carica(); })
-            .withFailureHandler(function (e) { ok.disabled = no.disabled = false; disegnaConferma(e.message); })
-            .av_ignoraDichiarata({ ld: cred }, g.chiave, g.al);
-        });
-      });
-    };
-    var caricaConferme = function (msg, ok) {
-      if (!conConferma) return;
-      google.script.run.withSuccessHandler(function (r) {
-        conferme = r.dichiarate || [];
-        boxC.dataset.conta = String(conferme.length);
-        disegnaConferma(msg, ok);
-        if (window.numeriSchede) window.numeriSchede();
-      }).withFailureHandler(function (e) { boxC.textContent = 'Da confermare non caricato: ' + e.message; }).lavoriDaConfermare(cred);
-    };
-    if (conConferma) { disegnaConferma(); caricaConferme(); }
 
     // ----- Storico -----
     var boxS = $('lavori-storico'), storico = null, filtro = { q: '', passo: '' };
@@ -13515,8 +13420,8 @@ function saluto(chi) {
       { id: 'chiusi', testo: 'Feste e ponti', el: ['giorni-chiusi'] }
     ] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT },
-    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'lavori-prima', 'lavori-conferma', 'lavori-storico', 'calendario-lavoro', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
-      { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi'] },
+    { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'promemoria-concludere', 'lavori-prima', 'lavori-storico', 'calendario-lavoro', 'lavori-treni', 'mod25', 'resoconti', 'attestati'], sotto: [
+      { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi', 'promemoria-concludere'] },
       { id: 'prima', testo: 'Giorni precedenti', el: ['lavori-prima'] },
       { id: 'storico-lav', testo: 'Storico', el: ['lavori-storico'] },
       { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] },
@@ -13807,7 +13712,6 @@ function saluto(chi) {
         malattie: certificati ? String(certificati) : '',
         ferie: (/(\d+) da approvare/.exec($('riassunto-richieste').textContent) || [])[1],
         report: (/(\d+) da caricare/.exec($('riassunto-report').textContent) || /(\d+) punt/.exec($('riassunto-report').textContent) || [])[1],
-        ore: $('lavori-conferma').hidden ? '' : $('lavori-conferma').dataset.conta || '',
         'mie-cose': $('badge-attrezzi').hidden ? '' : $('badge-attrezzi').textContent,
         messaggi: $('messaggi-sezione').dataset.nuovi || ''
       };
@@ -13824,7 +13728,6 @@ function saluto(chi) {
         richieste: conta.ferie,
         mom: (/(\d+) da caricare/.exec($('riassunto-report').textContent) || [])[1],
         treni: (/(\d+) punt/.exec($('riassunto-report').textContent) || [])[1],
-        conferma: $('lavori-conferma').dataset.conta || '',
         miei: conta['mie-cose']
       };
       $('sotto-schede').querySelectorAll('button').forEach(function (b) {
@@ -13836,7 +13739,7 @@ function saluto(chi) {
       });
     }
     window.numeriSchede = numeri;
-    mostra(ricordata || presenti[0].id, true);
+    mostra(opzioni.apri || ricordata || presenti[0].id, true);
     setInterval(numeri, 3000);
   }
 
@@ -14128,6 +14031,14 @@ function saluto(chi) {
       ["📲 Mettila nella Home", "Così la apri con un tocco come un'app. <b>iPhone</b> (Safari): tasto <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. <b>Android</b> (Chrome): menu <b>⋮</b> in alto a destra → <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)."],
       ["❓ Serve aiuto?", "Tocca <b>?</b> in alto in qualsiasi momento: ti spiega la schermata che stai guardando."]
     ],
+    av: [
+      ["👋 Benvenuto", "La pagina si apre sugli <b>Avanzamenti</b>: da avanzare, ordini, statini, registro e mese. Le sezioni sono in basso (sul computer a sinistra)."],
+      ["🏬 Magazzino", "Consegni e fai rientrare attrezzi e abbigliamento; l'elenco degli attrezzi lo tieni tu."],
+      ["🚆 Treni", "<b>Ore per treno</b> (con lavori extra e ore dell'ordine) e le <b>Ispezioni</b> del cliente, solo da guardare."],
+      ["🗓 Persone", "In <b>Persone</b> chiedi ferie e permessi e comunichi la malattia. Lì c'è anche <b>Cambia PIN</b>."],
+      ["📲 Mettila nella Home", "Così la apri con un tocco come un'app. <b>iPhone</b> (Safari): tasto <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. <b>Android</b> (Chrome): menu <b>⋮</b> in alto a destra → <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)."],
+      ["❓ Serve aiuto?", "Tocca <b>?</b> in alto in qualsiasi momento: ti spiega la schermata che stai guardando."]
+    ],
     capo: [
       ["👋 Benvenuto", "Questa è la tua pagina: le schede in alto sono gli argomenti, il numerino rosso indica cosa c'è da fare."],
       ["👥 Assegnazioni", "<b>Tocca un nome</b> per spostarlo, mandarlo in aiuto o dargli un'ispezione (tutta, una carrozza o un lato)."],
@@ -14190,6 +14101,8 @@ function saluto(chi) {
     });
   }
   function ruoloVisita() {
+    // La pagina degli avanzamenti ha la sua visita: non è né quella dei dipendenti né quella dei capi.
+    if (window.paginaAvApp) return 'av';
     if (visibile($('viste-capo') || document.querySelector('.viste-capo.schede-capo'))) return 'capo';
     if (visibile($('viste-operatore'))) return 'op';
     return '';
