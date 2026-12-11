@@ -2805,7 +2805,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'e1a8f9bf06';
+var VERSIONE_PAGINA = '4ca622f1c4';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -4177,7 +4177,7 @@ function saluto(chi) {
           fine();
           assegnazioniDaSalvare = false;
           aggiornaElenco(risposta.dipendenti);
-          lavoroDaRicaricare = true;
+          lavoroDaRicaricare = true; lavoroPronto = null;
           if (dopoSalva) { var f1 = dopoSalva; dopoSalva = null; f1(null); } else mostraAvviso('avviso-assegna', 'Assegnazioni salvate.', true);
           // Se nel frattempo il capo è passato a Il mio lavoro, le attività si ricaricano subito.
           if (schedaConLavoro) caricaLavoroCapo();
@@ -4298,7 +4298,7 @@ function saluto(chi) {
         .withSuccessHandler(function (r) {
           dati.prestiti = r.prestiti;
           ricalcola(); disegnaSquadra();
-          lavoroDaRicaricare = true;
+          lavoroDaRicaricare = true; lavoroPronto = null;
           var nuovoAiuto = (r.prestiti || []).filter(function (x) { return prima.indexOf(x.id) === -1; })[0];
           toast(nome + ' in aiuto su ' + a.commessa + ' – ' + a.nome + (al === oggi() ? ' solo per oggi' : ' fino al ' + dataBreve(al)) + '.',
             nuovoAiuto ? function () { finisciAiuto(nuovoAiuto, 'Aiuto annullato.'); } : null);
@@ -4309,7 +4309,7 @@ function saluto(chi) {
     function finisciAiuto(x, testo) {
       toast('Salvo…');
       google.script.run
-        .withSuccessHandler(function (r) { dati.prestiti = r.prestiti; ricalcola(); disegnaSquadra(); lavoroDaRicaricare = true; toast(testo || ('Aiuto finito: ' + x.nome + ' torna sulle sue attività.')); })
+        .withSuccessHandler(function (r) { dati.prestiti = r.prestiti; ricalcola(); disegnaSquadra(); lavoroDaRicaricare = true; lavoroPronto = null; toast(testo || ('Aiuto finito: ' + x.nome + ' torna sulle sue attività.')); })
         .withFailureHandler(function (err) { toast('Non salvato: ' + err.message); })
         .annullaPrestito(cred, x.id);
     }
@@ -5859,7 +5859,7 @@ function saluto(chi) {
               dati.prestiti = r.prestiti;
               disegna();
               ricalcola();
-              lavoroDaRicaricare = true;
+              lavoroDaRicaricare = true; lavoroPronto = null;
               mostraAvviso('avviso-prestiti', 'Aiuto tolto: ' + x.nome + ' non vede più ' + x.commessa + ' – ' + x.attivita + '.', true);
             })
             .withFailureHandler(function (err) { b.disabled = false; mostraAvviso('avviso-prestiti', err.message); })
@@ -5922,7 +5922,7 @@ function saluto(chi) {
           dati.prestiti = r.prestiti;
           disegna();
           ricalcola();
-          lavoroDaRicaricare = true;
+          lavoroDaRicaricare = true; lavoroPronto = null;
           $('prestito-chi').value = '';
           mostraAvviso('avviso-prestiti', nome + ' è in aiuto su ' + a.commessa + ' – ' + a.nome + ' ' +
             quando({ dal: $('prestito-dal').value, al: $('prestito-al').value }) + ': la trova in Il mio lavoro.', true);
@@ -13118,6 +13118,12 @@ function saluto(chi) {
   var capoPin = null;
   var assegnazioniDaSalvare = false;
   var lavoroDaRicaricare = true;
+  // Il lavoro del capo preparato in anticipo, e se ha già toccato i campi dell'elenco a schermo.
+  var lavoroPronto = null, lavoroToccato = false;
+  (function () {
+    var z = document.getElementById('attivita');
+    if (z) { z.addEventListener('input', function () { lavoroToccato = true; }); z.addEventListener('change', function () { lavoroToccato = true; }); }
+  })();
 
   function nuovoId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
   function iso(d) {
@@ -14100,41 +14106,77 @@ function saluto(chi) {
     window.scrollTo(0, 0);
   }
 
+  // «Il mio lavoro» del capo: si prepara in anticipo appena la pagina è aperta (preparaLavoroCapo) e, se non è pronto,
+  // si mostra subito l'ultimo elenco salvato sul telefono; quello nuovo lo sostituisce appena arriva dal server.
+  function chiaveLavoroCapo() { return 'ld-mio-lavoro|' + ((CONFIG.sezione && CONFIG.sezione.id) || CONFIG.vista || 'capo'); }
+  function salvaLavoroCapo(r) {
+    try { localStorage.setItem(chiaveLavoroCapo(), JSON.stringify({ il: Date.now(), nome: r.nome, squadra: r.squadra, attivita: r.attivita || [] })); } catch (e) {}
+  }
+  function lavoroCapoSalvato() {
+    try {
+      var x = JSON.parse(localStorage.getItem(chiaveLavoroCapo()) || 'null');
+      return x && Array.isArray(x.attivita) && Date.now() - x.il < 7 * 86400000 ? { nome: x.nome, squadra: x.squadra, attivita: x.attivita, esiti: [] } : null;
+    } catch (e) { return null; }
+  }
+  function applicaLavoroCapo(r) {
+    lavoroToccato = false;
+    pinOperatore = capoPin;
+    $('nome-operatore').textContent = r.nome;
+    if (!window.paginaCapoCantiere && !(CONFIG.sezione && CONFIG.sezione.id)) saluto(r.nome);
+    mostraSquadra(r.squadra);
+    badgeAttrezzi(pinOperatore);
+    $('operatore-attivo').hidden = false;
+    // Anche il capo chiede ferie e permessi e comunica la malattia, come ogni dipendente.
+    $('viste-operatore').hidden = false;
+    $('vista-mie-richieste').textContent = 'Mie ferie e permessi';
+    $('vista-mia-malattia').textContent = 'Mia malattia';
+    // Per i capi: il proprio abbigliamento si distingue dalle richieste di tutti (in Attrezzature).
+    var tAbb = $('vista-mio-abb').querySelector('span:not(.icona-scheda)');
+    if (tAbb) tAbb.textContent = 'Il mio abbigliamento';
+    mostraEsiti(r.esiti || []);
+    // Il capo cantiere non compila le ore: niente "Lavoro", si apre su ferie e permessi.
+    if (window.paginaCapoCantiere) {
+      $('vista-mio-lavoro').hidden = true;
+      $('vista-mio-inviato').hidden = true;
+      var sp = $('richieste-mie').querySelector('.spiega');
+      if (sp) sp.textContent = 'Parte con il tuo PIN; vale quando la approva il capo del personale.';
+      if (!$('modulo').classList.contains('in-malattia') && !$('modulo').classList.contains('in-attrezzi') && !$('modulo').classList.contains('in-abb')) mostraRichiesteMie(true);
+      return;
+    }
+    if ($('modulo').classList.contains('in-richieste') || $('modulo').classList.contains('in-malattia')) return;
+    disegnaAttivita(r.attivita);
+  }
+  function preparaLavoroCapo() {
+    if (!capoPin || window.paginaCapoCantiere || !lavoroDaRicaricare) return;
+    google.script.run.withSuccessHandler(function (r) {
+      salvaLavoroCapo(r);
+      if (lavoroDaRicaricare) lavoroPronto = { r: r, il: Date.now() };
+    }).withFailureHandler(function () {}).accediOperatore(capoPin);
+  }
   function caricaLavoroCapo() {
     lavoroDaRicaricare = false;
     $('avviso').hidden = true;
-    messaggio('Carico le tue attività…');
+    var pronto = lavoroPronto && Date.now() - lavoroPronto.il < 120000 ? lavoroPronto.r : null;
+    lavoroPronto = null;
+    if (pronto) { applicaLavoroCapo(pronto); return; }
+    var salvato = window.paginaCapoCantiere ? null : lavoroCapoSalvato(), mostrato = '';
+    if (salvato) { applicaLavoroCapo(salvato); mostrato = JSON.stringify(salvato.attivita); }
+    else messaggio('Carico le tue attività…');
     google.script.run
       .withSuccessHandler(function (r) {
-        pinOperatore = capoPin;
-        $('nome-operatore').textContent = r.nome;
-        if (!window.paginaCapoCantiere && !(CONFIG.sezione && CONFIG.sezione.id)) saluto(r.nome);
-        mostraSquadra(r.squadra);
-        badgeAttrezzi(pinOperatore);
-        $('operatore-attivo').hidden = false;
-        // Anche il capo chiede ferie e permessi e comunica la malattia, come ogni dipendente.
-        $('viste-operatore').hidden = false;
-        $('vista-mie-richieste').textContent = 'Mie ferie e permessi';
-        $('vista-mia-malattia').textContent = 'Mia malattia';
-        // Per i capi: il proprio abbigliamento si distingue dalle richieste di tutti (in Attrezzature).
-        var tAbb = $('vista-mio-abb').querySelector('span:not(.icona-scheda)');
-        if (tAbb) tAbb.textContent = 'Il mio abbigliamento';
-        mostraEsiti(r.esiti || []);
-        // Il capo cantiere non compila le ore: niente "Lavoro", si apre su ferie e permessi.
-        if (window.paginaCapoCantiere) {
-          $('vista-mio-lavoro').hidden = true;
-          $('vista-mio-inviato').hidden = true;
-          var sp = $('richieste-mie').querySelector('.spiega');
-          if (sp) sp.textContent = 'Parte con il tuo PIN; vale quando la approva il capo del personale.';
-          if (!$('modulo').classList.contains('in-malattia') && !$('modulo').classList.contains('in-attrezzi') && !$('modulo').classList.contains('in-abb')) mostraRichiesteMie(true);
+        salvaLavoroCapo(r);
+        // Uguale a quello già a schermo: non si ridisegna (si perderebbe quello che stai scrivendo).
+        if (mostrato && JSON.stringify(r.attivita || []) === mostrato) { mostraEsiti(r.esiti || []); return; }
+        if (mostrato && lavoroToccato) {
+          lavoroDaRicaricare = true; lavoroPronto = null;
+          mostraAvviso('avviso', 'Nel frattempo le tue attività sono cambiate: riapri «Il mio lavoro» per vederle aggiornate.');
           return;
         }
-        if ($('modulo').classList.contains('in-richieste') || $('modulo').classList.contains('in-malattia')) return;
-        disegnaAttivita(r.attivita);
+        applicaLavoroCapo(r);
       })
       .withFailureHandler(function (err) {
-        lavoroDaRicaricare = true;
-        messaggio('');
+        lavoroDaRicaricare = true; lavoroPronto = null;
+        if (!mostrato) messaggio('');
         mostraAvviso('avviso', err.message);
       })
       .accediOperatore(capoPin);
@@ -14499,6 +14541,8 @@ function saluto(chi) {
     $('esci').hidden = true;
     $('apri-cambio-pin').hidden = true;
     avviaOperatore(true);
+    // «Il mio lavoro» pronto prima di toccarlo (dopo i primi caricamenti della pagina).
+    setTimeout(preparaLavoroCapo, 2500);
   }
 
   // Per il dipendente ferie, permessi e malattia sono un solo pulsante «Assenze», con la scelta dentro.
