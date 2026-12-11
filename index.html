@@ -1747,7 +1747,8 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 html body .msg-nuovo-tasto:not(#_) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px;
   background: #2c7a7b; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: none; }
 html body .msg-nuovo-tasto.on:not(#_) { background: #17383c; }
-html body .msg-app:not(.largo) .msg-nuovo-tasto:not(#_) { display: none; }
+/* Sul telefono come sul computer: «Nuovo messaggio» in alto nell'elenco (niente tasto flottante) e ricerca bassa. */
+html body input.msg-cerca:not(#_) { min-height: 38px; height: 38px; padding: 6px 14px; font-size: 16px; }
 input.msg-cerca { display: block; width: calc(100% - 28px); margin: 4px 14px 6px; box-sizing: border-box; }
 .msg-con { font-size: 13px; color: #4f616b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 1px 0 2px; }
 .msg-riga .wa-nome { font-weight: 600; }
@@ -1902,6 +1903,20 @@ html body .ml-rispondi:not(#_):hover { background: #eef7f7; }
 .rubrica button.rub-riga.rub-tit1 { background: #fff6c2 !important; border: 2px solid #e8b800 !important; }
 .rubrica button.rub-riga.rub-tit2 { background: #ffe0dd !important; border: 2px solid #d93025 !important; }
 .rubrica button.rub-riga.rub-titolare.on { background: #ffe0dd !important; border: 2px solid #d93025 !important; }
+/* Telefono: contatti in elenco a una colonna (nome su una riga, reparto sotto, spunta a destra), più forte dello stile a pillola dei pulsanti. */
+@media (max-width: 600px) {
+  html body .rubrica .rub-griglia:not(#_) { grid-template-columns: 1fr; gap: 0; }
+  html body .rubrica button.rub-riga:not(#_) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; height: auto; margin: 0; padding: 6px 8px;
+    border: 0; border-bottom: 1px solid #eceff2; border-radius: 0; background: #fff; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+    font-size: 15px; text-align: left; color: #1c2b31; transform: none; }
+  html body .rubrica button.rub-riga.on:not(#_) { border: 0; border-bottom: 1px solid #eceff2; background: #eef8f8; padding: 6px 8px; }
+  html body .rubrica .rub-av:not(#_) { width: 36px; height: 36px; font-size: 13px; }
+  html body .rubrica .rub-n:not(#_) { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .rubrica .rub-sotto:not(#_) { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .rubrica .rub-spunta:not(#_) { width: 22px; height: 22px; }
+  html body .rubrica button.rub-riga.rub-tit1:not(#_) { background: #fff6c2; }
+  html body .rubrica button.rub-riga.rub-tit2:not(#_), html body .rubrica button.rub-riga.rub-titolare.on:not(#_) { background: #ffe0dd; }
+}
 .rubrica button.rub-tutti { margin: 10px 2px 0; padding: 0; min-height: 0; border: 0; background: none; color: #2c7a7b; font-size: 14px; font-weight: 700; box-shadow: none; }
 .rub-nota { margin: 8px 2px 0; font-size: 12.5px; color: #7a8a94; }
 .wa-elenco { padding-left: 0 !important; padding-right: 0 !important; }
@@ -2806,7 +2821,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'eeffc746ae';
+var VERSIONE_PAGINA = 'c45f97f593';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -11403,7 +11418,6 @@ function saluto(chi) {
         if (!d.soloLettura) bottone(vuota, 'Nuovo messaggio', 'invia', function () { apriNuovo(); });
       }
       disegnaElenco(d, colL, conv);
-      if (!d.soloLettura) preparaPillola();
       if (aggiornaPillola) aggiornaPillola();
       // Dalla scheda di un dipendente: «Scrivi un messaggio» apre qui con lui già scelto.
       if (sezione && !d.soloLettura) {
