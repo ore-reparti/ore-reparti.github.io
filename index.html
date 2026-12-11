@@ -1462,8 +1462,13 @@ html body .tg-torna button:not(#_){min-height:40px;max-height:40px;padding:0 16p
 .tg-torna span{font-size:17px;font-weight:700;letter-spacing:-.3px;color:#1c1c1e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.guida-tg{display:block;width:100%;margin:8px 0 4px;min-height:46px;border-radius:999px;border:1px solid rgba(44,122,123,.35);
   background:linear-gradient(135deg,#2c7a7b,#38a3a5);color:#fff;font-weight:600;font-size:16px}
-#targhette-corredo .tg-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-#targhette-corredo .tg-azioni button{flex:1 1 auto}
+#targhette-corredo .tg-azioni, #inserti-wmata .tg-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+#targhette-corredo .tg-azioni button, #inserti-wmata .tg-azioni button{flex:1 1 auto}
+.wm-cassa{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:rgba(255,255,255,.72);border-radius:18px;padding:10px 16px;margin:0 0 10px;box-shadow:0 1px 6px rgba(20,60,60,.08)}
+.wm-cassa b{font-size:17px}
+.wm-cassa small{width:100%;color:#5b7174}
+.wm-barra{flex:1 1 140px;height:10px;border-radius:999px;background:rgba(22,56,59,.12);overflow:hidden}
+.wm-barra span{display:block;height:100%;background:linear-gradient(90deg,#2c7a7b,#38a3a5)}
 .tg-treno{background:rgba(255,255,255,.72);border-radius:18px;padding:10px 14px;margin:0 0 10px;box-shadow:0 1px 6px rgba(20,60,60,.08)}
 .tg-treno summary{cursor:pointer;list-style:none}
 .tg-treno summary::-webkit-details-marker{display:none}
@@ -2403,6 +2408,15 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <div id="tg-mancanti"></div>
     <div id="tg-foto-elenco"></div>
   </section>
+  <section class="scheda" id="inserti-wmata" hidden>
+    <h2>🔩 Inserti filettati · WMATA 8000</h2>
+    <div id="avviso-wmata" class="avviso" role="alert" hidden></div>
+    <div class="tg-azioni">
+      <button type="button" class="azione" id="wm-apri">🔩 Apri la guida inserti</button>
+      <button type="button" class="azione" id="wm-aggiorna">↻ Aggiorna</button>
+    </div>
+    <div id="wm-casse"></div>
+  </section>
   <form id="assegna" novalidate hidden>
     <div id="avviso-assegna" class="avviso" role="alert" hidden></div>
     <section class="scheda">
@@ -2524,7 +2538,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2676,7 +2690,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'e0a07bd229';
+var VERSIONE_PAGINA = '5d01d99885';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2851,7 +2865,7 @@ var VERSIONE_PAGINA = 'e0a07bd229';
     // Il promemoria delle assenze (chi manca oggi e nei prossimi giorni) si guarda ogni mattina: sta in Oggi.
     'ferie:promemoria': 'oggi', 'assenze:promemoria': 'oggi',
     'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
-    'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'ore-treni': 'treni', 'targhette': 'treni',
+    'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'ore-treni': 'treni', 'targhette': 'treni', 'wmata': 'treni',
     'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
     'ore': 'archivio', 'mod25': 'archivio',
     // Il calendario del mese (assenze, feste, ponti e lavoro di ogni giorno) ha una sezione tutta sua.
@@ -2864,7 +2878,7 @@ var VERSIONE_PAGINA = 'e0a07bd229';
   var ordineSezioni = function () { return window.paginaAvApp ? ORDINE_AV : SEZIONI.map(function (z) { return z.id; }); };
   // Le sezioni con tanta roba si dividono in gruppi (bottoni in alto); la striscia mostra solo i fogli del gruppo.
   var GRUPPI = {
-    treni: [['ispezioni', 'Ispezioni'], ['ore-treni', 'Ore per treno'], ['casse', 'Casse fatte'], ['avanzamenti', 'Avanzamenti'], ['targhette', 'Targhette']],
+    treni: [['ispezioni', 'Ispezioni'], ['ore-treni', 'Ore per treno'], ['casse', 'Casse fatte'], ['avanzamenti', 'Avanzamenti'], ['targhette', 'Targhette'], ['wmata', 'Inserti WMATA']],
     persone: [['ferie', 'Ferie e assenze'], ['dipendenti', 'Dipendenti']]
   };
   // Le parti di Avanzamenti che servono a inserire le casse fatte; le altre stanno in «Avanzamenti».
@@ -2876,6 +2890,7 @@ var VERSIONE_PAGINA = 'e0a07bd229';
       if (f.s === 'report') return 'ispezioni';
       if (f.s === 'ore-treni') return 'ore-treni';
       if (f.s === 'targhette') return 'targhette';
+      if (f.s === 'wmata') return 'wmata';
       if (f.s === 'avanzamenti' && AV_CASSE.indexOf(f.nome) !== -1) return 'casse';
       return 'avanzamenti';
     }
@@ -5460,6 +5475,87 @@ function saluto(chi) {
     });
   }
 
+  /* ----- Inserti filettati WMATA 8000 (foratura) ----- */
+  // La guida (InsertiWmata.html) arriva dal server con tg_wmPagina e si apre nel riquadro della guida targhette.
+  // Disegni e dati sono riservati Hitachi: stanno solo sul server, la pagina pubblica non ne contiene.
+  // La vede chi è assegnato oggi alla foratura WMATA (pulsante in Il mio lavoro) e il master (scheda in Gestione Master).
+  function wmAttivita(a) { return !!a && a.commessa === 'Wmata' && /forat/i.test(a.nome || '') && !a.squadra; }
+  var wmPagina = null;
+  function wmScaricaPagina(cred) {
+    if (!wmPagina) {
+      wmPagina = Promise.all([tgChiama('tg_wmPagina', [cred]), tgChiama('tg_wmApri', [cred])]);
+      wmPagina.catch(function () { wmPagina = null; });
+    }
+    return wmPagina;
+  }
+  function apriInsertiWmata(cred) {
+    chiudiGuidaTarghette();
+    var velo = nuovo('div', 'velo-guida-tg', null, document.body);
+    velo.id = 'velo-guida-tg';
+    var testata = document.querySelector('body > header');
+    document.documentElement.style.setProperty('--alto-testata', (testata ? Math.ceil(testata.getBoundingClientRect().height) : 80) + 'px');
+    var barra = nuovo('div', 'tg-torna', null, velo);
+    var torna = nuovo('button', 'azione', '‹ Torna', barra);
+    torna.type = 'button';
+    torna.onclick = function () { chiudiGuidaTarghette(); if (window.aggiornaInsertiWmata) aggiornaInsertiWmata(); };
+    nuovo('span', null, 'Inserti WMATA 8000', barra);
+    window.scrollTo(0, 0);
+    var cornice = nuovo('iframe', null, null, velo);
+    cornice.setAttribute('allowtransparency', 'true');
+    cornice.id = 'cornice-guida-tg';
+    cornice.title = 'Inserti WMATA';
+    cornice.srcdoc = '<p style="font:16px -apple-system,sans-serif;color:#16383b;padding:24px">Carico la guida…</p>';
+    document.documentElement.classList.add('guida-tg-aperta');
+    wmScaricaPagina(cred).then(function (x) {
+      var html = x[0], chi = x[1] || {};
+      var ctx = { cred: cred, ruolo: chi.ruolo || 'operatore', nome: chi.nome || '', mostrato: chi.mostrato || '' };
+      if (!$('velo-guida-tg')) return;
+      cornice.srcdoc = html.replace(/<head>/i, '<head><script>window.WM_CTX = ' + JSON.stringify(ctx).replace(/</g, '\\u003c') + ';<\/script>');
+    }).catch(function (err) {
+      cornice.srcdoc = '<div style="font:16px -apple-system,sans-serif;padding:24px;color:#8a1c1c">' +
+        String(err && err.message ? err.message : err).replace(/[<&]/g, '') + '</div>';
+    });
+  }
+  /** Il pulsante "🔩 Inserti WMATA" nella scheda dell'attività di foratura WMATA (Il mio lavoro). */
+  function tastoInsertiWmata(scheda, attivita) {
+    if (!wmAttivita(attivita) || !pinOperatore) return;
+    var b = nuovo('button', 'guida-tg', '🔩 Inserti WMATA', scheda);
+    b.type = 'button';
+    b.addEventListener('click', function () { apriInsertiWmata({ op: pinOperatore }); });
+  }
+  /** Scheda "Inserti WMATA" di Gestione Master: apre la guida e mostra le casse con le spunte. */
+  function avviaInsertiWmata(cred) {
+    var sez = $('inserti-wmata');
+    if (!sez) return;
+    sez.hidden = false;
+    var carica = function () {
+      $('wm-casse').textContent = 'Carico…';
+      $('avviso-wmata').hidden = true;
+      tgChiama('tg_wmStato', [cred, '', '']).then(function (x) {
+        var el = $('wm-casse');
+        el.textContent = '';
+        var casse = (x && x.casse) || [];
+        if (!casse.length) { nuovo('p', 'spiega', 'Nessuna cassa con dettagli segnati come completati.', el); return; }
+        casse.forEach(function (c) {
+          var r = nuovo('div', 'wm-cassa', null, el);
+          nuovo('b', null, 'Car ' + c.car + ' · ' + c.mat, r);
+          nuovo('span', null, c.fatti.length + (c.fatti.length === 1 ? ' dettaglio completato' : ' dettagli completati'), r);
+          var d = new Date(c.ultimo);
+          nuovo('small', null, 'Ultimo: ' + (c.da || '') + ' · ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ' ' +
+            d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }), r);
+        });
+      }).catch(function (e) {
+        $('wm-casse').textContent = '';
+        mostraAvviso('avviso-wmata', 'Inserti WMATA non caricati: ' + e.message);
+      });
+    };
+    var caricata = false;
+    $('wm-apri').onclick = function () { apriInsertiWmata(cred); };
+    $('wm-aggiorna').onclick = carica;
+    window.apriInsertiWmataScheda = function () { if (!caricata) { caricata = true; carica(); } };
+    window.aggiornaInsertiWmata = function () { if (caricata) carica(); };
+  }
+
   /* ----- Scheda "Targhette e corredo": capo cantiere e capi della Verniciatura ETR 1000 ----- */
   var TG_NOMI = { targhette: 'Applicazione pittogrammi', corredo: 'Montaggio attrezzi di corredo' };
   function tgData(t) {
@@ -7215,6 +7311,7 @@ function saluto(chi) {
           if (dati.attivitaReport && dati.attivitaReport.length) avviaReport(cred, dati.report, dati.attivitaReport, true, dati.persone, true);
           if (dati.avanzamenti) avviaAvanzamenti(cred);
           avviaTarghetteCorredo(cred);
+          avviaInsertiWmata(cred);
           avviaAttrezzature(cred);
           // Anche il capo cantiere chiede ferie e permessi (li approva il capo del personale) e comunica la malattia.
           window.paginaCapoCantiere = true;
@@ -12954,6 +13051,7 @@ function saluto(chi) {
 
       tastoVoce(scheda, attivita);
       tastoGuidaTarghette(scheda, attivita);
+      tastoInsertiWmata(scheda, attivita);
 
       var lavorazione = document.createElement('textarea');
       lavorazione.className = 'lavorazione';
@@ -13599,6 +13697,7 @@ function saluto(chi) {
       { id: 'tg-manc', testo: 'Mancanti', el: ['tg-mancanti'] },
       { id: 'tg-foto', testo: 'Foto e video', el: ['tg-foto-elenco'] }
     ] },
+    { id: 'wmata', testo: 'Inserti WMATA', sezioni: ['inserti-wmata'] },
     { id: 'attrezzi', testo: 'Attrezzature', sezioni: ['attrezzature'], sotto: [
       { id: 'chi-ha', testo: 'Chi ha cosa', el: ['att-chi'] },
       { id: 'consegna', testo: 'Consegna', el: ['att-consegna'] },
@@ -13652,6 +13751,7 @@ function saluto(chi) {
     assenze: '<rect x="4" y="5" width="16" height="16" rx="2.2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
     riepilogo: '<path d="M4 20h16M7 20v-6M12 20V8M17 20V11"/>',
     targhette: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.4 6.4a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.6"/>',
+    wmata: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8.2 15.3 10.1v3.8L12 15.8l-3.3-1.9v-3.8z"/><circle cx="12" cy="12" r="1.3"/>',
     abbigliamento: '<path d="M8.5 3.5 4 6l1.8 4.6L8 9.8V20.5h8V9.8l2.2.8L20 6l-4.5-2.5a3.6 3.6 0 0 1-7 0z"/>',
     messaggi: '<path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4.5 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M7.5 10h9M7.5 13.5h6"/>'
   };
@@ -13823,6 +13923,7 @@ function saluto(chi) {
       disegnaSotto(x);
       if (x.apri && window.apriAvanzamenti) apriAvanzamenti();
       if (x.id === 'targhette' && window.apriTarghetteCorredo) apriTarghetteCorredo();
+      if (x.id === 'wmata' && window.apriInsertiWmataScheda) apriInsertiWmataScheda();
       if (x.id === 'messaggi' && window.messaggiVisti) messaggiVisti();
       if (!iniziale) window.scrollTo(0, 0);
     }
