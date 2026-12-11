@@ -1734,6 +1734,110 @@ html body .avviso-versione button.chiudi-versione:not(#_){width:36px;min-height:
 .gl-assenti { font-size: 14px; margin: 4px 0 10px; }
 /* Messaggi in conversazioni */
 .msg-oggetto { width: 100%; box-sizing: border-box; margin: 6px 0; }
+/* Messaggi: elenco e conversazione affiancati quando c'è spazio (.largo), uno alla volta sul telefono */
+.msg-app.largo { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.msg-app:not(.largo).con-destra > .msg-col-lista { display: none; }
+.msg-app:not(.largo):not(.con-destra) > .msg-col-destra { display: none; }
+.msg-app.largo > .msg-col-destra { position: sticky; top: 10px; }
+.msg-col-lista { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0, 0, 0, .10); overflow: hidden; padding-bottom: 6px; }
+.msg-app.largo > .msg-col-lista { max-height: calc(100vh - 120px); overflow-y: auto; }
+.msg-lista-testa { display: flex; align-items: center; gap: 10px; padding: 12px 14px 6px; }
+.msg-lista-testa h3 { flex: 1; margin: 0; font-size: 18px; }
+html body .msg-nuovo-tasto:not(#_) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px;
+  background: #2c7a7b; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: none; }
+html body .msg-nuovo-tasto.on:not(#_) { background: #17383c; }
+html body .msg-app:not(.largo) .msg-nuovo-tasto:not(#_) { display: none; }
+input.msg-cerca { display: block; width: calc(100% - 28px); margin: 4px 14px 6px; box-sizing: border-box; }
+.msg-con { font-size: 13px; color: #4f616b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 1px 0 2px; }
+.msg-riga .wa-nome { font-weight: 600; }
+.msg-riga.nuova .wa-nome { font-weight: 800; color: #10292c; }
+.msg-riga.scelta { background: #e3f2f2 !important; box-shadow: inset 4px 0 0 #2c7a7b !important; }
+.msg-nessuna { padding: 8px 14px; }
+html body .msg-tutte-lette:not(#_) { display: block; margin: 8px 14px 4px auto; padding: 0; min-height: 0; border: 0; background: none; box-shadow: none;
+  color: #2c7a7b; font-size: 13.5px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.msg-vuota { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 320px; padding: 24px; border-radius: 16px;
+  background: rgba(255, 255, 255, .78); color: #4f616b; text-align: center; }
+.msg-vuota p { margin: 0; }
+.msg-vuota-ic { color: #2c7a7b; opacity: .7; }
+.msg-da-qui { align-self: center; margin: 6px 0; padding: 3px 12px; border-radius: 10px; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 700; }
+.msg-letti { font-size: 11px; }
+.wa-testo b, .ed-area b { font-weight: 700; }
+.wa-testo mark, .ed-area mark { background: #ffe066; color: inherit; padding: 0 1px; border-radius: 2px; }
+.wa-testo .t-pic, .ed-area .t-pic, .ed-area font[size="1"], .ed-area font[size="2"] { font-size: .82em; }
+.wa-testo .t-gra, .ed-area .t-gra, .ed-area font[size="4"], .ed-area font[size="5"], .ed-area font[size="6"], .ed-area font[size="7"] { font-size: 1.3em; line-height: 1.25; }
+/* Dove si scrive: barra con G, C, S, Evidenzia e la dimensione */
+.ed-msg { position: relative; border: 1px solid #d5dde0; border-radius: 16px; background: #fff; overflow: hidden; }
+.ed-msg:focus-within { border-color: #2c7a7b; box-shadow: 0 0 0 3px rgba(44, 122, 123, .15); }
+.ed-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border-bottom: 1px solid #eceff2; background: #f6f8f8; }
+html body .ed-tasto:not(#_) { min-width: 34px; height: 34px; min-height: 0; padding: 0 9px; margin: 0; border: 1px solid transparent; border-radius: 9px; background: transparent;
+  color: #17383c; font: inherit; font-size: 15px; line-height: 1; box-shadow: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+html body .ed-tasto:not(#_):hover { background: #e7eeee; }
+html body .ed-tasto.on:not(#_) { background: #d7eeee; border-color: #2c7a7b; color: #0f4c4d; }
+html body .ed-g:not(#_) { font-weight: 800; }
+html body .ed-c:not(#_) { font-style: italic; font-family: Georgia, 'Times New Roman', serif; }
+html body .ed-s:not(#_) { text-decoration: underline; }
+.ed-ev span { background: #ffe066; padding: 2px 5px; border-radius: 3px; font-size: 13.5px; }
+.ed-dim { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; padding: 2px; border-radius: 10px; background: #e9eeef; }
+html body .ed-pic:not(#_) { font-size: 12px; font-weight: 600; }
+html body .ed-nor:not(#_) { font-size: 15px; font-weight: 600; }
+html body .ed-gra:not(#_) { font-size: 20px; font-weight: 600; }
+.ed-area { position: relative; min-height: 110px; max-height: 45vh; overflow-y: auto; padding: 10px 12px; font-size: 15px; line-height: 1.45; outline: none;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: #1c1c1e; -webkit-user-select: text; user-select: text; }
+.ed-msg.vuoto .ed-area::before { content: attr(data-vuoto); position: absolute; left: 12px; top: 10px; right: 12px; color: #8e9aa3; pointer-events: none; }
+.msg-barra { align-items: flex-end; }
+.ed-msg.compatto { flex: 1; min-width: 0; border-radius: 18px; }
+.ed-msg.compatto .ed-barra { padding: 3px 6px; gap: 2px; }
+html body .ed-msg.compatto .ed-tasto:not(#_) { min-width: 30px; height: 28px; padding: 0 7px; font-size: 14px; }
+html body .ed-msg.compatto .ed-gra:not(#_) { font-size: 18px; }
+.ed-msg.compatto .ed-area { min-height: 42px; max-height: 140px; padding: 9px 12px; }
+.ed-msg.compatto.vuoto .ed-area::before { top: 9px; }
+/* Nuovo messaggio */
+.msg-nuovo-corpo { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg-nuovo .rubrica { border: 1px solid #e5e5ea; border-radius: 14px; background: #fff; }
+.msg-nuovo .rub-lista { max-height: 320px; overflow-y: auto; }
+.msg-nuovo input.msg-oggetto { margin: 0; font-weight: 600; }
+.msg-nuovo .tit-azioni { display: flex; gap: 8px; }
+.msg-spiega:empty { display: none; }
+.rub-quante { margin-left: auto; font-size: 13px; color: #2c7a7b; font-weight: 700; }
+.rub-conta { display: inline-block; margin-left: 5px; min-width: 18px; padding: 0 6px; border-radius: 9px; background: #2c7a7b; color: #fff; font-size: 12px; line-height: 18px; }
+.rub-conta:empty { display: none; }
+.rub-spunta { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid #c3ccd0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.rubrica button.rub-riga.on .rub-spunta { background: #2c7a7b; border-color: #2c7a7b; }
+.rubrica button.rub-riga.on .rub-spunta::after { content: '✓'; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+/* Conversazione aperta come le mail: testata chiara, un riquadro per messaggio, «Rispondi» in fondo */
+.ml-chat { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
+.ml-testa { display: flex; align-items: flex-start; gap: 8px; padding: 12px 12px 10px; border-bottom: 1px solid #e5e5ea; background: #fff; }
+.ml-testa-testo { flex: 1; min-width: 0; }
+.ml-oggetto { margin: 2px 0 4px; font-size: 19px; line-height: 1.25; color: #10292c; overflow-wrap: anywhere; }
+.ml-chi { font-size: 13.5px; color: #3c4f58; line-height: 1.4; overflow-wrap: anywhere; }
+.ml-et { color: #7a8a94; font-weight: 600; }
+html body .ml-icona:not(#_) { flex: none; width: 38px; height: 38px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 50%; background: #f0f4f4; color: #17383c;
+  font-size: 20px; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+html body .ml-icona:not(#_):hover { background: #e3ecec; }
+html body .ml-elimina:not(#_):hover { background: #fde7e5; color: #c62828; }
+.ml-messaggi { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #f6f8f8; max-height: 60vh; min-height: 160px; overflow-y: auto; }
+.ml-msg { background: #fff; border: 1px solid #e3e8ea; border-left: 4px solid var(--rep, #b9c4c9); border-radius: 4px 12px 12px 4px; padding: 10px 12px; }
+.ml-msg.mio { background: #eef7f7; border-color: #cfe5e5; border-left-color: #2c7a7b; }
+.ml-msg.nuovo { border-color: #ffc9c4; border-left-color: #ff3b30; }
+.ml-msg-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ml-av { flex: none; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.ml-nome { font-weight: 700; font-size: 14.5px; color: #10292c; }
+.ml-nome small { font-weight: 500; color: #6e7f88; font-size: 12.5px; }
+.ml-nuovo { padding: 1px 8px; border-radius: 9px; background: #ff3b30; color: #fff; font-size: 11.5px; font-weight: 700; }
+.ml-data { margin-left: auto; font-size: 12.5px; color: #6e7f88; white-space: nowrap; }
+.ml-testo { font-size: 15.5px; line-height: 1.5; color: #1c1c1e; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ml-testo b { font-weight: 700; }
+.ml-testo mark { background: #ffe066; color: inherit; padding: 0 1px; border-radius: 2px; }
+.ml-testo .t-pic { font-size: .82em; }
+.ml-testo .t-gra { font-size: 1.3em; line-height: 1.3; }
+.ml-stato { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: #6e7f88; }
+.ml-stato.letto { color: #2b8fc4; }
+.ml-piede { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #e5e5ea; background: #fff; }
+.ml-piede .tit-azioni { display: flex; gap: 8px; }
+html body .ml-rispondi:not(#_) { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; margin: 0; border: 1px solid #2c7a7b;
+  border-radius: 999px; background: #fff; color: #2c7a7b; font-weight: 700; font-size: 15px; box-shadow: none; cursor: pointer; }
+html body .ml-rispondi:not(#_):hover { background: #eef7f7; }
+.ml-no { margin: 0; }
 /* Stile Telegram con i colori dell'app: testata verde petrolio, fondo grigio chiaro, nei gruppi il colore del reparto */
 .wa-nuovo > summary { cursor: pointer; font-weight: 700; font-size: 16px; color: #2c7a7b; list-style: none; }
 .wa-nuovo > summary::-webkit-details-marker { display: none; }
@@ -2701,7 +2805,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '7c9bc03114';
+var VERSIONE_PAGINA = 'e1a8f9bf06';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -11018,19 +11122,193 @@ function saluto(chi) {
     apri('oggi');
   }
 
-  // ===== Messaggi tra i capi e alle squadre =====
-  // Lo stesso riquadro per capo cantiere, capi reparto, capo del personale e titolare: scrivere a uno o più capi
-  // (o a tutti) oppure, a chi può, a una squadra intera; sotto, i messaggi ricevuti e mandati.
-  // dentro: dove disegnarlo (la scheda del titolare); senza, un riquadro apribile in cima alla pagina.
+  // ===== Messaggi tra i capi, alle squadre e ai dipendenti =====
+  // Lo stesso riquadro per capo cantiere, capi reparto, capo del personale, titolare e (solo per leggere e rispondere) dipendenti.
+  // A sinistra l'elenco delle conversazioni, a destra quella aperta o il nuovo messaggio (sul telefono uno alla volta).
+  // A chi: più squadre (o tutte), più capi e più dipendenti insieme. Il testo può avere grassetto, corsivo, sottolineato,
+  // evidenziato e tre dimensioni: la pagina lo manda come { html }, il server lo ripulisce e tiene solo quei tag.
+  // dentro: dove disegnarlo (la scheda del titolare, la pagina del dipendente); senza, la sezione Messaggi dei capi.
+  var EVIDENZIA_MSG = '#ffe066';
+  /** Il testo formattato di un messaggio, ricostruito nodo per nodo con i soli tag permessi (niente innerHTML del server). */
+  function mettiTestoRicco(el, html) {
+    var doc = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html');
+    var copia = function (da, a) {
+      for (var n = da.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) { a.appendChild(document.createTextNode(n.nodeValue)); continue; }
+        if (n.nodeType !== 1) continue;
+        var t = n.tagName.toLowerCase(), x = null;
+        if (t === 'br') { a.appendChild(document.createElement('br')); continue; }
+        if (/^(b|i|u|mark)$/.test(t)) x = document.createElement(t);
+        else if (t === 'span' && /^(t-pic|t-gra)$/.test(n.className)) { x = document.createElement('span'); x.className = n.className; }
+        if (x) { a.appendChild(x); copia(n, x); } else copia(n, a);
+      }
+    };
+    el.textContent = '';
+    copia(doc.body.firstChild || doc.body, el);
+  }
+  /** Dal riquadro dove si scrive all'HTML da mandare: pezzi di testo con la loro formattazione, a capo come <br>. */
+  function htmlDaEditor(radice) {
+    var pezzi = [];
+    var formati = function (el, f) {
+      var t = el.tagName.toLowerCase(), st = el.style || {}, g = { b: f.b, i: f.i, u: f.u, mark: f.mark, dim: f.dim };
+      if (t === 'b' || t === 'strong' || /^(bold|bolder|[6-9]00)$/.test(st.fontWeight || '')) g.b = 1;
+      if (t === 'i' || t === 'em' || st.fontStyle === 'italic') g.i = 1;
+      if (t === 'u' || /underline/.test((st.textDecoration || '') + ' ' + (st.textDecorationLine || ''))) g.u = 1;
+      var bg = st.backgroundColor || '';
+      if (t === 'mark' || (bg && !/^(transparent|initial|inherit|rgba\(0, 0, 0, 0\))$/.test(bg))) g.mark = 1;
+      if (bg && /^(transparent|rgba\(0, 0, 0, 0\))$/.test(bg)) g.mark = 0;
+      var sz = t === 'font' ? parseInt(el.getAttribute('size'), 10) || 0 : 0, fs = st.fontSize || '';
+      if ((el.classList && el.classList.contains('t-pic')) || (sz && sz < 3) || /^(x-small|small|smaller)$/.test(fs)) g.dim = 't-pic';
+      else if ((el.classList && el.classList.contains('t-gra')) || sz > 3 || /^(large|x-large|xx-large|xxx-large|larger)$/.test(fs)) g.dim = 't-gra';
+      else if (sz === 3 || fs === 'medium') g.dim = '';
+      return g;
+    };
+    var aCapo = function () { if (pezzi.length && pezzi[pezzi.length - 1].t !== '\n') pezzi.push({ t: '\n' }); };
+    var giu = function (n, f) {
+      if (n.nodeType === 3) { if (n.nodeValue) pezzi.push({ t: n.nodeValue.replace(/[\r\n\t]+/g, ' '), f: f }); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName.toLowerCase();
+      if (tag === 'script' || tag === 'style') return;
+      if (tag === 'br') { pezzi.push({ t: '\n' }); return; }
+      var blocco = /^(div|p|li|h[1-6]|blockquote|ul|ol)$/.test(tag);
+      if (blocco) aCapo();
+      var g = formati(n, f);
+      for (var c = n.firstChild; c; c = c.nextSibling) giu(c, g);
+      if (blocco) aCapo();
+    };
+    for (var c = radice.firstChild; c; c = c.nextSibling) giu(c, {});
+    var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var chiave = function (f) { return [f.b ? 'b' : '', f.i ? 'i' : '', f.u ? 'u' : '', f.mark ? 'm' : '', f.dim || ''].join('|'); };
+    var uniti = [];
+    pezzi.forEach(function (p) {
+      var u = uniti[uniti.length - 1];
+      if (p.t !== '\n' && u && u.t !== '\n' && chiave(u.f) === chiave(p.f)) u.t += p.t; else uniti.push({ t: p.t, f: p.f });
+    });
+    var out = uniti.map(function (p) {
+      if (p.t === '\n') return '<br>';
+      var f = p.f, h = esc(p.t);
+      if (!h.trim()) return h;
+      if (f.mark) h = '<mark>' + h + '</mark>';
+      if (f.u) h = '<u>' + h + '</u>';
+      if (f.i) h = '<i>' + h + '</i>';
+      if (f.b) h = '<b>' + h + '</b>';
+      if (f.dim) h = '<span class="' + f.dim + '">' + h + '</span>';
+      return h;
+    }).join('');
+    return out.replace(/^(\s*<br>)+|(<br>\s*)+$/g, '').replace(/(<br>){3,}/g, '<br><br>');
+  }
+  /** Il riquadro dove si scrive, con la barra: G, C, S, evidenziatore e piccolo / normale / grande. */
+  function editorMessaggio(padre, opz) {
+    opz = opz || {};
+    var w = nuovo('div', 'ed-msg' + (opz.compatto ? ' compatto' : ''), null, padre);
+    var barra = nuovo('div', 'ed-barra', null, w);
+    barra.setAttribute('role', 'toolbar');
+    barra.setAttribute('aria-label', 'Formattazione');
+    var area = nuovo('div', 'ed-area', null, w);
+    area.contentEditable = 'true';
+    area.setAttribute('role', 'textbox');
+    area.setAttribute('aria-multiline', 'true');
+    area.setAttribute('aria-label', opz.etichetta || 'Messaggio');
+    area.dataset.vuoto = opz.segnaposto || 'Scrivi il messaggio';
+    var tasti = [];
+    var esegui = function (cmd, val) {
+      if (document.activeElement !== area) area.focus();
+      try { document.execCommand('styleWithCSS', false, false); } catch (e) {}
+      document.execCommand(cmd, false, val);
+      stato();
+      vuoto();
+    };
+    var evidenziato = function () {
+      var v = '';
+      try { v = String(document.queryCommandValue('hiliteColor') || document.queryCommandValue('backColor') || ''); } catch (e) {}
+      return /255,\s*224,\s*102|ffe066/i.test(v);
+    };
+    var tasto = function (testo, titolo, cls, fai, attivo) {
+      var b = nuovo('button', 'ed-tasto ' + cls, null, barra);
+      b.type = 'button';
+      b.innerHTML = testo;
+      b.title = titolo;
+      b.setAttribute('aria-label', titolo);
+      var tieni = function (e) { e.preventDefault(); };
+      b.addEventListener('mousedown', tieni);
+      b.addEventListener('pointerdown', tieni);
+      b.addEventListener('click', fai);
+      tasti.push({ b: b, attivo: attivo });
+      return b;
+    };
+    tasto('G', 'Grassetto', 'ed-g', function () { esegui('bold'); }, function () { return document.queryCommandState('bold'); });
+    tasto('C', 'Corsivo', 'ed-c', function () { esegui('italic'); }, function () { return document.queryCommandState('italic'); });
+    tasto('S', 'Sottolineato', 'ed-s', function () { esegui('underline'); }, function () { return document.queryCommandState('underline'); });
+    tasto('<span>Evidenzia</span>', 'Evidenzia in giallo', 'ed-ev', function () {
+      if (document.activeElement !== area) area.focus();
+      var togli = evidenziato();
+      try { document.execCommand('styleWithCSS', false, true); } catch (e) {}
+      if (!document.execCommand('hiliteColor', false, togli ? 'transparent' : EVIDENZIA_MSG)) document.execCommand('backColor', false, togli ? 'transparent' : EVIDENZIA_MSG);
+      try { document.execCommand('styleWithCSS', false, false); } catch (e) {}
+      stato();
+    }, evidenziato);
+    var dim = nuovo('div', 'ed-dim', null, barra);
+    dim.setAttribute('role', 'group');
+    dim.setAttribute('aria-label', 'Dimensione del testo');
+    var dimensione = function () {
+      var v = '';
+      try { v = String(document.queryCommandValue('fontSize') || ''); } catch (e) {}
+      return v === '1' || v === '2' ? 'pic' : /^[4-7]$/.test(v) ? 'gra' : 'nor';
+    };
+    [['pic', 'A', 'Testo piccolo', '2'], ['nor', 'A', 'Testo normale', '3'], ['gra', 'A', 'Testo grande', '5']].forEach(function (x) {
+      var b = tasto(x[1], x[2], 'ed-' + x[0], function () { esegui('fontSize', x[3]); }, function () { return dimensione() === x[0]; });
+      dim.appendChild(b);
+    });
+    var stato = function () {
+      var dentro = document.activeElement === area;
+      tasti.forEach(function (t) {
+        var on = false;
+        if (dentro) { try { on = !!t.attivo(); } catch (e) {} }
+        t.b.classList.toggle('on', on);
+        t.b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    var vuoto = function () { w.classList.toggle('vuoto', !area.textContent.trim()); };
+    document.addEventListener('selectionchange', function () { if (w.isConnected && document.activeElement === area) stato(); });
+    area.addEventListener('focus', stato);
+    area.addEventListener('blur', function () { setTimeout(stato, 0); });
+    area.addEventListener('input', function () { vuoto(); if (opz.cambia) opz.cambia(); });
+    // Incollando arriva solo il testo (niente colori e caratteri di altri programmi).
+    area.addEventListener('paste', function (e) {
+      var t = (e.clipboardData || window.clipboardData);
+      if (!t) return;
+      e.preventDefault();
+      document.execCommand('insertText', false, t.getData('text/plain') || '');
+    });
+    area.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey) {
+        var k = e.key.toLowerCase();
+        if (k === 'b' || k === 'g') { e.preventDefault(); esegui('bold'); }
+        else if (k === 'i') { e.preventDefault(); esegui('italic'); }
+        else if (k === 'u') { e.preventDefault(); esegui('underline'); }
+        else if (k === 'enter' && opz.invio) { e.preventDefault(); opz.invio(); }
+      }
+    });
+    if (opz.html) mettiTestoRicco(area, opz.html);
+    vuoto();
+    return {
+      el: w, area: area,
+      testo: function () { return area.innerText.replace(/\u00a0/g, ' ').trim(); },
+      html: function () { return htmlDaEditor(area); },
+      pulisci: function () { area.innerHTML = ''; vuoto(); },
+      focus: function () { area.focus(); }
+    };
+  }
+
   function avviaMessaggi(cred, dentro, opz) {
     opz = opz || {};
-    // Senza «dentro»: la sezione Messaggi della pagina dei capi (una scheda sua, con il numero dei nuovi).
     var sezione = dentro ? null : $('messaggi-sezione');
     var box = dentro || $('contenuto-messaggi');
     if (sezione) sezione.hidden = false;
-    var nuovi = 0, sel = null, ta = null, scelto = '', aperta = '', ogg = null, ultimiDati = null, filtro = 'tutte';
-    var pillola = null, aggiornaPillola = null;
-    // Stile WhatsApp: ora di oggi, «Ieri» o la data; iniziali e colore fisso per ogni nome.
+    var nuovi = 0, aperta = '', scrivendo = false, ultimiDati = null, filtro = 'tutte', cerca = '';
+    // Il messaggio che si sta scrivendo: resta anche se la pagina si ridisegna.
+    var bozza = { capi: [], squadre: [], dip: [], oggetto: '', html: '' };
+    var editorAperto = null, pillola = null, app = null;
     var giornoIso = function (dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
     var oggiIso = function () { return giornoIso(new Date()); };
     var ieriIso = function () { var x = new Date(); x.setDate(x.getDate() - 1); return giornoIso(x); };
@@ -11045,328 +11323,220 @@ function saluto(chi) {
     var COLORI_NOMI = ['#2c7a7b', '#38a3a5', '#4a5ad6', '#2e9a72', '#d6409f', '#f08a4b', '#1b444a', '#5a6b76'];
     var COLORI_REPARTI = { Verniciatura: '#4a5ad6', Carpenteria: '#2e9a72' };
     var coloreNome = function (n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return COLORI_NOMI[h % COLORI_NOMI.length]; };
+    var iniziali = function (n) { var p = String(n || '?').split(/\s+/).filter(Boolean); return ((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); };
+    var icoGruppo = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.6c2.6.2 4.8 2 4.8 4.9"/></svg>';
+    var icoPenna = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
     var avatar = function (c, padre) {
-      var gruppo = !!c.squadra || /,/.test(c.con);
       var a = nuovo('div', 'wa-avatar', null, padre);
-      if (gruppo) { a.textContent = '👥'; a.classList.add('gruppo'); a.style.background = COLORI_REPARTI[c.squadra] || '#5a6b76'; return a; }
-      var parole = String(c.con || '?').split(/\s+/).filter(Boolean);
-      a.textContent = ((parole[0] || '?')[0] + (parole[1] ? parole[1][0] : '')).toUpperCase();
+      a.setAttribute('aria-hidden', 'true');
+      if (c.gruppo) {
+        a.innerHTML = icoGruppo;
+        a.classList.add('gruppo');
+        a.style.background = c.squadra && COLORI_REPARTI[c.squadra] || '#5a6b76';
+        return a;
+      }
+      a.textContent = iniziali(c.con);
       a.style.background = coloreNome(c.con || '');
       return a;
     };
-    var dataOra = function (x) { return x ? x.slice(8, 10) + '/' + x.slice(5, 7) + ' alle ' + x.slice(11, 16) : ''; };
     var mettiNumero = function (n) {
       nuovi = n;
       if (sezione) { sezione.dataset.nuovi = n ? String(n) : ''; if (window.numeriSchede) numeriSchede(); }
       if (opz.badge) { opz.badge.textContent = n ? String(n) : ''; opz.badge.hidden = !n; }
     };
-    // Si vede la lista: i nuovi sono letti.
     var visibile = function () {
       if (sezione) return !sezione.classList.contains('fuori-scheda');
       if (opz.soloSeVisto) return box.offsetParent !== null;
       return true;
     };
-    var segnaLetti = function () {
-      if (!nuovi || !visibile()) return;
-      google.script.run.withSuccessHandler(function () { mettiNumero(0); }).withFailureHandler(function () {}).messaggiLetti(cred);
+    // Largo (computer): elenco e conversazione affiancati; stretto: uno alla volta.
+    var largo = function () { return box.clientWidth >= 760; };
+    if (window.ResizeObserver) new ResizeObserver(function () { if (app) { app.classList.toggle('largo', largo()); if (aggiornaPillola) aggiornaPillola(); } }).observe(box);
+    var aggiornaPillola = null;
+    var segnaLetta = function (c) {
+      if (!c || !c.nuovi) return;
+      mettiNumero(Math.max(0, nuovi - c.nuovi));
+      c.nuovi = 0;
+      c.messaggi.forEach(function (m) { m.nuovo = false; });
+      google.script.run.withFailureHandler(function () {}).messaggiLetti(cred, c.conv);
     };
+    var apri = function (conv) {
+      aperta = conv; scrivendo = false;
+      disegna(ultimiDati);
+      if (!largo()) box.scrollIntoView({ block: 'start' });
+    };
+    var apriNuovo = function (preimpostato) {
+      if (preimpostato) {
+        var k = String(preimpostato).replace(/^p:/, '');
+        var capo = (ultimiDati.capi || []).some(function (c) { return c.chiave === k; });
+        if (capo) { if (bozza.capi.indexOf(k) === -1) bozza.capi.push(k); }
+        else if (bozza.dip.indexOf(k) === -1) bozza.dip.push(k);
+      }
+      aperta = ''; scrivendo = true;
+      disegna(ultimiDati);
+      if (!largo()) box.scrollIntoView({ block: 'start' });
+    };
+    var chiudiDestra = function () { aperta = ''; scrivendo = false; disegna(ultimiDati); };
+
     var disegna = function (d) {
+      if (!d) return;
       ultimiDati = d;
+      if (editorAperto && scrivendo) { bozza.html = editorAperto.area.innerHTML; }
+      editorAperto = null;
       box.textContent = '';
       mettiNumero(d.nuovi || 0);
-      sel = ta = null;
-      if (pillola) pillola.hidden = true;
-      var aprire = aperta && (d.conversazioni || []).filter(function (c) { return c.conv === aperta; })[0];
-      if (aprire) { disegnaChat(d, aprire); return; }
-      aperta = '';
-      if (!d.soloLettura) {
-        // «Nuovo messaggio» chiuso: si apre toccandolo (o da «Scrivi un messaggio» nella scheda di un dipendente).
-        var bs = nuovo('details', 'tit-blocco wa-nuovo', null, box);
-        if (scelto) bs.open = true;
-        // «Nuovo messaggio»: chiuso è un tasto tondo «Scrivi» in basso a destra (come WhatsApp);
-        // aperto, in cima, la rubrica a gruppi (Capi, Squadre, Dipendenti).
-        var sm = nuovo('summary', 'wa-nuovo-tasto', null, bs);
-        sm.innerHTML = '<span class="wa-nuovo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>' +
-          '<span class="wa-nuovo-t"><span class="wa-t-chiuso">Scrivi</span><span class="wa-t-aperto">Nuovo messaggio</span></span>' +
-          '<span class="wa-nuovo-fr" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>';
-        var chiaviCapi = d.capi.map(function (c) { return c.chiave; });
-        // Il titolare: per sceglierlo va toccato tre volte (niente messaggi partiti per sbaglio) e non entra in «tutti i capi».
-        var tit = d.capi.filter(function (c) { return c.ruolo === 'Titolare'; })[0] || null;
-        var chiaviTutti = chiaviCapi.filter(function (k) { return !tit || k !== tit.chiave; });
-        var tocchiTit = 0, timerTit = null;
-        // Chi è già tra i capi non si ripete tra i dipendenti.
-        var dipRub = (d.dipendenti || []).filter(function (p) { return chiaviCapi.indexOf(p.chiave) === -1; });
-        var scelta = { capi: [], squadra: '', dipendente: '' };
-        var rub = nuovo('div', 'rubrica', null, bs);
-        var aChi = nuovo('div', 'rub-a', null, rub);
-        // Tre schede: si vede un gruppo alla volta (la ricerca guarda in tutti).
-        var schedeRub = nuovo('div', 'rub-schede', null, rub);
-        schedeRub.setAttribute('role', 'tablist');
-        var cerca = nuovo('input', 'rub-cerca', null, rub);
-        cerca.type = 'search';
-        cerca.placeholder = 'Cerca un nome';
-        cerca.setAttribute('aria-label', 'Cerca nella rubrica');
-        var lista = nuovo('div', 'rub-lista', null, rub);
-        var righe = [], gruppi = [], gruppoAttivo = '';
-        var iniziali = function (n) { var p = String(n || '?').split(/\s+/).filter(Boolean); return ((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); };
-        var mostraGruppi = function () {
-          var q = cerca.value.trim().toLowerCase();
-          gruppi.forEach(function (g) {
-            var vis = 0;
-            righe.forEach(function (x) { if (x.g !== g.el) return; x.el.hidden = !!q && x.testo.indexOf(q) === -1; if (!x.el.hidden) vis++; });
-            // Cercando si vedono tutti i gruppi che hanno qualcuno; senza ricerca solo quello scelto.
-            g.el.hidden = q ? !vis : g.id !== gruppoAttivo;
-            g.titolo.hidden = !q;
-            g.tasto.setAttribute('aria-selected', !q && g.id === gruppoAttivo ? 'true' : 'false');
-          });
-        };
-        var gruppo = function (id, titolo, nota) {
-          var t = nuovo('button', 'rub-scheda', titolo, schedeRub);
-          t.type = 'button';
-          t.setAttribute('role', 'tab');
-          var el = nuovo('div', 'rub-gruppo', null, lista);
-          var h = nuovo('div', 'rub-titolo', titolo, el);
-          var griglia = nuovo('div', 'rub-griglia', null, el);
-          var g = { id: id, el: el, titolo: h, tasto: t, griglia: griglia, nota: nuovo('p', 'rub-nota', nota, el) };
-          t.addEventListener('click', function () { gruppoAttivo = id; cerca.value = ''; mostraGruppi(); });
-          gruppi.push(g);
-          if (!gruppoAttivo) gruppoAttivo = id;
-          return g;
-        };
-        var nomeDi = {};
-        var riga = function (g, nome, sotto, tipo, chiave, avatar) {
-          var r = nuovo('button', 'rub-riga', null, g.griglia);
-          r.type = 'button';
-          var av = nuovo('span', 'rub-av rub-' + tipo, null, r);
-          if (avatar) av.innerHTML = avatar; else { av.textContent = iniziali(nome); av.style.background = coloreNome(nome); }
-          var tx = nuovo('span', 'rub-nome', null, r);
-          nuovo('span', 'rub-n', nome, tx);
-          if (sotto) nuovo('span', 'rub-sotto', sotto, tx);
-          r.addEventListener('click', function () { scegli(tipo, chiave); });
-          if (tit && tipo === 'capo' && chiave === tit.chiave) r.classList.add('rub-titolare');
-          righe.push({ el: r, g: g.el, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave, sotto: r.querySelector('.rub-sotto'), sottoTesto: sotto || '' });
-          nomeDi[tipo + ':' + chiave] = nome;
-        };
-        var icoGruppo = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.6c2.6.2 4.8 2 4.8 4.9"/></svg>';
-        var gC = gruppo('capi', 'Capi', 'Tocca i capi a cui scrivere, uno per uno: puoi sceglierne più di uno.');
-        d.capi.forEach(function (c) { riga(gC, c.nome, c.ruolo || '', 'capo', c.chiave); });
-        var tuttiCapi = null;
-        // «Scegli tutti i capi» non c'è più: i capi si scelgono uno per uno.
-        if (false) {
-          tuttiCapi = nuovo('button', 'rub-tutti', 'Scegli tutti i capi', null);
-          tuttiCapi.type = 'button';
-          gC.el.insertBefore(tuttiCapi, gC.nota);
-          tuttiCapi.addEventListener('click', function () { scegli('tutti', 'tutti'); });
-        }
-        if (d.squadre.length) {
-          var gS = gruppo('squadre', 'Squadre', 'Arriva a chi della squadra usa già l\'app: chi la userà più avanti non vedrà i messaggi di prima.');
-          d.squadre.forEach(function (q) { riga(gS, 'Squadra ' + q.nome, q.persone + (q.persone === 1 ? ' usa l\'app' : ' usano l\'app'), 'squadra', q.nome, icoGruppo); });
-        }
-        if (dipRub.length) {
-          var gD = gruppo('dip', 'Dipendenti', 'Uno alla volta: lo trova nei suoi messaggi e può risponderti.');
-          dipRub.forEach(function (p) { riga(gD, p.nome, p.ruolo || '', 'dip', p.chiave); });
-        }
-        schedeRub.hidden = gruppi.length < 2;
-        var avvisoTit = nuovo('div', 'wa-avviso-tit', null, bs);
-        avvisoTit.setAttribute('role', 'alert');
-        avvisoTit.hidden = true;
-        var spiega = nuovo('p', 'spiega piccola', '', bs);
-        var vuota = function () { return !scelta.capi.length && !scelta.squadra && !scelta.dipendente; };
-        var segna = function () {
-          var senzaTit = scelta.capi.filter(function (k) { return !tit || k !== tit.chiave; });
-          var tutti = false;
-          var conTit = !!tit && scelta.capi.indexOf(tit.chiave) !== -1;
-          avvisoTit.hidden = !conTit;
-          if (conTit) avvisoTit.innerHTML = '<span aria-hidden="true">⚠️</span><span>Stai scrivendo a <b></b>: il messaggio arriva a lui.</span>';
-          if (conTit) avvisoTit.querySelector('b').textContent = tit.nome;
-          righe.forEach(function (x) {
-            var on = x.tipo === 'capo' ? scelta.capi.indexOf(x.chiave) !== -1
-              : x.tipo === 'squadra' ? scelta.squadra === x.chiave : scelta.dipendente === x.chiave;
-            x.el.classList.toggle('on', on);
-            x.el.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
-          if (tuttiCapi) tuttiCapi.textContent = tutti ? 'Togli tutti i capi' : 'Scegli tutti i capi';
-          // In cima, chi è scelto: un'etichetta per ognuno; toccandola si toglie.
-          aChi.textContent = '';
-          nuovo('span', 'rub-a-et', 'A:', aChi);
-          var etichetta = function (testo, togli) {
-            var e = nuovo('button', 'rub-chip', null, aChi);
-            e.type = 'button';
-            nuovo('span', null, testo, e);
-            nuovo('span', 'rub-x', '×', e).setAttribute('aria-hidden', 'true');
-            e.setAttribute('aria-label', 'Togli ' + testo);
-            e.addEventListener('click', togli);
-          };
-          if (vuota()) nuovo('span', 'rub-vuoto', 'tocca un nome qui sotto', aChi);
-          else if (tutti) {
-            etichetta('Tutti i capi', function () { scelta.capi = scelta.capi.filter(function (x) { return tit && x === tit.chiave; }); segna(); });
-            if (conTit) etichetta(tit.nome, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== tit.chiave; }); segna(); });
-          } else scelta.capi.forEach(function (k) { etichetta(nomeDi['capo:' + k] || k, function () { scelta.capi = scelta.capi.filter(function (x) { return x !== k; }); segna(); }); });
-          if (scelta.squadra) etichetta('Squadra ' + scelta.squadra, function () { scelta.squadra = ''; segna(); });
-          if (scelta.dipendente) etichetta(nomeDi['dip:' + scelta.dipendente] || scelta.dipendente, function () { scelta.dipendente = ''; segna(); });
-          spiega.textContent = scelta.squadra
-            ? 'Arriva con una notifica a tutti quelli della squadra e lo trovano nei loro messaggi; ' + d.capo + ' e i capi della squadra ne ricevono copia.'
-            : scelta.dipendente ? 'Arriva con una notifica e lo trova nei suoi messaggi. Il dipendente può risponderti.'
-              : scelta.capi.length ? 'Arriva con una notifica e resta qui, nei messaggi.' : '';
-        };
-        // I capi si sommano; una squadra o un dipendente si mandano da soli.
-        var scegli = function (tipo, chiave) {
-          if (tipo === 'capo' || tipo === 'tutti') {
-            scelta.squadra = scelta.dipendente = '';
-            var tieniTit = !!tit && scelta.capi.indexOf(tit.chiave) !== -1;
-            if (tipo === 'tutti') {
-              var giaTutti = chiaviTutti.every(function (k) { return scelta.capi.indexOf(k) !== -1; });
-              scelta.capi = (giaTutti ? [] : chiaviTutti.slice()).concat(tieniTit ? [tit.chiave] : []);
-            } else if (tit && chiave === tit.chiave && !tieniTit) {
-              // Tre tocchi per sceglierlo: i primi due avvisano soltanto.
-              tocchiTit++;
-              clearTimeout(timerTit);
-              var rT = righe.filter(function (x) { return x.tipo === 'capo' && x.chiave === tit.chiave; })[0];
-              if (tocchiTit < 3) {
-                if (rT && rT.sotto) rT.sotto.textContent = 'Tocca ancora ' + (3 - tocchiTit) + (3 - tocchiTit === 1 ? ' volta' : ' volte');
-                if (rT) {
-                  rT.el.classList.remove('rub-scuoti', 'rub-tit1', 'rub-tit2'); void rT.el.offsetWidth;
-                  rT.el.classList.add('rub-scuoti', tocchiTit === 1 ? 'rub-tit1' : 'rub-tit2');
-                }
-                timerTit = setTimeout(function () { tocchiTit = 0; if (rT) { rT.el.classList.remove('rub-tit1', 'rub-tit2'); if (rT.sotto) rT.sotto.textContent = rT.sottoTesto; } }, 3000);
-                return;
-              }
-              tocchiTit = 0;
-              if (rT) { rT.el.classList.remove('rub-tit1', 'rub-tit2'); if (rT.sotto) rT.sotto.textContent = rT.sottoTesto; }
-              scelta.capi = scelta.capi.concat(chiave);
-            }
-            else scelta.capi = scelta.capi.indexOf(chiave) !== -1 ? scelta.capi.filter(function (x) { return x !== chiave; }) : scelta.capi.concat(chiave);
-          } else if (tipo === 'squadra') {
-            scelta = { capi: [], squadra: scelta.squadra === chiave ? '' : chiave, dipendente: '' };
-          } else {
-            scelta = { capi: [], squadra: '', dipendente: scelta.dipendente === chiave ? '' : chiave };
-          }
-          segna();
-        };
-        cerca.addEventListener('input', mostraGruppi);
-        mostraGruppi();
-        // Per «Scrivi un messaggio» dalla scheda di un dipendente: lui già scelto.
-        var preimposta = function (v) {
-          var k = String(v || '').replace(/^p:/, '');
-          if (!k) return;
-          if (chiaviCapi.indexOf(k) !== -1) { scelta = { capi: [k], squadra: '', dipendente: '' }; gruppoAttivo = 'capi'; }
-          else { scelta = { capi: [], squadra: '', dipendente: k }; gruppoAttivo = 'dip'; }
-          mostraGruppi();
-          segna();
-          bs.open = true;
-        };
-        sel = { preimposta: preimposta };
-        // Il tasto tondo «Scrivi» sta fuori dal riquadro (che è sfocato e lo terrebbe dentro di sé):
-        // si vede solo quando i messaggi sono a schermo e il modulo è chiuso.
-        if (!pillola) {
-          pillola = document.createElement('button');
-          pillola.type = 'button';
-          pillola.className = 'wa-pill';
-          pillola.hidden = true;
-          pillola.innerHTML = sm.querySelector('.wa-nuovo-ic').outerHTML + '<span>Scrivi</span>';
-          document.body.appendChild(pillola);
-          new MutationObserver(function () { if (aggiornaPillola) aggiornaPillola(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
-        }
-        pillola.onclick = function () { bs.open = true; bs.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
-        aggiornaPillola = function () {
-          var mostra = bs.isConnected && !bs.open && box.offsetParent !== null && visibile();
-          if (pillola.hidden === mostra) pillola.hidden = !mostra;
-        };
-        bs.addEventListener('toggle', aggiornaPillola);
-        aggiornaPillola();
-        segna();
-        if (scelto) preimposta(scelto);
-        // L'oggetto, come nelle mail: dà il nome alla conversazione.
-        ogg = nuovo('input', 'msg-oggetto', null, bs);
-        ogg.type = 'text';
-        ogg.maxLength = 80;
-        ogg.placeholder = 'Oggetto (per esempio: Ferie di Natale)';
-        ogg.setAttribute('aria-label', 'Oggetto');
-        ta = nuovo('textarea', 'msg-testo', null, bs);
-        ta.maxLength = 1000;
-        ta.placeholder = 'Messaggio';
-        ta.setAttribute('aria-label', 'Messaggio');
-        var az = nuovo('div', 'tit-azioni', null, bs);
-        var esito = nuovo('p', 'spiega', '', bs);
-        var manda = bottone(az, 'Manda', 'invia', function () {
-          if (vuota()) { esito.textContent = 'Scegli a chi scrivi dalla rubrica.'; return; }
-          if (!ta.value.trim()) { esito.textContent = 'Scrivi prima il messaggio.'; return; }
-          var dest = scelta.squadra ? { squadra: scelta.squadra } : scelta.dipendente ? { dipendente: scelta.dipendente } : { a: scelta.capi.slice() };
-          if (dest.squadra && !confirm('Mando il messaggio a tutta la squadra ' + dest.squadra + '?')) return;
-          manda.disabled = true;
-          google.script.run.withSuccessHandler(function (x) { scelto = ''; aperta = (x.conversazioni && x.conversazioni[0] || {}).conv || ''; disegna(x); alert('Messaggio mandato.'); })
-            .withFailureHandler(function (e) { manda.disabled = false; esito.textContent = e.message; })
-            .mandaMessaggio(cred, dest, ta.value, ogg.value);
-        });
-        // Dalla scheda di un dipendente: «Scrivi un messaggio» apre qui con lui già scelto.
-        if (sezione) {
-          window.messaggiDipendenti = (d.dipendenti || []).map(function (p) { return p.chiave; });
-          window.scriviMessaggioA = function (nome) {
-            var b = $('vista-messaggi');
-            if (b) b.click();
-            scelto = 'p:' + nome;
-            if (aperta) { aperta = ''; if (ultimiDati) disegna(ultimiDati); }
-            if (sel) sel.preimposta(scelto);
-            window.scrollTo(0, 0);
-            if (ta) ta.focus();
-          };
-        }
-      }
-      // Le conversazioni come su WhatsApp: una riga per conversazione (avatar, chi, ora, oggetto e ultimo messaggio).
-      var bl = nuovo('div', 'tit-blocco wa-elenco', null, box);
-      nuovo('h3', null, 'Conversazioni', bl);
       var conv = d.conversazioni || [];
-      if (!conv.length) nuovo('p', 'spiega', 'Ancora nessun messaggio.', bl);
-      // Linguette come su Telegram: compaiono solo se ci sono conversazioni di più tipi.
-      var NOMI_FILTRI = { tutte: 'Tutte', capi: 'Capi', squadre: 'Squadre', dipendenti: 'Dipendenti' };
+      var cAperta = aperta && conv.filter(function (c) { return c.conv === aperta; })[0];
+      if (aperta && !cAperta) aperta = '';
+      if (d.soloLettura) scrivendo = false;
+      app = nuovo('div', 'msg-app' + (largo() ? ' largo' : '') + (cAperta || scrivendo ? ' con-destra' : ''), null, box);
+      var colL = nuovo('div', 'msg-col-lista', null, app);
+      var colD = nuovo('div', 'msg-col-destra', null, app);
+      // Prima la conversazione aperta (la segna letta), poi l'elenco, che così non la mostra più come nuova.
+      if (cAperta) disegnaChat(d, cAperta, colD);
+      else if (scrivendo) disegnaNuovo(d, colD);
+      else {
+        var vuota = nuovo('div', 'msg-vuota', null, colD);
+        nuovo('div', 'msg-vuota-ic', null, vuota).innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4.5 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/></svg>';
+        nuovo('p', null, conv.length ? 'Scegli una conversazione a sinistra.' : 'Ancora nessun messaggio.', vuota);
+        if (!d.soloLettura) bottone(vuota, 'Nuovo messaggio', 'invia', function () { apriNuovo(); });
+      }
+      disegnaElenco(d, colL, conv);
+      if (!d.soloLettura) preparaPillola();
+      if (aggiornaPillola) aggiornaPillola();
+      // Dalla scheda di un dipendente: «Scrivi un messaggio» apre qui con lui già scelto.
+      if (sezione && !d.soloLettura) {
+        window.messaggiDipendenti = (d.dipendenti || []).map(function (p) { return p.chiave; });
+        window.scriviMessaggioA = function (nome) {
+          var b = $('vista-messaggi');
+          if (b) b.click();
+          apriNuovo('p:' + nome);
+          window.scrollTo(0, 0);
+          if (editorAperto) editorAperto.focus();
+        };
+      }
+    };
+
+    // ----- L'elenco: oggetto in grande, con chi, ultimo messaggio, ora e il numero dei nuovi -----
+    var disegnaElenco = function (d, col, conv) {
+      var testa = nuovo('div', 'msg-lista-testa', null, col);
+      nuovo('h3', null, 'Conversazioni', testa);
+      if (!d.soloLettura) {
+        var bn = nuovo('button', 'msg-nuovo-tasto', null, testa);
+        bn.type = 'button';
+        bn.innerHTML = icoPenna + '<span>Nuovo messaggio</span>';
+        if (scrivendo) bn.classList.add('on');
+        bn.addEventListener('click', function () { apriNuovo(); });
+      }
+      if (conv.length > 6) {
+        var cc = nuovo('input', 'msg-cerca', null, col);
+        cc.type = 'search';
+        cc.placeholder = 'Cerca per oggetto o nome';
+        cc.setAttribute('aria-label', 'Cerca nelle conversazioni');
+        cc.value = cerca;
+        cc.addEventListener('input', function () { cerca = cc.value; mostra(); });
+      }
+      var NOMI = { tutte: 'Tutte', nuove: 'Da leggere', capi: 'Capi', squadre: 'Squadre', dipendenti: 'Dipendenti' };
       var tipi = ['capi', 'squadre', 'dipendenti'].filter(function (t) { return conv.some(function (c) { return c.tipo === t; }); });
-      if (tipi.indexOf(filtro) === -1) filtro = 'tutte';
-      if (tipi.length > 1) {
-        var fil = nuovo('div', 'wa-filtri', null, bl);
-        ['tutte'].concat(tipi).forEach(function (t) {
-          var n = conv.filter(function (c) { return (t === 'tutte' || c.tipo === t) && c.nuovi; }).length;
-          var bt = nuovo('button', t === filtro ? 'scelto' : null, NOMI_FILTRI[t] + (n ? ' (' + n + ')' : ''), fil);
+      var daLeggere = conv.filter(function (c) { return c.nuovi; }).length;
+      var voci = ['tutte'].concat(daLeggere ? ['nuove'] : [], tipi.length > 1 ? tipi : []);
+      if (voci.indexOf(filtro) === -1) filtro = 'tutte';
+      if (voci.length > 1) {
+        var fil = nuovo('div', 'wa-filtri', null, col);
+        voci.forEach(function (t) {
+          var n = t === 'nuove' ? daLeggere : 0;
+          var bt = nuovo('button', t === filtro ? 'scelto' : null, NOMI[t] + (n ? ' (' + n + ')' : ''), fil);
           bt.type = 'button';
           bt.addEventListener('click', function () { filtro = t; disegna(d); });
         });
-        conv = conv.filter(function (c) { return filtro === 'tutte' || c.tipo === filtro; });
       }
-      conv.forEach(function (c) {
-        var riga = nuovo('button', 'wa-riga' + (c.nuovi ? ' nuova' : ''), null, bl);
-        riga.type = 'button';
-        avatar(c, riga);
-        var corpo = nuovo('div', 'wa-corpo', null, riga);
-        var r1 = nuovo('div', 'wa-r1', null, corpo);
-        nuovo('strong', 'wa-nome', c.con || 'Messaggio', r1);
-        nuovo('span', 'wa-ora', quando(c.il), r1);
-        var r2 = nuovo('div', 'wa-r2', null, corpo);
-        var ultimoM = c.messaggi[c.messaggi.length - 1] || { testo: '' };
-        var anteprima = nuovo('span', 'wa-anteprima', null, r2);
-        if (c.oggetto) nuovo('b', null, c.oggetto + ' · ', anteprima);
-        anteprima.appendChild(document.createTextNode((ultimoM.mio ? 'Tu: ' : c.squadra || /,/.test(c.con) ? ultimoM.da + ': ' : '') + ultimoM.testo));
-        if (c.nuovi) nuovo('span', 'numero-titolo', String(c.nuovi), r2);
-        riga.addEventListener('click', function () {
-          aperta = c.conv; disegna(d); segnaLetti(); window.scrollTo(0, 0);
-          google.script.run.withFailureHandler(function () {}).messaggiLetti(cred, c.conv);
+      var lista = nuovo('div', 'msg-righe', null, col);
+      var mostra = function () {
+        lista.textContent = '';
+        var q = cerca.trim().toLowerCase();
+        var vis = conv.filter(function (c) {
+          if (filtro === 'nuove' ? !c.nuovi : filtro !== 'tutte' && c.tipo !== filtro) return false;
+          return !q || (c.oggetto + ' ' + c.con + ' ' + c.aChi).toLowerCase().indexOf(q) !== -1;
         });
-      });
+        if (!conv.length) nuovo('p', 'spiega msg-nessuna', d.soloLettura ? 'Qui arrivano i messaggi dei capi.' : 'Ancora nessun messaggio: tocca «Nuovo messaggio» per scrivere.', lista);
+        else if (!vis.length) nuovo('p', 'spiega msg-nessuna', 'Nessuna conversazione qui.', lista);
+        vis.forEach(function (c) {
+          var riga = nuovo('button', 'wa-riga msg-riga' + (c.nuovi ? ' nuova' : '') + (c.conv === aperta ? ' scelta' : ''), null, lista);
+          riga.type = 'button';
+          avatar(c, riga);
+          var corpo = nuovo('div', 'wa-corpo', null, riga);
+          var r1 = nuovo('div', 'wa-r1', null, corpo);
+          nuovo('strong', 'wa-nome', c.oggetto || c.con || 'Messaggio', r1);
+          nuovo('span', 'wa-ora', quando(c.il), r1);
+          // Sotto l'oggetto: con chi è la conversazione (o chi l'ha mandata, per il dipendente).
+          if (c.oggetto) nuovo('div', 'msg-con', (d.soloLettura ? 'Da ' : '') + c.con + (c.persone > 1 ? ' · ' + c.persone + ' persone' : ''), corpo);
+          var r2 = nuovo('div', 'wa-r2', null, corpo);
+          var ultimoM = c.messaggi[c.messaggi.length - 1] || { testo: '' };
+          var chiM = ultimoM.mio ? 'Tu: ' : c.gruppo ? ultimoM.da + ': ' : '';
+          nuovo('span', 'wa-anteprima', chiM + String(ultimoM.testo || '').replace(/\s*\n\s*/g, ' '), r2);
+          if (c.nuovi) {
+            var nn = nuovo('span', 'numero-titolo', String(c.nuovi), r2);
+            nn.setAttribute('aria-label', c.nuovi + (c.nuovi === 1 ? ' messaggio nuovo' : ' messaggi nuovi'));
+          }
+          riga.addEventListener('click', function () { apri(c.conv); });
+        });
+      };
+      mostra();
+      if (daLeggere) {
+        var tutteLette = nuovo('button', 'msg-tutte-lette', 'Segna tutte come lette', col);
+        tutteLette.type = 'button';
+        tutteLette.addEventListener('click', function () {
+          tutteLette.disabled = true;
+          google.script.run.withSuccessHandler(function () { carica(); }).withFailureHandler(function (e) { tutteLette.disabled = false; alert(e.message); }).messaggiLetti(cred);
+        });
+      }
     };
-    // Una conversazione aperta: testata con ←, fondo chiaro, bolle (le mie a destra, verdi), barra per rispondere in fondo.
-    var disegnaChat = function (d, c) {
-      var gruppo = !!c.squadra || /,/.test(c.con);
-      var chat = nuovo('div', 'wa-chat', null, box);
-      var testa = nuovo('div', 'wa-testa', null, chat);
-      var indietro = nuovo('button', 'wa-indietro', '←', testa);
+
+    // ----- Il tasto tondo «Scrivi» in basso a destra (telefono, con l'elenco a schermo) -----
+    var preparaPillola = function () {
+      if (pillola) return;
+      pillola = document.createElement('button');
+      pillola.type = 'button';
+      pillola.className = 'wa-pill';
+      pillola.hidden = true;
+      pillola.innerHTML = '<span class="wa-nuovo-ic" aria-hidden="true">' + icoPenna + '</span><span>Scrivi</span>';
+      pillola.addEventListener('click', function () { apriNuovo(); });
+      document.body.appendChild(pillola);
+      new MutationObserver(function () { if (aggiornaPillola) aggiornaPillola(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
+      aggiornaPillola = function () {
+        var mostra = !!app && app.isConnected && !largo() && !aperta && !scrivendo && box.offsetParent !== null && visibile();
+        if (pillola.hidden === mostra) pillola.hidden = !mostra;
+      };
+    };
+
+    // ----- Una conversazione aperta -----
+    // Come le mail: testata chiara con oggetto, da chi e a chi; ogni messaggio un riquadro con nome e data per intero;
+    // in fondo «Rispondi», che apre il riquadro per scrivere con la barra G C S.
+    var dataPiena = function (il) {
+      if (!il) return '';
+      var g = il.slice(0, 10), ora = il.slice(11, 16);
+      return (g === oggiIso() ? 'oggi' : g === ieriIso() ? 'ieri' : il.slice(8, 10) + '/' + il.slice(5, 7) + '/' + il.slice(0, 4)) + ' alle ' + ora;
+    };
+    var disegnaChat = function (d, c, col) {
+      var chat = nuovo('div', 'ml-chat', null, col);
+      var testa = nuovo('div', 'ml-testa', null, chat);
+      var indietro = nuovo('button', 'ml-icona', '←', testa);
       indietro.type = 'button';
+      indietro.title = 'Torna alle conversazioni';
       indietro.setAttribute('aria-label', 'Torna alle conversazioni');
-      indietro.addEventListener('click', function () { aperta = ''; disegna(ultimiDati || d); });
-      avatar(c, testa);
-      var tt = nuovo('div', 'wa-testa-testo', null, testa);
-      nuovo('strong', null, c.con || 'Messaggio', tt);
-      if (c.oggetto) nuovo('small', null, c.oggetto, tt);
-      // Elimina la conversazione solo dai miei messaggi (gli altri la vedono ancora).
-      var elimina = nuovo('button', 'wa-elimina', null, testa);
-      // Cestino a linee bianche: l'emoji grigia sulla testata scura non si vedeva.
+      indietro.addEventListener('click', chiudiDestra);
+      var tt = nuovo('div', 'ml-testa-testo', null, testa);
+      nuovo('h3', 'ml-oggetto', c.oggetto || c.con || 'Messaggio', tt);
+      var righeTesta = d.soloLettura
+        ? [['Da', c.con], c.aChi && c.aChi !== 'te' ? ['A', c.aChi] : null]
+        : [['Da', c.da === 'Tu' ? 'te' : c.da], ['A', (c.aChi || '') + (c.persone > 1 ? ' (' + c.persone + ' persone)' : '')]];
+      righeTesta.forEach(function (r) {
+        if (!r) return;
+        var p = nuovo('div', 'ml-chi', null, tt);
+        nuovo('span', 'ml-et', r[0] + ':', p);
+        nuovo('span', null, ' ' + r[1], p);
+      });
+      var elimina = nuovo('button', 'ml-icona ml-elimina', null, testa);
       elimina.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/></svg>';
       elimina.type = 'button';
@@ -11379,74 +11549,292 @@ function saluto(chi) {
           .withFailureHandler(function (e) { elimina.disabled = false; alert(e.message); })
           .eliminaConversazione(cred, c.conv);
       });
-      var fondo = nuovo('div', 'wa-sfondo', null, chat);
-      var giornoPrima = '';
+      var fondo = nuovo('div', 'ml-messaggi', null, chat);
+      var primoNuovo = null;
       c.messaggi.forEach(function (m) {
-        var g = (m.il || '').slice(0, 10);
-        if (g && g !== giornoPrima) { nuovo('div', 'wa-giorno', giornoTesto(g), fondo); giornoPrima = g; }
-        var b = nuovo('div', 'wa-bolla' + (m.mio ? ' mia' : '') + (m.nuovo ? ' nuova' : ''), null, fondo);
-        if (gruppo && !m.mio) {
-          // Nei gruppi: nome e reparto di chi scrive, con il colore del reparto (come nella pagina Squadra).
-          b.classList.add('rep');
-          if (COLORI_REPARTI[m.rep]) b.style.setProperty('--rep', COLORI_REPARTI[m.rep]);
-          var chi = nuovo('div', 'wa-chi', m.da, b);
-          if (m.rep) nuovo('small', null, ' · ' + m.rep, chi);
-        }
-        nuovo('div', 'wa-testo', m.testo, b);
-        var ora = nuovo('span', 'wa-ora', (m.il || '').slice(11, 16), b);
-        // Spunte come su WhatsApp: ✓ inviato, ✓✓ arrivato, ✓✓ blu letto.
+        var b = nuovo('article', 'ml-msg' + (m.mio ? ' mio' : '') + (m.nuovo ? ' nuovo' : ''), null, fondo);
+        if (m.nuovo && !primoNuovo) primoNuovo = b;
+        if (!m.mio && COLORI_REPARTI[m.rep]) b.style.setProperty('--rep', COLORI_REPARTI[m.rep]);
+        var h = nuovo('div', 'ml-msg-testa', null, b);
+        var nome = m.mio ? (d.io || 'Tu') : m.da;
+        var av = nuovo('span', 'ml-av', iniziali(nome), h);
+        av.setAttribute('aria-hidden', 'true');
+        av.style.background = m.mio ? '#2c7a7b' : COLORI_REPARTI[m.rep] || coloreNome(nome);
+        var nm = nuovo('span', 'ml-nome', nome, h);
+        if (m.mio) nuovo('small', null, ' (tu)', nm);
+        else if (m.rep) nuovo('small', null, ' · ' + m.rep, nm);
+        if (m.nuovo) nuovo('span', 'ml-nuovo', 'Nuovo', h);
+        nuovo('time', 'ml-data', dataPiena(m.il), h).setAttribute('datetime', (m.il || '').replace(' ', 'T'));
+        var tx = nuovo('div', 'ml-testo', null, b);
+        if (m.ricco) mettiTestoRicco(tx, m.ricco); else tx.textContent = m.testo;
+        // Sotto i miei: chi l'ha letto, per intero.
         if (m.mio && m.spunte) {
-          var sp = nuovo('span', 'wa-spunte' + (m.spunte === 3 ? ' letto' : ''), null, ora);
+          var st = m.di > 1 ? 'Letto da ' + m.letti + ' su ' + m.di : m.spunte === 3 ? 'Letto' : m.spunte === 2 ? 'Arrivato, non ancora letto' : 'Inviato';
+          var pie = nuovo('div', 'ml-stato' + (m.spunte === 3 ? ' letto' : ''), null, b);
+          var sp = nuovo('span', 'wa-spunte' + (m.spunte === 3 ? ' letto' : ''), null, pie);
           sp.innerHTML = '<svg viewBox="0 0 17 11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
             (m.spunte === 1 ? '<path d="M2.5 6 5.6 9 12.5 1.8"/>' : '<path d="M1 6 4.1 9 11 1.8"/><path d="M7.6 8.2 8.4 9 15.3 1.8"/>') + '</svg>';
-          sp.title = m.spunte === 3 ? 'Letto' : m.spunte === 2 ? 'Arrivato' : 'Inviato';
+          nuovo('span', null, st, pie);
         }
       });
+      var piede = nuovo('div', 'ml-piede', null, chat);
       if (c.puoRispondere) {
-        var barra = nuovo('div', 'wa-barra', null, chat);
-        var rta = nuovo('textarea', 'wa-campo', null, barra);
-        rta.rows = 1;
-        rta.maxLength = 1000;
-        rta.placeholder = c.squadra ? 'Rispondi ai capi (la squadra non la vede)' : 'Scrivi un messaggio';
-        rta.setAttribute('aria-label', 'Risposta');
-        rta.addEventListener('input', function () { rta.style.height = 'auto'; rta.style.height = Math.min(rta.scrollHeight, 120) + 'px'; });
-        var invia = nuovo('button', 'wa-invia', '➤', barra);
-        invia.type = 'button';
-        invia.setAttribute('aria-label', 'Invia');
-        var resito = nuovo('p', 'spiega piccola wa-esito', '', chat);
-        invia.addEventListener('click', function () {
-          if (!rta.value.trim()) { rta.focus(); return; }
-          invia.disabled = true;
-          google.script.run.withSuccessHandler(function (x) { disegna(x); })
-            .withFailureHandler(function (e) { invia.disabled = false; resito.textContent = e.message; })
-            .rispondiMessaggio(cred, c.conv, rta.value);
-        });
+        var segn = c.rispostaA ? 'Rispondi a ' + c.rispostaA + ' (gli altri non la vedono)'
+          : /^Squadr|^Tutte/.test(c.aChi || '') && !d.soloLettura ? 'La risposta va a chi è nella conversazione, non alle squadre' : 'Scrivi la risposta';
+        var apriRisposta = function () {
+          piede.textContent = '';
+          var ed = editorMessaggio(piede, { segnaposto: segn, etichetta: 'Risposta', invio: function () { invia.click(); } });
+          var az = nuovo('div', 'tit-azioni', null, piede);
+          var resito = nuovo('p', 'spiega piccola wa-esito', '', piede);
+          var invia = bottone(az, 'Manda', 'invia', function () {
+            if (!ed.testo()) { ed.focus(); return; }
+            invia.disabled = true;
+            resito.textContent = 'Mando…';
+            google.script.run.withSuccessHandler(function (x) { disegna(x); })
+              .withFailureHandler(function (e) { invia.disabled = false; resito.textContent = e.message; })
+              .rispondiMessaggio(cred, c.conv, { html: ed.html() });
+          });
+          bottone(az, 'Annulla', '', function () {
+            if (ed.testo() && !confirm('Buttare via la risposta?')) return;
+            piede.textContent = '';
+            tastoRispondi();
+          });
+          ed.focus();
+        };
+        var tastoRispondi = function () {
+          var r = nuovo('button', 'ml-rispondi', null, piede);
+          r.type = 'button';
+          r.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg><span>Rispondi</span>';
+          r.addEventListener('click', apriRisposta);
+          if (c.rispostaA) nuovo('span', 'spiega piccola', 'La tua risposta la vede solo ' + c.rispostaA + ' (e i capi).', piede);
+        };
+        tastoRispondi();
       } else {
-        nuovo('p', 'spiega piccola wa-esito', d.soloLettura ? 'Messaggio a tutta la squadra: qui non si risponde.' : 'In questa conversazione non puoi rispondere.', chat);
+        nuovo('p', 'spiega piccola ml-no', d.soloLettura ? 'Messaggio a tutta la squadra: qui non si risponde.' : 'In questa conversazione non puoi rispondere.', piede);
       }
-      fondo.scrollTop = fondo.scrollHeight;
-      // Arrivati messaggi nuovi con la chat aperta: anche questi sono letti (spunte blu per chi li ha mandati).
-      if (c.nuovi && visibile()) google.script.run.withFailureHandler(function () {}).messaggiLetti(cred, c.conv);
+      if (primoNuovo) setTimeout(function () { fondo.scrollTop = Math.max(0, primoNuovo.offsetTop - fondo.offsetTop - 12); }, 0);
+      else fondo.scrollTop = fondo.scrollHeight;
+      if (c.nuovi && visibile()) segnaLetta(c);
     };
-    var carica = function (vista) {
+
+    // ----- Nuovo messaggio: a chi (squadre, capi, dipendenti, anche insieme), oggetto e testo -----
+    var disegnaNuovo = function (d, col) {
+      var w = nuovo('div', 'ml-chat msg-nuovo', null, col);
+      var testa = nuovo('div', 'ml-testa', null, w);
+      var indietro = nuovo('button', 'ml-icona', '←', testa);
+      indietro.type = 'button';
+      indietro.setAttribute('aria-label', 'Chiudi il nuovo messaggio');
+      indietro.addEventListener('click', function () { if (editorAperto) bozza.html = editorAperto.area.innerHTML; chiudiDestra(); });
+      var tt = nuovo('div', 'ml-testa-testo', null, testa);
+      nuovo('h3', 'ml-oggetto', 'Nuovo messaggio', tt);
+      nuovo('div', 'ml-chi', 'Scegli a chi: anche più squadre e più persone insieme', tt);
+      var corpo = nuovo('div', 'msg-nuovo-corpo', null, w);
+      var chiaviCapi = d.capi.map(function (c) { return c.chiave; });
+      // Il titolare: per sceglierlo va toccato tre volte (niente messaggi partiti per sbaglio).
+      var tit = d.capi.filter(function (c) { return c.ruolo === 'Titolare'; })[0] || null;
+      var tocchiTit = 0, timerTit = null;
+      var dipRub = (d.dipendenti || []).filter(function (p) { return chiaviCapi.indexOf(p.chiave) === -1; });
+      var squadreOk = (d.squadre || []).map(function (q) { return q.nome; });
+      bozza.squadre = bozza.squadre.filter(function (s) { return squadreOk.indexOf(s) !== -1; });
+      bozza.capi = bozza.capi.filter(function (k) { return chiaviCapi.indexOf(k) !== -1; });
+      bozza.dip = bozza.dip.filter(function (k) { return dipRub.some(function (p) { return p.chiave === k; }); });
+      var rub = nuovo('div', 'rubrica', null, corpo);
+      var aChi = nuovo('div', 'rub-a', null, rub);
+      var schedeRub = nuovo('div', 'rub-schede', null, rub);
+      schedeRub.setAttribute('role', 'tablist');
+      var cercaR = nuovo('input', 'rub-cerca', null, rub);
+      cercaR.type = 'search';
+      cercaR.placeholder = 'Cerca un nome';
+      cercaR.setAttribute('aria-label', 'Cerca nella rubrica');
+      var lista = nuovo('div', 'rub-lista', null, rub);
+      var righe = [], gruppi = [], nomeDi = {};
+      var gruppoAttivo = bozza.gruppo || '';
+      var mostraGruppi = function () {
+        var q = cercaR.value.trim().toLowerCase();
+        gruppi.forEach(function (g) {
+          var vis = 0;
+          righe.forEach(function (x) { if (x.g !== g.el) return; x.el.hidden = !!q && x.testo.indexOf(q) === -1; if (!x.el.hidden) vis++; });
+          g.el.hidden = q ? !vis : g.id !== gruppoAttivo;
+          g.titolo.hidden = !q;
+          g.tasto.setAttribute('aria-selected', !q && g.id === gruppoAttivo ? 'true' : 'false');
+        });
+      };
+      var gruppo = function (id, titolo, nota) {
+        var t = nuovo('button', 'rub-scheda', titolo, schedeRub);
+        t.type = 'button';
+        t.setAttribute('role', 'tab');
+        var el = nuovo('div', 'rub-gruppo', null, lista);
+        var h = nuovo('div', 'rub-titolo', titolo, el);
+        var griglia = nuovo('div', 'rub-griglia', null, el);
+        var g = { id: id, el: el, titolo: h, tasto: t, griglia: griglia, conta: nuovo('span', 'rub-conta', '', t) };
+        if (nota) nuovo('p', 'rub-nota', nota, el);
+        t.addEventListener('click', function () { gruppoAttivo = bozza.gruppo = id; cercaR.value = ''; mostraGruppi(); });
+        gruppi.push(g);
+        if (!gruppoAttivo) gruppoAttivo = id;
+        return g;
+      };
+      var riga = function (g, nome, sotto, tipo, chiave, av) {
+        var r = nuovo('button', 'rub-riga', null, g.griglia);
+        r.type = 'button';
+        var a = nuovo('span', 'rub-av rub-' + tipo, null, r);
+        if (av) a.innerHTML = av; else { a.textContent = iniziali(nome); a.style.background = coloreNome(nome); }
+        var tx = nuovo('span', 'rub-nome', null, r);
+        nuovo('span', 'rub-n', nome, tx);
+        if (sotto) nuovo('span', 'rub-sotto', sotto, tx);
+        nuovo('span', 'rub-spunta', '', r).setAttribute('aria-hidden', 'true');
+        r.addEventListener('click', function () { scegli(tipo, chiave); });
+        if (tit && tipo === 'capo' && chiave === tit.chiave) r.classList.add('rub-titolare');
+        righe.push({ el: r, g: g.el, testo: (nome + ' ' + (sotto || '')).toLowerCase(), tipo: tipo, chiave: chiave, sotto: r.querySelector('.rub-sotto'), sottoTesto: sotto || '', gruppo: g });
+        nomeDi[tipo + ':' + chiave] = nome;
+      };
+      var gS = null, gC = null, gD = null;
+      if (d.squadre.length) {
+        gS = gruppo('squadre', 'Squadre', 'Arriva a chi della squadra usa già l\'app. Puoi sceglierne più di una.');
+        if (d.tutteSquadre) riga(gS, 'Tutte le squadre', d.squadre.reduce(function (s, q) { return s + q.persone; }, 0) + ' persone', 'tutte', 'tutte', icoGruppo);
+        d.squadre.forEach(function (q) { riga(gS, 'Squadra ' + q.nome, q.persone + (q.persone === 1 ? ' usa l\'app' : ' usano l\'app'), 'squadra', q.nome, icoGruppo); });
+      }
+      if (dipRub.length) {
+        gD = gruppo('dip', 'Dipendenti', 'Tocca tutti quelli a cui scrivere. Ognuno può rispondere solo a te (e ai capi).');
+        dipRub.forEach(function (p) { riga(gD, p.nome, (p.ruolo || '') + (p.app === false ? (p.ruolo ? ' · ' : '') + 'non usa ancora l\'app' : ''), 'dip', p.chiave); });
+      }
+      gC = gruppo('capi', 'Capi', 'Tocca i capi a cui scrivere: puoi sceglierne più di uno.');
+      d.capi.forEach(function (c) { riga(gC, c.nome, c.ruolo || '', 'capo', c.chiave); });
+      if (gruppi.every(function (g) { return g.id !== gruppoAttivo; })) gruppoAttivo = gruppi[0].id;
+      schedeRub.hidden = gruppi.length < 2;
+      var avvisoTit = nuovo('div', 'wa-avviso-tit', null, corpo);
+      avvisoTit.setAttribute('role', 'alert');
+      avvisoTit.hidden = true;
+      var spiega = nuovo('p', 'spiega piccola msg-spiega', '', corpo);
+      var vuota = function () { return !bozza.capi.length && !bozza.squadre.length && !bozza.dip.length; };
+      var tutteScelte = function () { return squadreOk.length > 1 && squadreOk.every(function (s) { return bozza.squadre.indexOf(s) !== -1; }); };
+      var quante = function () {
+        var n = 0;
+        d.squadre.forEach(function (q) { if (bozza.squadre.indexOf(q.nome) !== -1) n += q.persone; });
+        n += bozza.capi.length;
+        bozza.dip.forEach(function (k) {
+          var p = dipRub.filter(function (x) { return x.chiave === k; })[0];
+          if (!p || !(p.app !== false && bozza.squadre.indexOf(p.ruolo) !== -1)) n++;
+        });
+        return n;
+      };
+      var etichettaSquadre = function () {
+        if (d.tutteSquadre && tutteScelte()) return 'Tutte le squadre';
+        return bozza.squadre.length === 1 ? 'la squadra ' + bozza.squadre[0] : 'le squadre ' + bozza.squadre.join(', ');
+      };
+      var segna = function () {
+        var conTit = !!tit && bozza.capi.indexOf(tit.chiave) !== -1;
+        avvisoTit.hidden = !conTit;
+        if (conTit) { avvisoTit.innerHTML = '<span aria-hidden="true">⚠️</span><span>Stai scrivendo a <b></b>: il messaggio arriva a lui.</span>'; avvisoTit.querySelector('b').textContent = tit.nome; }
+        righe.forEach(function (x) {
+          var on = x.tipo === 'capo' ? bozza.capi.indexOf(x.chiave) !== -1
+            : x.tipo === 'squadra' ? bozza.squadre.indexOf(x.chiave) !== -1
+              : x.tipo === 'tutte' ? tutteScelte() : bozza.dip.indexOf(x.chiave) !== -1;
+          x.el.classList.toggle('on', on);
+          x.el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var conta = { squadre: bozza.squadre.length, dip: bozza.dip.length, capi: bozza.capi.length };
+        gruppi.forEach(function (g) { g.conta.textContent = conta[g.id] ? ' ' + conta[g.id] : ''; });
+        // In cima chi è scelto: un'etichetta per ognuno; toccandola si toglie.
+        aChi.textContent = '';
+        nuovo('span', 'rub-a-et', 'A:', aChi);
+        var etichetta = function (testo, togli) {
+          var e = nuovo('button', 'rub-chip', null, aChi);
+          e.type = 'button';
+          nuovo('span', null, testo, e);
+          nuovo('span', 'rub-x', '×', e).setAttribute('aria-hidden', 'true');
+          e.setAttribute('aria-label', 'Togli ' + testo);
+          e.addEventListener('click', togli);
+        };
+        if (vuota()) nuovo('span', 'rub-vuoto', 'tocca qui sotto squadre, dipendenti o capi', aChi);
+        if (d.tutteSquadre && tutteScelte()) etichetta('Tutte le squadre', function () { bozza.squadre = []; segna(); });
+        else bozza.squadre.forEach(function (s) { etichetta('Squadra ' + s, function () { bozza.squadre = bozza.squadre.filter(function (x) { return x !== s; }); segna(); }); });
+        bozza.dip.forEach(function (k) { etichetta(nomeDi['dip:' + k] || k, function () { bozza.dip = bozza.dip.filter(function (x) { return x !== k; }); segna(); }); });
+        bozza.capi.forEach(function (k) { etichetta(nomeDi['capo:' + k] || k, function () { bozza.capi = bozza.capi.filter(function (x) { return x !== k; }); segna(); }); });
+        if (!vuota()) { var n = quante(); nuovo('span', 'rub-quante', 'arriva a ' + n + (n === 1 ? ' persona' : ' persone'), aChi); }
+        var frasi = [];
+        if (bozza.squadre.length) frasi.push('Le squadre lo ricevono con una notifica ma non rispondono; ' + d.capo + ' e i capi delle squadre ne hanno copia.');
+        if (bozza.dip.length) frasi.push(bozza.dip.length === 1 ? 'Il dipendente può risponderti.' : 'Ogni dipendente può risponderti: la sua risposta la vedete solo tu e i capi.');
+        if (bozza.capi.length && !bozza.squadre.length && !bozza.dip.length) frasi.push('Arriva con una notifica e resta qui, nei messaggi.');
+        spiega.textContent = frasi.join(' ');
+      };
+      var scegli = function (tipo, chiave) {
+        var togliDa = function (l, k) { return l.indexOf(k) !== -1 ? l.filter(function (x) { return x !== k; }) : l.concat(k); };
+        if (tipo === 'tutte') bozza.squadre = tutteScelte() ? [] : squadreOk.slice();
+        else if (tipo === 'squadra') bozza.squadre = togliDa(bozza.squadre, chiave);
+        else if (tipo === 'dip') bozza.dip = togliDa(bozza.dip, chiave);
+        else if (tit && chiave === tit.chiave && bozza.capi.indexOf(chiave) === -1) {
+          tocchiTit++;
+          clearTimeout(timerTit);
+          var rT = righe.filter(function (x) { return x.tipo === 'capo' && x.chiave === tit.chiave; })[0];
+          if (tocchiTit < 3) {
+            if (rT && rT.sotto) rT.sotto.textContent = 'Tocca ancora ' + (3 - tocchiTit) + (3 - tocchiTit === 1 ? ' volta' : ' volte');
+            if (rT) { rT.el.classList.remove('rub-scuoti', 'rub-tit1', 'rub-tit2'); void rT.el.offsetWidth; rT.el.classList.add('rub-scuoti', tocchiTit === 1 ? 'rub-tit1' : 'rub-tit2'); }
+            timerTit = setTimeout(function () { tocchiTit = 0; if (rT) { rT.el.classList.remove('rub-tit1', 'rub-tit2'); if (rT.sotto) rT.sotto.textContent = rT.sottoTesto; } }, 3000);
+            return;
+          }
+          tocchiTit = 0;
+          if (rT) { rT.el.classList.remove('rub-tit1', 'rub-tit2'); if (rT.sotto) rT.sotto.textContent = rT.sottoTesto; }
+          bozza.capi = bozza.capi.concat(chiave);
+        } else bozza.capi = togliDa(bozza.capi, chiave);
+        segna();
+      };
+      cercaR.addEventListener('input', mostraGruppi);
+      mostraGruppi();
+      segna();
+      // L'oggetto, come nelle mail: dà il nome alla conversazione.
+      var ogg = nuovo('input', 'msg-oggetto', null, corpo);
+      ogg.type = 'text';
+      ogg.maxLength = 80;
+      ogg.placeholder = 'Oggetto (per esempio: Ferie di Natale)';
+      ogg.setAttribute('aria-label', 'Oggetto');
+      ogg.value = bozza.oggetto;
+      ogg.addEventListener('input', function () { bozza.oggetto = ogg.value; });
+      var ed = editorMessaggio(corpo, { html: bozza.html, segnaposto: 'Scrivi il messaggio', invio: function () { manda.click(); } });
+      editorAperto = ed;
+      var az = nuovo('div', 'tit-azioni', null, corpo);
+      var esito = nuovo('p', 'spiega', '', corpo);
+      var manda = bottone(az, 'Manda', 'invia', function () {
+        if (vuota()) { esito.textContent = 'Scegli a chi scrivi qui sopra.'; return; }
+        if (!ed.testo()) { esito.textContent = 'Scrivi prima il messaggio.'; ed.focus(); return; }
+        if (bozza.squadre.length && !confirm('Mando il messaggio a ' + etichettaSquadre() + ' (' + quante() + ' persone in tutto)?')) return;
+        var dest = { squadre: bozza.squadre.slice(), a: bozza.capi.slice(), dipendenti: bozza.dip.slice() };
+        manda.disabled = true;
+        esito.textContent = 'Mando…';
+        google.script.run.withSuccessHandler(function (x) {
+          bozza = { capi: [], squadre: [], dip: [], oggetto: '', html: '', gruppo: bozza.gruppo };
+          scrivendo = false;
+          editorAperto = null;
+          aperta = (x.conversazioni && x.conversazioni[0] || {}).conv || '';
+          disegna(x);
+        }).withFailureHandler(function (e) { manda.disabled = false; esito.textContent = e.message; })
+          .mandaMessaggio(cred, dest, { html: ed.html() }, ogg.value);
+      });
+      bottone(az, 'Annulla', '', function () {
+        if ((ed.testo() || ogg.value.trim()) && !confirm('Buttare via il messaggio che stai scrivendo?')) return;
+        bozza = { capi: [], squadre: [], dip: [], oggetto: '', html: '', gruppo: bozza.gruppo };
+        editorAperto = null;
+        chiudiDestra();
+      });
+    };
+
+    var carica = function () {
       if (dentro && !box.firstChild) box.textContent = 'Carico…';
-      google.script.run.withSuccessHandler(function (d) {
-        disegna(d);
-        if (vista || dentro && !opz.soloSeVisto) segnaLetti();
-      }).withFailureHandler(function (e) { if (!box.querySelector('.tit-blocco')) box.textContent = 'Non caricato: ' + e.message; }).messaggi(cred);
+      google.script.run.withSuccessHandler(function (d) { disegna(d); })
+        .withFailureHandler(function (e) { if (!box.querySelector('.msg-app')) box.textContent = 'Non caricato: ' + e.message; }).messaggi(cred);
     };
-    if (sezione) window.messaggiVisti = function () { carica(true); };
+    if (sezione) window.messaggiVisti = function () { carica(); };
     carica();
     // Si guarda se ne sono arrivati di nuovi (senza toccare quello che si sta scrivendo):
     // ogni 30 secondi con la pagina aperta, appena si torna sulla pagina e appena arriva una notifica.
     var ultimoGiro = Date.now();
     var controllaNuovi = function (subito) {
-      var campoChat = box.querySelector('.wa-campo');
-      if (document.hidden || (ta && ta.value.trim()) || (campoChat && campoChat.value.trim()) || (document.activeElement && box.contains(document.activeElement))) return;
+      var campi = box.querySelectorAll('.ed-area, .msg-oggetto, .rub-cerca');
+      var occupato = scrivendo || Array.prototype.some.call(campi, function (x) { return (x.value || x.textContent || '').trim(); });
+      if (document.hidden || occupato || (document.activeElement && box.contains(document.activeElement) && document.activeElement !== document.body && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
       if (!subito && Date.now() - ultimoGiro < 25000) return;
       if (Date.now() - ultimoGiro < 4000) return;
       ultimoGiro = Date.now();
-      carica(visibile());
+      carica();
     };
     setInterval(function () { controllaNuovi(false); }, 30000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) controllaNuovi(true); });
@@ -11454,7 +11842,7 @@ function saluto(chi) {
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
       if (e.data && e.data.ldPush && /^messaggio/.test(e.data.ldPush.tag || '')) controllaNuovi(true);
     });
-    return { ricarica: carica };
+    return { ricarica: function () { carica(); } };
   }
 
   // ===== Tocco sulla notifica: si va alla sezione giusta (Messaggi, Ferie e permessi) =====
