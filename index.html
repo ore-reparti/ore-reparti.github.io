@@ -2660,7 +2660,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '59b8a74a33';
+var VERSIONE_PAGINA = '9fe4761bb9';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2835,7 +2835,7 @@ var VERSIONE_PAGINA = '59b8a74a33';
     // Il promemoria delle assenze (chi manca oggi e nei prossimi giorni) si guarda ogni mattina: sta in Oggi.
     'ferie:promemoria': 'oggi', 'assenze:promemoria': 'oggi',
     'ferie': 'persone', 'mie-ferie': 'persone', 'dipendenti': 'persone', 'malattie': 'persone', 'assenze': 'persone',
-    'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'targhette': 'treni',
+    'avanzamenti': 'treni', 'report': 'treni', 'ore:treni-vern': 'treni', 'ore-treni': 'treni', 'targhette': 'treni',
     'attrezzi': 'magazzino', 'mie-cose': 'magazzino',
     'ore': 'archivio', 'mod25': 'archivio',
     // Il calendario del mese (assenze, feste, ponti e lavoro di ogni giorno) ha una sezione tutta sua.
@@ -2848,7 +2848,7 @@ var VERSIONE_PAGINA = '59b8a74a33';
   var ordineSezioni = function () { return window.paginaAvApp ? ORDINE_AV : SEZIONI.map(function (z) { return z.id; }); };
   // Le sezioni con tanta roba si dividono in gruppi (bottoni in alto); la striscia mostra solo i fogli del gruppo.
   var GRUPPI = {
-    treni: [['ispezioni', 'Ispezioni'], ['casse', 'Casse fatte'], ['avanzamenti', 'Avanzamenti'], ['targhette', 'Targhette']],
+    treni: [['ispezioni', 'Ispezioni'], ['ore-treni', 'Ore per treno'], ['casse', 'Casse fatte'], ['avanzamenti', 'Avanzamenti'], ['targhette', 'Targhette']],
     persone: [['ferie', 'Ferie e assenze'], ['dipendenti', 'Dipendenti']]
   };
   // Le parti di Avanzamenti che servono a inserire le casse fatte; le altre stanno in «Avanzamenti».
@@ -2858,6 +2858,7 @@ var VERSIONE_PAGINA = '59b8a74a33';
     if (window.paginaAvApp) return '';
     if (f.sez === 'treni') {
       if (f.s === 'report') return 'ispezioni';
+      if (f.s === 'ore-treni') return 'ore-treni';
       if (f.s === 'targhette') return 'targhette';
       if (f.s === 'avanzamenti' && AV_CASSE.indexOf(f.nome) !== -1) return 'casse';
       return 'avanzamenti';
@@ -7044,6 +7045,11 @@ function saluto(chi) {
           }
           // Chi carica i report lavora anche lui: Il mio lavoro, ferie, permessi e malattia.
           if (dati.io) avviaLavoroCapo(pin);
+          // Ore per treno (con «+ Nuovo treno», lavori extra e «Treno finito»), come i capi della Verniciatura.
+          if (dati.io && CONFIG.sezione.reparto === 'Verniciatura') {
+            avviaLavori(cred, { soloTreni: true });
+            schede = schede.concat([{ id: 'ore-treni', testo: 'Ore per treno', icona: 'ore', sezioni: ['lavori-treni'] }]);
+          }
           // E scrive e riceve i messaggi come i capi reparto.
           if (dati.io) {
             avviaMessaggi(cred);
@@ -7306,9 +7312,11 @@ function saluto(chi) {
   }
 
   // "Da confermare" non c'è più: le casse le chiude il dipendente con la spunta "Cassa finita".
-  function avviaLavori(cred) {
+  // opz.soloTreni: solo «Ore per treno» (la pagina di chi carica i report della Verniciatura), senza i lavori del giorno.
+  function avviaLavori(cred, opz) {
+    var soloTreni = !!(opz && opz.soloTreni);
     $('compilazioni').hidden = true;   // sostituita da Lavori → Oggi
-    ['lavori-oggi', 'lavori-prima', 'lavori-storico'].forEach(function (id) { $(id).hidden = false; });
+    if (!soloTreni) ['lavori-oggi', 'lavori-prima', 'lavori-storico'].forEach(function (id) { $(id).hidden = false; });
     var dataIt = function (d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
     var giornoNome = function (d) { return ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][new Date(d + 'T12:00').getDay()]; };
     var ore = function (n) { return String(Math.round(n * 100) / 100).replace('.', ',') + ' h'; };
@@ -7535,7 +7543,7 @@ function saluto(chi) {
     };
     // Si carica la prima volta che si apre il foglio (e di nuovo se nel frattempo è cambiato il giorno).
     var verificaP = function () {
-      if (boxP.classList.contains('fuori-sotto') || boxP.classList.contains('fuori-scheda')) return;
+      if (boxP.hidden || boxP.classList.contains('fuori-sotto') || boxP.classList.contains('fuori-scheda')) return;
       if (giornoP > ieriDi(oggi())) giornoP = ieriDi(oggi());
       if (caricatoP !== giornoP && !boxP.__carica) { boxP.__carica = true; setTimeout(function () { boxP.__carica = false; }, 1500); caricaP(); }
     };
@@ -7665,7 +7673,7 @@ function saluto(chi) {
       google.script.run.withSuccessHandler(function (r) { datiGiorno = r; disegnaOggi(); })
         .withFailureHandler(function (e) { boxO.textContent = 'Lavori non caricati: ' + e.message; }).lavoriGiorno(cred, giorno);
     };
-    carica();
+    if (!soloTreni) carica();
 
     // ----- Storico -----
     var boxS = $('lavori-storico'), storico = null, filtro = { q: '', passo: '' };
@@ -7736,7 +7744,7 @@ function saluto(chi) {
       google.script.run.withSuccessHandler(function (r) { storico = r; disegnaStorico(); })
         .withFailureHandler(function (e) { boxS.textContent = 'Storico non caricato: ' + e.message; }).lavoriStorico(cred, periodo.dal, periodo.al);
     };
-    caricaStorico();
+    if (!soloTreni) caricaStorico();
 
     // ----- Treni Verniciatura: le ore di ogni treno, divise per attività -----
     var boxT = $('lavori-treni');
