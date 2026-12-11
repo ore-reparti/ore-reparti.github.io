@@ -381,6 +381,17 @@
   #modulo.pin-obbligato > :not(:has(#cambio-pin)) { display: none !important; }
   #modulo.pin-obbligato #viste-operatore, #modulo.pin-obbligato #campo-data, #modulo.pin-obbligato #apri-cambio-pin { display: none !important; }
   /* Lavori */
+  .tr-pill-vuoto { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #eef2f3; color: #5b6b6d; border: 1px solid #cfd8da; }
+  .tr-card.tr-vuoto .tr-ore { color: #8a9a9c; }
+  .tr-correggi { margin: 8px 0; }
+  .tr-correggi-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .tr-correggi-form input { width: auto; flex: 1 1 140px; }
+  .tr-elenco { display: block; flex: 1 1 100%; width: 100%; text-align: left; }
+  .tr-el-com { margin: 14px 0 6px; font-size: 14px; }
+  .tr-el-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(0,0,0,.07); }
+  .tr-el-riga > strong { flex: 1 1 auto; }
+  .tr-el-riga .tr-el-ore { font-weight: 700; }
+  .tr-el-riga .tr-correggi-form { flex-basis: 100%; margin-top: 0; }
   .tr-pill-oltre { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: var(--errore-sfondo); color: var(--errore); border: 1px solid #f3b4ae; }
   .tr-su { font-size: 11.5px; color: var(--tenue); }
   .tr-oltre { color: var(--errore); }
@@ -2538,7 +2549,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2690,7 +2701,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '5d01d99885';
+var VERSIONE_PAGINA = '7c9bc03114';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8092,6 +8103,58 @@ function saluto(chi) {
         bott.disabled = false;
       }).catch(function (e) { bott.disabled = false; alert(e.message); });
     };
+    var apriElencoTreni = null;
+    // Gli altri treni della stessa commessa (per unire).
+    var altriTreni = function (x) {
+      return ((datiTreni.elencoTreni || {})[x.commessa] || []).concat(treni.filter(function (y) { return y.commessa === x.commessa; }).map(function (y) { return y.treno; }))
+        .filter(function (t, i, a) { return t !== x.treno && a.indexOf(t) === i; }).sort(function (p1, p2) { return p1.localeCompare(p2, 'it', { numeric: true }); });
+    };
+    // Correggere il numero di un treno: le ore, gli extra e i report passano sul numero nuovo. Se il numero c'è già si chiede se unirli.
+    var correggiTreno = function (padre, x, aperto) {
+      var dc = nuovo(aperto ? 'div' : 'details', 'tr-correggi', null, padre);
+      if (!aperto) nuovo('summary', '', '✏️ Correggi il numero del treno', dc);
+      var cf = nuovo('div', 'tr-correggi-form', null, dc);
+      var ci = document.createElement('input'); ci.placeholder = 'Numero giusto (es. 114)'; ci.maxLength = 40; ci.autocapitalize = 'characters'; ci.value = x.treno; cf.appendChild(ci);
+      var cb = bottone(cf, 'Salva', 'invia', function () {
+        var nu = ci.value.trim();
+        if (!nu) { alert('Scrivi il numero giusto del treno.'); return; }
+        var con = x.vuoto ? '' : '\n\nLe ' + ore(x.ore) + ' già scritte' + ((x.extra || []).length ? ', i lavori extra' : '') + ' e i report passano sul numero nuovo.';
+        if (!confirm('Cambio ' + x.commessa + ' · treno ' + x.treno + ' in treno ' + nu + '?' + con)) return;
+        var manda = function (unisci) {
+          cb.disabled = true; cb.textContent = 'Salvo…';
+          google.script.run.withSuccessHandler(function (rr) {
+            if (rr && rr.serveConferma) {
+              cb.disabled = false; cb.textContent = 'Salva';
+              if (confirm('Il treno ' + rr.esiste + ' di ' + x.commessa + ' c\'è già.\n\nUnisco il treno ' + x.treno + ' dentro il ' + rr.esiste + '? Tutto passa sul ' + rr.esiste + ' e «' + x.treno + '» sparisce.')) manda(true);
+              return;
+            }
+            datiTreni = rr; treni = rr.treni; ft.aperto = x.commessa + '|' + rr.nuovo; ft.riapriElenco = !!aperto; disegnaTreni();
+          }).withFailureHandler(function (e2) { cb.disabled = false; cb.textContent = 'Salva'; alert(e2.message); }).rinominaTreno(cred, x.commessa, x.treno, nu, !!unisci);
+        };
+        manda(false);
+      });
+      return dc;
+    };
+    // Eliminare un treno: senza ore basta una conferma; con ore il server chiede conferma con quante righe si perdono.
+    var eliminaUnTreno = function (x, bott, dallElenco) {
+      var testo0 = bott.textContent;
+      var nEx = (x.extra || []).length;
+      // Senza ore: una conferma qui. Con ore: il server dice quante righe si perdono (tutte, non solo quelle che vedi) e si conferma lì.
+      if (x.vuoto && !nEx && !confirm('Tolgo ' + x.commessa + ' · treno ' + x.treno + ' dall\'elenco?\n\nNessuno ci ha ancora lavorato: sparisce dalla tendina dei dipendenti.')) return;
+      var manda = function (conferma) {
+        bott.disabled = true; bott.textContent = '…';
+        google.script.run.withSuccessHandler(function (rr) {
+          if (rr && rr.serveConferma) {
+            bott.disabled = false; bott.textContent = testo0;
+            if (confirm('⚠ Elimino ' + x.commessa + ' · treno ' + x.treno + '?\n\n' + (rr.righe === 1 ? 'C\'è 1 riga' : rr.righe ? 'Ci sono ' + rr.righe + ' righe' : 'Non ci sono righe') + ' di ore (' + ore(rr.ore) + ')' +
+              (rr.extra ? ' e ' + rr.extra + (rr.extra === 1 ? ' lavoro extra' : ' lavori extra') : '') + '.\n\nSi cancellano tutte insieme al treno, e il treno sparisce dall\'elenco dei dipendenti. Non si potrà recuperare.')) manda(true);
+            return;
+          }
+          datiTreni = rr; treni = rr.treni; ft.riapriElenco = !!dallElenco; disegnaTreni();
+        }).withFailureHandler(function (e2) { bott.disabled = false; bott.textContent = testo0; alert(e2.message); }).eliminaTreno(cred, x.commessa, x.treno, !!conferma);
+      };
+      manda(false);
+    };
     var disegnaTreni = function () {
       boxT.textContent = '';
       var t = nuovo('div', 'lav-testa', null, boxT);
@@ -8143,6 +8206,40 @@ function saluto(chi) {
             });
           });
         });
+        apriElencoTreni = null;
+        if (datiTreni.puoModificare && (datiTreni.commesseTreno || []).length) {
+          // L'elenco dei treni inseriti, per commessa: correggere un numero sbagliato o cancellare un treno.
+          apriElencoTreni = function () {
+            foglio('✏️ Elenco treni', function (piede) {
+              var padre = nuovo('div', 'tr-elenco', null, piede);
+              nuovo('p', 'spiega piccola', 'I treni che i dipendenti trovano nella tendina. Correggi un numero sbagliato con ✏️ (le ore già scritte passano sul numero nuovo) o cancella un treno con 🗑.', padre);
+              var perC = {};
+              treni.forEach(function (x) { (perC[x.commessa] = perC[x.commessa] || []).push(x); });
+              var comm = Object.keys(perC).sort();
+              if (!comm.length) nuovo('p', 'spiega', 'Nessun treno in elenco: aggiungilo con «Nuovo treno».', padre);
+              comm.forEach(function (cm) {
+                nuovo('h4', 'tr-el-com', cm, padre);
+                perC[cm].slice().sort(function (a, b) { return a.treno.localeCompare(b.treno, 'it', { numeric: true }); }).forEach(function (x) {
+                  var r = nuovo('div', 'tr-el-riga', null, padre);
+                  nuovo('strong', '', 'Treno ' + x.treno, r);
+                  if (x.chiuso) nuovo('span', 'lav-passo lav-p-mom', 'In archivio', r);
+                  if (x.vuoto) nuovo('span', 'tr-pill-vuoto', 'Nessuna ora', r);
+                  else nuovo('span', 'tr-el-ore', ore(x.ore + (x.oreExtra || 0)), r);
+                  var bm = bottone(r, '✏️', 'mini', function () {
+                    bm.disabled = true;
+                    var box = nuovo('div', '', null, r);
+                    correggiTreno(box, x, true);
+                    var inp = box.querySelector('input'); if (inp) inp.focus();
+                  });
+                  bm.setAttribute('aria-label', 'Correggi il numero del treno ' + x.treno);
+                  var bd = bottone(r, '🗑', 'mini tr-elimina', function () { eliminaUnTreno(x, bd, true); });
+                  bd.setAttribute('aria-label', 'Elimina il treno ' + x.treno);
+                });
+              });
+            });
+          };
+          pillola('Elenco treni', '✏️', '', apriElencoTreni);
+        }
         if (datiTreni.puoExtra) pillola('Lavoro extra', '★', '', function () {
           foglio('⭐ Lavoro extra su un treno', function (padre) { formExtra(padre, '', ''); });
         });
@@ -8154,6 +8251,7 @@ function saluto(chi) {
           });
         });
       }
+      if (ft.riapriElenco) { ft.riapriElenco = false; if (apriElencoTreni) apriElencoTreni(); }
       var f = nuovo('div', 'lav-filtri', null, boxT);
       var q = document.createElement('input'); q.type = 'search'; q.placeholder = 'Numero treno…'; q.value = ft.q; q.className = 'lav-cerca'; f.appendChild(q);
       var sc = document.createElement('select');
@@ -8161,12 +8259,12 @@ function saluto(chi) {
       treni.filter(function (x) { return !!x.chiuso === ft.archivio; }).map(function (x) { return x.commessa; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().forEach(function (cm) { nuovo('option', '', cm, sc).value = cm; });
       sc.value = ft.commessa; f.appendChild(sc);
       var ss = document.createElement('select');
-      [['', 'Tutti'], ['oltre', 'Oltre le ore dell\'ordine']].forEach(function (x) { nuovo('option', '', x[1], ss).value = x[0]; });
+      [['', 'Tutti'], ['vuoti', 'Senza ore'], ['oltre', 'Oltre le ore dell\'ordine']].forEach(function (x) { nuovo('option', '', x[1], ss).value = x[0]; });
       ss.value = ft.stato; f.appendChild(ss);
       var lista = nuovo('div', '', null, boxT);
       var vis = function () {
         var s = ft.q.trim().toUpperCase().replace(/^TRENO\s*/, '');
-        var v = treni.filter(function (x) { return !!x.chiuso === ft.archivio && (!s || x.treno.indexOf(s) !== -1) && (!ft.commessa || x.commessa === ft.commessa) && (!ft.stato || (ft.stato === 'oltre' ? x.oltre > 0 : x.stato === ft.stato)); });
+        var v = treni.filter(function (x) { return !!x.chiuso === ft.archivio && (!s || x.treno.indexOf(s) !== -1) && (!ft.commessa || x.commessa === ft.commessa) && (!ft.stato || (ft.stato === 'oltre' ? x.oltre > 0 : ft.stato === 'vuoti' ? !!x.vuoto : x.stato === ft.stato)); });
         // In archivio: per commessa, poi gli ultimi chiusi per primi.
         if (ft.archivio) v.sort(function (a, b) { return a.commessa.localeCompare(b.commessa) || (a.chiuso.il < b.chiuso.il ? 1 : a.chiuso.il > b.chiuso.il ? -1 : 0); });
         return v;
@@ -8195,17 +8293,18 @@ function saluto(chi) {
         v.slice(0, 200).forEach(function (x) {
           var totale = x.ore + (x.oreExtra || 0);
           if (ft.archivio && x.commessa !== ultimaC) { ultimaC = x.commessa; nuovo('h3', 'tr-arch-commessa', x.commessa, lista); }
-          var card = nuovo('details', 'lav-card tr-card', null, lista);
+          var card = nuovo('details', 'lav-card tr-card' + (x.vuoto ? ' tr-vuoto' : ''), null, lista);
           if (ft.aperto === x.commessa + '|' + x.treno) card.open = true;
           card.addEventListener('toggle', function () { if (card.open) ft.aperto = x.commessa + '|' + x.treno; });
           var s = nuovo('summary', 'tr-testa', null, card);
           var tit = nuovo('div', 'tr-tit', null, s);
           nuovo('strong', '', x.commessa + ' · Treno ' + x.treno, tit);
-          nuovo('small', '', (x.dal === x.al ? dataIt(x.dal) : dataIt(x.dal) + ' – ' + dataIt(x.al)) + ' · ' + x.persone.length + (x.persone.length === 1 ? ' persona' : ' persone'), tit);
+          nuovo('small', '', x.vuoto ? 'Aggiunto all\'elenco · nessuno ci ha ancora lavorato' : (x.dal === x.al ? dataIt(x.dal) : dataIt(x.dal) + ' – ' + dataIt(x.al)) + ' · ' + x.persone.length + (x.persone.length === 1 ? ' persona' : ' persone'), tit);
           var dx = nuovo('div', 'tr-dx', null, s);
           nuovo('span', 'tr-ore', ore(totale), dx);
           if (x.oltre) nuovo('span', 'tr-pill-oltre', '+ ' + ore(x.oltre) + ' oltre l\'ordine', dx);
           if (x.oreExtra) nuovo('span', 'tr-pill-extra', '+ ' + ore(x.oreExtra) + ' extra', dx);
+          if (x.vuoto) nuovo('span', 'tr-pill-vuoto', 'Nessuna ora', dx);
           if (x.chiuso) nuovo('span', 'lav-passo lav-p-mom', 'Chiuso il ' + dataIt(x.chiuso.il.slice(0, 10)), dx);
           else if (x.stato) nuovo('span', 'lav-passo ' + (x.stato === 'completato' ? 'lav-p-mom' : 'lav-p-dichiarata'), x.stato === 'completato' ? 'Completato' : 'In lavorazione', dx);
           var barre = nuovo('div', 'tr-barre', null, card);
@@ -8269,39 +8368,31 @@ function saluto(chi) {
             });
             if (puoEx) formExtra(bx, x.commessa, x.treno);
           }
-          // Treni scritti in modo diverso (es. 521/181 e 521-181): il capo cantiere sposta tutto in quello giusto.
-          if (datiTreni.puoUnire) {
-            var altri = ((datiTreni.elencoTreni || {})[x.commessa] || []).concat(treni.filter(function (y) { return y.commessa === x.commessa; }).map(function (y) { return y.treno; }))
-              .filter(function (t, i, a) { return t !== x.treno && a.indexOf(t) === i; }).sort(function (p1, p2) { return p1.localeCompare(p2, 'it', { numeric: true }); });
-            if (altri.length) {
-              var un = nuovo('details', 'tr-unisci', null, card);
-              nuovo('summary', '', '🔀 Unisci a un altro treno', un);
-              nuovo('p', 'spiega piccola', 'Se questo treno è lo stesso di un altro scritto in modo diverso: le ore, i lavori extra e i report passano tutti sul treno scelto, e «' + x.treno + '» sparisce.', un);
-              var unf = nuovo('div', 'tr-unisci-form', null, un);
-              var uns = document.createElement('select');
-              nuovo('option', '', 'Il treno giusto…', uns).value = '';
-              altri.forEach(function (t) { nuovo('option', '', 'Treno ' + t, uns).value = t; });
-              unf.appendChild(uns);
-              var unb = bottone(unf, 'Unisci', 'invia', function () {
-                if (!uns.value) { alert('Scegli il treno giusto.'); return; }
-                if (!confirm('Sposto tutto il treno ' + x.treno + ' di ' + x.commessa + ' dentro il treno ' + uns.value + '?\n\nLe ore, i lavori extra e i report passano su ' + uns.value + ' e «' + x.treno + '» sparisce dall\'elenco.')) return;
-                unb.disabled = true; unb.textContent = 'Unisco…';
-                var dest = uns.value;
-                google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; ft.aperto = x.commessa + '|' + dest; disegnaTreni(); alert('Fatto: ' + (rr.unite || 0) + ' righe di lavoro spostate sul treno ' + dest + '.'); })
-                  .withFailureHandler(function (e2) { unb.disabled = false; unb.textContent = 'Unisci'; alert(e2.message); }).unisciTreni(cred, x.commessa, x.treno, dest);
-              });
+          // Correggere il numero, unire a un altro treno, eliminare: capo cantiere e capi della Verniciatura.
+          if (datiTreni.puoModificare) {
+            correggiTreno(card, x);
+            if (datiTreni.puoUnire) {
+              var altri = altriTreni(x);
+              if (altri.length) {
+                var un = nuovo('details', 'tr-unisci', null, card);
+                nuovo('summary', '', '🔀 Unisci a un altro treno', un);
+                nuovo('p', 'spiega piccola', 'Se questo treno è lo stesso di un altro scritto in modo diverso: le ore, i lavori extra e i report passano tutti sul treno scelto, e «' + x.treno + '» sparisce.', un);
+                var unf = nuovo('div', 'tr-unisci-form', null, un);
+                var uns = document.createElement('select');
+                nuovo('option', '', 'Il treno giusto…', uns).value = '';
+                altri.forEach(function (t) { nuovo('option', '', 'Treno ' + t, uns).value = t; });
+                unf.appendChild(uns);
+                var unb = bottone(unf, 'Unisci', 'invia', function () {
+                  if (!uns.value) { alert('Scegli il treno giusto.'); return; }
+                  if (!confirm('Sposto tutto il treno ' + x.treno + ' di ' + x.commessa + ' dentro il treno ' + uns.value + '?\n\nLe ore, i lavori extra e i report passano su ' + uns.value + ' e «' + x.treno + '» sparisce dall\'elenco.')) return;
+                  unb.disabled = true; unb.textContent = 'Unisco…';
+                  var dest = uns.value;
+                  google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; ft.aperto = x.commessa + '|' + dest; disegnaTreni(); alert('Fatto: ' + (rr.unite || 0) + ' righe di lavoro spostate sul treno ' + dest + '.'); })
+                    .withFailureHandler(function (e2) { unb.disabled = false; unb.textContent = 'Unisci'; alert(e2.message); }).unisciTreni(cred, x.commessa, x.treno, dest);
+                });
+              }
             }
-          }
-          // Un treno sbagliato o di prova: il capo cantiere lo elimina con tutte le sue ore.
-          if (datiTreni.puoUnire) {
-            var elim = bottone(card, '🗑 Elimina il treno', 'mini tr-elimina', function () {
-              var nEx = (x.extra || []).length;
-              if (!confirm('Elimino ' + x.commessa + ' · treno ' + x.treno + '?\n\nSi cancellano ' + x.righe.length + (x.righe.length === 1 ? ' riga' : ' righe') + ' di ore (' + ore(x.ore) + ')' +
-                (nEx ? ' e ' + nEx + (nEx === 1 ? ' lavoro extra' : ' lavori extra') : '') + ', e il treno sparisce dall\'elenco dei dipendenti.\n\nNon si potrà recuperare.')) return;
-              elim.disabled = true; elim.textContent = 'Elimino…';
-              google.script.run.withSuccessHandler(function (rr) { datiTreni = rr; treni = rr.treni; disegnaTreni(); alert('Treno ' + x.treno + ' eliminato (' + (rr.eliminate || 0) + ' righe di ore).'); })
-                .withFailureHandler(function (e2) { elim.disabled = false; elim.textContent = '🗑 Elimina il treno'; alert(e2.message); }).eliminaTreno(cred, x.commessa, x.treno);
-            });
+            var elim = bottone(card, '🗑 Elimina il treno', 'mini tr-elimina', function () { eliminaUnTreno(x, elim, false); });
           }
           // Treno finito → archivio; dall'archivio solo il capo cantiere lo riapre.
           var fine = nuovo('div', 'tr-fine', null, card);
@@ -8346,6 +8437,7 @@ function saluto(chi) {
           }
           var dett = nuovo('div', 'tr-dett', null, card);
           nuovo('h4', '', 'Giorno per giorno', dett);
+          if (!x.righe.length) nuovo('small', 'tr-chi', 'Ancora nessuna ora su questo treno.', dett);
           x.righe.forEach(function (rr) {
             var l = nuovo('div', 'tr-riga', null, dett);
             nuovo('span', 'tr-d', dataIt(rr.data), l);
