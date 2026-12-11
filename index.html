@@ -699,7 +699,8 @@
   .ferie { background: #2f6fd6; }
   .malattia { background: #d64545; }
   .grafico { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-  .barra-riga { display: grid; grid-template-columns: minmax(90px, 34%) 1fr 104px; gap: 8px; align-items: center; }
+  /* La colonna dei numeri è larga uguale in tutte le righe (barre allineate) e basta per «8 ord. · 4 str. · 1 perm.». */
+  .barra-riga { display: grid; grid-template-columns: minmax(90px, 30%) 1fr 190px; gap: 8px; align-items: center; }
   .barra-valore { text-align: right; }
   .barra-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
   .barra-pista { display: flex; height: 14px; border-radius: 999px; background: #eef1f5; overflow: hidden; }
@@ -2805,7 +2806,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '4ca622f1c4';
+var VERSIONE_PAGINA = 'eeffc746ae';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
