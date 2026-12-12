@@ -73,6 +73,11 @@
   /* Tasto Cassa / Telaio sulle righe delle attività con varianti (Raddrizzatura di ETR 1000). */
   .scelta-variante { display: flex; grid-column: 1 / -1; gap: 0; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, .07); margin-bottom: 6px; }
   .scelta-variante button { flex: 1 1 0; min-height: 36px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: #3d4a57; cursor: pointer; }
+  .sollecita-tutti { margin: 4px 0 2px; }
+  .sollecita-uno { align-self: flex-start; padding: 2px 0; }
+  .senza-notifiche { font-size: 13px; }
+  .senza-notifiche-box { margin-top: 14px; }
+  .senza-notifiche-box summary { cursor: pointer; font-weight: 600; }
   .sigle-cassa { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .sigle-cassa button { min-width: 48px; min-height: 36px; padding: 0 10px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; color: #3d4a57; cursor: pointer; }
   .sigle-cassa button[aria-pressed="true"] { background: var(--primario); border-color: var(--primario); color: #fff; }
@@ -2675,7 +2680,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "scelteVarianti", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "scelteVarianti", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "sollecitaLavoro", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2827,7 +2832,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '7bdee478cf';
+var VERSIONE_PAGINA = 'cae2531593';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7773,6 +7778,17 @@ function saluto(chi) {
       });
       return b;
     };
+    // Chi non ha le notifiche attive: non riceve promemoria e solleciti. Si aggiorna quando ognuno apre l'app.
+    var disegnaSenzaNotifiche = function (r) {
+      var l = r.senzaNotifiche;
+      if (!l || !l.length) return;
+      var box = nuovo('details', 'senza-notifiche-box', null, boxO);
+      nuovo('summary', '', '🔕 Senza notifiche attive: ' + l.length, box);
+      nuovo('p', 'spiega piccola', 'Non ricevono i promemoria né i solleciti: fagliele attivare dalla loro pagina (🔔 Attiva le notifiche).' +
+        (r.notificheDal ? ' Dati raccolti dal ' + dataIt(r.notificheDal) + ': chi non ha ancora aperto l\'app da allora compare qui.' : ''), box);
+      var ul = nuovo('div', 'lista-mancano', null, box);
+      l.forEach(function (n) { nomeCheApre(n, nuovo('div', 'mancante', null, ul)); });
+    };
     // I pulsanti dei reparti, gli stessi per Inviato e Mancano: la scelta vale per tutte e due.
     var ordRepG = function (x) { return x === 'Verniciatura' ? 0 : x === 'Carpenteria' ? 1 : x ? 2 : 3; };
     var barraReparti = function (r, quanti, ridisegna) {
@@ -7993,7 +8009,7 @@ function saluto(chi) {
           });
         });
         var lista = Object.keys(mancanti).map(function (k) { return mancanti[k]; });
-        if (!lista.length) { nuovo('p', 'lav-vuoto', 'Non manca nessuno: hanno inviato tutti.', boxO); return; }
+        if (!lista.length) { nuovo('p', 'lav-vuoto', 'Non manca nessuno: hanno inviato tutti.', boxO); disegnaSenzaNotifiche(r); return; }
         var zonaM = nuovo('div', '', null, boxO);
         var disegnaMancanti = function () {
           zonaM.textContent = '';
@@ -8001,17 +8017,49 @@ function saluto(chi) {
           if (!dir.length) { nuovo('p', 'lav-vuoto', 'Nella ' + (repGiorno || 'squadra') + ' hanno inviato tutti.', zonaM); return; }
           var g = nuovo('div', 'gruppo-reparto elenco-reparto reparto-' + (repGiorno || 'altro').toLowerCase(), null, zonaM);
           nuovo('h3', 'reparto', (repGiorno ? 'Reparto ' + repGiorno : 'Altre attività') + ' · ' + dir.length + (dir.length === 1 ? ' manca' : ' mancano'), g);
+          // Sollecita: una notifica a chi manca (a tutti del reparto o a uno solo).
+          var senzaN = r.senzaNotifiche || [];
+          var esitoS = null;
+          var sollecita = function (nomi, tasti) {
+            tasti.forEach(function (t) { t.disabled = true; });
+            esitoS.textContent = 'Mando…';
+            google.script.run.withSuccessHandler(function (e) {
+              var sn = e.senzaNotifiche || [], ok = e.mandati - sn.length;
+              var testo = ok > 0 ? (ok === 1 ? 'Sollecito mandato a 1.' : 'Sollecito mandato a ' + ok + '.') : '';
+              if (e.gia) testo += (testo ? ' ' : '') + (e.gia === 1 ? '1 era già stato sollecitato' : e.gia + ' erano già stati sollecitati') + ' da poco.';
+              if (sn.length) testo += (testo ? ' ' : '') + 'Non lo riceveranno perché non hanno le notifiche attive: ' + sn.join(', ') + '.';
+              esitoS.textContent = testo || 'Nessuno da sollecitare.';
+              tasti.forEach(function (t) { t.textContent = '✓ Sollecitato'; });
+            }).withFailureHandler(function (er) {
+              esitoS.textContent = er.message; tasti.forEach(function (t) { t.disabled = false; });
+            }).sollecitaLavoro(cred, r.data, nomi);
+          };
+          var tastiUno = [];
+          if (r.puoSollecitare) {
+            var tutti = nuovo('button', 'invia sollecita-tutti', '🔔 Sollecita tutti (' + dir.length + ')', g);
+            tutti.type = 'button';
+            tutti.addEventListener('click', function () { sollecita(dir.map(function (x) { return x.nome; }), [tutti].concat(tastiUno)); });
+            esitoS = nuovo('p', 'spiega piccola sollecito-esito', '', g);
+          }
           var ul = nuovo('div', 'lista-mancano', null, g);
           dir.forEach(function (x) {
             var riga = nuovo('div', 'mancante', null, ul);
             nomeCheApre(x.nome, riga);
+            if (senzaN.indexOf(x.nome) !== -1) nuovo('span', 'senza-notifiche', '🔕 notifiche non attive', riga);
             nuovo('small', '', x.att.join(' · '), riga);
+            if (r.puoSollecitare) {
+              var b1 = nuovo('button', 'link sollecita-uno', 'Sollecita', riga);
+              b1.type = 'button';
+              tastiUno.push(b1);
+              b1.addEventListener('click', function () { sollecita([x.nome], [b1]); });
+            }
           });
         };
         // Per Mancano si apre il primo reparto dove manca qualcuno.
         if (repGiorno === '*primo' || !lista.some(function (x) { return x.reparto === repGiorno; })) repGiorno = '*primo';
         barraReparti(r, function (x) { return lista.filter(function (y) { return y.reparto === x; }).length; }, disegnaMancanti);
         disegnaMancanti();
+        disegnaSenzaNotifiche(r);
         return;
       }
       var att = r.attivita.filter(function (v) { return !soloMancano || v.persone.some(function (p) { return p.stato === 'manca'; }); });
