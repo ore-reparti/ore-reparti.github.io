@@ -73,6 +73,9 @@
   /* Tasto Cassa / Telaio sulle righe delle attività con varianti (Raddrizzatura di ETR 1000). */
   .scelta-variante { display: flex; grid-column: 1 / -1; gap: 0; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, .07); margin-bottom: 6px; }
   .scelta-variante button { flex: 1 1 0; min-height: 36px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: #3d4a57; cursor: pointer; }
+  .sigle-cassa { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sigle-cassa button { min-width: 48px; min-height: 36px; padding: 0 10px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; color: #3d4a57; cursor: pointer; }
+  .sigle-cassa button[aria-pressed="true"] { background: var(--primario); border-color: var(--primario); color: #fff; }
   .scelta-variante button[aria-pressed="true"] { background: var(--primario); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
   /* Attività delle squadre (Assegnazioni › Attività › «+ Nuova attività»). */
   .att-sq-form { display: grid; gap: 8px; margin: 6px 0 14px; }
@@ -2824,7 +2827,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'cd3ac05dcf';
+var VERSIONE_PAGINA = '7bdee478cf';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -13195,7 +13198,7 @@ function saluto(chi) {
   }
   // Mette un valore nel campo del seriale: nella tendina dei treni sceglie il treno uguale (se manca, lo aggiunge da correggere).
   function mettiSeriale(campo, v) {
-    if (campo.tagName !== 'SELECT') { campo.value = v; return; }
+    if (campo.tagName !== 'SELECT') { campo.value = v; var rg = campo.closest('.riga'); if (rg && rg._segnaSigla) rg._segnaSigla(); return; }
     var n = numeroTrenoPulito(v);
     if (!n) { campo.value = ''; return; }
     if (!Array.prototype.some.call(campo.options, function (o) { return o.value === n; })) {
@@ -13261,7 +13264,48 @@ function saluto(chi) {
       modificato();
     });
 
-    riga.appendChild(campoRiga(conTreni ? 'Treno' : conOre ? 'Seriale cassa / N° treno' : 'Seriale cassa', seriale, 'col-seriale'));
+    var campoSer = campoRiga(conTreni ? 'Treno' : conOre ? 'Seriale cassa / N° treno' : 'Seriale cassa', seriale, 'col-seriale');
+    riga.appendChild(campoSer);
+    // Sigle delle casse: si tocca la sigla (es. T4) e si scrive solo il numero; uscendo diventa di 4 cifre («T4 0018»).
+    var schedaR = contenitore.closest && contenitore.closest('.scheda');
+    var sigle = !conTreni && schedaR && schedaR._sigle;
+    if (sigle && sigle.length) {
+      var lunghe = sigle.slice().sort(function (a, b) { return b.length - a.length; });
+      var siglaDi = function (v) {
+        var t = String(v || '').toUpperCase().replace(/[\s\-\/_]+/g, ' ').trim();
+        for (var i = 0; i < lunghe.length; i++) { var m = new RegExp('^' + lunghe[i] + ' ?(\\d{0,4})$').exec(t); if (m) return { sigla: lunghe[i], numero: m[1] }; }
+        return null;
+      };
+      var bs = document.createElement('div');
+      bs.className = 'sigle-cassa';
+      var segnaSigla = function () {
+        var s = siglaDi(seriale.value);
+        Array.prototype.forEach.call(bs.children, function (b) { b.setAttribute('aria-pressed', s && s.sigla === b.textContent ? 'true' : 'false'); });
+        seriale.inputMode = s ? 'numeric' : 'text';
+      };
+      sigle.forEach(function (sg) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = sg;
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          var s = siglaDi(seriale.value);
+          seriale.value = sg + ' ' + (s ? s.numero : '');
+          segnaSigla();
+          seriale.focus();
+          try { seriale.setSelectionRange(seriale.value.length, seriale.value.length); } catch (er) {}
+          modificato();
+        });
+        bs.appendChild(b);
+      });
+      campoSer.appendChild(bs);
+      seriale.placeholder = 'Tocca la sigla, poi il numero';
+      seriale.addEventListener('input', segnaSigla);
+      seriale.addEventListener('blur', function () {
+        var s = siglaDi(seriale.value);
+        if (s && s.numero) { seriale.value = s.sigla + ' ' + ('0000' + s.numero).slice(-4); }
+      });
+      riga._segnaSigla = segnaSigla;
+    }
     if (conOre) {
       var ore = document.createElement('input');
       ore.className = 'ore';
@@ -13539,6 +13583,7 @@ function saluto(chi) {
       scheda.dataset.attivita = attivita.nome;
       scheda._treni = attivita.treni;
       scheda._scelte = attivita.scelte;
+      scheda._sigle = attivita.sigle;
       scheda.style.backgroundColor = attivita.colore;
 
       var titolo = document.createElement('h2');
