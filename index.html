@@ -108,6 +108,7 @@
   .tr-arch-commessa { font-size: 15px; margin: 14px 2px 6px; }
   .riga .cassa-finita { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; }
   .riga .cassa-finita input { width: 22px; height: 22px; margin: 0; accent-color: #0d6e6e; }
+  .corr-extra input { accent-color: #e0a800; }
   .riga .lavoro-extra { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; color: #8a6d00; }
   .riga .lavoro-extra input { width: 22px; height: 22px; margin: 0; accent-color: #e0a800; }
   .riga.riga-extra { background: #fff6d6; border-radius: 14px; box-shadow: 0 0 0 6px #fff6d6; }
@@ -2853,7 +2854,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'f9ac835a53';
+var VERSIONE_PAGINA = '21c245b8c4';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7773,7 +7774,11 @@ function saluto(chi) {
           var ser = campo('Seriale cassa / N° treno', x.seriale || '');
           var oreI = null;
           if (x.conOre) { oreI = campo('Ore', String(x.ore || '').replace('.', ','), 'text'); oreI.inputMode = 'decimal'; }
-          var lav = campo('Lavorazione eseguita', x.lavorazione || '', 'area');
+          var lav = campo('Lavorazione eseguita', String(x.lavorazione || '').replace(/^EXTRA · /, ''), 'area');
+          var lx = nuovo('label', 'corr-spunta corr-extra', null, corpo);
+          var ext = document.createElement('input'); ext.type = 'checkbox'; ext.checked = lavoroExtra(x.lavorazione);
+          lx.appendChild(ext);
+          nuovo('span', '', 'Lavoro extra', lx);
           var fin = null;
           if (x.passo || x.finita) {
             var lf = nuovo('label', 'corr-spunta', null, corpo);
@@ -7797,7 +7802,7 @@ function saluto(chi) {
             manda(null, [el, ok]);
           });
           ok.addEventListener('click', function () {
-            manda({ seriale: ser.value, ore: oreI ? oreI.value : '', lavorazione: lav.value, finita: fin ? fin.checked : false, attivita: attScelta }, [el, ok]);
+            manda({ seriale: ser.value, ore: oreI ? oreI.value : '', lavorazione: (ext.checked ? 'EXTRA · ' : '') + lav.value.trim().replace(/^EXTRA · /, ''), finita: fin ? fin.checked : false, attivita: attScelta }, [el, ok]);
           });
         });
       });
