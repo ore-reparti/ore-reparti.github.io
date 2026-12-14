@@ -969,7 +969,9 @@
   .firma-testa { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 13px; color: var(--tenue); font-weight: 500; }
   .firma-pad canvas { display: block; width: 100%; height: 150px; background: #fff; border: 1.5px dashed var(--bordo); border-radius: 12px; touch-action: none; cursor: crosshair; }
   .pannello-firma { flex-basis: 100%; width: 100%; margin-top: 10px; }
-  .documento { position: fixed; inset: 0; z-index: 50; overflow: auto; background: #e5e5ea; }
+  .documento { position: fixed; inset: 0; z-index: 50; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-x pan-y pinch-zoom; background: #e5e5ea; }
+  /* Modulo aperto: la pagina sotto non scorre, così su iPad/iPhone il dito fa scorrere il modulo. */
+  html.doc-aperto, html.doc-aperto body { overflow: hidden; }
   .barra-documento { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 10px 16px; background: rgba(249, 249, 249, .9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
     border-bottom: .5px solid rgba(60, 60, 67, .2); font-size: 15px; font-weight: 600; }
@@ -1000,6 +1002,7 @@
     body { background: #fff; }
     body > *:not(.documento) { display: none !important; }
     .documento { position: static; overflow: visible; background: #fff; }
+    html.doc-aperto, html.doc-aperto body { overflow: visible; }
     .barra-documento { display: none !important; }
     .foglio { width: auto; max-width: none; margin: 0; box-shadow: none; padding: 12mm 14mm; }
   }
@@ -2832,7 +2835,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '0799977320';
+var VERSIONE_PAGINA = 'cb4ea98128';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -9579,6 +9582,7 @@ function saluto(chi) {
     el('span', '', 'Inviata dall\'app il ' + dataBreve(r.il.slice(0, 10)) + ' alle ' + r.il.slice(11, 16) + ' · Stato: ' + r.stato, piede);
     $('scarica-documento').hidden = r.stato !== 'Approvata';
     $('documento').hidden = false;
+    document.documentElement.classList.add('doc-aperto');
     $('documento').scrollTop = 0;
   }
 
@@ -12401,7 +12405,7 @@ function saluto(chi) {
     });
   }
 
-  $('chiudi-documento').addEventListener('click', function () { $('documento').hidden = true; });
+  $('chiudi-documento').addEventListener('click', function () { $('documento').hidden = true; document.documentElement.classList.remove('doc-aperto'); });
   $('stampa-documento').addEventListener('click', function () { window.print(); });
   $('scarica-documento').addEventListener('click', function () {
     if (documentoAperto) scaricaPdf(documentoAperto.r, documentoAperto.perCapo, documentoAperto.cred, this);
