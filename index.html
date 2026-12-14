@@ -117,6 +117,21 @@
   .tr-arch-commessa { font-size: 15px; margin: 14px 2px 6px; }
   .riga .cassa-finita { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; }
   .riga .cassa-finita input { width: 22px; height: 22px; margin: 0; accent-color: #0d6e6e; }
+  button.tit-num { font: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, box-shadow .12s; }
+  button.tit-num:active { transform: scale(.97); }
+  button.tit-num[aria-pressed=true] { box-shadow: 0 0 0 3px #2c7a7b; }
+  button.tit-num span::after { content: ' ›'; }
+  button.tit-num[aria-pressed=true] span::after { content: ' ⌄'; }
+  .tit-filtri { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+  .tit-filtri button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #c9d6d8; background: #fff; color: #3d4a57; font: 600 14px/1 -apple-system, system-ui, sans-serif; cursor: pointer; }
+  .tit-filtri button[aria-pressed=true] { background: #2c7a7b; border-color: #2c7a7b; color: #fff; }
+  .tit-gruppo { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #2c7a7b; }
+  .tit-riga-apri > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+  .tit-riga-apri > summary::-webkit-details-marker { display: none; }
+  .tit-quante { font-size: 12px; color: #8a96a0; white-space: nowrap; }
+  .tit-quante::after { content: ' ›'; }
+  .tit-riga-apri[open] .tit-quante::after { content: ' ⌄'; }
+  .tit-att-lista { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: #55626e; }
   .corr-extra input { accent-color: #e0a800; }
   .riga .lavoro-extra { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; color: #8a6d00; }
   .riga .lavoro-extra input { width: 22px; height: 22px; margin: 0; accent-color: #e0a800; }
@@ -2868,7 +2883,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '55ebeeba65';
+var VERSIONE_PAGINA = '350fc95bc9';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -10935,6 +10950,7 @@ function saluto(chi) {
           else if (x.stato !== 'inviato' && p.stato === 'altrove') x.stato = 'altrove';
           if (p.righe.length) { x.ore += p.ore; x.voci.push({ v: v, p: p }); }
           else if (p.stato === 'manca') x.att.push(v.commessa + ' – ' + v.nome);
+          if (!x.reparto && v.reparto) x.reparto = v.reparto;
         });
       });
       var tutti = Object.keys(persone).map(function (n) { return persone[n]; })
@@ -10943,29 +10959,66 @@ function saluto(chi) {
       var mancano = tutti.filter(function (x) { return x.stato === 'manca'; });
       var assenti = tutti.filter(function (x) { return x.stato === 'assente'; });
       var conta = nuovo('div', 'tit-conta', null, boxG);
-      [[inviato.length, 'hanno lavorato', 'ok'], [mancano.length, 'non hanno inviato', mancano.length ? 'no' : 'ok'], [assenti.length, 'assenti', '']].forEach(function (c) {
-        var b = nuovo('div', 'tit-num ' + c[2], null, conta);
+      // I tre numeri sono tasti: toccandone uno si apre la sua lista (un'altra volta si chiude).
+      var blocchi = {}, tastiNum = {};
+      var apriBlocco = function (k) {
+        var giaAperto = blocchi[k] && !blocchi[k].hidden;
+        Object.keys(blocchi).forEach(function (x) { blocchi[x].hidden = giaAperto || x !== k; });
+        Object.keys(tastiNum).forEach(function (x) { tastiNum[x].setAttribute('aria-pressed', !giaAperto && x === k ? 'true' : 'false'); });
+      };
+      [[inviato.length, 'hanno lavorato', 'ok', 'lav'], [mancano.length, 'non hanno inviato', mancano.length ? 'no' : 'ok', 'man'], [assenti.length, 'assenti', '', 'ass']].forEach(function (c) {
+        var b = nuovo('button', 'tit-num ' + c[2], null, conta);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
         nuovo('b', null, String(c[0]), b);
         nuovo('span', null, c[1], b);
+        tastiNum[c[3]] = b;
+        b.addEventListener('click', function () { apriBlocco(c[3]); });
       });
       if (mancano.length) {
         var dm = nuovo('div', 'tit-blocco tit-mancano', null, boxG);
+        blocchi.man = dm; dm.hidden = true;
         nuovo('h3', null, 'Non hanno ancora inviato', dm);
-        mancano.sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(function (x) {
-          var riga = nuovo('div', 'tit-riga', null, dm);
-          nuovo('strong', null, x.nome, riga);
-          nuovo('small', null, x.att.join(' · '), riga);
+        // Raggruppati per reparto, con i tasti per sceglierne uno; le attività si aprono toccando il nome.
+        var reparti = [];
+        mancano.forEach(function (x) { var k = x.reparto || 'Altri'; if (reparti.indexOf(k) === -1) reparti.push(k); });
+        reparti.sort(function (a, b) { return (a === 'Altri') - (b === 'Altri') || a.localeCompare(b); });
+        var tasti = nuovo('div', 'tit-filtri', null, dm), elenco = nuovo('div', null, null, dm), scelto = 'Tutti';
+        var mostra = function () {
+          elenco.textContent = '';
+          Array.prototype.forEach.call(tasti.children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === scelto ? 'true' : 'false'); });
+          reparti.filter(function (k) { return scelto === 'Tutti' || k === scelto; }).forEach(function (k) {
+            var sue = mancano.filter(function (x) { return (x.reparto || 'Altri') === k; }).sort(function (a, b) { return a.nome.localeCompare(b.nome); });
+            if (reparti.length > 1) nuovo('h4', 'tit-gruppo', k + ' · ' + sue.length, elenco);
+            sue.forEach(function (x) {
+              var riga = nuovo('details', 'tit-riga tit-riga-apri', null, elenco);
+              var s = nuovo('summary', null, null, riga);
+              nuovo('strong', null, x.nome, s);
+              nuovo('span', 'tit-quante', x.att.length === 1 ? '1 attività' : x.att.length + ' attività', s);
+              var ul = nuovo('ul', 'tit-att-lista', null, riga);
+              x.att.forEach(function (a) { nuovo('li', null, a, ul); });
+            });
+          });
+        };
+        ['Tutti'].concat(reparti).forEach(function (k) {
+          var n = k === 'Tutti' ? mancano.length : mancano.filter(function (x) { return (x.reparto || 'Altri') === k; }).length;
+          var b = nuovo('button', null, k + ' (' + n + ')', tasti);
+          b.type = 'button'; b.dataset.k = k;
+          b.addEventListener('click', function () { scelto = k; mostra(); });
         });
+        mostra();
       }
       if (assenti.length) {
         var da = nuovo('div', 'tit-blocco', null, boxG);
+        blocchi.ass = da; da.hidden = true;
         nuovo('h3', null, 'Assenti', da);
         nuovo('p', null, assenti.map(function (x) { return x.nome + (x.tipo ? ' (' + String(x.tipo).toLowerCase() + ')' : ''); }).join(', '), da);
       }
       var dl = nuovo('div', 'tit-blocco', null, boxG);
+      blocchi.lav = dl; dl.hidden = true;
       nuovo('h3', null, 'Chi ha lavorato e su cosa', dl);
       if (!inviato.length) nuovo('p', 'spiega', 'Nessun lavoro inviato in questo giorno.', dl);
-      nuovo('p', 'spiega piccola', inviato.length ? 'Tocca un nome per vedere i treni e la lavorazione. Con «Visto» la persona riceve un avviso: hai guardato il suo lavoro.' : '', dl);
+      nuovo('p', 'spiega piccola', inviato.length ? 'Tocca un nome per vedere i treni e la lavorazione.' : '', dl);
       var conLavoro = inviato.filter(function (x) { return x.voci.length; });
       var daVedere = conLavoro.filter(function (x) { return !x.visto; });
       var segnaVisto = function (nomi, b) {
@@ -10975,19 +11028,32 @@ function saluto(chi) {
           .withFailureHandler(function (e) { b.disabled = false; b.textContent = 'Riprova'; alert(e.message); })
           .titolareVisto(pin, giorno, nomi);
       };
-      if (daVedere.length > 1) {
-        var az = nuovo('div', 'tit-azioni', null, dl);
-        var tutti = bottone(az, '👍 Visto a tutti (' + daVedere.length + ')', 'invia', function () { segnaVisto(daVedere.map(function (x) { return x.nome; }), tutti); });
-      }
-      inviato.sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(function (x) {
-        var d = nuovo('details', 'tit-persona', null, dl);
+
+      // Anche qui per reparto, con i tasti per sceglierne uno.
+      var repL = [];
+      inviato.forEach(function (x) { var k = x.reparto || 'Altri'; if (repL.indexOf(k) === -1) repL.push(k); });
+      repL.sort(function (a, b) { return (a === 'Altri') - (b === 'Altri') || a.localeCompare(b); });
+      var tastiL = nuovo('div', 'tit-filtri', null, dl), zonaL = nuovo('div', null, null, dl), sceltoL = 'Tutti';
+      if (inviato.length) ['Tutti'].concat(repL).forEach(function (k) {
+        var n = k === 'Tutti' ? inviato.length : inviato.filter(function (x) { return (x.reparto || 'Altri') === k; }).length;
+        var b = nuovo('button', null, k + ' (' + n + ')', tastiL);
+        b.type = 'button'; b.dataset.k = k;
+        b.addEventListener('click', function () { sceltoL = k; mostraL(); });
+      });
+      var mostraL = function () {
+        zonaL.textContent = '';
+        Array.prototype.forEach.call(tastiL.children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === sceltoL ? 'true' : 'false'); });
+        repL.filter(function (k) { return sceltoL === 'Tutti' || k === sceltoL; }).forEach(function (k) {
+          var sue = inviato.filter(function (x) { return (x.reparto || 'Altri') === k; });
+          if (repL.length > 1) nuovo('h4', 'tit-gruppo', k + ' · ' + sue.length, zonaL);
+          sue.sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(disegnaPersonaL);
+        });
+      };
+      var disegnaPersonaL = function (x) {
+        var d = nuovo('details', 'tit-persona', null, zonaL);
         var s = nuovo('summary', null, null, d);
         nuovo('strong', null, x.nome, s);
-        if (x.visto) nuovo('span', 'tit-visto', '👍 Visto', s);
-        else if (x.voci.length) {
-          var bv = bottone(s, '👍 Visto', 'mini', function (b, ev) { segnaVisto([x.nome], bv); });
-          bv.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); });
-        }
+
         nuovo('span', null, x.voci.map(function (y) { return y.v.nome; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).join(', ') + (x.ore ? ' · ' + ore(x.ore) : ''), s);
         x.voci.forEach(function (y) {
           var b = nuovo('div', 'tit-att', null, d);
@@ -10999,7 +11065,8 @@ function saluto(chi) {
             if (rr.lavorazione || rr.note) nuovo('small', null, rr.lavorazione + (rr.note ? ' · Note: ' + rr.note : ''), riga);
           });
         });
-      });
+      };
+      mostraL();
     }
 
     // ----- Mese: il calendario delle assenze e del lavoro (lo stesso dei capi), poi il riepilogo -----
