@@ -2832,7 +2832,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '389199bdef';
+var VERSIONE_PAGINA = 'd51a44cd24';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -11699,7 +11699,7 @@ function saluto(chi) {
         };
         tastoRispondi();
       } else {
-        nuovo('p', 'spiega piccola ml-no', d.soloLettura ? 'Messaggio a tutta la squadra: qui non si risponde.' : 'In questa conversazione non puoi rispondere.', piede);
+        nuovo('p', 'spiega piccola ml-no', c.osservo ? 'Solo lettura: non sei in questa conversazione.' : d.soloLettura ? 'Messaggio a tutta la squadra: qui non si risponde.' : 'In questa conversazione non puoi rispondere.', piede);
       }
       if (primoNuovo) setTimeout(function () { fondo.scrollTop = Math.max(0, primoNuovo.offsetTop - fondo.offsetTop - 12); }, 0);
       else fondo.scrollTop = fondo.scrollHeight;
