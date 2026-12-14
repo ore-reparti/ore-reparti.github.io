@@ -2831,6 +2831,11 @@ var CONFIG = (function () {
 // sullo schermo, nei PDF e negli Excel si legge il nuovo.
 var NOMI_VISIBILI = [[/applicazione targhette/gi, 'Applicazione pittogrammi']];
 /** Lavoro extra: la lavorazione comincia con «EXTRA · » (tasto «Lavoro extra» del dipendente). */
+/** «Commessa – Attività» nelle liste dei lavori: la Foratura cassa di ETR 1000 si legge «Foratura testate e gradini». */
+function nomeLavoro(commessa, nome) {
+  if (commessa === 'ETR 1000' && nome === 'Foratura cassa') nome = 'Foratura testate e gradini';
+  return commessa + ' – ' + nome;
+}
 function lavoroExtra(s) { return String(s || '').indexOf('EXTRA · ') === 0; }
 function nomeVisibile(t) {
   if (typeof t !== 'string' || !/targhette/i.test(t)) return t;
@@ -2863,7 +2868,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '371b86deb7';
+var VERSIONE_PAGINA = 'c160aa38ef';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7630,7 +7635,7 @@ function saluto(chi) {
             var det = nuovo('details', 'lav-cassa', null, gb);
             var sm = nuovo('summary', '', null, det);
             nuovo('span', 'lav-ser', x.seriale || '—', sm);
-            nuovo('span', 'persona-att', x.commessa + ' – ' + x.attivita, sm);
+            nuovo('span', 'persona-att', nomeLavoro(x.commessa, x.attivita), sm);
             if (x.ore) nuovo('span', 'lav-ore', ore(x.ore), sm);
             if (lavoroExtra(x.lavorazione)) det.classList.add('lav-extra');
             nuovo('div', 'lav-lavorazione', (x.lavorazione || 'Lavorazione non scritta') + (x.note ? ' · Note: ' + x.note : ''), det);
@@ -7750,7 +7755,7 @@ function saluto(chi) {
         e.preventDefault(); e.stopPropagation();
         finestraGuida('Correggi la lavorazione', '', function (piede, chiudi, box) {
           var corpo = box.querySelector('.guida-corpo');
-          nuovo('p', 'spiega', bello(x.nome) + ' · ' + dataIt(data) + ' · ' + x.commessa + ' – ' + x.attivita, corpo);
+          nuovo('p', 'spiega', bello(x.nome) + ' · ' + dataIt(data) + ' · ' + nomeLavoro(x.commessa, x.attivita), corpo);
           var campo = function (etichetta, valore, tipo) {
             var l = nuovo('label', 'corr-campo', null, corpo);
             nuovo('span', '', etichetta, l);
@@ -7904,7 +7909,7 @@ function saluto(chi) {
             if (x.colore) rr.style.borderLeftColor = x.colore;
             var su = nuovo('div', 'elenco-su', null, rr);
             nuovo('span', 'lav-ser', x.seriale || '—', su);
-            nuovo('span', 'elenco-att', x.commessa + ' – ' + x.attivita, su);
+            nuovo('span', 'elenco-att', nomeLavoro(x.commessa, x.attivita), su);
             if (x.conOre && x.ore) nuovo('span', 'lav-ore', ore(x.ore), su);
             // Lo stato della cassa solo quando dice qualcosa di nuovo (finita, avanzata…), non per ogni cassa appena inserita.
             if (x.passo && x.passo.stato !== 'dichiarata') passoLavoro(x.passo, su);
@@ -7960,7 +7965,7 @@ function saluto(chi) {
         var card = nuovo('details', 'lav-card giorno-prima', null, boxP);
         if (v.colore) card.style.borderLeftColor = v.colore;
         var sm = nuovo('summary', 'lav-card-testa', null, card);
-        nuovo('strong', '', v.commessa + ' – ' + v.nome, sm);
+        nuovo('strong', '', nomeLavoro(v.commessa, v.nome), sm);
         nuovo('span', 'lav-conta ok', a.chi.length + (a.chi.length === 1 ? ' pers.' : ' pers.') + (v.conOre || a.ore ? ' · ' + ore(a.ore) : '') + (a.casse ? ' · ' + a.casse + (a.casse === 1 ? ' cassa' : ' casse') : ''), sm);
         if (v.reparto) nuovo('small', 'lav-rep', v.reparto, card);
         a.chi.forEach(function (p) {
@@ -8107,7 +8112,7 @@ function saluto(chi) {
         var card = nuovo('div', 'lav-card', null, boxO);
         if (v.colore) card.style.borderLeftColor = v.colore;
         var t = nuovo('div', 'lav-card-testa', null, card);
-        nuovo('strong', '', v.commessa + ' – ' + v.nome, t);
+        nuovo('strong', '', nomeLavoro(v.commessa, v.nome), t);
         var inv = v.persone.filter(function (p) { return p.stato === 'inviato'; }).length;
         var tot = v.persone.filter(function (p) { return p.stato !== 'assente' && p.stato !== 'altrove'; }).length;
         nuovo('span', 'lav-conta' + (inv >= tot ? ' ok' : ''), inv + '/' + tot, t);
@@ -8194,7 +8199,7 @@ function saluto(chi) {
           var r = nuovo('div', 'lav-riga', null, lista);
           var a = nuovo('div', 'lav-riga-a', null, r);
           nuovo('strong', '', x.nome, a);
-          nuovo('small', '', x.commessa + ' – ' + x.attivita, a);
+          nuovo('small', '', nomeLavoro(x.commessa, x.attivita), a);
           var b = nuovo('div', 'lav-riga-b', null, r);
           nuovo('span', 'lav-ser', x.seriale, b);
           if (x.ore) nuovo('span', 'lav-ore', ore(x.ore), b);
@@ -10984,7 +10989,7 @@ function saluto(chi) {
         nuovo('span', null, x.voci.map(function (y) { return y.v.nome; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).join(', ') + (x.ore ? ' · ' + ore(x.ore) : ''), s);
         x.voci.forEach(function (y) {
           var b = nuovo('div', 'tit-att', null, d);
-          nuovo('b', null, y.v.commessa + ' – ' + y.v.nome + (y.v.conOre && y.p.ore ? ' · ' + ore(y.p.ore) : ''), b);
+          nuovo('b', null, nomeLavoro(y.v.commessa, y.v.nome) + (y.v.conOre && y.p.ore ? ' · ' + ore(y.p.ore) : ''), b);
           y.p.righe.forEach(function (rr) {
             var riga = nuovo('div', 'tit-cassa', null, b);
             nuovo('span', null, (rr.seriale || '—') + (y.v.conOre && rr.ore ? ' · ' + ore(rr.ore) : ''), riga);
@@ -14281,7 +14286,7 @@ function saluto(chi) {
           var li = nuovo('li', '', null, ul);
           li.appendChild(document.createTextNode(r.seriale + (r.ore ? ' · ' + formatta(r.ore) + ' h' : '') + ' '));
           if (r.finita) nuovo('span', 'inv-fin', '· cassa finita', li);
-          nuovo('small', '', r.commessa + ' – ' + r.attivita + (r.lavorazione ? ' · ' + r.lavorazione : ''), li);
+          nuovo('small', '', nomeLavoro(r.commessa, r.attivita) + (r.lavorazione ? ' · ' + r.lavorazione : ''), li);
         });
         if (c.note) nuovo('p', 'spiega piccola', 'Note: ' + c.note, g);
         if (c.inviato) nuovo('p', 'spiega piccola', 'Inviato il ' + c.inviato.slice(8, 10) + '/' + c.inviato.slice(5, 7) + ' alle ' + c.inviato.slice(11, 16), g);
@@ -14352,7 +14357,7 @@ function saluto(chi) {
     lista.textContent = '';
     dati.righe.forEach(function (r) {
       var li = document.createElement('li');
-      li.textContent = r.commessa + ' – ' + r.attivita + ' – ' + r.seriale + (r.ore ? ': ' + formatta(r.ore) + ' h' : '') + ' – ' + r.lavorazione + (r.finita ? ' – cassa finita' : '');
+      li.textContent = nomeLavoro(r.commessa, r.attivita) + ' – ' + r.seriale + (r.ore ? ': ' + formatta(r.ore) + ' h' : '') + ' – ' + r.lavorazione + (r.finita ? ' – cassa finita' : '');
       lista.appendChild(li);
     });
     $('modulo').hidden = true;
