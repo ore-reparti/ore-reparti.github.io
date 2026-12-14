@@ -95,6 +95,9 @@
   .numero-cassa { margin-top: 8px !important; font-size: 20px !important; font-weight: 700; letter-spacing: 3px; }
   .numero-cassa.numero-ok { border-color: #2c7a7b !important; }
   .riga .lavoro-extra { margin-top: 10px !important; padding: 10px 12px; border-top: 1px dashed #e0c25a; background: #fffbea; border-radius: 12px; }
+  .domanda-variante { grid-column: 1 / -1; margin: 2px 0 4px; font-size: 14px; font-weight: 700; color: #8a4b00; }
+  .scelta-variante.da-scegliere { background: #fff1d6; box-shadow: inset 0 0 0 2px #f0b04a; }
+  .scelta-variante.invalido { background: #fde2e0; box-shadow: inset 0 0 0 2px #d93025; }
   .scelta-variante button[aria-pressed="true"] { background: var(--primario); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
   /* Attività delle squadre (Assegnazioni › Attività › «+ Nuova attività»). */
   .att-sq-form { display: grid; gap: 8px; margin: 6px 0 14px; }
@@ -2860,7 +2863,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'f59d903216';
+var VERSIONE_PAGINA = '371b86deb7';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -13321,11 +13324,17 @@ function saluto(chi) {
     // Attività con varianti (es. Raddrizzatura: Cassa o Telaio): un tasto per riga sceglie su quale vanno le ore.
     if (Array.isArray(scelte) && scelte.length > 1) {
       var sv = document.createElement('div');
-      sv.className = 'scelta-variante';
+      sv.className = 'scelta-variante da-scegliere';
       sv.setAttribute('role', 'group');
+      var domanda = document.createElement('p');
+      domanda.className = 'domanda-variante';
+      domanda.textContent = '👉 Quale lavoro hai fatto su questa cassa? Scegli con attenzione:';
+      riga.appendChild(domanda);
       riga._scegli = function (nome) {
         if (!scelte.some(function (x) { return x.nome === nome; })) nome = scelte[0].nome;
         riga.dataset.variante = nome;
+        sv.classList.remove('da-scegliere', 'invalido');
+        domanda.hidden = true;
         Array.prototype.forEach.call(sv.children, function (b) { b.setAttribute('aria-pressed', b.dataset.nome === nome ? 'true' : 'false'); });
         var v = scelte.filter(function (x) { return x.nome === nome; })[0];
         var f = riga.querySelector('.cassa-finita');
@@ -13476,7 +13485,7 @@ function saluto(chi) {
     riga._nota = function (v) { notaR.value = v || ''; tastoNota.hidden = !!v; campoNota.hidden = !v; };
     riga.appendChild(tastoNota);
     riga.appendChild(campoNota);
-    if (riga._scegli) riga._scegli(scelte[0].nome);
+    // Nessuna scelta già fatta: il dipendente deve dire lui quale lavoro ha fatto (es. Cassa o Telaio).
     contenitore.appendChild(riga);
     return riga;
   }
@@ -14081,6 +14090,8 @@ function saluto(chi) {
         else if (!seriale.value.trim()) segna(seriale);
         if (ore && !n) segna(ore);
         righeAttivita++;
+        var svR = r.querySelector('.scelta-variante');
+        if (svR && !r.dataset.variante) segna(svR);
         var fin = r.querySelector('.finita');
         var notaR = r.querySelector('.nota-riga'), testoNota = notaR ? notaR.value.trim() : '';
         var spEx = r.querySelector('.extra');
@@ -14095,7 +14106,7 @@ function saluto(chi) {
 
     if (errati.length) {
       errati[0].focus();
-      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5). Il numero della cassa: 4 cifre che cominciano per 0 (es. 0018). Lavorazione e nota insieme: massimo 300 lettere.');
+      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5). Scegli quale lavoro hai fatto (i due tasti in alto nella riga). Il numero della cassa: 4 cifre che cominciano per 0 (es. 0018). Lavorazione e nota insieme: massimo 300 lettere.');
       return null;
     }
     if (!righe.length) {
