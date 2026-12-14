@@ -74,6 +74,9 @@
   .scelta-variante { display: flex; grid-column: 1 / -1; gap: 0; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, .07); margin-bottom: 6px; }
   .scelta-variante button { flex: 1 1 0; min-height: 36px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: #3d4a57; cursor: pointer; }
   .sollecita-tutti { margin: 4px 0 2px; }
+  .ml-altri { -webkit-appearance: none; appearance: none; margin-left: 6px; padding: 2px 10px; min-height: 24px; border: 1px solid rgba(44,122,123,.35);
+    border-radius: 999px; background: #e8f4f3; color: #2c7a7b; font: 600 13px/1 -apple-system, system-ui, sans-serif; cursor: pointer; vertical-align: 1px; }
+  .ml-quanti { color: #8a96a0; }
   .sollecita-uno, button.link.sollecita-uno { align-self: flex-start; -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 6px;
     min-height: 32px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(44,122,123,.35); border-radius: 999px;
     background: #e8f4f3; color: #2c7a7b; font: 600 14px/1 -apple-system, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
@@ -2844,7 +2847,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'd19d0b891c';
+var VERSIONE_PAGINA = '84d444fef5';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -11634,12 +11637,25 @@ function saluto(chi) {
       nuovo('h3', 'ml-oggetto', c.oggetto || c.con || 'Messaggio', tt);
       var righeTesta = d.soloLettura
         ? [['Da', c.con], c.aChi && c.aChi !== 'te' ? ['A', c.aChi] : null]
-        : [['Da', c.da === 'Tu' ? 'te' : c.da], ['A', (c.aChi || '') + (c.persone > 1 ? ' (' + c.persone + ' persone)' : '')]];
+        : [['Da', c.da === 'Tu' ? 'te' : c.da], ['A', c.aChi || '']];
       righeTesta.forEach(function (r) {
         if (!r) return;
         var p = nuovo('div', 'ml-chi', null, tt);
         nuovo('span', 'ml-et', r[0] + ':', p);
-        nuovo('span', null, ' ' + r[1], p);
+        var nomi = r[0] === 'A' ? String(r[1]).split(', ') : [];
+        // Tanti destinatari: i primi tre e «+ altri N», che si apre e si richiude.
+        if (nomi.length > 4) {
+          var corti = ' ' + nomi.slice(0, 3).join(', '), tutti = ' ' + nomi.join(', ');
+          var testoA = nuovo('span', null, corti, p);
+          var apri = nuovo('button', 'ml-altri', '+ altri ' + (nomi.length - 3), p);
+          apri.type = 'button';
+          apri.addEventListener('click', function () {
+            var aperto = testoA.textContent === tutti;
+            testoA.textContent = aperto ? corti : tutti;
+            apri.textContent = aperto ? '+ altri ' + (nomi.length - 3) : 'Mostra meno';
+          });
+          nuovo('span', 'ml-quanti', ' (' + nomi.length + ' persone)', p);
+        } else nuovo('span', null, ' ' + r[1] + (r[0] === 'A' && c.persone > 1 && !d.soloLettura ? ' (' + c.persone + ' persone)' : ''), p);
       });
       var elimina = nuovo('button', 'ml-icona ml-elimina', null, testa);
       elimina.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
