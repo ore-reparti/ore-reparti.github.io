@@ -74,7 +74,12 @@
   .scelta-variante { display: flex; grid-column: 1 / -1; gap: 0; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, .07); margin-bottom: 6px; }
   .scelta-variante button { flex: 1 1 0; min-height: 36px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: #3d4a57; cursor: pointer; }
   .sollecita-tutti { margin: 4px 0 2px; }
-  .sollecita-uno { align-self: flex-start; padding: 2px 0; }
+  .sollecita-uno, button.link.sollecita-uno { align-self: flex-start; -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 32px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(44,122,123,.35); border-radius: 999px;
+    background: #e8f4f3; color: #2c7a7b; font: 600 14px/1 -apple-system, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+  .sollecita-uno::before { content: '🔔'; font-size: 13px; }
+  .sollecita-uno:active { background: #d4ebe9; }
+  .sollecita-uno:disabled { opacity: .55; }
   .senza-notifiche { font-size: 13px; }
   .senza-notifiche-box { margin-top: 14px; }
   .senza-notifiche-box summary { cursor: pointer; font-weight: 600; }
@@ -2839,7 +2844,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '1a446d0f53';
+var VERSIONE_PAGINA = 'd19d0b891c';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
