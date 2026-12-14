@@ -119,9 +119,30 @@
   .riga .cassa-finita input { width: 22px; height: 22px; margin: 0; accent-color: #0d6e6e; }
   button.tit-num { font: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, box-shadow .12s; }
   button.tit-num:active { transform: scale(.97); }
-  button.tit-num[aria-pressed=true] { box-shadow: 0 0 0 3px #2c7a7b; }
+  html body button.tit-num:not(#_) { border-radius: 14px; min-height: 0; max-height: none; height: auto; padding: 10px 6px; width: auto; margin: 0; box-shadow: none; display: block; }
+  html body button.tit-num[aria-pressed=true]:not(#_) { box-shadow: inset 0 0 0 2.5px #2c7a7b; }
+  html body button.tit-num:not(.ok):not(.no):not(#_) { background: #eef1f4; }
+  html body button.tit-num b { font-size: 28px; }
+  /* I tasti delle commesse / dei reparti su una riga sola, che scorre di lato. */
+  .tit-cerca + div > .tit-conta:first-child { margin-top: 14px; margin-bottom: 14px; }
+  .tit-filtri { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .tit-filtri::-webkit-scrollbar { display: none; }
+  .tit-filtri button { flex: none; }
   button.tit-num span::after { content: ' ›'; }
   button.tit-num[aria-pressed=true] span::after { content: ' ⌄'; }
+  .tit-treno.tr-scheda > summary { display: block !important; list-style: none; cursor: pointer; }
+  .tit-treno.tr-scheda > summary > * { display: block; }
+  .tit-treno.tr-scheda > summary > .tr-su { display: flex !important; }
+  .tr-scheda > summary::-webkit-details-marker { display: none; }
+  .tr-su { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .tr-su strong { font-size: 17px; }
+  .tr-comm { font-size: 12px; font-weight: 700; color: #2c7a7b; background: #e8f4f3; border-radius: 999px; padding: 3px 10px; }
+  .tr-barra { height: 10px; border-radius: 999px; background: #e6ecee; overflow: hidden; margin: 8px 0 4px; }
+  .tr-barra i { display: block; height: 100%; border-radius: 999px; }
+  .tr-barra.verde i { background: #2e9d6a; } .tr-barra.arancio i { background: #f0a020; } .tr-barra.rosso i { background: #d93025; } .tr-barra.grigio i { background: #b8c4c8; }
+  .tr-ore { font-size: 14px; font-weight: 700; } .tr-ore.rosso { color: #c5221f; } .tr-ore.arancio { color: #b06d00; } .tr-ore.verde { color: #1f7a50; } .tr-ore.grigio { color: #6b7780; }
+  .tr-sotto { display: block; color: #6b7780; margin-top: 2px; }
+  .tr-scheda[open] > summary .tr-sotto::after { content: ' ⌄'; } .tr-scheda:not([open]) > summary .tr-sotto::after { content: ' ›'; }
   .tit-filtri { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
   .tit-filtri button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #c9d6d8; background: #fff; color: #3d4a57; font: 600 14px/1 -apple-system, system-ui, sans-serif; cursor: pointer; }
   .tit-filtri button[aria-pressed=true] { background: #2c7a7b; border-color: #2c7a7b; color: #fff; }
@@ -2883,7 +2904,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '350fc95bc9';
+var VERSIONE_PAGINA = '87ad35e5e2';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -11110,33 +11131,75 @@ function saluto(chi) {
       google.script.run.withSuccessHandler(function (r) { treni = r.treni || []; disegnaTreni(); })
         .withFailureHandler(function (e) { boxT.textContent = 'Non caricati: ' + e.message; }).titolareTreni(pin);
     }
+    // Riepilogo per treno: tre numeri-tasto (in lavorazione, oltre le ore, chiusi questo mese), i tasti delle commesse,
+    // una scheda per treno con la barra delle ore fatte su quelle dell'ordine; toccandola si vede il dettaglio.
+    var vistaT = 'aperti', commT = 'Tutte';
     function disegnaTreni() {
       boxT.textContent = '';
       var q = cercaT.value.trim().toUpperCase();
-      var lista = treni.filter(function (t) { return !q || (t.commessa + ' ' + t.treno).toUpperCase().indexOf(q) !== -1; });
-      var aperti = lista.filter(function (t) { return !t.chiuso; }), chiusi = lista.filter(function (t) { return t.chiuso; });
-      if (!lista.length) { nuovo('p', 'spiega', 'Nessun treno.', boxT); return; }
-      var gruppo = function (titolo, el) {
-        if (!el.length) return;
-        nuovo('h3', null, titolo + ' (' + el.length + ')', boxT);
-        el.slice(0, 150).forEach(function (t) {
-          var d = nuovo('details', 'tit-treno', null, boxT);
-          var s = nuovo('summary', null, null, d);
-          nuovo('strong', null, t.commessa + ' · Treno ' + t.treno, s);
-          var stato = t.chiuso ? 'finito' : t.stato || '';
-          nuovo('span', 'tit-stato ' + (stato === 'in lavorazione' ? 'in-corso' : stato ? 'fatto' : ''), stato || '—', s);
-          nuovo('small', null, ore(t.ore) + (t.oreOrdine ? ' su ' + ore(t.oreOrdine) + ' dell\'ordine' : '') + ' · ' + t.persone.length + ' pers. · ' + dataIt(t.dal) + ' → ' + dataIt(t.al), s);
-          (t.attivita || []).forEach(function (a) {
-            var r = nuovo('div', 'tit-att', null, d);
-            nuovo('b', null, a.nome + (a.conOre ? ' · ' + ore(a.ore) : '') + (a.stato ? ' · ' + a.stato : ''), r);
-            nuovo('small', null, a.persone.join(', ') + ' · ' + a.giorni + (a.giorni === 1 ? ' giorno' : ' giorni'), r);
-          });
-          if (t.oreExtra) nuovo('div', 'tit-att', 'Lavori extra del cliente: ' + ore(t.oreExtra), d);
-          if (t.rnc && t.rnc.totali) nuovo('div', 'tit-att', 'Punti delle ispezioni: ' + t.rnc.fatti + ' fatti su ' + t.rnc.totali, d);
-        });
+      var meseOra = oggiIso.slice(0, 7);
+      var dentro = function (t) { return !q || (t.commessa + ' ' + t.treno).toUpperCase().indexOf(q) !== -1; };
+      var gruppi = {
+        aperti: treni.filter(function (t) { return !t.chiuso; }),
+        oltre: treni.filter(function (t) { return !t.chiuso && t.oltre > 0; }),
+        chiusi: treni.filter(function (t) { return t.chiuso && String(t.chiuso.il || '').slice(0, 7) === meseOra; })
       };
-      gruppo('In corso', aperti);
-      gruppo('Finiti', chiusi);
+      var conta = nuovo('div', 'tit-conta', null, boxT);
+      [['aperti', 'in lavorazione', ''], ['oltre', 'oltre le ore', gruppi.oltre.length ? 'no' : 'ok'], ['chiusi', 'chiusi questo mese', 'ok']].forEach(function (c) {
+        var b = nuovo('button', 'tit-num ' + c[2], null, conta);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', vistaT === c[0] ? 'true' : 'false');
+        nuovo('b', null, String(gruppi[c[0]].length), b);
+        nuovo('span', null, c[1], b);
+        b.addEventListener('click', function () { vistaT = c[0]; commT = 'Tutte'; disegnaTreni(); });
+      });
+      var lista = gruppi[vistaT].filter(dentro);
+      var comm = [];
+      lista.forEach(function (t) { if (comm.indexOf(t.commessa) === -1) comm.push(t.commessa); });
+      comm.sort();
+      if (comm.indexOf(commT) === -1) commT = 'Tutte';
+      if (comm.length > 1) {
+        var tasti = nuovo('div', 'tit-filtri', null, boxT);
+        ['Tutte'].concat(comm).forEach(function (k) {
+          var n = k === 'Tutte' ? lista.length : lista.filter(function (t) { return t.commessa === k; }).length;
+          var b = nuovo('button', null, k + ' (' + n + ')', tasti);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', k === commT ? 'true' : 'false');
+          b.addEventListener('click', function () { commT = k; disegnaTreni(); });
+        });
+      }
+      lista = lista.filter(function (t) { return commT === 'Tutte' || t.commessa === commT; });
+      if (!lista.length) { nuovo('p', 'spiega', vistaT === 'oltre' ? 'Nessun treno oltre le ore dell\'ordine.' : 'Nessun treno.', boxT); return; }
+      // Prima quelli messi peggio: oltre le ore, poi i più vicini al limite.
+      var quota = function (t) { return t.oreOrdine ? t.ore / t.oreOrdine : -1; };
+      lista.sort(function (a, b) { return quota(b) - quota(a) || String(b.al).localeCompare(String(a.al)); });
+      lista.slice(0, 150).forEach(function (t) {
+        var d = nuovo('details', 'tit-treno tr-scheda', null, boxT);
+        var s = nuovo('summary', null, null, d);
+        var su = nuovo('div', 'tr-su', null, s);
+        nuovo('strong', null, 'Treno ' + t.treno, su);
+        nuovo('span', 'tr-comm', t.commessa, su);
+        var perc = t.oreOrdine ? t.ore / t.oreOrdine : 0;
+        var colore = !t.oreOrdine ? 'grigio' : perc > 1 ? 'rosso' : perc >= 0.8 ? 'arancio' : 'verde';
+        var barra = nuovo('div', 'tr-barra ' + colore, null, s);
+        var piena = nuovo('i', null, null, barra);
+        piena.style.width = Math.min(100, t.oreOrdine ? perc * 100 : 100) + '%';
+        nuovo('div', 'tr-ore ' + colore, t.oreOrdine ? ore(t.ore) + ' / ' + ore(t.oreOrdine) + (t.oltre ? ' · ' + ore(t.oltre) + ' in più' : '') : ore(t.ore) + ' · ore dell\'ordine non indicate', s);
+        nuovo('small', 'tr-sotto', t.persone.length + (t.persone.length === 1 ? ' persona' : ' persone') + ' · ultimo lavoro ' + dataIt(t.al) +
+          (t.chiuso ? ' · chiuso il ' + dataIt(String(t.chiuso.il).slice(0, 10)) : ''), s);
+        // Dettaglio: ore per attività e chi ci ha lavorato, con le sue ore.
+        (t.attivita || []).forEach(function (a) {
+          var r = nuovo('div', 'tit-att', null, d);
+          nuovo('b', null, nomeLavoro(t.commessa, a.nome) + (a.conOre ? ' · ' + ore(a.ore) : '') + (a.stato ? ' · ' + a.stato : ''), r);
+          var perP = {};
+          (t.righe || []).forEach(function (x) { if (x.attivita === a.nome) perP[x.nome] = (perP[x.nome] || 0) + (Number(x.ore) || 0); });
+          var nomiP = Object.keys(perP).sort(function (x, y) { return perP[y] - perP[x]; });
+          nuovo('small', null, (nomiP.length ? nomiP.map(function (n) { return n + (perP[n] ? ' ' + ore(Math.round(perP[n] * 100) / 100) : ''); }).join(' · ') : a.persone.join(', ')) +
+            ' · ' + a.giorni + (a.giorni === 1 ? ' giorno' : ' giorni'), r);
+        });
+        if (t.oreExtra) nuovo('div', 'tit-att', 'Lavori extra del cliente: ' + ore(t.oreExtra), d);
+        if (t.rnc && t.rnc.totali) nuovo('div', 'tit-att', 'Punti delle ispezioni: ' + t.rnc.fatti + ' fatti su ' + t.rnc.totali, d);
+      });
     }
     cercaT.addEventListener('input', function () { if (treni) disegnaTreni(); });
 
