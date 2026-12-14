@@ -100,6 +100,10 @@
   .tr-arch-commessa { font-size: 15px; margin: 14px 2px 6px; }
   .riga .cassa-finita { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; }
   .riga .cassa-finita input { width: 22px; height: 22px; margin: 0; accent-color: #0d6e6e; }
+  .riga .nota-riga-tasto { grid-column: 1 / -1; justify-self: start; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #c9d6d8;
+    background: #fff; color: #2c7a7b; font-weight: 600; font-size: 14px; margin: -2px 0 0; }
+  .riga .campo-nota-riga { grid-column: 1 / -1; }
+  .riga .campo-nota-riga input { width: 100%; }
   .nota-ore { margin: -8px 0 12px; font-size: 14px; }
   .campo-lavorazione { margin-bottom: 12px; font-size: 13px; }
   .campo-lavorazione textarea { margin-top: 4px; }
@@ -2835,7 +2839,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'cb4ea98128';
+var VERSIONE_PAGINA = '1a446d0f53';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -13262,6 +13266,12 @@ function saluto(chi) {
     campo.value = n;
   }
 
+  var SEP_NOTA_RIGA = ' · Nota: ';
+  function dividiNotaRiga(s) {
+    s = String(s || '');
+    var i = s.lastIndexOf(SEP_NOTA_RIGA);
+    return i === -1 ? { lav: s, nota: '' } : { lav: s.slice(0, i), nota: s.slice(i + SEP_NOTA_RIGA.length) };
+  }
   function creaRiga(contenitore, conOre, conFinita, treni, scelte) {
     var riga = document.createElement('div');
     riga.className = 'riga';
@@ -13379,6 +13389,21 @@ function saluto(chi) {
       fin.appendChild(document.createTextNode(' Cassa finita'));
       riga.appendChild(fin);
     }
+    // Una nota solo per questo treno / questa cassa (va dopo la lavorazione: «… · Nota: …»).
+    var notaR = document.createElement('input');
+    notaR.className = 'nota-riga';
+    notaR.maxLength = 150;
+    notaR.placeholder = 'Es.: manca un inserto lato B';
+    var campoNota = campoRiga(treni ? 'Nota per questo treno' : 'Nota per questa cassa', notaR, 'campo-nota-riga');
+    campoNota.hidden = true;
+    var tastoNota = document.createElement('button');
+    tastoNota.type = 'button';
+    tastoNota.className = 'nota-riga-tasto';
+    tastoNota.textContent = '📝 ' + (treni ? 'Nota per questo treno' : 'Nota per questa cassa');
+    tastoNota.addEventListener('click', function () { tastoNota.hidden = true; campoNota.hidden = false; notaR.focus(); });
+    riga._nota = function (v) { notaR.value = v || ''; tastoNota.hidden = !!v; campoNota.hidden = !v; };
+    riga.appendChild(tastoNota);
+    riga.appendChild(campoNota);
     if (riga._scegli) riga._scegli(scelte[0].nome);
     contenitore.appendChild(riga);
     return riga;
@@ -13983,7 +14008,10 @@ function saluto(chi) {
         if (ore && !n) segna(ore);
         righeAttivita++;
         var fin = r.querySelector('.finita');
-        righe.push({ commessa: b.dataset.commessa, attivita: r.dataset.variante || b.dataset.attivita, seriale: seriale.value.trim(), ore: n, lavorazione: lavorazione.value.trim(), finita: !!(fin && fin.checked) });
+        var notaR = r.querySelector('.nota-riga'), testoNota = notaR ? notaR.value.trim() : '';
+        var lavR = lavorazione.value.trim() + (testoNota ? SEP_NOTA_RIGA + testoNota : '');
+        if (lavR.length > 300) segna(notaR);
+        righe.push({ commessa: b.dataset.commessa, attivita: r.dataset.variante || b.dataset.attivita, seriale: seriale.value.trim(), ore: n, lavorazione: lavR, finita: !!(fin && fin.checked) });
       });
       // La descrizione serve con almeno una riga, e una descrizione senza righe non va persa in silenzio.
       if (righeAttivita && !lavorazione.value.trim()) segna(lavorazione);
@@ -13992,7 +14020,7 @@ function saluto(chi) {
 
     if (errati.length) {
       errati[0].focus();
-      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5).');
+      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5). Lavorazione e nota insieme: massimo 300 lettere.');
       return null;
     }
     if (!righe.length) {
@@ -14213,10 +14241,11 @@ function saluto(chi) {
       var zona = b.querySelector('.righe'), conOre = !b.classList.contains('senza-ore');
       var conFinita = !!zona.querySelector('.finita');
       zona.textContent = '';
-      b.querySelector('.lavorazione').value = sue.length ? sue[0].lavorazione : '';
+      b.querySelector('.lavorazione').value = sue.length ? dividiNotaRiga(sue[0].lavorazione).lav : '';
       (sue.length ? sue : [null]).forEach(function (r) {
         var riga = creaRiga(zona, conOre, conFinita, b._treni, b._scelte);
         if (!r) return;
+        if (riga._nota) riga._nota(dividiNotaRiga(r.lavorazione).nota);
         if (riga._scegli) riga._scegli(r.attivita);
         mettiSeriale(riga.querySelector('.seriale'), r.seriale);
         if (conOre && riga.querySelector('.ore')) riga.querySelector('.ore').value = r.ore ? formatta(r.ore) : '';
@@ -15008,7 +15037,11 @@ function saluto(chi) {
     var esc = function (e) { if (e.key === 'Escape') chiudi(); };
     document.addEventListener('keydown', esc);
     x.addEventListener('click', chiudi);
-    velo.addEventListener('click', function (e) { if (e.target === velo) chiudi(); });
+    // Si chiude toccando fuori solo se il tocco comincia e finisce fuori: selezionando il testo e lasciando fuori
+    // (o scorrendo dentro) la finestra resta aperta.
+    var giuFuori = false;
+    velo.addEventListener('pointerdown', function (e) { giuFuori = e.target === velo; });
+    velo.addEventListener('click', function (e) { if (e.target === velo && giuFuori) chiudi(); giuFuori = false; });
     if (piede) piede(p, chiudi, box);
     x.focus();
     return chiudi;
