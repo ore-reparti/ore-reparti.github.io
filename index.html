@@ -2868,7 +2868,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'c160aa38ef';
+var VERSIONE_PAGINA = 'd2aa6fa308';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -10824,7 +10824,8 @@ function saluto(chi) {
       var h = $('titolo-accesso');
       if (nome && h && (h.textContent === buon || h.textContent === salutoAccesso())) h.textContent = buon + ' ' + nome;
     }).withFailureHandler(function () {}).titoloPagina('@titolare');
-    chiediAccesso(buon, function (pin, ok, ko) {
+    // Gianni entra senza PIN: si prova subito; solo se il server lo chiede si mostra il PIN.
+    var entraTit = function (pin, ok, ko) {
       google.script.run
         .withSuccessHandler(function (d) {
           ok();
@@ -10832,14 +10833,15 @@ function saluto(chi) {
           CONFIG.nonSelezionabili = d.nonSelezionabili || [];
           paginaTitolare(pin, d.oggi || oggi(), d.capo || '');
           // Primo accesso col PIN dato dal capo cantiere: ne sceglie subito uno suo.
-          if (d.pinDaCambiare) cambioPinPrimoAccesso(pin, { funzione: 'cambiaPinTitolare',
+          if (d.pinDaCambiare && pin) cambioPinPrimoAccesso(pin, { funzione: 'cambiaPinTitolare',
             testo: 'Primo accesso: il PIN che le hanno dato è provvisorio. Ne scelga uno suo (da 4 a 8 cifre) e lo ricordi: da ora entrerà con quello.' });
           Notifiche.offri({ titolare: true, pin: pin }, 'Il venerdì ricevi il riepilogo della settimana; negli altri giorni solo le cose importanti ' +
             '(malattie lunghe, treni oltre le ore dell\'ordine, punti bloccati nelle ispezioni).');
         })
         .withFailureHandler(ko)
         .accediTitolare(pin);
-    });
+    };
+    entraTit('', function () { $('accesso').hidden = true; }, function () { chiediAccesso(buon, entraTit); });
   }
   function paginaTitolare(pin, oggiIso, capo) {
     // capo: il nome del capo cantiere come lo chiama il titolare (arriva dal server: i nomi non stanno nella pagina).
