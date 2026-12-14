@@ -108,6 +108,10 @@
   .tr-arch-commessa { font-size: 15px; margin: 14px 2px 6px; }
   .riga .cassa-finita { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; }
   .riga .cassa-finita input { width: 22px; height: 22px; margin: 0; accent-color: #0d6e6e; }
+  .riga .lavoro-extra { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; color: #8a6d00; }
+  .riga .lavoro-extra input { width: 22px; height: 22px; margin: 0; accent-color: #e0a800; }
+  .riga.riga-extra { background: #fff6d6; border-radius: 14px; box-shadow: 0 0 0 6px #fff6d6; }
+  .lav-extra, .elenco-riga.lav-extra, details.lav-extra { background: #fff3c4 !important; border-left-color: #e0a800 !important; border-radius: 10px; }
   .riga .nota-riga-tasto { grid-column: 1 / -1; justify-self: start; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #c9d6d8;
     background: #fff; color: #2c7a7b; font-weight: 600; font-size: 14px; margin: -2px 0 0; }
   .riga .campo-nota-riga { grid-column: 1 / -1; }
@@ -2816,6 +2820,8 @@ var CONFIG = (function () {
 // Nomi delle attività come si leggono: nei fogli resta il nome vecchio (storico, QR stampati, altre app),
 // sullo schermo, nei PDF e negli Excel si legge il nuovo.
 var NOMI_VISIBILI = [[/applicazione targhette/gi, 'Applicazione pittogrammi']];
+/** Lavoro extra: la lavorazione comincia con «EXTRA · » (tasto «Lavoro extra» del dipendente). */
+function lavoroExtra(s) { return String(s || '').indexOf('EXTRA · ') === 0; }
 function nomeVisibile(t) {
   if (typeof t !== 'string' || !/targhette/i.test(t)) return t;
   NOMI_VISIBILI.forEach(function (x) {
@@ -2847,7 +2853,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'ffc2fa37a2';
+var VERSIONE_PAGINA = 'f9ac835a53';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7616,6 +7622,7 @@ function saluto(chi) {
             nuovo('span', 'lav-ser', x.seriale || '—', sm);
             nuovo('span', 'persona-att', x.commessa + ' – ' + x.attivita, sm);
             if (x.ore) nuovo('span', 'lav-ore', ore(x.ore), sm);
+            if (lavoroExtra(x.lavorazione)) det.classList.add('lav-extra');
             nuovo('div', 'lav-lavorazione', (x.lavorazione || 'Lavorazione non scritta') + (x.note ? ' · Note: ' + x.note : ''), det);
           });
         });
@@ -7879,7 +7886,7 @@ function saluto(chi) {
           nomeCheApre(n, testa);
           if (tot) nuovo('span', 'lav-conta ok', ore(tot), testa);
           sue.forEach(function (x) {
-            var rr = nuovo('div', 'elenco-riga', null, card);
+            var rr = nuovo('div', 'elenco-riga' + (lavoroExtra(x.lavorazione) ? ' lav-extra' : ''), null, card);
             if (x.colore) rr.style.borderLeftColor = x.colore;
             var su = nuovo('div', 'elenco-su', null, rr);
             nuovo('span', 'lav-ser', x.seriale || '—', su);
@@ -7948,7 +7955,7 @@ function saluto(chi) {
           nuovo('span', 'lav-nome', bello(p.nome) + (p.aiuto ? ' (in aiuto)' : ''), c);
           if (p.ore) nuovo('span', 'lav-stato', ore(p.ore), c);
           p.righe.forEach(function (x) {
-            var rl = nuovo('div', 'elenco-lav' + (datiP.puoCorreggere && x.id ? ' con-correggi' : ''), null, riga);
+            var rl = nuovo('div', 'elenco-lav' + (datiP.puoCorreggere && x.id ? ' con-correggi' : '') + (lavoroExtra(x.lavorazione) ? ' lav-extra' : ''), null, riga);
             nuovo('span', '', (x.seriale ? x.seriale + ' – ' : '') + (x.lavorazione || 'Lavorazione non scritta') + (x.ore && p.righe.length > 1 ? ' · ' + ore(x.ore) : '') + (x.note ? ' · Note: ' + x.note : ''), rl);
             if (datiP.puoCorreggere && x.id) tastoCorreggi({ nome: p.nome, commessa: a.v.commessa, attivita: a.v.nome, conOre: a.v.conOre, id: x.id, seriale: x.seriale, ore: x.ore,
               lavorazione: x.lavorazione, finita: x.finita, passo: x.passo }, datiP.data, rl, caricaP);
@@ -8108,6 +8115,7 @@ function saluto(chi) {
               passoLavoro(x.passo, s);
               if (r.puoCorreggere && x.id) tastoCorreggi({ nome: p.nome, commessa: v.commessa, attivita: v.nome, conOre: v.conOre, id: x.id, seriale: x.seriale, ore: x.ore,
                 lavorazione: x.lavorazione, finita: x.finita, passo: x.passo }, r.data, s, carica);
+              if (lavoroExtra(x.lavorazione)) d.classList.add('lav-extra');
               nuovo('div', 'lav-lavorazione', x.lavorazione + (x.note ? ' · Note: ' + x.note : ''), d);
             });
           }
@@ -13288,6 +13296,9 @@ function saluto(chi) {
   }
 
   var SEP_NOTA_RIGA = ' · Nota: ';
+  // Lavoro extra: la lavorazione della riga comincia con «EXTRA · » (si vede anche a MOM); nelle liste la riga è gialla.
+  var PRE_EXTRA = 'EXTRA · ';
+  function togliExtra(s) { s = String(s || ''); return s.indexOf(PRE_EXTRA) === 0 ? s.slice(PRE_EXTRA.length) : s; }
   function dividiNotaRiga(s) {
     s = String(s || '');
     var i = s.lastIndexOf(SEP_NOTA_RIGA);
@@ -13410,6 +13421,16 @@ function saluto(chi) {
       fin.appendChild(document.createTextNode(' Cassa finita'));
       riga.appendChild(fin);
     }
+    var ext = document.createElement('label');
+    ext.className = 'lavoro-extra';
+    var spEx = document.createElement('input');
+    spEx.type = 'checkbox';
+    spEx.className = 'extra';
+    spEx.addEventListener('change', function () { riga.classList.toggle('riga-extra', spEx.checked); });
+    ext.appendChild(spEx);
+    ext.appendChild(document.createTextNode(' Lavoro extra'));
+    riga.appendChild(ext);
+    riga._extra = function (v) { spEx.checked = !!v; riga.classList.toggle('riga-extra', !!v); };
     // Una nota solo per questo treno / questa cassa (va dopo la lavorazione: «… · Nota: …»).
     var notaR = document.createElement('input');
     notaR.className = 'nota-riga';
@@ -14030,7 +14051,8 @@ function saluto(chi) {
         righeAttivita++;
         var fin = r.querySelector('.finita');
         var notaR = r.querySelector('.nota-riga'), testoNota = notaR ? notaR.value.trim() : '';
-        var lavR = lavorazione.value.trim() + (testoNota ? SEP_NOTA_RIGA + testoNota : '');
+        var spEx = r.querySelector('.extra');
+        var lavR = (spEx && spEx.checked ? PRE_EXTRA : '') + lavorazione.value.trim() + (testoNota ? SEP_NOTA_RIGA + testoNota : '');
         if (lavR.length > 300) segna(notaR);
         righe.push({ commessa: b.dataset.commessa, attivita: r.dataset.variante || b.dataset.attivita, seriale: seriale.value.trim(), ore: n, lavorazione: lavR, finita: !!(fin && fin.checked) });
       });
@@ -14262,11 +14284,12 @@ function saluto(chi) {
       var zona = b.querySelector('.righe'), conOre = !b.classList.contains('senza-ore');
       var conFinita = !!zona.querySelector('.finita');
       zona.textContent = '';
-      b.querySelector('.lavorazione').value = sue.length ? dividiNotaRiga(sue[0].lavorazione).lav : '';
+      b.querySelector('.lavorazione').value = sue.length ? togliExtra(dividiNotaRiga(sue[0].lavorazione).lav) : '';
       (sue.length ? sue : [null]).forEach(function (r) {
         var riga = creaRiga(zona, conOre, conFinita, b._treni, b._scelte);
         if (!r) return;
         if (riga._nota) riga._nota(dividiNotaRiga(r.lavorazione).nota);
+        if (riga._extra) riga._extra(lavoroExtra(r.lavorazione));
         if (riga._scegli) riga._scegli(r.attivita);
         mettiSeriale(riga.querySelector('.seriale'), r.seriale);
         if (conOre && riga.querySelector('.ore')) riga.querySelector('.ore').value = r.ore ? formatta(r.ore) : '';
