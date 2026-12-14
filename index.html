@@ -2832,7 +2832,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'd51a44cd24';
+var VERSIONE_PAGINA = 'dbff4b3fab';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -7284,6 +7284,7 @@ function saluto(chi) {
   // Pagina di chi segue gli avanzamenti: come quella di Gestione Master (Oggi, Calendario, Messaggi, Treni, Magazzino; al computer
   // la colonna a sinistra, sul telefono la barra in basso). Gli avanzamenti li usano come sempre; il resto lo guardano soltanto:
   // ogni chiamata che non è degli avanzamenti o dei messaggi passa dal server in sola lettura (comeAvanzamenti).
+  var FUNZIONI_MESSAGGI = ['messaggi', 'messaggiLetti', 'rispondiMessaggio', 'mandaMessaggio', 'eliminaConversazione'];
   function instradaLetture(pin) {
     // Va al server in sola lettura solo ciò che parte con le credenziali della pagina; la loro parte di
     // dipendente (ferie, malattia) usa il PIN come per tutti. Il PIN si cambia negli avanzamenti: è lo stesso.
@@ -7298,6 +7299,8 @@ function saluto(chi) {
             if (n === 'cambiaMioPin') { a[0] = p; return r.av_cambiaMioPin.apply(r, a); }
             if (a[0] && typeof a[0] === 'object' && a[0].avanzamenti) {
               a[0] = { avanzamenti: true, pin: p };
+              // I messaggi vanno diretti al server: li riconosce dal PIN degli avanzamenti (leggono e rispondono).
+              if (FUNZIONI_MESSAGGI.indexOf(n) !== -1) return r[n].apply(r, a);
               return r.comeAvanzamenti(p, n, a);
             }
             // La loro parte di dipendente: il PIN va col segno «av:», vale solo per loro.
