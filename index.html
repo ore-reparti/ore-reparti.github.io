@@ -89,6 +89,12 @@
   .sigle-cassa { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .sigle-cassa button { min-width: 48px; min-height: 36px; padding: 0 10px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; color: #3d4a57; cursor: pointer; }
   .sigle-cassa button[aria-pressed="true"] { background: var(--primario); border-color: var(--primario); color: #fff; }
+  .sigle-cassa { margin: 6px 0 0; }
+  .riga input[hidden] { display: none !important; }
+  .sigle-cassa.invalido { outline: 2px solid #d93025; outline-offset: 4px; border-radius: 12px; }
+  .numero-cassa { margin-top: 8px !important; font-size: 20px !important; font-weight: 700; letter-spacing: 3px; }
+  .numero-cassa.numero-ok { border-color: #2c7a7b !important; }
+  .riga .lavoro-extra { margin-top: 10px !important; padding: 10px 12px; border-top: 1px dashed #e0c25a; background: #fffbea; border-radius: 12px; }
   .scelta-variante button[aria-pressed="true"] { background: var(--primario); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
   /* Attività delle squadre (Assegnazioni › Attività › «+ Nuova attività»). */
   .att-sq-form { display: grid; gap: 8px; margin: 6px 0 14px; }
@@ -2854,7 +2860,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '21c245b8c4';
+var VERSIONE_PAGINA = 'f59d903216';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -13378,34 +13384,53 @@ function saluto(chi) {
         for (var i = 0; i < lunghe.length; i++) { var m = new RegExp('^' + lunghe[i] + ' ?(\\d{0,4})$').exec(t); if (m) return { sigla: lunghe[i], numero: m[1] }; }
         return null;
       };
+      // Prima si tocca la sigla della cassa, poi compare il riquadro del numero: 4 cifre che cominciano per 0 («T4 0018»).
+      // Il seriale vero (campo .seriale) si scrive da solo; resta visibile solo per un seriale vecchio fuori schema.
       var bs = document.createElement('div');
       bs.className = 'sigle-cassa';
+      var num = document.createElement('input');
+      num.className = 'numero-cassa';
+      num.inputMode = 'numeric';
+      num.pattern = '[0-9]*';
+      num.maxLength = 4;
+      num.placeholder = 'Numero (es. 0018)';
+      num.autocomplete = 'off';
+      var siglaScelta = '';
+      var scrivi = function () {
+        num.value = num.value.replace(/\D/g, '').slice(0, 4);
+        seriale.value = siglaScelta ? siglaScelta + ' ' + num.value : '';
+        num.classList.toggle('numero-ok', /^0\d{3}$/.test(num.value));
+      };
       var segnaSigla = function () {
         var s = siglaDi(seriale.value);
-        Array.prototype.forEach.call(bs.children, function (b) { b.setAttribute('aria-pressed', s && s.sigla === b.textContent ? 'true' : 'false'); });
-        seriale.inputMode = s ? 'numeric' : 'text';
+        if (s) { siglaScelta = s.sigla; num.value = s.numero ? ('0000' + s.numero).slice(-4) : ''; }
+        else if (!seriale.value.trim()) { siglaScelta = ''; num.value = ''; }
+        var vecchio = !s && !!seriale.value.trim();
+        seriale.hidden = !vecchio;
+        num.hidden = !siglaScelta;
+        Array.prototype.forEach.call(bs.children, function (b) { b.setAttribute('aria-pressed', b.textContent === siglaScelta ? 'true' : 'false'); });
+        num.classList.toggle('numero-ok', /^0\d{3}$/.test(num.value));
       };
       sigle.forEach(function (sg) {
         var b = document.createElement('button');
         b.type = 'button'; b.textContent = sg;
         b.addEventListener('click', function (e) {
           e.preventDefault();
-          var s = siglaDi(seriale.value);
-          seriale.value = sg + ' ' + (s ? s.numero : '');
+          siglaScelta = sg;
+          if (!seriale.hidden) { seriale.hidden = true; num.value = ''; }
+          scrivi();
           segnaSigla();
-          seriale.focus();
-          try { seriale.setSelectionRange(seriale.value.length, seriale.value.length); } catch (er) {}
+          num.focus();
           modificato();
         });
         bs.appendChild(b);
       });
-      campoSer.appendChild(bs);
-      seriale.placeholder = 'Tocca la sigla, poi il numero';
-      seriale.addEventListener('input', segnaSigla);
-      seriale.addEventListener('blur', function () {
-        var s = siglaDi(seriale.value);
-        if (s && s.numero) { seriale.value = s.sigla + ' ' + ('0000' + s.numero).slice(-4); }
-      });
+      campoSer.insertBefore(bs, seriale);
+      campoSer.appendChild(num);
+      num.addEventListener('input', function () { scrivi(); modificato(); });
+      riga._numeroCassa = num;
+      riga._siglaScelta = function () { return siglaScelta; };
+      segnaSigla();
       riga._segnaSigla = segnaSigla;
     }
     if (conOre) {
@@ -14051,7 +14076,9 @@ function saluto(chi) {
         var testoOre = ore ? ore.value.trim() : '';
         if (!seriale.value.trim() && !testoOre) return;
         var n = ore ? numeroOre(testoOre) : null;
-        if (!seriale.value.trim()) segna(seriale);
+        if (r._numeroCassa && !seriale.value.trim() && !r._siglaScelta()) { segna(r.querySelector('.sigle-cassa')); }
+        else if (r._numeroCassa && r._siglaScelta() && !/^0\d{3}$/.test(r._numeroCassa.value)) segna(r._numeroCassa);
+        else if (!seriale.value.trim()) segna(seriale);
         if (ore && !n) segna(ore);
         righeAttivita++;
         var fin = r.querySelector('.finita');
@@ -14068,7 +14095,7 @@ function saluto(chi) {
 
     if (errati.length) {
       errati[0].focus();
-      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5). Lavorazione e nota insieme: massimo 300 lettere.');
+      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5). Il numero della cassa: 4 cifre che cominciano per 0 (es. 0018). Lavorazione e nota insieme: massimo 300 lettere.');
       return null;
     }
     if (!righe.length) {
