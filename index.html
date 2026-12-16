@@ -809,6 +809,8 @@
   .elenco-assenze { list-style: none; margin: 0; padding: 0; }
   .elenco-assenze li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--linea); }
   .elenco-assenze li:first-child { border-top: 0; }
+  /* Etichette tutte larghe uguali: i nomi accanto partono dallo stesso punto. Quelle lunghe («Congedo parentale») vanno su due righe. */
+  .elenco-assenze li > .chip.piccolo { box-sizing: border-box; width: 92px; padding-left: 4px; padding-right: 4px; justify-content: center; text-align: center; white-space: normal; line-height: 1.25; }
   .elenco-assenze .vuoto { color: var(--tenue); font-size: 14px; }
   .testo-assenza { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
   .testo-assenza span { color: var(--tenue); font-size: 13px; }
@@ -2910,7 +2912,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '691e330dc6';
+var VERSIONE_PAGINA = '3e1cedf8c5';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
