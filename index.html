@@ -2910,7 +2910,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'bb63ed7958';
+var VERSIONE_PAGINA = '691e330dc6';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3613,13 +3613,18 @@ function buonSaluto() {
   var ora = new Date().getHours();
   return ora >= 5 && ora < 13 ? 'Buongiorno' : ora >= 13 && ora < 18 ? 'Buon pomeriggio' : 'Buonasera';
 }
+// Il cognome da «COGNOME NOME», anche di due parole («Lo …», «Di …», «De …»). La stessa regola sta in dividiNome_ (Codice.gs).
+function cognomeDi(n) {
+  var p = String(n || '').trim().split(/\s+/);
+  return p.slice(0, p.length > 2 && /^(LO|LA|LI|LE|DI|DE|DEL|DELLA|DELLO|DELLE|DEI|DEGLI|DA|DAL|DALLA|EL|AL|BEN|VAN|SAN|SANTA)$/.test(p[0].toUpperCase()) ? 2 : 1).join(' ');
+}
 // Il nome di battesimo da un nome intero: «COGNOME NOME» (maiuscolo) → Nome, «Nome Cognome» → Nome. Ruoli («Capo del personale») no.
 function nomeDiBattesimo(chi) {
   var t = String(chi || '').trim();
   if (!t || /^(capo|titolare|gestione|accesso|avanzamenti)\b/i.test(t)) return '';
   var bello = function (x) { return x.toLowerCase().replace(/(^|[\s'’-])([a-zà-ù])/g, function (m, a, b) { return a + b.toUpperCase(); }); };
   var p = t.split(/\s+/);
-  if (t === t.toUpperCase()) return p.length > 1 ? bello(p.slice(1).join(' ')) : bello(t);
+  if (t === t.toUpperCase()) return p.length > 1 ? bello(p.join(' ').slice(cognomeDi(t).length + 1)) : bello(t);
   return p[0];
 }
 // Il nome di chi entra resta su questo telefono (solo qui, non sul server): la volta dopo il saluto è già per nome.
@@ -11803,7 +11808,7 @@ function saluto(chi) {
         assenti.forEach(function (a) {
           var e = document.createElement('span');
           e.className = 'cal-voce ' + classeAssenza(a.tipo);
-          e.textContent = a.nome.split(' ')[0];
+          e.textContent = cognomeDi(a.nome);
           e.title = a.nome + ' – ' + a.tipo + (a.tipo === 'Permesso' ? ' ' + formatta(a.ore) + ' h' : '');
           cella.appendChild(e);
         });
