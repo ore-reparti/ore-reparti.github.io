@@ -92,14 +92,11 @@
   .sigle-cassa { margin: 6px 0 0; }
   /* Le casse del treno in due righe ordinate: quattro e quattro, tutte larghe uguali. */
   .sigle-cassa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 420px; }
-  html body .riga:has(.sigle-cassa) > .col-seriale { grid-column: 1 / -1; }
-  html body .riga:has(.sigle-cassa) > .rimuovi { grid-column: 3; }
   .sigle-cassa button { min-width: 0; width: 100%; min-height: 40px; padding: 0 2px; margin: 0; }
   .riga input[hidden] { display: none !important; }
   .sigle-cassa.invalido { outline: 2px solid #d93025; outline-offset: 4px; border-radius: 12px; }
   .numero-cassa { margin-top: 8px !important; font-size: 20px !important; font-weight: 700; letter-spacing: 3px; }
   .numero-cassa.numero-ok { border-color: #2c7a7b !important; }
-  .riga .lavoro-extra { margin-top: 10px !important; padding: 10px 12px; border-top: 1px dashed #e0c25a; background: #fffbea; border-radius: 12px; }
   .domanda-variante { grid-column: 1 / -1; margin: 2px 0 4px; font-size: 14px; font-weight: 700; color: #8a4b00; }
   .scelta-variante.da-scegliere { background: #fff1d6; box-shadow: inset 0 0 0 2px #f0b04a; }
   .scelta-variante.invalido { background: #fde2e0; box-shadow: inset 0 0 0 2px #d93025; }
@@ -158,13 +155,38 @@
   .tit-quante::after { content: ' ›'; }
   .tit-riga-apri[open] .tit-quante::after { content: ' ⌄'; }
   .tit-att-lista { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: #55626e; }
+  /* Il lavoro a passi: tasti grandi, una scheda aperta alla volta, la giornata sotto. */
+  html body .passo-titolo:not(#_) { font-size: 17px; margin: 20px 0 10px; }
+  html body .passi-lavoro > .passo-titolo:first-child:not(#_), html body .mia-giornata > .passo-titolo:first-child:not(#_) { margin-top: 0; }
+  .passo-reparto { margin: 10px 0 6px; font-size: 13px; font-weight: 700; color: #2c7a7b; }
+  .passo-tasti { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  html body .passi-lavoro .passo-titolo:not(#_), .passo-reparto { text-align: center; }
+  .passo-tipo { margin: 0 0 8px; text-align: center; font-size: 14px; font-weight: 700; color: #3d4a57; }
+  #modulo.in-passi #campo-data { display: none; }
+  .passo-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  html body .passo-griglia .passo-tasto:not(#_) { width: 100%; padding: 0 2px; min-height: 48px; }
+  html body .passo-tasto.passo-largo:not(#_) { display: block; width: 100%; margin: 10px 0 0; }
+  html body .passo-tasto:not(#_):disabled { opacity: .45; }
+  html body .passo-avanti:not(#_) { display: block; width: 100%; margin: 14px 0 0; }
+  .passo-etichetta { display: block; margin: 14px 0 0; font-size: 14px; }
+  .passo-campo { width: 100%; box-sizing: border-box; margin-top: 4px; }
+  .passi-gia { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  html body .passo-gia:not(#_) { width: auto; min-height: 36px; margin: 0; padding: 0 12px; border: 1px solid #2c7a7b; border-radius: 999px; background: #e3f1f0; color: #1f5f60; font-size: 14px; font-weight: 600; box-shadow: none; }
+  .passi-etichetta-extra { align-self: center; padding: 6px 12px; border-radius: 999px; background: #ffe7a3; color: #6b4f00; font-size: 14px; font-weight: 700; }
+  .passi-sotto { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 10px; }
+  html body .passo-link:not(#_) { width: auto; min-height: 44px; margin: 0; padding: 0 10px; border: 0; background: none; color: #1f5f60; font-size: 15px; font-weight: 600; box-shadow: none; }
+  html body .scheda.passi-extra:not(#_) { background: #fffbea; }
+  html body .giornata-voce.extra:not(#_) { background: #fff6d6; }
+  .giornata-extra { margin-top: 10px; }
+  html body .passo-tasto.tasto-extra:not(#_) { border-color: #e0a800; background: #fffbea; color: #6b4f00; }
+  .passo-a-parte { margin: 16px 0 0; padding: 12px 10px 14px; border: 1.5px solid #e0c08a; border-radius: 16px; background: #fdf3e0; }
+  html body .passo-tasto:not(#_) { width: auto; min-height: 44px; margin: 0; padding: 0 16px; border: 1.5px solid #c9d6d8; border-radius: 999px; background: #fff; color: #2b3a45;
+    font: 600 16px/1.2 -apple-system, system-ui, sans-serif; box-shadow: none; cursor: pointer; }
+  html body .passo-tasto[aria-pressed=true]:not(#_) { background: #2c7a7b; border-color: #2c7a7b; color: #fff; }
+  html body .giornata-voce:not(#_) { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 44px; margin: 0; padding: 10px 14px;
+    border: 0; border-top: 1px solid rgba(44, 122, 123, .25); border-radius: 0 !important; background: none; color: #2b3a45; text-align: left; font-size: 15px; box-shadow: none; cursor: pointer; }
   .corr-extra input { accent-color: #e0a800; }
-  .riga .lavoro-extra { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: -2px 0 0; color: #8a6d00; }
-  .riga .lavoro-extra input { width: 22px; height: 22px; margin: 0; accent-color: #e0a800; }
-  .riga.riga-extra { background: #fff6d6; border-radius: 14px; box-shadow: 0 0 0 6px #fff6d6; }
   .lav-extra, .elenco-riga.lav-extra, details.lav-extra { background: #fff3c4 !important; border-left-color: #e0a800 !important; border-radius: 10px; }
-  .riga .nota-riga-tasto { grid-column: 1 / -1; justify-self: start; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #c9d6d8;
-    background: #fff; color: #2c7a7b; font-weight: 600; font-size: 14px; margin: -2px 0 0; }
   .riga .campo-nota-riga { grid-column: 1 / -1; }
   .riga .campo-nota-riga input { width: 100%; }
   .nota-ore { margin: -8px 0 12px; font-size: 14px; }
@@ -534,6 +556,15 @@
   .campo-stab { margin-top: 10px; }
   .etichetta-stab { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
   .campo-stab.campo-mancante .chip-tipi { outline: 2px solid var(--errore); border-radius: 12px; }
+  .op-campi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .op-campi label { display: block; min-width: 0; font-size: 13px; font-weight: 600; }
+  .op-campi .largo { grid-column: 1 / -1; }
+  .op-campi input { width: 100%; min-width: 0; box-sizing: border-box; margin-top: 4px; }
+  .op-pause { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .op-pause button[aria-pressed="true"] { background: #2c7a7b; color: #fff; }
+  .op-giorno { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; border-top: 1px solid #e3e8ec; font-size: 14px; }
+  .op-giorno > span { flex: 1; min-width: 0; }
+  .op-giorno small { display: block; color: #5d6b78; }
   .m25-sett { font-weight: 700; font-size: 14px; }
   .m25-giorni { display: flex; gap: 4px; margin: 8px 0 2px; }
   .m25-g { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
@@ -2302,6 +2333,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
   <section id="lavori-storico" class="scheda" hidden></section>
   <section id="lavori-treni" class="scheda" hidden></section>
   <section id="mod25" class="scheda" hidden></section>
+  <section id="ore-presenza" class="scheda" hidden></section>
   <details id="compilazioni" class="scheda" hidden>
     <summary><span class="titolo-compilazioni">Compilazioni</span> <span id="riassunto-compilazioni"></span></summary>
     <div id="avviso-compilazioni" class="avviso" role="alert" hidden></div>
@@ -2750,7 +2782,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_archiviaStatino", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_completaStatino", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaOrdineExtra", "av_eliminaStatini", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_liberaPosizioni", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaControlloOrdine", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOrdineExtra", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "av_togliConsumabili", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "scelteVarianti", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "sollecitaLavoro", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_archiviaStatino", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_completaStatino", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaOrdineExtra", "av_eliminaStatini", "av_eliminaStatino", "av_ignoraDichiarata", "av_inviaAttivita", "av_liberaPosizioni", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaControlloOrdine", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOrdineExtra", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "av_togliConsumabili", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "orePresenza", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOrePresenza", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "scelteVarianti", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "sollecitaLavoro", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2871,7 +2903,7 @@ var CONFIG = (function () {
 // Nomi delle attività come si leggono: nei fogli resta il nome vecchio (storico, QR stampati, altre app),
 // sullo schermo, nei PDF e negli Excel si legge il nuovo.
 var NOMI_VISIBILI = [[/applicazione targhette/gi, 'Applicazione pittogrammi']];
-/** Lavoro extra: la lavorazione comincia con «EXTRA · » (tasto «Lavoro extra» del dipendente). */
+/** Lavoro extra: la lavorazione comincia con «EXTRA · » (parte «Lavori extra» della scheda del dipendente). */
 /** «Commessa – Attività» nelle liste dei lavori: la Foratura cassa di ETR 1000 si legge «Foratura testate e gradini». */
 function nomeLavoro(commessa, nome) {
   if (commessa === 'ETR 1000' && nome === 'Foratura cassa') nome = 'Foratura testate e gradini';
@@ -2909,7 +2941,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'a6ef6b73ad';
+var VERSIONE_PAGINA = 'e215455b69';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3080,6 +3112,7 @@ var VERSIONE_PAGINA = 'a6ef6b73ad';
   // In che sezione va ogni scheda (o «scheda:sottoscheda»); quello che non c'è va in «Altro».
   var DOVE = {
     'messaggi': 'messaggi',
+    'mie-ore': 'oggi', 'ore-capo': 'persone',
     'lavoro': 'oggi', 'assegna': 'oggi', 'ore:oggi': 'oggi', 'ore:prima': 'oggi', 'riepilogo': 'oggi',
     // Il promemoria delle assenze (chi manca oggi e nei prossimi giorni) si guarda ogni mattina: sta in Oggi.
     'ferie:promemoria': 'oggi', 'assenze:promemoria': 'oggi',
@@ -3993,7 +4026,7 @@ function saluto(chi) {
     $('assegna').hidden = false;
     $('titolo-assegna').textContent = titoloPagina;
     $('spiega-assegna').textContent = generale
-      ? 'Puoi assegnare chiunque su tutte le attività' + (dati.reparto ? ' della ' + dati.reparto : '') + ', anche la stessa persona su più attività. Apri un\'attività per modificarla e premi Salva assegnazioni.'
+      ? 'Ogni dipendente vede già tutti i lavori della sua squadra: qui indichi solo il suo lavoro abituale. Puoi assegnare chiunque su tutte le attività' + (dati.reparto ? ' della ' + dati.reparto : '') + ', anche la stessa persona su più attività. Apri un\'attività per modificarla e premi Salva assegnazioni.'
       : 'Spunta chi svolge ogni attività. Chi è già assegnato altrove non è selezionabile. L\'assegnazione resta valida finché non la cambi.';
     $('spiega-assegna').textContent += ' In arancione chi è in ferie, in permesso o assente. Con Sposta cambi l\'attività di una persona in un tocco.';
     if (dati.puoAttivita) {
@@ -7519,6 +7552,7 @@ function saluto(chi) {
           avviaCompilazioni(cred);
           avviaLavori(cred);
           avviaMod25(cred);
+          avviaOrePresenza(cred);
           avviaResoconti(cred);
           avviaRegistro(cred, dati.registro);
           avviaAttestati(cred, true);
@@ -8743,6 +8777,122 @@ function saluto(chi) {
 
   /* ----- Scheda Autocontrollo (Mod. 25): una a settimana per operatore, compilata dalle attività inviate ----- */
   // La vede il capo del personale (e scarica i PDF); il capo cantiere la firma con il suo PIN.
+  // Ore di presenza del capo cantiere: entrata, uscita e pausa. Le scrive lui; l'ufficio del personale le guarda.
+  function avviaOrePresenza(cred) {
+    var box = $('ore-presenza');
+    box.hidden = false;
+    var D = null, mese = '', msg = '', S = null;
+    var ore = function (n) { return String(Math.round(n * 100) / 100).replace('.', ',') + ' h'; };
+    var giornoIt = function (d) {
+      var t = new Date(d + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    };
+    var minuti = function (o) { var p = String(o || '').split(':'); return p.length < 2 ? NaN : +p[0] * 60 + +p[1]; };
+    var pausaIt = function (m) { return !m ? 'senza pausa' : m === 60 ? 'pausa 1 ora' : 'pausa ' + m + ' min'; };
+    var scegli = function (data) {
+      var g = D.giorni.filter(function (x) { return x.data === data && x.ore; })[0];
+      S = g ? { data: data, dalle: g.dalle, alle: g.alle, pausa: g.pausa, nota: g.nota, gia: true }
+        : { data: data, dalle: '08:00', alle: '17:00', pausa: 60, nota: '', gia: false };
+    };
+    var ricevi = function (r) { D = r; mese = r.mese; };
+    var modulo = function () {
+      var m = nuovo('div', '', null, box), c = nuovo('div', 'op-campi', null, m);
+      var campo = function (testo, tipo, chiave, largo) {
+        var l = nuovo('label', largo ? 'largo' : '', testo, c), i = nuovo('input', '', null, l);
+        i.type = tipo;
+        i.value = S[chiave];
+        i.addEventListener('input', function () { S[chiave] = i.value; conta(); });
+        return i;
+      };
+      var gg = campo('Giorno', 'date', 'data', true);
+      gg.min = D.primo;
+      gg.max = D.oggi;
+      gg.addEventListener('change', function () {
+        var d = gg.value;
+        if (!d || d < D.primo || d > D.oggi) return;
+        msg = '';
+        if (d.slice(0, 7) === mese) { scegli(d); disegna(); } else carica(d.slice(0, 7), d);
+      });
+      campo('Entrata', 'time', 'dalle');
+      campo('Uscita', 'time', 'alle');
+      var p = nuovo('div', 'largo', null, c), z;
+      nuovo('b', '', 'Pausa', p);
+      z = nuovo('div', 'op-pause', null, p);
+      [[0, 'Nessuna'], [30, '30 min'], [60, '1 ora'], [90, '1 ora e mezza']].forEach(function (x) {
+        var b = bottone(z, x[1], 'mini', function () {
+          S.pausa = x[0];
+          [].forEach.call(z.children, function (k) { k.setAttribute('aria-pressed', String(k === b)); });
+          conta();
+        });
+        b.setAttribute('aria-pressed', String(S.pausa === x[0]));
+      });
+      var n = campo('Nota (se serve)', 'text', 'nota', true);
+      n.maxLength = 200;
+      var az = nuovo('div', 'lav-azioni', null, m), ok;
+      var invia = function (dati) {
+        [].forEach.call(az.children, function (b) { b.disabled = true; });
+        google.script.run.withSuccessHandler(function (r) {
+          ricevi(r);
+          msg = giornoIt(dati.data) + (dati.togli ? ': ore tolte.' : ': ore salvate.');
+          scegli(dati.data);
+          disegna();
+        }).withFailureHandler(function (e) { [].forEach.call(az.children, function (b) { b.disabled = false; }); alert(e.message); })
+          .salvaOrePresenza(cred, dati);
+      };
+      ok = bottone(az, '', 'invia', function () { invia({ data: S.data, dalle: S.dalle, alle: S.alle, pausa: S.pausa, nota: S.nota }); });
+      if (S.gia) bottone(az, 'Togli', 'mini', function () { if (confirm('Tolgo le ore di ' + giornoIt(S.data) + '?')) invia({ data: S.data, togli: true }); });
+      function conta() {
+        var a = minuti(S.dalle), b = minuti(S.alle) || 1440, t = (b - a - S.pausa) / 60;
+        ok.textContent = (S.gia ? 'Correggi' : 'Conferma') + (t > 0 ? ' ' + ore(t) : '');
+        ok.disabled = !(t > 0);
+      }
+      conta();
+    };
+    var disegna = function () {
+      box.textContent = '';
+      nuovo('h2', '', D.scrive ? 'Le mie ore' : 'Ore di ' + D.nome, box);
+      nuovo('p', 'spiega', D.scrive ? 'Segna entrata, uscita e pausa di ogni giorno. Le vede l\'ufficio del personale.' : 'Le segna ogni giorno dalla sua pagina. Qui si guardano soltanto.', box);
+      if (msg) nuovo('div', 'avviso conferma', msg, box).style.display = 'block';
+      if (D.scrive) modulo();
+      var t = nuovo('div', 'lav-testa', null, box), nav = nuovo('div', 'lav-giorno', null, t);
+      var sposta = function (n) { var x = new Date(mese + '-15T12:00'); x.setMonth(x.getMonth() + n); msg = ''; carica(iso(x).slice(0, 7)); };
+      bottone(nav, '‹', 'mini tondo', function () { sposta(-1); }).setAttribute('aria-label', 'Mese prima');
+      nuovo('span', 'm25-sett', new Date(mese + '-15T12:00').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }), nav);
+      var dopo = bottone(nav, '›', 'mini tondo', function () { sposta(1); });
+      dopo.setAttribute('aria-label', 'Mese dopo');
+      dopo.disabled = mese >= D.oggi.slice(0, 7);
+      var r = nuovo('div', 'lav-riassunto', null, box);
+      var num = function (c, n, s) { var e = nuovo('span', 'lav-num' + c, null, r); nuovo('b', '', String(n), e); e.appendChild(document.createTextNode(' ' + s)); };
+      num(' ok', ore(D.totale), 'nel mese');
+      num('', D.scritti, D.scritti === 1 ? 'giorno' : 'giorni');
+      if (D.vuoti) num(' no', D.vuoti, D.vuoti === 1 ? 'giorno da segnare' : 'giorni da segnare');
+      if (!D.giorni.length) nuovo('p', 'spiega', 'Nessuna ora segnata in questo mese.', box);
+      D.giorni.slice().reverse().forEach(function (g) {
+        var l = nuovo('div', 'op-giorno', null, box), s = nuovo('span', '', null, l);
+        nuovo('b', '', giornoIt(g.data), s);
+        var sotto = [];
+        if (g.ore) sotto.push(g.dalle + '–' + g.alle + ' · ' + pausaIt(g.pausa));
+        if (g.assenza) sotto.push(g.assenza);
+        if (g.vuoto) sotto.push('Ore non segnate');
+        if (g.nota) sotto.push(g.nota);
+        nuovo('small', '', sotto.join(' · '), s);
+        if (g.ore) nuovo('b', '', ore(g.ore), l);
+        if (D.scrive && g.data >= D.primo && (g.ore || g.vuoto)) {
+          bottone(l, g.ore ? 'Correggi' : 'Segna', 'mini', function () { msg = ''; scegli(g.data); disegna(); box.scrollIntoView({ block: 'start' }); });
+        }
+      });
+    };
+    function carica(m, giorno) {
+      google.script.run.withSuccessHandler(function (r) {
+        ricevi(r);
+        if (giorno || !S) scegli(giorno || r.oggi);
+        disegna();
+      }).withFailureHandler(function (e) { box.textContent = 'Ore non caricate: ' + e.message; }).orePresenza(cred, m || '');
+    }
+    nuovo('p', 'spiega', 'Carico…', box);
+    carica();
+  }
+
   function avviaMod25(cred) {
     var box = $('mod25');
     box.hidden = false;
@@ -12192,6 +12342,7 @@ function saluto(chi) {
             'Le richieste di ferie e permessi di tutti i dipendenti. Quelle della Verniciatura le approvi tu (Approva e poi Conferma), oppure i responsabili della Verniciatura; per le altre è scritto chi le approva. I moduli approvati si scaricano in PDF.';
           // Una scheda per argomento: Malattie, Ferie e permessi, Assenze, Riepilogo.
           avviaMod25(cred);
+          avviaOrePresenza(cred);
           if (d.io) avviaLavoroCapo(pin);
           if (d.pinDaCambiare) cambioPinPrimoAccesso(pin);
           avviaMessaggi(cred);
@@ -13439,21 +13590,6 @@ function saluto(chi) {
     return etichetta;
   }
 
-  // Il numero del treno ripulito come fa il server ("Treno 105", "TR105" = "105"; "521/181" = "521-181").
-  function numeroTrenoPulito(v) {
-    return String(v || '').toUpperCase().replace(/^\s*(TRENO|TR\.|TR(?=\s*\d)|N°|N\.|N(?=\s*\d))\s*/, '').replace(/\s+/g, '').replace(/[\/_\\]+/g, '-').trim();
-  }
-  // Mette un valore nel campo del seriale: nella tendina dei treni sceglie il treno uguale (se manca, lo aggiunge da correggere).
-  function mettiSeriale(campo, v) {
-    if (campo.tagName !== 'SELECT') { campo.value = v; var rg = campo.closest('.riga'); if (rg && rg._segnaSigla) rg._segnaSigla(); return; }
-    var n = numeroTrenoPulito(v);
-    if (!n) { campo.value = ''; return; }
-    if (!Array.prototype.some.call(campo.options, function (o) { return o.value === n; })) {
-      var o = document.createElement('option'); o.value = n; o.textContent = 'Treno ' + n + ' (non in elenco)'; campo.appendChild(o);
-    }
-    campo.value = n;
-  }
-
   var SEP_NOTA_RIGA = ' · Nota: ';
   // Lavoro extra: la lavorazione della riga comincia con «EXTRA · » (si vede anche a MOM); nelle liste la riga è gialla.
   var PRE_EXTRA = 'EXTRA · ';
@@ -13463,178 +13599,6 @@ function saluto(chi) {
     var i = s.lastIndexOf(SEP_NOTA_RIGA);
     return i === -1 ? { lav: s, nota: '' } : { lav: s.slice(0, i), nota: s.slice(i + SEP_NOTA_RIGA.length) };
   }
-  function creaRiga(contenitore, conOre, conFinita, treni, scelte) {
-    var riga = document.createElement('div');
-    riga.className = 'riga';
-    // Attività con varianti (es. Raddrizzatura: Cassa o Telaio): un tasto per riga sceglie su quale vanno le ore.
-    if (Array.isArray(scelte) && scelte.length > 1) {
-      var sv = document.createElement('div');
-      sv.className = 'scelta-variante da-scegliere';
-      sv.setAttribute('role', 'group');
-      var domanda = document.createElement('p');
-      domanda.className = 'domanda-variante';
-      domanda.textContent = '👉 Quale lavoro hai fatto su questa cassa? Scegli con attenzione:';
-      riga.appendChild(domanda);
-      riga._scegli = function (nome) {
-        if (!scelte.some(function (x) { return x.nome === nome; })) nome = scelte[0].nome;
-        riga.dataset.variante = nome;
-        sv.classList.remove('da-scegliere', 'invalido');
-        domanda.hidden = true;
-        Array.prototype.forEach.call(sv.children, function (b) { b.setAttribute('aria-pressed', b.dataset.nome === nome ? 'true' : 'false'); });
-        var v = scelte.filter(function (x) { return x.nome === nome; })[0];
-        var f = riga.querySelector('.cassa-finita');
-        if (f) { f.hidden = v && v.cassaFinita === false; if (f.hidden) f.querySelector('.finita').checked = false; }
-      };
-      scelte.forEach(function (x) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.dataset.nome = x.nome;
-        b.textContent = x.etichetta;
-        b.addEventListener('click', function () { riga._scegli(x.nome); modificato(); });
-        sv.appendChild(b);
-      });
-      riga.appendChild(sv);
-    }
-
-    // Attività a treno: il treno si sceglie dall'elenco dei treni aperti della commessa, non si scrive.
-    var conTreni = Array.isArray(treni);
-    var seriale;
-    if (conTreni) {
-      seriale = document.createElement('select');
-      seriale.className = 'seriale';
-      var vuota = document.createElement('option'); vuota.value = ''; vuota.textContent = treni.length ? 'Scegli il treno…' : 'Nessun treno aperto: chiedi al capo'; seriale.appendChild(vuota);
-      treni.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = 'Treno ' + t; seriale.appendChild(o); });
-      seriale.addEventListener('change', modificato);
-    } else {
-      seriale = document.createElement('input');
-      seriale.className = 'seriale';
-      seriale.maxLength = 40;
-      seriale.autocapitalize = 'characters';
-    }
-
-    var rimuovi = document.createElement('button');
-    rimuovi.type = 'button';
-    rimuovi.className = 'rimuovi';
-    rimuovi.textContent = '×';
-    rimuovi.setAttribute('aria-label', 'Rimuovi riga');
-    rimuovi.addEventListener('click', function () {
-      if (contenitore.children.length > 1) {
-        riga.remove();
-      } else {
-        riga.querySelectorAll('input, select').forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
-      }
-      modificato();
-    });
-
-    var campoSer = campoRiga(conTreni ? 'Treno' : conOre ? 'Seriale cassa / N° treno' : 'Seriale cassa', seriale, 'col-seriale');
-    riga.appendChild(campoSer);
-    // Sigle delle casse: si tocca la sigla (es. T4) e si scrive solo il numero; uscendo diventa di 4 cifre («T4 0018»).
-    var schedaR = contenitore.closest && contenitore.closest('.scheda');
-    var sigle = !conTreni && schedaR && schedaR._sigle;
-    if (sigle && sigle.length) {
-      var lunghe = sigle.slice().sort(function (a, b) { return b.length - a.length; });
-      var siglaDi = function (v) {
-        var t = String(v || '').toUpperCase().replace(/[\s\-\/_]+/g, ' ').trim();
-        for (var i = 0; i < lunghe.length; i++) { var m = new RegExp('^' + lunghe[i] + ' ?(\\d{0,4})$').exec(t); if (m) return { sigla: lunghe[i], numero: m[1] }; }
-        return null;
-      };
-      // Prima si tocca la sigla della cassa, poi compare il riquadro del numero: 4 cifre che cominciano per 0 («T4 0018»).
-      // Il seriale vero (campo .seriale) si scrive da solo; resta visibile solo per un seriale vecchio fuori schema.
-      var bs = document.createElement('div');
-      bs.className = 'sigle-cassa';
-      var num = document.createElement('input');
-      num.className = 'numero-cassa';
-      num.inputMode = 'numeric';
-      num.pattern = '[0-9]*';
-      num.maxLength = 4;
-      num.placeholder = 'Numero (es. 0018)';
-      num.autocomplete = 'off';
-      var siglaScelta = '';
-      var scrivi = function () {
-        num.value = num.value.replace(/\D/g, '').slice(0, 4);
-        seriale.value = siglaScelta ? siglaScelta + ' ' + num.value : '';
-        num.classList.toggle('numero-ok', /^0\d{3}$/.test(num.value));
-      };
-      var segnaSigla = function () {
-        var s = siglaDi(seriale.value);
-        if (s) { siglaScelta = s.sigla; num.value = s.numero ? ('0000' + s.numero).slice(-4) : ''; }
-        else if (!seriale.value.trim()) { siglaScelta = ''; num.value = ''; }
-        var vecchio = !s && !!seriale.value.trim();
-        seriale.hidden = !vecchio;
-        num.hidden = !siglaScelta;
-        Array.prototype.forEach.call(bs.children, function (b) { b.setAttribute('aria-pressed', b.textContent === siglaScelta ? 'true' : 'false'); });
-        num.classList.toggle('numero-ok', /^0\d{3}$/.test(num.value));
-      };
-      sigle.forEach(function (sg) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.textContent = sg;
-        b.addEventListener('click', function (e) {
-          e.preventDefault();
-          siglaScelta = sg;
-          if (!seriale.hidden) { seriale.hidden = true; num.value = ''; }
-          scrivi();
-          segnaSigla();
-          num.focus();
-          modificato();
-        });
-        bs.appendChild(b);
-      });
-      campoSer.insertBefore(bs, seriale);
-      campoSer.appendChild(num);
-      num.addEventListener('input', function () { scrivi(); modificato(); });
-      riga._numeroCassa = num;
-      riga._siglaScelta = function () { return siglaScelta; };
-      segnaSigla();
-      riga._segnaSigla = segnaSigla;
-    }
-    if (conOre) {
-      var ore = document.createElement('input');
-      ore.className = 'ore';
-      ore.inputMode = 'decimal';
-      riga.appendChild(campoRiga('Ore', ore));
-    }
-    riga.appendChild(rimuovi);
-    // Le casse seguite negli avanzamenti: il dipendente segna quando la cassa è finita (va da sola negli avanzamenti).
-    if (conFinita) {
-      var fin = document.createElement('label');
-      fin.className = 'cassa-finita';
-      var spunta = document.createElement('input');
-      spunta.type = 'checkbox';
-      spunta.className = 'finita';
-      fin.appendChild(spunta);
-      fin.appendChild(document.createTextNode(' Cassa finita'));
-      riga.appendChild(fin);
-    }
-    var ext = document.createElement('label');
-    ext.className = 'lavoro-extra';
-    var spEx = document.createElement('input');
-    spEx.type = 'checkbox';
-    spEx.className = 'extra';
-    spEx.addEventListener('change', function () { riga.classList.toggle('riga-extra', spEx.checked); });
-    ext.appendChild(spEx);
-    ext.appendChild(document.createTextNode(' Lavoro extra'));
-    riga.appendChild(ext);
-    riga._extra = function (v) { spEx.checked = !!v; riga.classList.toggle('riga-extra', !!v); };
-    // Una nota solo per questo treno / questa cassa (va dopo la lavorazione: «… · Nota: …»).
-    var notaR = document.createElement('input');
-    notaR.className = 'nota-riga';
-    notaR.maxLength = 150;
-    notaR.placeholder = 'Es.: manca un inserto lato B';
-    var campoNota = campoRiga(treni ? 'Nota per questo treno' : 'Nota per questa cassa', notaR, 'campo-nota-riga');
-    campoNota.hidden = true;
-    var tastoNota = document.createElement('button');
-    tastoNota.type = 'button';
-    tastoNota.className = 'nota-riga-tasto';
-    tastoNota.textContent = '📝 ' + (treni ? 'Nota per questo treno' : 'Nota per questa cassa');
-    tastoNota.addEventListener('click', function () { tastoNota.hidden = true; campoNota.hidden = false; notaR.focus(); });
-    riga._nota = function (v) { notaR.value = v || ''; tastoNota.hidden = !!v; campoNota.hidden = !v; };
-    riga.appendChild(tastoNota);
-    riga.appendChild(campoNota);
-    // Nessuna scelta già fatta: il dipendente deve dire lui quale lavoro ha fatto (es. Cassa o Telaio).
-    contenitore.appendChild(riga);
-    return riga;
-  }
-
   function messaggio(testo) {
     var zona = $('attivita');
     zona.textContent = '';
@@ -13644,233 +13608,365 @@ function saluto(chi) {
       p.textContent = testo;
       zona.appendChild(p);
     }
+    giornata = null;
+    $('modulo').classList.remove('in-passi');
     $('scheda-note').hidden = true;
     $('barra-modulo').hidden = true;
   }
 
-  // ===== Dillo a voce: il dipendente parla e l'app compila lavorazione, casse/treni, ore e "Cassa finita". Non invia mai da sola. =====
+  // ===== Il lavoro del dipendente: «La mia giornata» e una domanda per volta =====
+  // giornata.att = le attività che può fare (dal server); giornata.voci = i lavori già messi, si inviano insieme;
+  // giornata.S = il lavoro che sta scrivendo adesso (null = si vede la giornata).
   var RiconoscimentoVoce = window.SpeechRecognition || window.webkitSpeechRecognition;
   var voceAttiva = null;
-  var NUMERI_VOCE = { zero: 0, un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
-    undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19,
-    venti: 20, ventuno: 21, ventidue: 22, ventitre: 23, 'ventitré': 23, ventiquattro: 24 };
-
-  function capisciVoce(testo) {
-    var t = ' ' + String(testo).toLowerCase().replace(/[’`]/g, "'").replace(/[;:!?]/g, ',') + ' ';
-    var parole = Object.keys(NUMERI_VOCE).sort(function (a, b) { return b.length - a.length; }).join('|');
-    var N = '(\\d+(?:[.,]\\d+)?|' + parole + ')';
-    var FR = '(mezz[ao]|un quarto|tre quarti|\\d{1,2}(?: minuti)?)';
-    var reOre = new RegExp('(?:\\b' + N + '(?:\\s+e\\s+' + FR + ')?\\s+or[ae]\\b(?:\\s+e\\s+' + FR + ')?|\\b(un|mezz)\'?\\s?ora\\b)', 'g');
-    var num = function (x) { return /\d/.test(x) ? parseFloat(x.replace(',', '.')) : NUMERI_VOCE[x]; };
-    var fraz = function (x) {
-      if (!x) return 0;
-      if (/^mezz/.test(x)) return .5;
-      if (x === 'un quarto') return .25;
-      if (x === 'tre quarti') return .75;
-      var m = parseInt(x, 10);
-      return m < 60 ? m / 60 : 0;
-    };
-    var ore = [];
-    t = t.replace(/\bcass[ae]\s+(?:è\s+|e\s+)?(?:finit|terminat|chius|complet)[ao]\b/g, ' §F ')
-      .replace(/\b(?:ho\s+)?(?:finit|terminat|chius|complet)[ao]\b/g, ' §F ')
-      .replace(reOre, function (m, n, f1, f2, u) {
-        ore.push(u ? (u === 'un' ? 1 : .5) : num(n) + fraz(f1 || f2));
-        return ' §O' + (ore.length - 1) + ' ';
-      });
-    var reChiave = /\b(cass[ae]|tren[oi]|seriale|seriali|matricola|lavorazione)\b(?:\s+(?:numero|n\.?|nr\.?|n°))?/g;
-    var pezzi = [], ultimo = 0, chiave = 'lav', m;
-    while ((m = reChiave.exec(t))) {
-      pezzi.push({ chiave: chiave, testo: t.slice(ultimo, m.index) });
-      chiave = m[1] === 'lavorazione' ? 'lav' : 'ser';
-      ultimo = reChiave.lastIndex;
-    }
-    pezzi.push({ chiave: chiave, testo: t.slice(ultimo) });
-
-    var lav = [], righe = [], oreLibere = null, finitaLibera = false;
-    var segni = function (x, riga) {
-      return x.replace(/§O(\d+)/g, function (_, i) {
-        if (riga && riga.ore == null) riga.ore = ore[+i]; else if (oreLibere == null) oreLibere = ore[+i];
-        return ' ';
-      }).replace(/§F/g, function () { if (riga) riga.finita = true; else finitaLibera = true; return ' '; });
-    };
-    pezzi.forEach(function (p) {
-      if (p.chiave === 'lav') { lav.push(segni(p.testo, null)); return; }
-      // Seriale/i: le prime parole con cifre (o sigle corte), separate da "e" o virgola se sono più casse.
-      var parole = p.testo.replace(/,/g, ' , ').split(/\s+/).filter(Boolean);
-      var mie = [], cur = [], i = 0;
-      var chiudi = function () { if (cur.length) { mie.push({ seriale: cur.join('').toUpperCase(), ore: null, finita: false }); cur = []; } };
-      for (; i < parole.length; i++) {
-        var w = parole[i].replace(/\.$/, '');
-        if (/^§/.test(w)) break;
-        if (/\d/.test(w) || (cur.length || /\d/.test(parole[i + 1] || '')) && /^[a-z]{1,3}$/.test(w) && w !== 'e' && w !== 'ore') { cur.push(w.replace(/[.\-\/]/g, '')); continue; }
-        if (NUMERI_VOCE[w] != null && w !== 'un' && w !== 'una') { cur.push(String(NUMERI_VOCE[w])); continue; }
-        if ((w === 'e' || w === ',') && cur.length && /\d|^[a-z]{1,3}$/.test(parole[i + 1] || '')) { chiudi(); continue; }
-        break;
-      }
-      chiudi();
-      if (!mie.length) mie.push({ seriale: '', ore: null, finita: false });
-      var resto = parole.slice(i).join(' ').replace(/ , /g, ', ');
-      // Ore e "finita" detti dopo il seriale valgono per l'ultima cassa nominata.
-      var ultima = mie[mie.length - 1];
-      lav.push(segni(resto, ultima));
-      if (/\b(ciascun[ao]|ognun[ao]|a testa|per cassa)\b/.test(resto) && ultima.ore != null) mie.forEach(function (r) { if (r.ore == null) r.ore = ultima.ore; });
-      righe = righe.concat(mie);
-    });
-    if (oreLibere != null) {
-      var senza = righe.filter(function (r) { return r.ore == null; });
-      if (!righe.length) righe.push({ seriale: '', ore: oreLibere, finita: false });
-      else if (senza.length === 1 || /ciascun|ognun|per cassa|a testa/.test(t)) senza.forEach(function (r) { r.ore = oreLibere; });
-      else if (senza.length) senza[0].ore = oreLibere;
-    }
-    if (finitaLibera) {
-      if (!righe.length) righe.push({ seriale: '', ore: null, finita: true });
-      else righe[righe.length - 1].finita = true;
-    }
-    var pulisci = function (x) {
-      x = ' ' + x.replace(/\b(ciascun[ao]|ognun[ao]|a testa|per cassa)\b/g, ' ').replace(/\s+/g, ' ') + ' ';
-      var prima;
-      do {
-        prima = x;
-        x = x.replace(/^[\s,.]*(?:(?:e|ed|di|per|ho fatto|fatto|ho|oggi|il|lo|la|le|gli|i|del|della|dei|delle|sul|sulla)(?:\s+|$)|l')/, ' ')
-          .replace(/(?:\s+|^)(?:e|ed|di|per|il|la|con)[\s,.]*$/, ' ').replace(/^[\s,.]+|[\s,.]+$/g, '');
-      } while (x !== prima);
-      return x.trim();
-    };
-    var lavorazione = lav.map(pulisci).filter(function (x) { return x.length >= 3; }).join(', ');
-    if (lavorazione) lavorazione = lavorazione.charAt(0).toUpperCase() + lavorazione.slice(1);
-    return { lavorazione: lavorazione, righe: righe };
-  }
-
-  function compilaDaVoce(scheda, attivita, cap) {
-    var segna = function (el) {
-      el.classList.add('da-voce');
-      el.addEventListener('input', function () { el.classList.remove('da-voce'); }, { once: true });
-    };
-    var lav = scheda.querySelector('.lavorazione');
-    if (cap.lavorazione) {
-      lav.value = lav.value.trim() ? lav.value.trim() + ' · ' + cap.lavorazione : cap.lavorazione;
-      segna(lav);
-    }
-    var righe = scheda.querySelector('.righe');
-    cap.righe.forEach(function (x) {
-      var riga = Array.prototype.filter.call(righe.children, function (r) {
-        var o = r.querySelector('.ore');
-        return !r.querySelector('.seriale').value.trim() && !(o && o.value.trim());
-      })[0] || creaRiga(righe, attivita.ore, attivita.cassaFinita, attivita.treni, attivita.scelte);
-      var s = riga.querySelector('.seriale'), o = riga.querySelector('.ore'), f = riga.querySelector('.finita');
-      if (x.seriale) { mettiSeriale(s, x.seriale); segna(s); }
-      if (o && x.ore > 0 && x.ore <= 24) { o.value = formatta(x.ore); segna(o); }
-      if (f && x.finita) { f.checked = true; segna(f.parentNode); }
-    });
-    modificato();
-  }
-
   // Su iPhone il riconoscimento dentro l'app non è affidabile: si usa il microfono della tastiera (dettatura), che funziona bene.
   var VOCE_TASTIERA = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || !RiconoscimentoVoce;
+  var giornata = null;
 
-  function tastoVoce(scheda, attivita) {
-    var conTastiera = VOCE_TASTIERA;
-    var box = document.createElement('div');
-    box.className = 'voce-box';
-    var tasto = document.createElement('button');
-    tasto.type = 'button';
-    tasto.className = 'parla';
-    tasto.textContent = '🎤 Dillo a voce';
-    var info = document.createElement('p');
-    info.className = 'voce-testo';
-    info.innerHTML = '<small>Es.: «Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</small>';
-    var riq = document.createElement('div');
-    riq.className = 'voce-riquadro';
-    riq.hidden = true;
-    var area = document.createElement('textarea');
-    area.rows = 3;
-    area.maxLength = 500;
-    area.placeholder = 'Premi il 🎤 della tastiera e parla…';
-    var pulsanti = document.createElement('div');
-    pulsanti.className = 'voce-pulsanti';
-    var fai = document.createElement('button');
-    fai.type = 'button';
-    fai.className = 'voce-compila';
-    fai.textContent = '✓ Compila i campi';
-    var annulla = document.createElement('button');
-    annulla.type = 'button';
-    annulla.className = 'voce-annulla';
-    annulla.textContent = 'Annulla';
-    pulsanti.appendChild(fai);
-    pulsanti.appendChild(annulla);
-    riq.appendChild(area);
-    riq.appendChild(pulsanti);
-    box.appendChild(tasto);
-    box.appendChild(riq);
-    box.appendChild(info);
-    scheda.appendChild(box);
-    var mostra = function (testo, piccolo) {
-      info.textContent = '';
-      var el = document.createElement(piccolo ? 'small' : 'span');
-      el.textContent = testo;
-      info.appendChild(el);
-    };
-    var applica = function (detto) {
-      var cap = capisciVoce(detto);
-      if (!cap.lavorazione && !cap.righe.length) { mostra('Ho sentito «' + detto + '» ma non ho capito. Riprova o scrivi a mano.', true); return false; }
-      compilaDaVoce(scheda, attivita, cap);
-      mostra('Ho capito «' + detto + '». Controlla i campi in arancione e premi Invia.', true);
-      return true;
-    };
-    fai.addEventListener('click', function () {
-      var detto = area.value.trim();
-      if (!detto) { mostra('Non c\'è niente: premi il 🎤 della tastiera e parla.', true); area.focus(); return; }
-      if (applica(detto)) { riq.hidden = true; tasto.hidden = false; area.blur(); }
+  /** Il nome corto del lavoro, uguale per tutte le commesse: «Foratura cassa» → «Foratura». */
+  function lavoroBreve(nome) {
+    if (/^smascheratura$/i.test(nome)) return 'Lucidatura e smascheratura';
+    return String(nome).replace(/^(Foratura|Raddrizzatura|Molatura) cassa$/i, '$1');
+  }
+  // L'ordine dei tasti: i lavori principali, poi pittogrammi e attrezzi di corredo uno sotto l'altro; i nuovi in fondo.
+  var ORDINE_PASSI = ['Foratura', 'Raddrizzatura', 'Molatura', 'Verniciatura', 'Applicazione targhette', 'Montaggio attrezzi di corredo',
+    'Lucidatura e smascheratura', 'Molatura e protezione vani finestrino'];
+  function chiaveAttivita(a) { return a.commessa + '|' + a.nome; }
+  function chiaveLavoro(a) { return (a.reparto || '') + '|' + lavoroBreve(a.nome); }
+  function attivitaDi(k) { return giornata.att.filter(function (a) { return chiaveAttivita(a) === k; })[0] || null; }
+  function varianteDi(a, nome) { return ((a && a.scelte) || []).filter(function (x) { return x.nome === nome; })[0] || null; }
+  function conVarianti(a) { return !!a && Array.isArray(a.scelte) && a.scelte.length > 1; }
+  /** Si può segnare «Cassa finita»? Non sugli extra e non sulle varianti che si chiudono da sole. */
+  function conFinita(S) {
+    var a = attivitaDi(S.att), v = varianteDi(a, S.variante);
+    return !!a && !S.extra && !!a.cassaFinita && !(v && v.cassaFinita === false);
+  }
+  /** «T4 18», «t4-0018» → { sigla: 'T4', numero: '0018' }. */
+  function dividiSigla(sigle, v) {
+    var t = String(v || '').toUpperCase().replace(/[\s\-\/_]+/g, ' ').trim(), trovata = null;
+    sigle.slice().sort(function (a, b) { return b.length - a.length; }).some(function (s) {
+      var m = new RegExp('^' + s + ' ?(\\d{1,4})$').exec(t);
+      if (m) trovata = { sigla: s, numero: ('000' + m[1]).slice(-4) };
+      return !!m;
     });
-    annulla.addEventListener('click', function () {
-      riq.hidden = true;
-      tasto.hidden = false;
-      area.blur();
-      mostra('Es.: «Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»', true);
-    });
-    tasto.addEventListener('click', function () {
-      if (conTastiera) {
-        // La tastiera si apre solo se il campo prende il fuoco subito, dentro il tocco.
-        area.value = '';
-        riq.hidden = false;
-        tasto.hidden = true;
-        area.focus();
-        mostra('Premi il 🎤 in basso sulla tastiera, di\' tutto in una frase, poi premi «Compila i campi».', true);
+    return trovata;
+  }
+  function testoSeriale(S) { var a = attivitaDi(S.att); return S.seriale ? (a && a.treni ? 'Treno ' : '') + S.seriale : ''; }
+  function testoLavoro(S) {
+    var a = attivitaDi(S.att), v = varianteDi(a, S.variante);
+    return (a ? lavoroBreve(a.nome) : String(S.lavoro || '').split('|').pop()) + (v ? ' ' + v.etichetta.toLowerCase() : '');
+  }
+
+  // ----- I passaggi -----
+  function passiDi(S) {
+    var a = attivitaDi(S.att), di = giornata.att.filter(function (x) { return chiaveLavoro(x) === S.lavoro; });
+    return ['lavoro'].concat(di.length > 1 ? ['commessa'] : [], conVarianti(a) ? ['variante'] : [], ['seriale'], a && !a.ore ? [] : ['ore'], ['cosa']);
+  }
+  function passoFatto(S, p) {
+    return p === 'lavoro' ? !!S.lavoro : p === 'commessa' ? !!S.att : p === 'variante' ? !!S.variante : p === 'seriale' ? !!S.seriale
+      : p === 'ore' ? numeroOre(S.ore) > 0 : !!S.cosa.trim();
+  }
+  function vaiAvanti() {
+    var S = giornata.S;
+    S.passo = passiDi(S).filter(function (p) { return !passoFatto(S, p); })[0] || 'cosa';
+    disegnaLavoro(true);
+  }
+  function apriPassi(extra, voce) {
+    lavoroToccato = true;
+    var S = { extra: !!extra, lavoro: '', att: '', variante: '', seriale: '', ore: '', cosa: '', nota: '', finita: false, indice: -1 };
+    if (voce) { for (var k in voce) S[k] = voce[k]; S.indice = giornata.voci.indexOf(voce); }
+    else if (giornata.att.length === 1) { S.lavoro = chiaveLavoro(giornata.att[0]); S.att = chiaveAttivita(giornata.att[0]); }
+    $('avviso').hidden = true;
+    giornata.S = S;
+    vaiAvanti();
+  }
+  function chiudiPassi() { giornata.S = null; disegnaLavoro(true); }
+  /** Mette il lavoro nella giornata. ancora = si prepara subito lo stesso lavoro su un altro treno o un'altra cassa. */
+  function salvaVoce(ancora) {
+    var S = giornata.S, manca = passiDi(S).filter(function (p) { return !passoFatto(S, p); })[0];
+    if (manca) { S.passo = manca; disegnaLavoro(true); return; }
+    var v = { extra: S.extra, lavoro: S.lavoro, att: S.att, variante: S.variante, seriale: S.seriale, ore: attivitaDi(S.att).ore ? S.ore : '',
+      cosa: S.cosa.trim(), nota: S.nota, finita: S.finita && conFinita(S) };
+    if (S.indice > -1) giornata.voci[S.indice] = v; else giornata.voci.push(v);
+    giornata.S = null;
+    modificato();
+    if (!ancora) { disegnaLavoro(true); return; }
+    giornata.S = { extra: v.extra, lavoro: v.lavoro, att: v.att, variante: v.variante, seriale: '', ore: '', cosa: v.cosa, nota: '', finita: false, indice: -1 };
+    vaiAvanti();
+  }
+
+  function tastoPasso(dove, testo, premuto, fai, classe) {
+    var b = nuovo('button', 'passo-tasto' + (classe ? ' ' + classe : ''), testo, dove);
+    b.type = 'button';
+    if (premuto !== null) b.setAttribute('aria-pressed', premuto ? 'true' : 'false');
+    b.addEventListener('click', fai);
+    return b;
+  }
+  function tastoAvanti(dove, testo, fai) {
+    var b = nuovo('button', 'invia passo-avanti', testo, dove);
+    b.type = 'button';
+    b.addEventListener('click', fai);
+    giornata.avanti = b;
+    return b;
+  }
+
+  var DISEGNA_PASSO = {
+    lavoro: function (box, S) {
+      nuovo('h2', 'passo-titolo', S.extra ? 'Su che lavoro è l\'extra?' : 'Che lavoro hai fatto?', box);
+      var reparti = [];
+      giornata.att.forEach(function (a) { if (reparti.indexOf(a.reparto || '') === -1) reparti.push(a.reparto || ''); });
+      reparti.forEach(function (r) {
+        var sue = giornata.att.filter(function (a) { return (a.reparto || '') === r; });
+        if (reparti.length > 1) nuovo('p', 'passo-reparto', (sue.every(function (a) { return a.prestito; }) ? 'In aiuto: ' : 'Squadra ') + r, box);
+        var lavori = [];
+        sue.forEach(function (a) {
+          var l = lavori.filter(function (x) { return x.nome === lavoroBreve(a.nome); })[0];
+          if (!l) lavori.push(l = { nome: lavoroBreve(a.nome), chiave: chiaveLavoro(a), att: [], treno: Array.isArray(a.treni) });
+          l.att.push(a);
+        });
+        var posto = function (l) { var i = ORDINE_PASSI.indexOf(l.nome); return i === -1 ? 99 : i; };
+        lavori.sort(function (x, y) { return posto(x) - posto(y) || x.nome.localeCompare(y.nome); });
+        // Verniciatura: i lavori a treno sopra; quelli a cassa in un riquadro a parte, per non confondersi.
+        var divisi = lavori.some(function (l) { return l.treno; }) && lavori.some(function (l) { return !l.treno; });
+        [true, false].forEach(function (treno) {
+          var di = lavori.filter(function (l) { return l.treno === treno; });
+          if (!di.length) return;
+          var dove = divisi && !treno ? nuovo('div', 'passo-a-parte', null, box) : box;
+          if (divisi) nuovo('p', 'passo-tipo', treno ? '🚆 Lavori a treno' : '🚃 Lavori a cassa', dove);
+          var z = nuovo('div', 'passo-tasti', null, dove);
+          di.forEach(function (l) {
+            tastoPasso(z, l.nome, S.lavoro === l.chiave, function () {
+              if (S.lavoro !== l.chiave) { S.lavoro = l.chiave; S.att = S.variante = S.seriale = ''; S.finita = false; }
+              if (l.att.length === 1) S.att = chiaveAttivita(l.att[0]);
+              vaiAvanti();
+            });
+          });
+        });
+      });
+    },
+    commessa: function (box, S) {
+      nuovo('h2', 'passo-titolo', 'Su quale commessa?', box);
+      var z = nuovo('div', 'passo-tasti', null, box);
+      giornata.att.filter(function (a) { return chiaveLavoro(a) === S.lavoro; }).forEach(function (a) {
+        tastoPasso(z, a.commessa, S.att === chiaveAttivita(a), function () {
+          if (S.att !== chiaveAttivita(a)) { S.att = chiaveAttivita(a); S.variante = S.seriale = ''; S.finita = false; }
+          vaiAvanti();
+        });
+      });
+    },
+    variante: function (box, S) {
+      nuovo('h2', 'passo-titolo', 'Quale lavoro di preciso?', box);
+      var z = nuovo('div', 'passo-tasti', null, box);
+      attivitaDi(S.att).scelte.forEach(function (x) {
+        tastoPasso(z, x.etichetta, S.variante === x.nome, function () { S.variante = x.nome; vaiAvanti(); });
+      });
+    },
+    seriale: function (box, S) {
+      var a = attivitaDi(S.att), z;
+      if (Array.isArray(a.treni)) {
+        nuovo('h2', 'passo-titolo', 'Quale treno?', box);
+        var treni = a.treni.map(String);
+        if (S.seriale && treni.indexOf(S.seriale) === -1) treni.push(S.seriale);
+        if (!treni.length) nuovo('p', 'spiega', 'Nessun treno aperto: chiedi al tuo capo.', box);
+        z = nuovo('div', 'passo-griglia', null, box);
+        treni.forEach(function (t) { tastoPasso(z, t, S.seriale === t, function () { S.seriale = t; vaiAvanti(); }); });
         return;
       }
+      var sigle = a.sigle || [], divisa = sigle.length ? dividiSigla(sigle, S.seriale) : null, sigla = divisa ? divisa.sigla : '';
+      nuovo('h2', 'passo-titolo', sigle.length || !a.ore ? 'Quale cassa?' : 'Quale cassa o treno?', box);
+      var i = document.createElement('input'), tasti = [];
+      i.className = 'passo-campo';
+      if (sigle.length) {
+        z = nuovo('div', 'passo-griglia', null, box);
+        sigle.forEach(function (s) {
+          tasti.push(tastoPasso(z, s, sigla === s, function () {
+            sigla = s;
+            tasti.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === s)); });
+            campo.hidden = false;
+            i.focus();
+            controlla();
+          }));
+        });
+        i.inputMode = 'numeric'; i.maxLength = 4; i.placeholder = 'es. 0018'; i.value = divisa ? divisa.numero : '';
+        i.classList.add('numero-cassa');
+      } else {
+        i.maxLength = 40; i.autocapitalize = 'characters'; i.value = S.seriale;
+      }
+      var campo = campoRiga(sigle.length ? 'Numero della cassa: 4 cifre, comincia per 0' : 'Scrivi il numero', i, 'passo-etichetta');
+      campo.hidden = !!sigle.length && !sigla;
+      box.appendChild(campo);
+      var ok = tastoAvanti(box, 'Avanti', function () { S.seriale = sigle.length ? sigla + ' ' + i.value : i.value.trim(); vaiAvanti(); });
+      var controlla = function () {
+        if (sigle.length) i.value = i.value.replace(/\D/g, '');
+        ok.disabled = sigle.length ? !(sigla && /^0\d{3}$/.test(i.value)) : !i.value.trim();
+      };
+      i.addEventListener('input', controlla);
+      controlla();
+      // Un seriale vecchio fuori schema (si corregge un invio) si può lasciare com'è.
+      if (sigle.length && S.seriale && !divisa) tastoPasso(box, 'Lascia «' + S.seriale + '»', null, vaiAvanti, 'passo-largo');
+    },
+    ore: function (box, S) {
+      nuovo('h2', 'passo-titolo', 'Quante ore?', box);
+      var z = nuovo('div', 'passo-griglia', null, box), tasti = [], i = document.createElement('input');
+      var val = function () { return numeroOre(S.ore) || 0; };
+      var metti = function (n) { S.ore = n ? formatta(n) : ''; i.value = S.ore; segna(); };
+      [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) {
+        tasti.push(tastoPasso(z, String(n), false, function () { metti(n + (val() % 1 === .5 ? .5 : 0)); }));
+      });
+      var mezza = tastoPasso(box, '+ mezz\'ora', false, function () { metti(val() % 1 === .5 ? val() - .5 : Math.floor(val()) + .5); }, 'passo-largo');
+      i.className = 'passo-campo';
+      i.inputMode = 'decimal'; i.maxLength = 5; i.value = S.ore; i.placeholder = 'es. 7,25';
+      i.addEventListener('input', function () { S.ore = i.value.trim(); segna(); });
+      box.appendChild(campoRiga('Oppure scrivile', i, 'passo-etichetta'));
+      var ok = tastoAvanti(box, 'Avanti', vaiAvanti);
+      function segna() {
+        var v = val();
+        tasti.forEach(function (b) { b.setAttribute('aria-pressed', String(Math.floor(v) === Number(b.textContent) && (v % 1 === 0 || v % 1 === .5))); });
+        mezza.setAttribute('aria-pressed', String(v % 1 === .5));
+        ok.disabled = !v;
+        ok.textContent = v ? 'Avanti · ' + formatta(v) + ' h' : 'Avanti';
+      }
+      segna();
+    },
+    cosa: function (box, S) {
+      var a = attivitaDi(S.att), t = document.createElement('textarea');
+      nuovo('h2', 'passo-titolo', S.extra ? 'Che cosa hai fatto in più?' : 'Che cosa hai fatto?', box);
+      t.className = 'passo-campo';
+      t.rows = 2;
+      t.maxLength = 300 - (S.extra ? PRE_EXTRA.length : 0) - (S.nota ? SEP_NOTA_RIGA.length + S.nota.length : 0);
+      t.placeholder = S.extra ? 'Es.: ritocco chiesto dal cliente' : 'Es.: fondo e stucco';
+      t.setAttribute('aria-label', 'Che cosa hai fatto');
+      t.value = S.cosa;
+      box.appendChild(t);
+      tastoVoce(box, t);
+      if (conFinita(S)) {
+        var f = tastoPasso(box, '', S.finita, function () { S.finita = !S.finita; scrivi(); }, 'passo-largo passo-finita');
+        var scrivi = function () { f.textContent = S.finita ? '✓ Cassa finita' : 'Hai finito la cassa? Tocca qui'; f.setAttribute('aria-pressed', String(S.finita)); };
+        scrivi();
+      }
+      var ok = tastoAvanti(box, S.indice > -1 ? 'Salva' : 'Fatto', function () { salvaVoce(false); }), ancora = null;
+      if (S.indice === -1) {
+        ancora = tastoPasso(box, a.treni ? 'Fatto, e aggiungo un altro treno' : 'Fatto, e aggiungo un\'altra cassa', null, function () { salvaVoce(true); }, 'passo-largo');
+      }
+      var controlla = function () { S.cosa = t.value; ok.disabled = !t.value.trim(); if (ancora) ancora.disabled = ok.disabled; };
+      t.addEventListener('input', controlla);
+      controlla();
+    }
+  };
+
+  /** Dillo a voce: quello che dice va nella descrizione. */
+  function tastoVoce(box, campo) {
+    var conTastiera = VOCE_TASTIERA, z = nuovo('div', 'voce-box', null, box);
+    var tasto = nuovo('button', 'parla', '🎤 Dillo a voce', z), info = nuovo('p', 'voce-testo', null, z);
+    tasto.type = 'button';
+    tasto.addEventListener('click', function () {
+      if (conTastiera) { campo.focus(); info.textContent = 'Premi il 🎤 in basso sulla tastiera e parla.'; return; }
       if (voceAttiva) { voceAttiva.stop(); return; }
-      var r = new RiconoscimentoVoce();
-      r.lang = 'it-IT';
-      r.interimResults = true;
-      r.continuous = false;
-      r.maxAlternatives = 1;
-      var detto = '', errore = '';
+      var r = new RiconoscimentoVoce(), detto = '', errore = '';
+      r.lang = 'it-IT'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
       voceAttiva = r;
       tasto.classList.add('ascolta');
       tasto.textContent = '■ Ho finito';
-      mostra('Ti ascolto… parla adesso.', true);
+      info.textContent = 'Ti ascolto… parla adesso.';
       r.onresult = function (e) {
         detto = Array.prototype.map.call(e.results, function (x) { return x[0].transcript; }).join(' ');
-        mostra('«' + detto + '»', false);
+        info.textContent = '«' + detto + '»';
       };
       r.onerror = function (e) {
-        errore = e.error === 'not-allowed' || e.error === 'service-not-allowed'
-          ? 'Il microfono non è permesso. Consentilo per questo sito, oppure usa il 🎤 della tastiera.'
-          : e.error === 'no-speech' ? 'Non ho sentito niente: premi di nuovo e parla.'
-          : e.error === 'network' ? 'Serve internet per capire la voce.'
-          : e.error === 'aborted' ? '' : 'La voce non ha funzionato: riprova o usa il 🎤 della tastiera.';
+        errore = e.error === 'no-speech' ? '' : e.error === 'network' ? 'Serve internet per capire la voce.' : 'La voce non ha funzionato.';
         // Se il riconoscimento non va, il tocco dopo apre la dettatura della tastiera.
-        if (e.error !== 'no-speech' && e.error !== 'aborted') { conTastiera = true; errore += ' Premi di nuovo il tasto: userai il 🎤 della tastiera.'; }
+        if (e.error !== 'no-speech' && e.error !== 'aborted') { conTastiera = true; errore += ' Premi di nuovo: userai il 🎤 della tastiera.'; }
       };
       r.onend = function () {
         voceAttiva = null;
         tasto.classList.remove('ascolta');
         tasto.textContent = '🎤 Dillo a voce';
-        if (!detto.trim()) { mostra(errore || 'Non ho sentito niente: premi di nuovo e parla.', true); return; }
-        applica(detto);
+        detto = detto.trim();
+        info.textContent = detto ? 'Controlla quello che ho scritto.' : errore || 'Non ho sentito niente: premi di nuovo e parla.';
+        if (!detto || !document.body.contains(campo)) return;
+        campo.value = ((campo.value.trim() ? campo.value.trim() + ', ' : '') + (campo.value.trim() ? detto : detto.charAt(0).toUpperCase() + detto.slice(1))).slice(0, campo.maxLength);
+        campo.dispatchEvent(new Event('input', { bubbles: true }));
       };
       try { r.start(); } catch (err) { r.onend(); }
     });
+  }
+
+  function disegnaPassi(box) {
+    var S = giornata.S, elenco = passiDi(S);
+    box.className = 'scheda passi-lavoro' + (S.extra ? ' passi-extra' : '');
+    // In alto quello che ha già scelto: si tocca per cambiarlo.
+    var gia = nuovo('div', 'passi-gia', null, box);
+    if (S.extra) nuovo('span', 'passi-etichetta-extra', '⭐ Lavoro extra', gia);
+    var v = varianteDi(attivitaDi(S.att), S.variante);
+    elenco.forEach(function (p) {
+      if (p === S.passo || p === 'cosa' || !passoFatto(S, p)) return;
+      var b = nuovo('button', 'passo-gia', p === 'lavoro' ? S.lavoro.split('|').pop() : p === 'commessa' ? S.att.split('|')[0]
+        : p === 'variante' ? (v ? v.etichetta : S.variante) : p === 'seriale' ? testoSeriale(S) : S.ore + ' h', gia);
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Cambia: ' + b.textContent);
+      b.addEventListener('click', function () { S.passo = p; disegnaLavoro(true); });
+    });
+    DISEGNA_PASSO[S.passo](box, S);
+    var sotto = nuovo('div', 'passi-sotto', null, box), i = elenco.indexOf(S.passo);
+    var link = function (testo, fai) { var b = nuovo('button', 'passo-link', testo, sotto); b.type = 'button'; b.addEventListener('click', fai); };
+    if (i > 0) link('‹ Indietro', function () { S.passo = elenco[i - 1]; disegnaLavoro(true); });
+    link('Annulla', chiudiPassi);
+    if (S.indice > -1) link('Togli questo lavoro', function () { giornata.voci.splice(S.indice, 1); giornata.S = null; modificato(); disegnaLavoro(true); });
+  }
+
+  // ----- La giornata -----
+  function disegnaGiornata(box) {
+    var voci = giornata.voci;
+    box.className = 'scheda mia-giornata';
+    nuovo('h2', 'passo-titolo', voci.length ? 'La mia giornata' : 'Che cosa hai fatto?', box);
+    voci.forEach(function (v) {
+      var a = attivitaDi(v.att), x = nuovo('button', 'giornata-voce' + (v.extra ? ' extra' : ''), null, box);
+      x.type = 'button';
+      nuovo('strong', '', (v.extra ? '⭐ ' : '') + testoLavoro(v) + ' · ' + a.commessa, x);
+      nuovo('span', '', testoSeriale(v) + (v.ore ? ' · ' + v.ore + ' h' : '') + (v.finita ? ' · cassa finita' : '') + ' · ' + v.cosa, x);
+      x.addEventListener('click', function () { apriPassi(v.extra, v); });
+    });
+    if (voci.length) nuovo('p', 'spiega piccola', 'Tocca un lavoro per correggerlo o toglierlo.', box);
+    if (voci.length) tastoPasso(box, '+ Altro lavoro', null, function () { apriPassi(false); }, 'passo-largo');
+    else tastoAvanti(box, '+ Aggiungi lavoro', function () { apriPassi(false); });
+    tastoPasso(nuovo('div', 'passo-tasti giornata-extra', null, box), '⭐ Lavoro extra', null, function () { apriPassi(true); }, 'tasto-extra');
+  }
+  /** Ispezioni del cliente e guide: una scheda per attività, solo a chi ce le ha. */
+  function disegnaStrumenti() {
+    var tieni = [];
+    giornata.att.forEach(function (a) {
+      var k = chiaveAttivita(a), guide = (!a.soloSquadra && !!tgModoAttivita(a)) || wmAttivita(a), report = a.report && a.report.length;
+      var s = [].filter.call(giornata.strumenti.children, function (x) { return x.dataset.chiave === k; })[0];
+      if (!guide && !report) return;
+      tieni.push(k);
+      if (!s) {
+        s = nuovo('section', 'scheda strumenti-lavoro', null, giornata.strumenti);
+        s.dataset.chiave = k;
+        s.dataset.commessa = a.commessa;
+        s.dataset.attivita = a.nome;
+        nuovo('h2', 'passo-titolo', lavoroBreve(a.nome) + ' · ' + a.commessa, s);
+        if (!a.soloSquadra) tastoGuidaTarghette(s, a);
+        tastoInsertiWmata(s, a);
+      }
+      if (report || s.querySelector('.zona-report')) disegnaReportOperatore(s, a.report || []);
+    });
+    [].slice.call(giornata.strumenti.children).forEach(function (s) { if (tieni.indexOf(s.dataset.chiave) === -1) s.remove(); });
+  }
+  function disegnaLavoro(scorri) {
+    if (!giornata || !document.body.contains(giornata.box)) return;
+    if (voceAttiva) { try { voceAttiva.abort(); } catch (e) {} }
+    giornata.avanti = null;
+    giornata.box.textContent = '';
+    (giornata.S ? disegnaPassi : disegnaGiornata)(giornata.box);
+    giornata.strumenti.hidden = !!giornata.S;
+    $('modulo').classList.toggle('in-passi', !!giornata.S);
+    $('scheda-note').hidden = !!giornata.S || !$('note').value.trim(); // note generali: solo se l'invio che si corregge ne aveva
+    $('barra-modulo').hidden = !!giornata.S || !giornata.voci.length;
+    aggiornaTotali();
+    if (scorri) {
+      var su = giornata.box.getBoundingClientRect().top - (document.querySelector('header') ? document.querySelector('header').offsetHeight : 0) - 14;
+      window.scrollBy(0, su);
+    }
   }
 
   function disegnaAttivita(elenco) {
@@ -13881,82 +13977,9 @@ function saluto(chi) {
       : 'Nessuna attività assegnata: chiedi al tuo capo reparto.');
     if (!elenco.length) return;
     var zona = $('attivita');
-    elenco.forEach(function (attivita, i) {
-      var dove = gruppoReparto(zona, elenco, i);
-      var scheda = document.createElement('section');
-      scheda.className = 'scheda blocco' + (attivita.ore ? '' : ' senza-ore');
-      scheda.dataset.commessa = attivita.commessa;
-      scheda.dataset.attivita = attivita.nome;
-      scheda._treni = attivita.treni;
-      scheda._scelte = attivita.scelte;
-      scheda._sigle = attivita.sigle;
-      scheda.style.backgroundColor = attivita.colore;
-
-      var titolo = document.createElement('h2');
-      titolo.textContent = attivita.commessa + ' – ' + attivita.nome;
-      scheda.appendChild(titolo);
-
-      // Per il capo: le attività della sua squadra dove non è assegnato restano chiuse; si aprono toccando il titolo.
-      if (attivita.squadra) {
-        scheda.classList.add('di-squadra', 'chiuso');
-        var ns = document.createElement('p');
-        ns.className = 'nota-squadra';
-        ns.textContent = 'Della tua squadra: tocca per compilarla se ci hai lavorato';
-        scheda.appendChild(ns);
-        var apri = function () { scheda.classList.toggle('chiuso'); };
-        titolo.addEventListener('click', apri);
-        ns.addEventListener('click', apri);
-      }
-      if (attivita.prestito) {
-        var np = document.createElement('p');
-        np.className = 'nota-prestito';
-        np.textContent = 'In aiuto ' + (attivita.prestito.dal === attivita.prestito.al ? 'il ' + dataBreve(attivita.prestito.dal)
-          : 'dal ' + dataBreve(attivita.prestito.dal) + ' al ' + dataBreve(attivita.prestito.al)) +
-          (attivita.prestito.da ? ', deciso da ' + attivita.prestito.da : '');
-        scheda.appendChild(np);
-      }
-      if (!attivita.ore) {
-        var nota = document.createElement('p');
-        nota.className = 'nota-ore';
-        nota.textContent = 'Ore non richieste';
-        scheda.appendChild(nota);
-      }
-
-      if (attivita.report && attivita.report.length) disegnaReportOperatore(scheda, attivita.report);
-
-      tastoVoce(scheda, attivita);
-      tastoGuidaTarghette(scheda, attivita);
-      tastoInsertiWmata(scheda, attivita);
-
-      var lavorazione = document.createElement('textarea');
-      lavorazione.className = 'lavorazione';
-      lavorazione.rows = 2;
-      lavorazione.maxLength = 300;
-      scheda.appendChild(campoRiga('Lavorazione eseguita', lavorazione, 'campo-lavorazione'));
-
-      var righe = document.createElement('div');
-      righe.className = 'righe';
-      scheda.appendChild(righe);
-      creaRiga(righe, attivita.ore, attivita.cassaFinita, attivita.treni, attivita.scelte);
-
-      var aggiungi = document.createElement('button');
-      aggiungi.type = 'button';
-      aggiungi.className = 'aggiungi';
-      aggiungi.textContent = attivita.treni ? '+ Aggiungi treno' : '+ Aggiungi cassa / treno';
-      aggiungi.addEventListener('click', function () {
-        creaRiga(righe, attivita.ore, attivita.cassaFinita, attivita.treni, attivita.scelte).querySelector('.seriale').focus();
-      });
-      scheda.appendChild(aggiungi);
-
-      var parziale = document.createElement('p');
-      parziale.className = 'parziale';
-      scheda.appendChild(parziale);
-
-      dove.appendChild(scheda);
-    });
-    $('scheda-note').hidden = false;
-    $('barra-modulo').hidden = false;
-    aggiornaTotali();
+    giornata = { att: elenco, voci: [], S: null, avanti: null, box: nuovo('section', 'scheda', null, zona), strumenti: nuovo('div', 'strumenti', null, zona) };
+    disegnaStrumenti();
+    disegnaLavoro(false);
   }
 
   var cambioObbligato = false;
@@ -14061,42 +14084,25 @@ function saluto(chi) {
     if (!pinOperatore || $('modulo').hidden || $('modulo').classList.contains('in-richieste') ||
       $('modulo').classList.contains('in-malattia') || Date.now() - ultimoControllo < 5000) return;
     ultimoControllo = Date.now();
-    var chiave = function (a) { return a.commessa + '|' + a.nome; };
     google.script.run
       .withSuccessHandler(function (r) {
         if ($('modulo').hidden) return;
-        var schede = Array.prototype.slice.call(document.querySelectorAll('#attivita .blocco'));
-        var attuali = schede.map(function (b) { return b.dataset.commessa + '|' + b.dataset.attivita; });
-        var nuove = r.attivita.map(chiave);
-        var tolte = schede.filter(function (b) { return nuove.indexOf(b.dataset.commessa + '|' + b.dataset.attivita) === -1; });
-        var aggiunte = r.attivita.filter(function (a) { return attuali.indexOf(chiave(a)) === -1; });
-        // I punti dei report si aggiornano sempre, senza toccare quello che il dipendente ha scritto.
-        schede.forEach(function (b) {
-          var a = r.attivita.filter(function (x) { return chiave(x) === b.dataset.commessa + '|' + b.dataset.attivita; })[0];
-          if (a && ((a.report && a.report.length) || b.querySelector('.zona-report'))) disegnaReportOperatore(b, a.report || []);
-        });
-        if (!tolte.length && !aggiunte.length) return;
-        var nomi = function (elenco) { return elenco.join(', '); };
-        var testoTolte = tolte.length ? (tolte.length === 1 ? 'Attività tolta dal capo reparto: ' : 'Attività tolte dal capo reparto: ') +
-          nomi(tolte.map(function (b) { return b.dataset.commessa + ' – ' + b.dataset.attivita; })) + '.' : '';
-        var scritto = Array.prototype.some.call(document.querySelectorAll('#attivita input, #attivita textarea'), function (i) {
-          return i.value && i.value.trim();
-        });
-        if (!scritto || tolte.length === schede.length) {
-          disegnaAttivita(r.attivita);
-          if (testoTolte) mostraAvviso('avviso', testoTolte);
-          return;
-        }
-        // Ha già scritto: si tolgono solo le attività ritirate, il resto di quello che ha scritto resta.
-        tolte.forEach(function (b) {
-          var gruppo = b.parentNode;
-          b.remove();
-          if (gruppo.classList.contains('gruppo-reparto') && !gruppo.querySelector('.blocco')) gruppo.remove();
-        });
-        aggiornaTotali();
-        var testoNuove = aggiunte.length ? (aggiunte.length === 1 ? 'Nuova attività assegnata: ' : 'Nuove attività assegnate: ') +
-          nomi(aggiunte.map(function (a) { return a.commessa + ' – ' + a.nome; })) + '. La vedi dopo aver inviato.' : '';
-        mostraAvviso('avviso', [testoTolte, testoNuove].filter(function (t) { return t; }).join(' '), !testoTolte);
+        if (!giornata) { if (r.attivita.length) disegnaAttivita(r.attivita); return; }
+        var nomi = function (elenco) { return elenco.map(function (a) { return a.commessa + ' – ' + a.nome; }).join(', '); };
+        var nuove = r.attivita.map(chiaveAttivita), attuali = giornata.att.map(chiaveAttivita);
+        var tolte = giornata.att.filter(function (a) { return nuove.indexOf(chiaveAttivita(a)) === -1; });
+        var cambiate = tolte.length || nuove.some(function (k) { return attuali.indexOf(k) === -1; });
+        // Se sta scrivendo un lavoro che c'è ancora non si tocca niente a schermo: vedrà le novità al passaggio dopo.
+        var S = giornata.S, persa = S && S.att && nuove.indexOf(S.att) === -1;
+        if (!r.attivita.length) { disegnaAttivita([]); if (tolte.length) mostraAvviso('avviso', 'Attività tolte dal capo reparto: ' + nomi(tolte) + '.'); return; }
+        giornata.att = r.attivita;
+        var prima = giornata.voci.length;
+        giornata.voci = giornata.voci.filter(function (v) { return nuove.indexOf(v.att) !== -1; });
+        if (persa) giornata.S = null;
+        else if (S && S.indice > -1 && prima !== giornata.voci.length) giornata.S = null;
+        disegnaStrumenti();
+        if (cambiate && (!giornata.S || S.passo === 'lavoro')) disegnaLavoro(false);
+        if (persa || prima !== giornata.voci.length) mostraAvviso('avviso', 'Attività tolta dal capo reparto: ' + nomi(tolte) + '.');
       })
       .withFailureHandler(function () {})
       .accediOperatore(pinOperatore);
@@ -14193,17 +14199,7 @@ function saluto(chi) {
   }
 
   function aggiornaTotali() {
-    var totale = 0;
-    document.querySelectorAll('#attivita .blocco').forEach(function (b) {
-      var parziale = 0;
-      b.querySelectorAll('.ore').forEach(function (i) {
-        var n = numeroOre(i.value);
-        if (n) parziale += n;
-      });
-      b.querySelector('.parziale').textContent = parziale ? 'Totale attività: ' + formatta(parziale) + ' h' : '';
-      totale += parziale;
-    });
-    $('totale').textContent = formatta(totale);
+    $('totale').textContent = formatta(((giornata && giornata.voci) || []).reduce(function (s, v) { return s + (numeroOre(v.ore) || 0); }, 0));
   }
 
   // Dopo una modifica è una compilazione diversa: un nuovo tentativo non va scartato come doppione.
@@ -14220,42 +14216,14 @@ function saluto(chi) {
     var data = $('data').value;
     if (!data || data > oggi()) segna($('data'));
 
-    var righe = [];
-    document.querySelectorAll('#attivita .blocco').forEach(function (b) {
-      var lavorazione = b.querySelector('.lavorazione');
-      var righeAttivita = 0;
-      b.querySelectorAll('.riga').forEach(function (r) {
-        var seriale = r.querySelector('.seriale');
-        var ore = r.querySelector('.ore');
-        var testoOre = ore ? ore.value.trim() : '';
-        if (!seriale.value.trim() && !testoOre) return;
-        var n = ore ? numeroOre(testoOre) : null;
-        if (r._numeroCassa && !seriale.value.trim() && !r._siglaScelta()) { segna(r.querySelector('.sigle-cassa')); }
-        else if (r._numeroCassa && r._siglaScelta() && !/^0\d{3}$/.test(r._numeroCassa.value)) segna(r._numeroCassa);
-        else if (!seriale.value.trim()) segna(seriale);
-        if (ore && !n) segna(ore);
-        righeAttivita++;
-        var svR = r.querySelector('.scelta-variante');
-        if (svR && !r.dataset.variante) segna(svR);
-        var fin = r.querySelector('.finita');
-        var notaR = r.querySelector('.nota-riga'), testoNota = notaR ? notaR.value.trim() : '';
-        var spEx = r.querySelector('.extra');
-        var lavR = (spEx && spEx.checked ? PRE_EXTRA : '') + lavorazione.value.trim() + (testoNota ? SEP_NOTA_RIGA + testoNota : '');
-        if (lavR.length > 300) segna(notaR);
-        righe.push({ commessa: b.dataset.commessa, attivita: r.dataset.variante || b.dataset.attivita, seriale: seriale.value.trim(), ore: n, lavorazione: lavR, finita: !!(fin && fin.checked) });
-      });
-      // La descrizione serve con almeno una riga, e una descrizione senza righe non va persa in silenzio.
-      if (righeAttivita && !lavorazione.value.trim()) segna(lavorazione);
-      if (!righeAttivita && lavorazione.value.trim()) segna(b.querySelector('.seriale'));
+    if (errati.length) { errati[0].focus(); mostraAvviso('avviso', 'Controlla la data del turno.'); return null; }
+    var righe = ((giornata && giornata.voci) || []).map(function (v) {
+      var a = attivitaDi(v.att);
+      return { commessa: a.commessa, attivita: v.variante || a.nome, seriale: v.seriale, ore: a.ore ? numeroOre(v.ore) : null,
+        lavorazione: (v.extra ? PRE_EXTRA : '') + v.cosa + (v.nota ? SEP_NOTA_RIGA + v.nota : ''), finita: v.finita };
     });
-
-    if (errati.length) {
-      errati[0].focus();
-      mostraAvviso('avviso', 'Controlla i campi evidenziati: data, lavorazione eseguita, seriale e ore (es. 7,5). Scegli quale lavoro hai fatto (i due tasti in alto nella riga). Il numero della cassa: 4 cifre che cominciano per 0 (es. 0018). Lavorazione e nota insieme: massimo 300 lettere.');
-      return null;
-    }
     if (!righe.length) {
-      mostraAvviso('avviso', 'Inserisci almeno un seriale cassa / numero treno.');
+      mostraAvviso('avviso', 'Aggiungi almeno un lavoro.');
       return null;
     }
     var stab = stabilimentoScelto();
@@ -14465,27 +14433,18 @@ function saluto(chi) {
     premi('#scelta-stab', 'stab', c.stabilimento);
     premi('#scelta-turno', 'turno', c.turno);
     $('note').value = c.note || '';
-    var usate = 0;
-    document.querySelectorAll('#attivita .blocco').forEach(function (b) {
-      var nomiB = [b.dataset.attivita].concat((b._scelte || []).map(function (x) { return x.nome; }));
-      var sue = c.righe.filter(function (r) { return r.commessa === b.dataset.commessa && nomiB.indexOf(r.attivita) !== -1; });
-      var zona = b.querySelector('.righe'), conOre = !b.classList.contains('senza-ore');
-      var conFinita = !!zona.querySelector('.finita');
-      zona.textContent = '';
-      b.querySelector('.lavorazione').value = sue.length ? togliExtra(dividiNotaRiga(sue[0].lavorazione).lav) : '';
-      (sue.length ? sue : [null]).forEach(function (r) {
-        var riga = creaRiga(zona, conOre, conFinita, b._treni, b._scelte);
-        if (!r) return;
-        if (riga._nota) riga._nota(dividiNotaRiga(r.lavorazione).nota);
-        if (riga._extra) riga._extra(lavoroExtra(r.lavorazione));
-        if (riga._scegli) riga._scegli(r.attivita);
-        mettiSeriale(riga.querySelector('.seriale'), r.seriale);
-        if (conOre && riga.querySelector('.ore')) riga.querySelector('.ore').value = r.ore ? formatta(r.ore) : '';
-        if (riga.querySelector('.finita')) riga.querySelector('.finita').checked = !!r.finita;
-      });
-      usate += sue.length;
+    if (!giornata) return;
+    giornata.S = null;
+    giornata.voci = [];
+    c.righe.forEach(function (r) {
+      var a = giornata.att.filter(function (x) { return x.commessa === r.commessa && (x.nome === r.attivita || !!varianteDi(x, r.attivita)); })[0];
+      if (!a) return;
+      var parti = dividiNotaRiga(r.lavorazione);
+      giornata.voci.push({ extra: lavoroExtra(r.lavorazione), lavoro: chiaveLavoro(a), att: chiaveAttivita(a), variante: conVarianti(a) ? r.attivita : '',
+        seriale: String(r.seriale || ''), ore: a.ore && r.ore ? formatta(r.ore) : '', cosa: togliExtra(parti.lav), nota: parti.nota, finita: !!r.finita });
     });
-    aggiornaTotali();
+    var usate = giornata.voci.length;
+    disegnaLavoro(false);
     apriCorrezione(c.id, c.data);
     if (usate < c.righe.length) mostraAvviso('avviso', 'Alcune righe di questo invio sono di attività che non hai più assegnate: se le rimandi così, si cancellano. Se servono, chiedi al capo reparto.');
     window.scrollTo(0, 0);
@@ -14612,6 +14571,7 @@ function saluto(chi) {
       // Mod. 25, resoconti Excel e attestati: tutti i documenti in una sottoscheda.
       { id: 'documenti', testo: 'Documenti', el: ['resoconti', 'attestati', 'mod25'] }
     ] },
+    { id: 'mie-ore', testo: 'Le mie ore', icona: 'ore', sezioni: ['ore-presenza'] },
     { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
     { id: 'targhette', testo: 'Targhette e corredo', sezioni: ['targhette-corredo'], sotto: [
       { id: 'tg-avanz', testo: 'Avanzamento', el: ['tg-avanzamento'] },
@@ -14645,6 +14605,7 @@ function saluto(chi) {
       { id: 'presenze', testo: 'Presenze dipendenti', el: ['presenze-dip'] },
       { id: 'calendario', testo: 'Calendario', el: ['calendario-lavoro'] }
     ] },
+    { id: 'ore-capo', testo: 'Ore di presenza', icona: 'ore', sezioni: ['ore-presenza'] },
     { id: 'mod25', testo: 'Mod. 25 Autocontrollo', sezioni: ['mod25'] },
     { id: 'dipendenti', testo: 'Dipendenti', sezioni: ['scheda-persona'], sotto: [
       { id: 'schede', testo: 'Schede', el: ['scheda-persona'] }
@@ -15037,6 +14998,8 @@ function saluto(chi) {
     $('modulo').addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!pinOperatore || $('modulo').classList.contains('in-richieste')) return;
+      // «Invio» sulla tastiera mentre risponde a una domanda: va avanti, non manda la giornata.
+      if (giornata && giornata.S) { if (giornata.avanti && !giornata.avanti.disabled) giornata.avanti.click(); return; }
       $('avviso').hidden = true;
       var dati = raccogli();
       if (!dati) return;
@@ -15106,6 +15069,7 @@ function saluto(chi) {
       ultimoInvio = null;
       idCompilazione = nuovoId();
       $('note').value = '';
+      $('scheda-note').hidden = true;
       $('data').value = dataTurno();
       rimettiTurno();
       $('esito').hidden = true;
@@ -15128,12 +15092,14 @@ function saluto(chi) {
       "Metti l'icona sul telefono. iPhone (Safari): <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b> o <b>Installa app</b>."] },
     "mio-lavoro": { t: "Lavoro: scrivi il tuo turno", p: [
       "Controlla la <b>Data del turno</b>, lo <b>Stabilimento</b> (Pistoia o Serravalle) e il <b>Turno</b> (6–14, 14–22, 16–24 o 8–17: va nel Mod. 25).",
-      "Sotto trovi le attività che ti ha dato il capo. Per ognuna scrivi la <b>lavorazione eseguita</b>, il <b>seriale della cassa</b> o il <b>numero del treno</b> e le <b>ore</b>.",
-      "Più casse? <b>+ Aggiungi cassa / treno</b>. Una riga sbagliata? La <b>×</b> la toglie.",
-      "<b>🎤 Dillo a voce</b>: premi il tasto (su iPhone poi premi il 🎤 della tastiera) e di' tutto in una frase, per esempio <i>«Fondo e stucco, cassa 1234, tre ore e mezza, cassa finita»</i>. L'app riempie i campi (in arancione): controlla e premi <b>Invia</b>.",
-      "Hai finito la cassa? Spunta <b>Cassa finita</b> (c'è solo sulle lavorazioni che si seguono a cassa).",
+      "Tocca <b>+ Aggiungi lavoro</b> e rispondi a una domanda per volta: che lavoro, quale commessa, quale treno o cassa, quante ore e che cosa hai fatto. In alto c'è quello che hai già scelto: toccalo per cambiarlo.",
+      "Altri treni o casse con lo stesso lavoro? Alla fine tocca <b>Fatto, e aggiungo un altro treno</b> (o un'altra cassa): chiede solo il numero e le ore.",
+      "<b>⭐ Lavoro extra</b>: solo quando ti chiedono un lavoro in più. Le domande sono le stesse.",
+      "In <b>La mia giornata</b> vedi i lavori messi: toccane uno per correggerlo o toglierlo.",
+      "<b>🎤 Dillo a voce</b> scrive al posto tuo che cosa hai fatto (su iPhone usa il 🎤 della tastiera).",
+      "Hai finito la cassa? Nell'ultima domanda tocca <b>Cassa finita</b> (c'è solo sulle lavorazioni che si seguono a cassa).",
       "Premi <b>Invia</b> in basso e aspetta la conferma.",
-      "<b>Ispezioni del cliente</b>: sotto l'attività trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
+      "<b>Ispezioni del cliente</b>: sotto la tua giornata trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
       "<b>App nella Home</b>, per aprirla con un tocco. iPhone (Safari): <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b> o <b>Installa app</b>."] },
     "mie-richieste": { t: "Ferie e permessi", p: [
       "In <b>Assenze</b> scegli in alto <b>Ferie e permessi</b> o <b>Malattia</b>.",
@@ -15175,7 +15141,7 @@ function saluto(chi) {
       "<b>Richieste</b>: quelle da approvare hanno il numerino rosso. Aprile e premi <b>Approva</b> o <b>Rifiuta</b>.",
       "<b>Promemoria</b>: chi è assente nei prossimi giorni.",
       "<b>Registra assenze</b>: per segnare a mano un'assenza o vedere il mese. Straordinario: sabato, domenica, feste e le ore oltre le 8; permesso: uscita anticipata o entrata posticipata.",
-      "Chi approva: Verniciatura i responsabili della Verniciatura o il capo del personale; Foratura il suo responsabile o il responsabile della Carpenteria; il resto della Carpenteria il suo responsabile.",
+      "Chi approva: Verniciatura i responsabili della Verniciatura; Foratura il suo responsabile o il responsabile della Carpenteria; il resto della Carpenteria il suo responsabile. Il capo del personale può approvare quelle di tutti.",
       "Approvata o respinta, il dipendente lo vede al suo prossimo accesso."] },
     "report": { t: "Ispezioni del cliente", p: [
       "<b>Carica un report</b>: scegli l'attività e il PDF del cliente; l'app legge treno, ispezione e note. Spunta quelle da lavorare e premi <b>Salva e manda ai dipendenti</b>.",
@@ -15213,7 +15179,7 @@ function saluto(chi) {
   var VISITA = {
     op: [
       ["👋 Benvenuto", "Qui scrivi ogni giorno il tuo lavoro e trovi ferie, malattia, attrezzi e abbigliamento."],
-      ["🛠 Lavoro", "Ogni giorno: controlla la data, scrivi seriale cassa o treno e ore, spunta <b>Cassa finita</b> se l'hai finita e premi <b>Invia</b>."],
+      ["🛠 Lavoro", "Ogni giorno: controlla data e turno, tocca <b>+ Aggiungi lavoro</b>, rispondi alle domande e premi <b>Invia</b>."],
       ["🔍 Ispezioni", "Sotto l'attività trovi i punti del cliente: <b>Fatto</b> quando è fatto (con foto), <b>Problema</b> se non si può fare."],
       ["🗓 Ferie e malattia", "Ferie e permessi li chiedi dalla loro scheda. La malattia la comunichi il primo giorno, poi il certificato."],
       ["📲 Mettila nella Home", "Così la apri con un tocco come un'app. <b>iPhone</b> (Safari): tasto <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. <b>Android</b> (Chrome): menu <b>⋮</b> in alto a destra → <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)."],
