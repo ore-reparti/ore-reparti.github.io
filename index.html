@@ -419,6 +419,21 @@
   #squadra .sq-com-corpo .sq-card h2 { font-size: 15px; }
   #squadra h3.sq-rep { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--tenue); margin: 18px 4px 8px; }
   #squadra h4.sq-com { font-size: 14px; margin: 10px 4px 6px; }
+  /* L'orario con le rotelle (Android): sopra a qualsiasi finestra. */
+  .ruota-velo { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 10000; display: flex; align-items: flex-end; justify-content: center; }
+  .ruota { background: #fff; color: #1c1c1e; width: 100%; max-width: 420px; border-radius: 20px 20px 0 0; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  .ruota-testa { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .ruota-testa strong { font-size: 16px; }
+  .ruota-testa button { border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 600; background: #eef2f3; color: #2c7a7b; }
+  .ruota-testa button.ok { background: #2c7a7b; color: #fff; }
+  .ruota-colonne { position: relative; display: flex; justify-content: center; align-items: center; gap: 6px; height: 220px; }
+  .ruota-colonne::before { content: ''; position: absolute; left: 12%; right: 12%; top: 88px; height: 44px; border-radius: 12px; background: #e6f1f1; }
+  .ruota-colonne b { position: relative; font-size: 24px; }
+  .ruota-col { position: relative; width: 84px; height: 220px; overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; padding: 88px 0; box-sizing: border-box;
+    -webkit-mask-image: linear-gradient(transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 40%, #000 60%, transparent); }
+  .ruota-col::-webkit-scrollbar { display: none; }
+  .ruota-col div { height: 44px; line-height: 44px; text-align: center; font-size: 24px; scroll-snap-align: center; font-variant-numeric: tabular-nums; }
+  input.con-ruota { text-align: center; cursor: pointer; }
   .sq-velo { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 50; }
   .sq-menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 51; background: #fff; border-radius: 16px 16px 0 0; padding: 16px 16px 24px; max-height: 80vh; overflow: auto; box-shadow: 0 -4px 20px rgba(0,0,0,.15); max-width: 640px; margin: 0 auto; }
   .sq-menu h2 { font-size: 18px; margin: 0 0 2px; }
@@ -2895,7 +2910,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'c70bab28da';
+var VERSIONE_PAGINA = 'e102a9ab3d';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5338,6 +5353,54 @@ function saluto(chi) {
 
   /* ----- Report del cliente: punti da lavorare di un treno ----- */
 
+  // Su Android il campo dell'orario apre un quadrante scomodo: al suo posto due rotelle, ore e minuti, come su iPhone.
+  // Su iPhone e computer resta il campo del telefono. I minuti vanno di 5 in 5.
+  function orarioConRuota(campo, titolo) {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    campo.type = 'text';
+    campo.readOnly = true;
+    campo.classList.add('con-ruota');
+    campo.setAttribute('aria-haspopup', 'dialog');
+    campo.addEventListener('click', function () {
+      campo.blur();
+      var due = function (n) { return ('0' + n).slice(-2); };
+      var ora = /^(\d\d):(\d\d)$/.exec(campo.value) || [0, '08', '00'];
+      var velo = nuovo('div', 'ruota-velo', null, document.body), box = nuovo('div', 'ruota', null, velo);
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-label', titolo);
+      var testa = nuovo('div', 'ruota-testa', null, box);
+      var no = nuovo('button', '', 'Annulla', testa);
+      nuovo('strong', '', titolo, testa);
+      var si = nuovo('button', 'ok', 'Fatto', testa);
+      no.type = si.type = 'button';
+      var colonne = nuovo('div', 'ruota-colonne', null, box);
+      var rotella = function (valori, scelto, nome) {
+        var c = nuovo('div', 'ruota-col', null, colonne);
+        c.setAttribute('aria-label', nome);
+        valori.forEach(function (v, i) {
+          nuovo('div', '', v, c).addEventListener('click', function () { c.scrollTo({ top: i * 44, behavior: 'smooth' }); });
+        });
+        c.scrollTop = valori.indexOf(scelto) * 44;
+        return function () { return valori[Math.max(0, Math.min(valori.length - 1, Math.round(c.scrollTop / 44)))]; };
+      };
+      var ore = [], minuti = [];
+      for (var h = 0; h < 24; h++) ore.push(due(h));
+      for (var m = 0; m < 60; m += 5) minuti.push(due(m));
+      if (minuti.indexOf(ora[2]) === -1) { minuti.push(ora[2]); minuti.sort(); }
+      var leggiOre = rotella(ore, ora[1], 'Ore');
+      nuovo('b', '', ':', colonne);
+      var leggiMinuti = rotella(minuti, ora[2], 'Minuti');
+      var chiudi = function () { velo.remove(); };
+      no.onclick = chiudi;
+      velo.addEventListener('click', function (e) { if (e.target === velo) chiudi(); });
+      si.onclick = function () {
+        campo.value = leggiOre() + ':' + leggiMinuti();
+        chiudi();
+        campo.dispatchEvent(new Event('input', { bubbles: true }));
+        campo.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+    });
+  }
   function nuovo(tag, classe, testo, padre) {
     var e = document.createElement(tag);
     if (classe) e.className = classe;
@@ -7052,6 +7115,13 @@ function saluto(chi) {
 
   // "Da confermare" non c'è più: le casse le chiude il dipendente con la spunta "Cassa finita".
   // opz.soloTreni: solo «Ore per treno» (la pagina di chi carica i report della Verniciatura), senza i lavori del giorno.
+  // Il giorno che si apre in «Lavori di oggi»: dalle 8 quello corrente, prima ancora ieri.
+  function giornoLavori() {
+    var d = new Date();
+    if (d.getHours() < 8) d.setDate(d.getDate() - 1);
+    return iso(d);
+  }
+
   function avviaLavori(cred, opz) {
     var soloTreni = !!(opz && opz.soloTreni);
     $('compilazioni').hidden = true;   // sostituita da Lavori → Oggi
@@ -7061,9 +7131,7 @@ function saluto(chi) {
     var ore = function (n) { return String(Math.round(n * 100) / 100).replace('.', ',') + ' h'; };
 
     // ----- Oggi -----
-    var turno = new Date();
-    if (turno.getHours() < 16) turno.setDate(turno.getDate() - 1);   // il turno finisce a mezzanotte: prima delle 16 si guarda ieri
-    var giorno = iso(turno), soloMancano = false, datiGiorno = null;
+    var giornoAperto = giornoLavori(), giorno = giornoAperto, soloMancano = false, datiGiorno = null;
     // Vista del giorno: per attività (chi ha inviato e chi manca) o elenco di tutte le lavorazioni, per dipendente.
     var vistaGiorno = 'attivita', cercaGiorno = '', repGiorno = '';
     try { repGiorno = localStorage.getItem('lavori-reparto') || ''; } catch (e) { /* niente memoria */ }
@@ -7342,7 +7410,7 @@ function saluto(chi) {
       var dopo = bottone(nav, '›', 'mini tondo', function () { spost(1); });
       dopo.setAttribute('aria-label', 'Giorno dopo');
       dopo.disabled = giorno >= oggi();
-      // Ieri | Oggi: si salta subito al giorno giusto (prima delle 16 si apre ieri).
+      // Ieri | Oggi: si salta subito al giorno giusto (prima delle 8 si apre ieri).
       var ieriIso = (function () { var d = new Date(oggi() + 'T12:00'); d.setDate(d.getDate() - 1); return iso(d); })();
       var rapidi = nuovo('div', 'segmenti giorno-rapido', null, testa);
       [['Ieri', ieriIso], ['Oggi', oggi()]].forEach(function (o) {
@@ -7480,7 +7548,19 @@ function saluto(chi) {
       google.script.run.withSuccessHandler(function (r) { datiGiorno = r; disegnaOggi(); })
         .withFailureHandler(function (e) { boxO.textContent = 'Lavori non caricati: ' + e.message; }).lavoriGiorno(cred, giorno);
     };
-    if (!soloTreni) carica();
+    if (!soloTreni) {
+      carica();
+      // Pagina rimasta aperta: alle 8 passa da sola al giorno nuovo, se non si sta guardando un altro giorno.
+      var cambiaGiorno = function () {
+        var g = giornoLavori();
+        if (g === giornoAperto) return;
+        var seguiva = giorno === giornoAperto;
+        giornoAperto = g;
+        if (seguiva) { giorno = g; carica(); }
+      };
+      setInterval(cambiaGiorno, 60000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) cambiaGiorno(); });
+    }
 
     // ----- Storico -----
     var boxS = $('lavori-storico'), storico = null, filtro = { q: '', passo: '' };
@@ -8071,8 +8151,8 @@ function saluto(chi) {
         msg = '';
         if (d.slice(0, 7) === mese) { scegli(d); disegna(); } else carica(d.slice(0, 7), d);
       });
-      campo('Entrata', 'time', 'dalle');
-      campo('Uscita', 'time', 'alle');
+      orarioConRuota(campo('Entrata', 'time', 'dalle'), 'Entrata');
+      orarioConRuota(campo('Uscita', 'time', 'alle'), 'Uscita');
       var p = nuovo('div', 'largo', null, c), z;
       nuovo('b', '', 'Pausa', p);
       z = nuovo('div', 'op-pause', null, p);
@@ -8240,10 +8320,7 @@ function saluto(chi) {
 
   function avviaCompilazioni(cred) {
     var it = function (d) { var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
-    // Il turno è dalle 16 a mezzanotte: prima delle 16 si guarda quello di ieri, già concluso.
-    var turno = new Date();
-    if (turno.getHours() < 16) turno.setDate(turno.getDate() - 1);
-    $('data-compilazioni').value = iso(turno);
+    $('data-compilazioni').value = giornoLavori();
     $('data-compilazioni').max = oggi();
     $('compilazioni').hidden = false;
 
@@ -9196,6 +9273,8 @@ function saluto(chi) {
     var al = input('date', oggi());
     var dalle = input('time', '16:00');
     var alle = input('time', '18:00');
+    orarioConRuota(dalle, 'Dalle ore');
+    orarioConRuota(alle, 'Alle ore');
     var motivo = input('text');
     motivo.maxLength = 200;
     var griglia = crea('div', 'due-colonne');
