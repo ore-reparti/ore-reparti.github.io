@@ -297,6 +297,8 @@
   .zona-report .report-operatore { margin: 8px 0 12px; }
   .tasto-ispezioni { display: block; width: 100%; margin: 8px 0 4px; text-align: left; }
   .tasto-ispezioni[hidden] { display: none; }
+  .isp-blocco h3 { margin: 10px 0 0; font-size: 15px; }
+  html body .isp-blocco .tasto-ispezioni:not(#_):not(#__) { white-space: normal; height: auto; max-height: none; line-height: 1.3; padding: 10px 16px; }
   .scelta-tutte { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; background: #fff4e5; border-radius: 10px; }
   .scelta-tutte strong { flex: 1; min-width: 160px; }
   .coda-mom { border: 2px solid #ff9f0a; border-radius: 12px; padding: 12px; margin: 12px 0; background: #fffaf2; }
@@ -2917,7 +2919,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'd499e58069';
+var VERSIONE_PAGINA = '40b2af5983';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -6563,7 +6565,7 @@ function saluto(chi) {
   var ispezioniAperte = {};
   function disegnaReportOperatore(scheda, elenco) {
     var zona = scheda.querySelector('.zona-report');
-    // Le ispezioni non stanno nella lista dei lavori: si aprono con il loro pulsante sulla scheda dell'attività.
+    // Le ispezioni non stanno nella lista dei lavori: si aprono con il loro pulsante nel riquadro in cima a «Lavoro».
     var chiaveIsp = scheda.dataset.commessa + '|' + scheda.dataset.attivita;
     var tasto = scheda.querySelector('.tasto-ispezioni');
     if (!zona) {
@@ -6584,7 +6586,13 @@ function saluto(chi) {
     var daFareTot = 0;
     (elenco || []).forEach(function (r) { daFareTot += r.punti.filter(function (p) { return !p.fattoDa; }).length; });
     tasto.hidden = !(elenco || []).length;
-    tasto.dataset.testo = '🔍 Ispezioni' + (daFareTot ? ' · ' + daFareTot + ' punti da fare' : ' · tutto fatto');
+    var treni = (elenco || []).map(function (r) { return r.treno; }).filter(function (x, i, l) { return l.indexOf(x) === i; });
+    tasto.dataset.testo = (treni.length === 1 ? 'Treno ' : 'Treni ') + treni.join(', ') +
+      ((elenco || []).length === 1 ? ' · ' + (elenco[0].ispezione || 'Ispezione') : ' · ' + (elenco || []).length + ' ispezioni') +
+      (daFareTot ? ' · ' + daFareTot + (daFareTot === 1 ? ' punto' : ' punti') : ' · tutto fatto');
+    scheda.dataset.daFare = String(daFareTot);
+    scheda.hidden = !(elenco || []).length;
+    titoloIspezioni();
     tasto.textContent = tasto.dataset.testo + (zona.hidden ? ' ▾' : ' ▴');
     tasto.setAttribute('aria-expanded', String(!zona.hidden));
     var firma = JSON.stringify(elenco || []);
@@ -13305,13 +13313,41 @@ function saluto(chi) {
     nuovo('span', '', 'Ti hanno chiesto un lavoro in più?', ex);
     tastoPasso(ex, '⭐ Lavoro extra', null, function () { apriPassi(true); }, 'tasto-extra');
   }
-  /** Ispezioni del cliente e guide: una scheda per attività, solo a chi ce le ha. */
+  /** Ispezioni del cliente: un riquadro solo in cima a «Lavoro», con un pulsante per ogni attività che ne ha. */
+  function disegnaIspezioni() {
+    var su = giornata.ispezioni, tieni = [];
+    giornata.att.forEach(function (a) {
+      var k = chiaveAttivita(a);
+      if (!a.report || !a.report.length) return;
+      tieni.push(k);
+      var b = [].filter.call(su.querySelectorAll('.isp-blocco'), function (x) { return x.dataset.chiave === k; })[0];
+      if (!b) {
+        b = nuovo('div', 'isp-blocco', null, su);
+        b.dataset.chiave = k;
+        b.dataset.commessa = a.commessa;
+        b.dataset.attivita = a.nome;
+        nuovo('h3', '', lavoroBreve(a.nome) + ' · ' + a.commessa, b);
+      }
+      disegnaReportOperatore(b, a.report);
+    });
+    [].slice.call(su.querySelectorAll('.isp-blocco')).forEach(function (b) { if (tieni.indexOf(b.dataset.chiave) === -1) b.remove(); });
+    titoloIspezioni();
+  }
+  /** Il titolo del riquadro dice quanti punti restano; senza ispezioni il riquadro non c'è. */
+  function titoloIspezioni() {
+    if (!giornata || !giornata.ispezioni) return;
+    var su = giornata.ispezioni, blocchi = [].filter.call(su.querySelectorAll('.isp-blocco'), function (b) { return !b.hidden; });
+    var n = blocchi.reduce(function (t, b) { return t + (Number(b.dataset.daFare) || 0); }, 0);
+    su.querySelector('h2').textContent = n ? '🔍 Punti da lavorare' : '🔍 Punti: tutto fatto';
+    su.hidden = !blocchi.length || !!giornata.S;
+  }
+  /** Le guide (targhette, inserti): una scheda per attività, solo a chi ce le ha. */
   function disegnaStrumenti() {
     var tieni = [];
     giornata.att.forEach(function (a) {
-      var k = chiaveAttivita(a), guide = (!a.soloSquadra && !!tgModoAttivita(a)) || wmAttivita(a), report = a.report && a.report.length;
+      var k = chiaveAttivita(a), guide = (!a.soloSquadra && !!tgModoAttivita(a)) || wmAttivita(a);
       var s = [].filter.call(giornata.strumenti.children, function (x) { return x.dataset.chiave === k; })[0];
-      if (!guide && !report) return;
+      if (!guide) return;
       tieni.push(k);
       if (!s) {
         s = nuovo('section', 'scheda strumenti-lavoro', null, giornata.strumenti);
@@ -13322,7 +13358,6 @@ function saluto(chi) {
         if (!a.soloSquadra) tastoGuidaTarghette(s, a);
         tastoInsertiWmata(s, a);
       }
-      if (report || s.querySelector('.zona-report')) disegnaReportOperatore(s, a.report || []);
     });
     [].slice.call(giornata.strumenti.children).forEach(function (s) { if (tieni.indexOf(s.dataset.chiave) === -1) s.remove(); });
   }
@@ -13333,6 +13368,7 @@ function saluto(chi) {
     giornata.box.textContent = '';
     (giornata.S ? disegnaPassi : disegnaGiornata)(giornata.box);
     giornata.strumenti.hidden = !!giornata.S;
+    titoloIspezioni();
     $('modulo').classList.toggle('in-passi', !!giornata.S);
     $('scheda-note').hidden = !!giornata.S || !$('note').value.trim(); // note generali: solo se l'invio che si corregge ne aveva
     $('barra-modulo').hidden = !!giornata.S || !giornata.voci.length;
@@ -13351,7 +13387,9 @@ function saluto(chi) {
       : 'Nessuna attività assegnata: chiedi al tuo capo reparto.');
     if (!elenco.length) return;
     var zona = $('attivita');
-    giornata = { att: elenco, voci: [], S: null, avanti: null, box: nuovo('section', 'scheda', null, zona), strumenti: nuovo('div', 'strumenti', null, zona) };
+    giornata = { att: elenco, voci: [], S: null, avanti: null, ispezioni: nuovo('section', 'scheda isp-riquadro', null, zona), box: nuovo('section', 'scheda', null, zona), strumenti: nuovo('div', 'strumenti', null, zona) };
+    nuovo('h2', 'passo-titolo', '', giornata.ispezioni);
+    disegnaIspezioni();
     disegnaStrumenti();
     disegnaLavoro(false);
   }
@@ -13474,6 +13512,7 @@ function saluto(chi) {
         giornata.voci = giornata.voci.filter(function (v) { return nuove.indexOf(v.att) !== -1; });
         if (persa) giornata.S = null;
         else if (S && S.indice > -1 && prima !== giornata.voci.length) giornata.S = null;
+        disegnaIspezioni();
         disegnaStrumenti();
         if (cambiate && (!giornata.S || S.passo === 'lavoro')) disegnaLavoro(false);
         if (persa || prima !== giornata.voci.length) mostraAvviso('avviso', 'Attività tolta dal capo reparto: ' + nomi(tolte) + '.');
@@ -14471,7 +14510,7 @@ function saluto(chi) {
       "<b>🎤 Dillo a voce</b> scrive al posto tuo che cosa hai fatto (su iPhone usa il 🎤 della tastiera).",
       "Hai finito la cassa? Nell'ultima domanda tocca <b>Cassa finita</b> (c'è solo sulle lavorazioni che si seguono a cassa).",
       "Premi <b>Invia</b> in basso e aspetta la conferma.",
-      "<b>Ispezioni del cliente</b>: sotto la tua giornata trovi i punti da fare, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
+      "<b>Punti da lavorare</b>: in cima a Lavoro trovi i punti delle ispezioni del cliente, in ordine di carrozza. Con <b>Carrozza</b> vedi solo quelli della carrozza dove sei. Premi <b>Fatto</b> (con <b>Scatta</b> alleghi la foto). Se non si può fare premi <b>Problema</b> e scegli il motivo: il capo lo vede subito. L'etichetta rossa <b>Nuova</b> indica una nota appena arrivata.",
       "<b>App nella Home</b>, per aprirla con un tocco. iPhone (Safari): <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Android (Chrome): menu <b>⋮</b> → <b>Aggiungi a schermata Home</b> o <b>Installa app</b>."] },
     "mie-richieste": { t: "Ferie e permessi", p: [
       "In <b>Assenze</b> scegli in alto <b>Ferie e permessi</b> o <b>Malattia</b>.",
@@ -14552,7 +14591,7 @@ function saluto(chi) {
     op: [
       ["👋 Benvenuto", "Qui scrivi ogni giorno il tuo lavoro e trovi ferie, malattia, attrezzi e abbigliamento."],
       ["🛠 Lavoro", "Ogni giorno: controlla data e turno, tocca <b>+ Aggiungi lavoro</b>, rispondi alle domande e premi <b>Invia</b>."],
-      ["🔍 Ispezioni", "Sotto l'attività trovi i punti del cliente: <b>Fatto</b> quando è fatto (con foto), <b>Problema</b> se non si può fare."],
+      ["🔍 Punti da lavorare", "In cima a Lavoro trovi i punti delle ispezioni del cliente: <b>Fatto</b> quando è fatto (con foto), <b>Problema</b> se non si può fare."],
       ["🗓 Ferie e malattia", "Ferie e permessi li chiedi dalla loro scheda. La malattia la comunichi il primo giorno, poi il certificato."],
       ["📲 Mettila nella Home", "Così la apri con un tocco come un'app. <b>iPhone</b> (Safari): tasto <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. <b>Android</b> (Chrome): menu <b>⋮</b> in alto a destra → <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)."],
       ["❓ Serve aiuto?", "Tocca <b>?</b> in alto in qualsiasi momento: ti spiega la schermata che stai guardando."]
