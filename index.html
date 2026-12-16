@@ -2895,7 +2895,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '37e8c56152';
+var VERSIONE_PAGINA = 'c70bab28da';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8173,7 +8173,7 @@ function saluto(chi) {
       var dopo = bottone(nav, '›', 'mini tondo', function () { sposta(1); });
       dopo.setAttribute('aria-label', 'Settimana dopo');
       dopo.disabled = !D || D.sabato >= oggi();
-      nuovo('p', 'spiega', 'Una scheda a settimana per operatore, compilata da sola: firmala con il PIN e scaricala.', box);
+      nuovo('p', 'spiega', 'Una scheda a settimana per operatore, compilata da sola: ' + (D && !D.puoFirmare ? 'guardala e scaricala.' : 'firmala con il PIN e scaricala.'), box);
       if (msg) { var a = nuovo('div', 'avviso conferma', msg, box); a.style.display = 'block'; }
       if (!D) { nuovo('p', 'spiega', 'Carico…', box); return; }
       var firmate = D.schede.filter(function (s) { return s.firma; }).length, daFirmare = D.schede.length - firmate;
