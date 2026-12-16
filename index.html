@@ -2171,6 +2171,9 @@ html body .wa-filtri button.scelto:not(#_) { border-bottom-color: #2c7a7b; }
 .msg-bolla.msg-nuovo { box-shadow: 0 0 0 2px rgba(255, 59, 48, .35); }
 .msg-risposta { min-height: 60px; }
 .gl-titolo { display: block; font-weight: 700; font-size: 13px; color: #16383b; margin-bottom: 5px; }
+.gl-tipo { margin: 0 0 8px; }
+.gl-tipo b { display: block; font-size: 12.5px; color: #5a6b76; margin-bottom: 3px; }
+.gl-chiuso { margin: 2px 0 8px; font-weight: 600; color: #a8461a; }
 .gl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .gl-chip { font-size: 12.5px; font-weight: 600; color: #fff; border-radius: 999px; padding: 3px 10px; }
 .gl-chip.ferie { background: #3b82f6; }
@@ -2579,16 +2582,18 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
     <p class="spiega piccola" id="avviso-calendario" hidden></p>
     <h3>Calendario del mese</h3>
     <div class="legenda"><span class="punto ferie"></span>Ferie <span class="punto congedo"></span>Congedo <span class="punto permessi"></span>Permesso <span class="punto malattia"></span>Malattia</div>
-    <p class="spiega piccola">Tocca un giorno per vedere chi ha lavorato, dove e cosa ha fatto.</p>
+    <p class="spiega piccola">Tocca un giorno per vedere chi era assente, chi ha lavorato e cosa ha fatto.</p>
     <div class="calendario" id="calendario-assenze"></div>
     <div id="giorno-lavoro" class="giorno-lavoro" hidden></div>
-    <h3>Lavoro del mese</h3>
+  </details>
+  <!-- Il lavoro del mese c'è solo nella pagina del titolare, che se lo prende da qui. -->
+  <div hidden>
     <div class="segmenti" id="lavoro-mese-vista">
       <button type="button" data-v="persone" aria-pressed="true">Per dipendente</button>
       <button type="button" data-v="attivita" aria-pressed="false">Per attività</button>
     </div>
     <div id="lavoro-mese"></div>
-  </details>
+  </div>
 
   <details id="registro" class="scheda" hidden>
     <summary>Registro dei dati</summary>
@@ -2919,7 +2924,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '40b2af5983';
+var VERSIONE_PAGINA = 'cc84036638';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8933,7 +8938,6 @@ function saluto(chi) {
         .withSuccessHandler(function (r) {
           $('avviso-calendario').hidden = true;
           disegnaCalendario(r.mese, r.assenze, r.lavoro || [], r.assegnati || r.dipendenti || [], r.chiusi);
-          disegnaLavoroMese(r.lavoro || []);
         })
         .withFailureHandler(function (err) { $('avviso-calendario').textContent = err.message; })
         .assenzeDelMese(credServer, $('mese-calendario').value);
@@ -11864,7 +11868,7 @@ function saluto(chi) {
           var apri = function () {
             zona.querySelectorAll('.scelto').forEach(function (c) { c.classList.remove('scelto'); });
             cella.classList.add('scelto');
-            disegnaGiornoLavoro(iso, giorno, perGiorno[iso] || [], assenze, dipendenti || []);
+            disegnaGiornoLavoro(iso, giorno, perGiorno[iso] || [], assenze, dipendenti || [], chiusi[iso]);
           };
           cella.addEventListener('click', apri);
           cella.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
@@ -11874,7 +11878,7 @@ function saluto(chi) {
     }
   }
   /** Il dettaglio di un giorno sotto il calendario. */
-  function disegnaGiornoLavoro(iso, giorno, righe, assenze, dipendenti) {
+  function disegnaGiornoLavoro(iso, giorno, righe, assenze, dipendenti, chiuso) {
     var box = $('giorno-lavoro');
     box.textContent = '';
     box.hidden = false;
@@ -11882,6 +11886,7 @@ function saluto(chi) {
     var titolo = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
     var oreTot = righe.reduce(function (a, r) { return a + r[5]; }, 0);
     nuovo('h4', null, titolo.charAt(0).toUpperCase() + titolo.slice(1) + (oreTot ? ' · ' + formatta(oreTot) + ' h' : ''), box);
+    if (chiuso) nuovo('p', 'gl-chiuso', chiuso.tipo + (chiuso.nota ? ' · ' + chiuso.nota : ''), box);
     var perPersona = {};
     righe.forEach(function (r) { (perPersona[r[1]] = perPersona[r[1]] || []).push(r); });
     var nomi = Object.keys(perPersona).sort();
@@ -11890,20 +11895,25 @@ function saluto(chi) {
     if (assenti.length) {
       var as = nuovo('div', 'gl-assenti', null, box);
       nuovo('span', 'gl-titolo', 'Assenti (' + assenti.length + ')', as);
-      var chips = nuovo('div', 'gl-chips', null, as);
-      assenti.slice().sort(function (a, b) { return a.tipo === b.tipo ? (a.nome < b.nome ? -1 : 1) : (a.tipo < b.tipo ? -1 : 1); }).forEach(function (a) {
-        var c = nuovo('span', 'gl-chip ' + classeAssenza(a.tipo),
-          a.nome + (a.tipo === 'Permesso' ? ' · ' + formatta(a.ore) + ' h' : ''), chips);
-        c.title = a.tipo;
-      });
-      var leg = nuovo('div', 'legenda', null, as);
-      leg.innerHTML = '<span class="punto ferie"></span>Ferie <span class="punto congedo"></span>Congedo <span class="punto malattia"></span>Malattia <span class="punto permessi"></span>Permesso';
-    }
-    if (!nomi.length) nuovo('p', 'spiega piccola', 'Nessun lavoro inviato in questo giorno.', box);
+      // Una riga per tipo, con il tipo scritto: sul telefono il solo colore non si capisce.
+      var perTipo = {};
+      assenti.forEach(function (a) { (perTipo[a.tipo] = perTipo[a.tipo] || []).push(a); });
+      ['Ferie', 'Congedo parentale', 'Malattia', 'Permesso', 'Ingiustificata'].concat(Object.keys(perTipo)).filter(function (x, n, l) { return perTipo[x] && l.indexOf(x) === n; })
+        .forEach(function (x) {
+          var riga = nuovo('div', 'gl-tipo', null, as);
+          nuovo('b', null, (NOMI_TIPI[x] || x), riga);
+          var chips = nuovo('div', 'gl-chips', null, riga);
+          perTipo[x].slice().sort(function (a, b) { return a.nome < b.nome ? -1 : 1; }).forEach(function (a) {
+            nuovo('span', 'gl-chip ' + classeAssenza(x), a.nome + (x === 'Permesso' ? ' · ' + formatta(a.ore) + ' h' : ''), chips);
+          });
+        });
+    } else if (giorno !== 0 && giorno !== 6) nuovo('p', 'spiega piccola', 'Nessun assente.', box);
+    if (!nomi.length) nuovo('p', 'spiega piccola', iso > oggi() ? 'Giorno non ancora arrivato.' : 'Nessun lavoro inviato in questo giorno.', box);
     var listaInv = null;
     if (nomi.length) {
       listaInv = nuovo('details', 'gl-lista gl-inviati', null, box);
-      nuovo('summary', null, 'Hanno inviato (' + nomi.length + ')', listaInv);
+      listaInv.open = true;
+      nuovo('summary', null, 'Hanno lavorato (' + nomi.length + ')', listaInv);
       nuovo('p', 'gl-inviato', 'Tocca un nome per vedere cosa ha fatto.', listaInv);
     }
     nomi.forEach(function (n) {
