@@ -1574,9 +1574,9 @@
     main > #viste-capo button { width: 100%; justify-content: flex-start !important; text-align: left; min-height: 46px !important; padding: 0 14px !important; font-size: 15px !important; border-radius: 14px !important; }
     main > #viste-capo button .icona-scheda { width: 22px; justify-content: center; }
     main > #viste-capo button .badge-scheda { margin-left: auto !important; }
-    /* Assegnazioni: Verniciatura e Carpenteria affiancate, "Da assegnare" su tutta la larghezza. */
-    #squadra > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: start; }
-    #squadra > div:last-child > .sq-da { grid-column: 1 / -1; }
+    /* Assegnazioni: schede a tutta larghezza; i gruppi della stessa squadra uno accanto all'altro, alti uguali. */
+    #squadra .sq-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 0 0 14px; }
+    #squadra .sq-fila > .sq-card.sq-squadra { margin: 0; }
     #squadra .sq-da .sq-gruppo-box { display: inline-block; vertical-align: top; width: calc(50% - 8px); margin-right: 8px; }
     #squadra > div:last-child > .sq-card.sq-squadra { margin: 0 0 14px; }
     /* Menu di una persona e guida: finestra al centro, non dal basso. */
@@ -2912,7 +2912,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '3e1cedf8c5';
+var VERSIONE_PAGINA = '9f1745c521';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -4046,8 +4046,8 @@ function saluto(chi) {
       if (righe.length) nuovo('small', '', righe.join(' · '), b);
       b.onclick = function () { menuPersona(nome); };
     }
-    function scheda(titolo, classe, membri, spiega) {
-      var card = nuovo('div', 'sq-card sq-squadra' + (classe ? ' ' + classe : ''), null, corpo);
+    function scheda(titolo, classe, membri, spiega, dove) {
+      var card = nuovo('div', 'sq-card sq-squadra' + (classe ? ' ' + classe : ''), null, dove || corpo);
       var h = nuovo('h2', '', titolo, card);
       nuovo('span', 'n numero-titolo', String(membri.length), h);
       if (spiega) nuovo('p', 'sq-vuoto', spiega, card);
@@ -4074,15 +4074,19 @@ function saluto(chi) {
           return [squadraDi(n), prima.length ? 'prima su: ' + prima.join(', ') : ''].filter(Boolean).join(' · ') || 'senza squadra';
         });
       }
-      var reparto = '';
+      var reparto = '', fila = null;
       G.gruppi.forEach(function (g) {
         // La Verniciatura è divisa in gruppi: un titolo sopra, così si capisce che sono la stessa squadra.
         if (g.reparto !== reparto) {
           reparto = g.reparto;
-          if (G.gruppi.filter(function (x) { return x.reparto === reparto; }).length > 1) nuovo('p', 'sq-titolo-reparto', 'Squadra ' + reparto, corpo);
+          fila = null;
+          if (G.gruppi.filter(function (x) { return x.reparto === reparto; }).length > 1) {
+            nuovo('p', 'sq-titolo-reparto', 'Squadra ' + reparto, corpo);
+            fila = nuovo('div', 'sq-fila', null, corpo);
+          }
         }
         var membri = tutti.filter(function (n) { return gruppoDi(n) === g.id; });
-        var card = scheda(g.nome, 'sq-squadra-' + g.reparto.toLowerCase(), membri, '');
+        var card = scheda(g.nome, 'sq-squadra-' + g.reparto.toLowerCase(), membri, '', fila);
         persone(card, membri);
         var lavori = nuovo('details', 'sq-lavori', null, card);
         lavori.open = !!aperti[g.id];
