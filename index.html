@@ -391,6 +391,12 @@
   #squadra .sq-squadra-carpenteria h2 { color: #2e9a72; }
   #squadra .sq-chip.doppio { border: 2px solid var(--errore); background: #fff0ef; }
   #squadra .sq-chip.doppio small { color: var(--errore); font-weight: 600; }
+  #squadra .sq-titolo-reparto { margin: 16px 4px 8px; font-weight: 700; color: #3a47b0; }
+  #squadra .sq-lavori { margin-top: 10px; font-size: 14px; }
+  #squadra .sq-lavori summary { cursor: pointer; color: var(--primario); font-weight: 600; padding: 6px 0; }
+  #squadra .sq-lavori p { margin: 4px 0; }
+  .sq-menu .sq-azione.attuale { background: #2c7a7b; color: #fff; }
+  .sq-menu .sq-azione.attuale small { color: #e3f1f0; }
   .sq-menu .sq-nota { color: var(--tenue); font-size: 13px; margin: 10px 4px 0; }
   #squadra .sq-chip.piu { border-style: dashed; color: var(--primario); background: transparent; }
   #squadra .sq-vuoto { color: var(--tenue); font-size: 14px; margin: 0; }
@@ -708,15 +714,12 @@
   .riga-sposta select { flex: 1; min-width: 0; }
   .azioni-sposta { display: flex; gap: 8px; flex-wrap: wrap; }
   .azioni-sposta .invia { flex: 1; width: auto; }
-  .blocco-assegna summary { cursor: pointer; }
   #prestiti > summary { cursor: pointer; margin: 0; }
   .modulo-prestito { display: grid; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #dde3e7; }
   .modulo-prestito label { font-weight: 600; display: grid; gap: 4px; }
   .durate-prestito { display: flex; gap: 6px; flex-wrap: wrap; }
   .durate-prestito button { flex: 1; }
   .nota-prestito { margin: -4px 0 10px; font-weight: 600; color: #8a4b00; }
-  .blocco-assegna summary h2 { display: inline; }
-  .blocco-assegna[open] summary { margin-bottom: 12px; }
   .spiega { margin: 0 0 4px; color: var(--tenue); font-size: 14px; }
   .titolo-sezione { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
   #gestione summary { font-weight: 700; font-size: 17px; cursor: pointer; min-height: 28px; }
@@ -932,7 +935,6 @@
   .spunta input { accent-color: var(--primario); }
   .spunta.occupato { opacity: .45; }
   .dove { color: var(--tenue); }
-  .blocco-assegna summary h2 { font-size: 17px; flex: 1; min-width: 0; margin: 0; }
   /* Il numero di assegnati sta sempre a destra, nella stessa colonna per tutte le attività. */
   /* Il numero nei titoli delle sezioni: pallino rosso con il numero bianco, come le notifiche. */
   .numero-titolo {
@@ -944,11 +946,6 @@
   /* Lo stesso pallino ovunque (anche dove prima c'era un numero grigio). */
   html body .numero-titolo:not(#_) { background: #ff3b30 !important; color: #fff !important; min-width: 20px; height: 20px; padding: 0 6px;
     border-radius: 10px; font: 700 12px/20px system-ui, sans-serif; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center; }
-  .blocco-assegna .numero-assegnati {
-    flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; display: inline-flex;
-    align-items: center; justify-content: center; background: rgba(255, 255, 255, .75); color: var(--inchiostro);
-    font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
   .pin-mostrato { border: 0; border-radius: 12px; background: var(--ok-sfondo); }
   .stato-pin { color: var(--ok); }
   .stato-pin.manca { color: var(--errore); }
@@ -2667,50 +2664,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
       <p class="titolo-sezione" id="titolo-assegna"></p>
       <p class="spiega" id="spiega-assegna"></p>
     </section>
-    <section class="scheda" id="riepilogo-assegna">
-      <p class="titolo-sezione">Chi è libero <span class="numero-assegnati numero-titolo" id="numero-liberi" hidden></span></p>
-      <p class="spiega piccola" id="liberi-vuoto" hidden>Tutti hanno almeno un'attività.</p>
-      <ul class="elenco-persone" id="elenco-liberi"></ul>
-      <details id="per-persona">
-        <summary class="titolo-sezione">Chi fa cosa</summary>
-        <p class="spiega piccola">Una riga per ogni dipendente con le sue attività. Con Sposta lo cambi di attività in un tocco: l'app salva da sola.</p>
-        <ul class="elenco-persone" id="elenco-per-persona"></ul>
-      </details>
-    </section>
-    <details class="scheda" id="prestiti" hidden>
-      <summary class="titolo-sezione">Aiuti temporanei <span class="numero-assegnati numero-titolo" id="numero-prestiti" hidden></span></summary>
-      <p class="spiega piccola">Manda un dipendente in aiuto su un'altra attività, anche dell'altro reparto, per uno o più giorni. In quei giorni la trova in Il mio lavoro insieme alle sue; poi sparisce da sola. Le sue assegnazioni non cambiano. Puoi mandare in aiuto i tuoi dipendenti o far venire qualcuno sulle tue attività.</p>
-      <div id="avviso-prestiti" class="avviso" role="alert" hidden></div>
-      <ul class="elenco-persone" id="elenco-prestiti"></ul>
-      <div class="modulo-prestito">
-        <label>Chi <select id="prestito-chi"></select></label>
-        <label>Su quale attività <select id="prestito-dove"></select></label>
-        <label>Dal <input type="date" id="prestito-dal"></label>
-        <div class="durate-prestito">
-          <button type="button" class="azione" data-giorni="1">1 giorno</button>
-          <button type="button" class="azione" data-giorni="2">2 giorni</button>
-          <button type="button" class="azione" data-giorni="3">3 giorni</button>
-        </div>
-        <label>Al <input type="date" id="prestito-al"></label>
-        <button type="button" class="invia" id="crea-prestito">Manda in aiuto</button>
-      </div>
-    </details>
-    <div id="pannello-sposta" class="pannello-sposta" hidden>
-      <p class="testo-sposta" id="testo-sposta"></p>
-      <label class="riga-sposta" id="riga-da" hidden>Da <select id="sposta-da"></select></label>
-      <label class="riga-sposta">A <select id="sposta-a"></select></label>
-      <div class="azioni-sposta">
-        <button type="button" class="invia" id="conferma-sposta">Sposta e salva</button>
-        <button type="button" class="azione" id="annulla-sposta">Annulla</button>
-      </div>
-    </div>
-    <div id="attivita-assegna"></div>
-    <div class="barra">
-      <div>
-        <div class="totale">Operatori assegnati<strong id="totale-assegnati">0</strong></div>
-        <button class="invia" id="salva" type="submit">Salva assegnazioni</button>
-      </div>
-    </div>
+    <div id="squadra"></div>
   </form>
 
   <section id="attrezzature" hidden>
@@ -2782,7 +2736,7 @@ details.gl-persona[open] > summary > span:first-child::before { content: '▾ ';
 // ----- Pagina su GitHub: collegamento diretto al server di Google -----
 (function () {
   var SERVER = "https://xwrzezvzsjjpghdjypox.supabase.co/functions/v1/api";
-  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_archiviaStatino", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_completaStatino", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaOrdineExtra", "av_eliminaStatini", "av_eliminaStatino", "av_ignoraDichiarata", "av_importiPosizioni", "av_inviaAttivita", "av_liberaPosizioni", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaControlloOrdine", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOrdineExtra", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "av_togliConsumabili", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "orePresenza", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAssegnazioni", "salvaAttestati", "salvaAttrezzo", "salvaOrdineSchede", "salvaOrePresenza", "salvaOreTreno", "salvaSquadra", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "scelteVarianti", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "sollecitaLavoro", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
+  var NOMI = ["abbigliamento", "accediAppAvanzamenti", "accediGestione", "accediOperatore", "accediPersonale", "accediReport", "accediSezione", "accediTitolare", "aggiornaFineAssenza", "aggiungiAttivita", "aggiungiDipendente", "aggiungiExtra", "aggiungiGiornoChiuso", "aggiungiTreno", "allegaCertificato", "allegaCertificatoPersonale", "allegaFotoPunto", "allegaFotoPuntoCapo", "allungaMiaMalattia", "annullaAbbigliamento", "annullaAbbigliamentoMio", "annullaMalattiaPersonale", "annullaMiaMalattia", "annullaMiaRichiesta", "annullaPrestito", "annullaRichiestaApprovata", "assegnaPunti", "assenzeDelMese", "attestatiDelMese", "attivaNotifiche", "attivitaDaGestire", "attrezzature", "av_abbigliamentoElenco", "av_accedi", "av_aggiorna", "av_aggiungiDipendente", "av_aggiungiTipo", "av_archiviaStatino", "av_attivaAttivita", "av_azzeraStoria", "av_cambiaMioPin", "av_caricaHitachi", "av_caricaPosizioni", "av_collegaRegistroOre", "av_compilaDaHitachi", "av_completaStatino", "av_confermaDichiarata", "av_consegnaAbbigliamento", "av_controlla", "av_dpiElenco", "av_eliminaAttivita", "av_eliminaDipendente", "av_eliminaOrdineExtra", "av_eliminaStatini", "av_eliminaStatino", "av_ignoraDichiarata", "av_importiPosizioni", "av_inviaAttivita", "av_liberaPosizioni", "av_linkRegistro", "av_modificaAttivita", "av_modificaOrdine", "av_modificaPosizioni", "av_modificaTipo", "av_nuovoOrdine", "av_nuovoPin", "av_oreOrdiniTreno", "av_pagina", "av_respingiAbbigliamento", "av_salvaAbbinamentiHitachi", "av_salvaCassa", "av_salvaConsumabili", "av_salvaControlloOrdine", "av_salvaDpi", "av_salvaGruppiOrdini", "av_salvaMomConfig", "av_salvaNotaMom", "av_salvaOrdineExtra", "av_salvaOreOrdiniTreno", "av_salvaStatino", "av_scaricaAbbigliamentoAv", "av_scaricaStatino", "av_segna", "av_segnaMom", "av_storico", "av_togliConsumabili", "azzeraRegistro", "cambiaMioPin", "cambiaPinMaster", "cambiaPinTitolare", "cambiaPunto", "cambiaSquadra", "capiAvanzamenti", "caricaReport", "chiaveNotifiche", "chiudiReport", "chiudiTreno", "comeAvanzamenti", "comunicaMalattia", "confermaRicevuto", "consegnaAttrezzi", "consegnaBumpCap", "correggiCompilazione", "correggiRigaLavoro", "creaPrestito", "documentoRichiesta", "eliminaAssenza", "eliminaConversazione", "eliminaDipendente", "eliminaExtra", "eliminaFotoPunto", "eliminaReport", "eliminaTreno", "fileReport", "firmaMod25", "fotoPunto", "generaPinMancanti", "gestisciRichiesta", "giorniChiusi", "gruppiLavoro", "importaAttrezzi", "inviaCompilazione", "inviaRichiesta", "lavoriGiorno", "lavoriStorico", "lavoriTreni", "mandaMessaggio", "messaggi", "messaggiLetti", "mieAttrezzature", "mieCompilazioni", "mieMalattie", "mieRichieste", "mioAbbigliamento", "mioDocumento", "mioVerbaleConsegna", "mod25Settimana", "modificaReport", "nuovoPin", "orePresenza", "personaAvanzamenti", "pinMasterDimenticato", "pinPersonale", "pinTitolare", "registraAssenza", "riapriTreno", "richiediAbbigliamento", "richiediAbbigliamentoMio", "rientroAttrezzo", "riepilogoPersonale", "rifaiPinProvvisori", "rinominaTreno", "rispondiMessaggio", "salvaAttestati", "salvaAttrezzo", "salvaGruppo", "salvaOrdineSchede", "salvaOrePresenza", "salvaOreTreno", "scaricaAbbigliamento", "scaricaAttestato", "scaricaMioAbbigliamento", "scaricaMioModulo", "scaricaMod25", "scaricaModulo", "scaricaResoconto", "scaricaRiepilogoPersonale", "scelteVarianti", "schedaDipendente", "segnaDaConcludere", "segnaEsitiVisti", "segnaMom", "segnaPunto", "segnaRichiesteViste", "segnalaNotifiche", "segnalaProblema", "sollecitaLavoro", "soprannomeSaluto", "statoCompilazioni", "tg_apri", "tg_caricaFoto", "tg_dati", "tg_fotoCasse", "tg_invioVideo", "tg_pagina", "tg_riepilogo", "tg_salvaFotoCasse", "tg_scatti", "tg_segna", "tg_stato", "tg_url", "tg_videoInviato", "tg_wmApri", "tg_wmPagina", "tg_wmSegna", "tg_wmStato", "tg_wmUrl", "titolareGiorno", "titolareLeggi", "titolareMagazzino", "titolareMese", "titolareNote", "titolareParere", "titolareReport", "titolareSettimana", "titolareTreni", "titolareVisto", "titoloPagina", "togliAttivita", "togliGiornoChiuso", "unisciTreni", "vediCertificato", "vediResoconto", "vediRicevutaInps", "verbaleConsegna"];
   function chiamaServer(nome, args) {
     // text/plain: Google risponde senza controlli preliminari, più veloce.
     return fetch(SERVER, { method: 'POST', body: JSON.stringify({ f: nome, a: args }), redirect: 'follow' })
@@ -2941,7 +2895,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '3a32aad226';
+var VERSIONE_PAGINA = '37e8c56152';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -3694,41 +3648,6 @@ function saluto(chi) {
 
   /* ----- Pagina del capo reparto ----- */
 
-  function riempiSpunte(spunte, selezionati) {
-    spunte.textContent = '';
-    CONFIG.operatori.forEach(function (nome) {
-      var etichetta = document.createElement('label');
-      etichetta.className = 'spunta';
-      var casella = document.createElement('input');
-      casella.type = 'checkbox';
-      casella.value = nome;
-      casella.checked = selezionati.indexOf(nome) !== -1;
-      etichetta.appendChild(casella);
-      var testo = document.createElement('span');
-      testo.textContent = nome;
-      var dove = document.createElement('span');
-      dove.className = 'dove';
-      testo.appendChild(dove);
-      var ass = testoAssenza(nome);
-      if (ass) {
-        var scritta = document.createElement('span');
-        scritta.className = 'assenza';
-        scritta.textContent = ass.testo;
-        testo.appendChild(scritta);
-        etichetta.classList.toggle('assente-oggi', ass.oggi);
-      }
-      etichetta.appendChild(testo);
-      // Sposta: si vede solo accanto a chi è spuntato.
-      var sposta = document.createElement('button');
-      sposta.type = 'button';
-      sposta.className = 'azione mini sposta-qui';
-      sposta.textContent = 'Sposta';
-      sposta.hidden = !casella.checked;
-      etichetta.appendChild(sposta);
-      spunte.appendChild(etichetta);
-    });
-  }
-
   // Ferie, permessi e assenze di oggi e dei prossimi 7 giorni. oggi = true se oggi manca tutto il giorno.
   function testoAssenza(nome) {
     var a = CONFIG.assenti || {};
@@ -3913,23 +3832,6 @@ function saluto(chi) {
     });
   }
 
-  // Con attività di più reparti (Verniciatura, Carpenteria) un titolo separa ogni reparto.
-  // Ogni reparto ha il suo riquadro colorato (Verniciatura blu, Carpenteria ambra): restituisce dove aggiungere.
-  function gruppoReparto(zona, elenco, i) {
-    var rep = elenco[i].reparto;
-    if (!rep) return zona;
-    if (i > 0 && elenco[i - 1].reparto === rep && zona.lastElementChild && zona.lastElementChild.classList.contains('gruppo-reparto')) {
-      return zona.lastElementChild;
-    }
-    var g = document.createElement('div');
-    g.className = 'gruppo-reparto reparto-' + rep.toLowerCase();
-    var h = document.createElement('h3');
-    h.className = 'reparto';
-    h.textContent = 'Reparto ' + rep;
-    g.appendChild(h);
-    zona.appendChild(g);
-    return g;
-  }
 
   // Le attività delle squadre: si aggiungono qui (e si tolgono quelle aggiunte da qui), senza cambiare il codice.
   function apriAttivitaSquadre(cred) {
@@ -3940,7 +3842,7 @@ function saluto(chi) {
       nuovo('p', 'spiega piccola', 'Carico le attività…', zona);
       var disegna = function (d) {
         zona.innerHTML = '';
-        nuovo('p', 'spiega piccola', 'Aggiungi l\'attività e premi Fatto: la pagina si aggiorna e la trovi in Assegnazioni. Lì ci metti le persone, e loro la trovano quando mandano il lavoro.', zona);
+        nuovo('p', 'spiega piccola', 'Aggiungi l\'attività e premi Fatto: la pagina si aggiorna e il gruppo giusto la trova da solo quando manda il lavoro.', zona);
         var f = nuovo('div', 'att-sq-form', null, zona);
         var campo = function (testo, el) { var l = nuovo('label', '', testo, f); l.appendChild(el); return l; };
         var sq = document.createElement('select');
@@ -3997,8 +3899,7 @@ function saluto(chi) {
             if (a.colore) r.style.backgroundColor = a.colore;
             nuovo('span', 'att-sq-nome', a.commessa + ' – ' + a.nome, r);
             if (a.aggiunta) nuovo('span', 'att-sq-tag', 'Nuova', r);
-            nuovo('small', '', (s.reparto === 'Verniciatura' ? (a.aTreno ? 'a treno · ' : 'a cassa · ') : '') +
-              (a.assegnati ? a.assegnati + (a.assegnati === 1 ? ' persona' : ' persone') : 'nessuno'), r);
+            nuovo('small', '', (s.reparto === 'Verniciatura' ? (a.aTreno ? 'a treno · ' : 'a cassa · ') : '') + 'gruppo ' + a.gruppo, r);
             if (a.aggiunta) {
               var tb = bottone(r, 'Togli', '', function () {
                 if (!confirm('Togliere ' + a.commessa + ' – ' + a.nome + '? Le ore già mandate restano nel registro.')) return;
@@ -4018,369 +3919,39 @@ function saluto(chi) {
   }
 
   function mostraAssegnazioni(dati, cred, titoloPagina) {
-    var generale = dati.generale;
-    var dopoSalva = null; // Squadra di oggi: cosa fare quando il salvataggio finisce
     CONFIG.operatori = dati.dipendenti.map(function (x) { return x.nome; });
     CONFIG.nonSelezionabili = dati.dipendenti.filter(function (x) { return x.selezionabile === false; }).map(function (x) { return x.nome; });
     CONFIG.assenti = dati.assenti || null;
     $('assegna').hidden = false;
     $('titolo-assegna').textContent = titoloPagina;
-    $('spiega-assegna').textContent = generale
-      ? 'Ogni dipendente vede già tutti i lavori della sua squadra: qui indichi solo il suo lavoro abituale. Puoi assegnare chiunque su tutte le attività' + (dati.reparto ? ' della ' + dati.reparto : '') + ', anche la stessa persona su più attività. Apri un\'attività per modificarla e premi Salva assegnazioni.'
-      : 'Spunta chi svolge ogni attività. Chi è già assegnato altrove non è selezionabile. L\'assegnazione resta valida finché non la cambi.';
-    $('spiega-assegna').textContent += ' In arancione chi è in ferie, in permesso o assente. Con Sposta cambi l\'attività di una persona in un tocco.';
+    if (dati.puoGestire) avviaSchedaPersona(cred, dati.dipendenti);
+
+    /* ----- Gruppi di lavoro: a ogni dipendente un gruppo, le attività le ricava il server ----- */
+    var G = dati.gruppiLavoro, REDOLONE = 'Redolone', cercato = '', aperti = {};
+    var puoRedolone = !!(G.puoGruppi && !dati.reparto);
+    $('spiega-assegna').textContent = G.puoGruppi
+      ? 'Ognuno sta in un gruppo e vede da solo tutti i lavori di quel gruppo. Tocca un nome per cambiarlo: si salva subito.'
+      : 'Chi c\'è in ogni gruppo. Il gruppo lo cambia il responsabile di reparto.';
+    var box = $('squadra');
+    box.textContent = '';
+    var filtri = nuovo('div', 'sq-filtri', null, box);
+    var cerca = nuovo('input', 'sq-cerca', null, filtri);
+    cerca.type = 'search';
+    cerca.placeholder = 'Cerca un nome';
+    cerca.oninput = function () { cercato = cerca.value.trim().toUpperCase(); disegna(); };
     if (dati.puoAttivita) {
-      var pilAtt = nuovo('div', 'tr-pillole', null, $('attivita-assegna'));
-      var btAtt = nuovo('button', 'tr-pillola principale', null, pilAtt);
+      var btAtt = nuovo('button', 'tr-pillola principale', null, filtri);
       btAtt.type = 'button';
       nuovo('span', 'tr-pil-ic', '+', btAtt); nuovo('span', '', 'Nuova attività', btAtt);
       btAtt.addEventListener('click', function () { apriAttivitaSquadre(cred); });
     }
-
-    dati.attivita.forEach(function (a, i) {
-      var dove = gruppoReparto($('attivita-assegna'), dati.attivita, i);
-      // Le attività sono raggruppate per commessa: un titoletto a ogni commessa nuova.
-      var prima = dati.attivita[i - 1];
-      if (!prima || prima.commessa !== a.commessa || prima.reparto !== a.reparto) {
-        var tc = document.createElement('h4');
-        tc.className = 'commessa-gruppo';
-        tc.textContent = a.commessa;
-        dove.appendChild(tc);
-      }
-      var scheda = document.createElement('details');
-      scheda.className = 'scheda blocco blocco-assegna';
-      scheda.open = !generale;
-      scheda.dataset.commessa = a.commessa;
-      scheda.dataset.attivita = a.nome;
-      scheda.dataset.reparto = a.reparto || '';
-      scheda.dataset.titolo = a.commessa + ' – ' + a.nome;
-      scheda.style.backgroundColor = a.colore;
-
-      var sommario = document.createElement('summary');
-      var titolo = document.createElement('h2');
-      titolo.textContent = a.commessa + ' – ' + a.nome;
-      sommario.appendChild(titolo);
-      var numero = document.createElement('span');
-      numero.className = 'numero-assegnati numero-titolo';
-      numero.hidden = true;
-      sommario.appendChild(numero);
-      scheda.appendChild(sommario);
-
-      var spunte = document.createElement('div');
-      spunte.className = 'spunte';
-      riempiSpunte(spunte, a.operatori);
-      scheda.appendChild(spunte);
-      dove.appendChild(scheda);
-    });
-
-    // Chi è già su un'altra attività: selezionabile dal generale, bloccato per gli altri.
-    var ricalcola = function () {
-      var schede = document.querySelectorAll('.blocco-assegna');
-      schede.forEach(function (b) {
-        var quanti = b.querySelectorAll('input:checked').length;
-        var nb = b.querySelector('.numero-assegnati');
-        nb.textContent = quanti ? String(quanti) : '';
-        nb.hidden = !quanti;
-        b.querySelector('.numero-assegnati').title = quanti === 1 ? '1 operatore assegnato' : quanti + ' operatori assegnati';
-        b.querySelectorAll('input').forEach(function (c) {
-          var altrove = dati.occupati[c.value] ? [dati.occupati[c.value]] : [];
-          schede.forEach(function (altra) {
-            if (altra === b) return;
-            altra.querySelectorAll('input:checked').forEach(function (x) {
-              if (x.value === c.value) altrove.push(altra.dataset.titolo);
-            });
-          });
-          // Chi lavora nell'altro reparto non è selezionabile, per nessuno: prima va tolto da lì.
-          var qui = b.dataset.reparto;
-          var reparti = ((dati.repartiFuori || {})[c.value] || []).slice();
-          schede.forEach(function (altra) {
-            if (altra !== b && altra.dataset.reparto && altra.querySelector('input[value="' + CSS.escape(c.value) + '"]:checked') &&
-              reparti.indexOf(altra.dataset.reparto) === -1) reparti.push(altra.dataset.reparto);
-          });
-          var altroReparto = qui ? reparti.filter(function (r) { return r !== qui; })[0] : null;
-          c.disabled = !c.checked && (!!altroReparto || (altrove.length > 0 && !generale && c.value !== dati.io));
-          c.closest('.spunta').classList.toggle('occupato', c.disabled);
-          c.closest('.spunta').querySelector('.dove').textContent = !c.checked && altroReparto
-            ? 'Reparto ' + altroReparto + (altrove.length ? ': ' + altrove.join(', ') : '')
-            : altrove.length ? (c.checked ? 'Anche su: ' : 'Su: ') + altrove.join(', ') : '';
-        });
-      });
-      $('totale-assegnati').textContent = document.querySelectorAll('.blocco-assegna input:checked').length;
-      document.querySelectorAll('.blocco-assegna .sposta-qui').forEach(function (b) {
-        b.hidden = !b.closest('.spunta').querySelector('input').checked;
-      });
-      aggiornaRiepilogo();
-    };
-
-    // Le attività di questa pagina dove una persona è spuntata.
-    var schedeDi = function (nome) {
-      return Array.prototype.filter.call(document.querySelectorAll('.blocco-assegna'), function (b) {
-        return !!b.querySelector('input[value="' + CSS.escape(nome) + '"]:checked');
-      });
-    };
-    var casellaIn = function (b, nome) { return b.querySelector('input[value="' + CSS.escape(nome) + '"]'); };
-    // Libero: nessuna attività qui né altrove, e non lavora nell'altro reparto.
-    var prestitoOggi = function (nome) {
-      return (dati.prestiti || []).filter(function (x) { return x.nome === nome && x.dal <= oggi() && x.al >= oggi(); });
-    };
-    var libero = function (nome) {
-      if (schedeDi(nome).length || dati.occupati[nome] || prestitoOggi(nome).length) return false;
-      var rep = (dati.repartiFuori || {})[nome] || [];
-      return !dati.reparto || !rep.some(function (r) { return r !== dati.reparto; });
-    };
-    var rigaPersona = function (nome, sotto, testoBottone, apri) {
-      var li = document.createElement('li');
-      var n = document.createElement('span');
-      n.className = 'persona';
-      n.textContent = nome;
-      var ass = testoAssenza(nome);
-      if (ass) {
-        var sa = document.createElement('span');
-        sa.className = 'assenza';
-        sa.textContent = ass.testo;
-        n.appendChild(sa);
-      }
-      if (sotto) {
-        var l = document.createElement('span');
-        l.className = 'lavori';
-        l.textContent = sotto;
-        n.appendChild(l);
-      }
-      li.appendChild(n);
-      if (!testoBottone) return li;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'azione mini';
-      b.textContent = testoBottone;
-      b.addEventListener('click', function () { apri(li); });
-      li.appendChild(b);
-      return li;
-    };
-    // Il riquadro Sposta torna al suo posto prima di ridisegnare gli elenchi, altrimenti sparirebbe con loro.
-    var rientraPannello = function () {
-      $('attivita-assegna').parentNode.insertBefore($('pannello-sposta'), $('attivita-assegna'));
-      $('pannello-sposta').hidden = true;
-    };
-    function aggiornaRiepilogo() {
-      if ($('pannello-sposta').closest('#riepilogo-assegna')) rientraPannello();
-      var liberi = CONFIG.operatori.filter(libero);
-      mettiNumeroTitolo('numero-liberi', liberi.length);
-      $('liberi-vuoto').hidden = liberi.length > 0;
-      $('elenco-liberi').textContent = '';
-      liberi.forEach(function (nome) {
-        $('elenco-liberi').appendChild(rigaPersona(nome, '', 'Assegna', function (li) { apriSposta(nome, null, li); }));
-      });
-      $('elenco-per-persona').textContent = '';
-      CONFIG.operatori.forEach(function (nome) {
-        var qui = schedeDi(nome);
-        var prestati = prestitoOggi(nome);
-        if (!qui.length && !prestati.length) return;
-        var lavori = qui.map(function (b) { return b.dataset.titolo; });
-        if (dati.occupati[nome]) lavori.push('altrove: ' + dati.occupati[nome]);
-        prestati.forEach(function (x) { lavori.push('in aiuto su ' + x.commessa + ' – ' + x.attivita + ' fino al ' + dataBreve(x.al)); });
-        // Chi qui è solo in prestito non si sposta da questa pagina.
-        $('elenco-per-persona').appendChild(rigaPersona(nome, lavori.join(' · '), qui.length ? 'Sposta' : '', function (li) {
-          apriSposta(nome, qui.length === 1 ? qui[0] : null, li);
-        }));
-      });
-      if (!$('elenco-per-persona').children.length) {
-        var vuoto = document.createElement('li');
-        vuoto.textContent = 'Ancora nessuno assegnato.';
-        $('elenco-per-persona').appendChild(vuoto);
-      }
-    }
-
-    // Sposta (o assegna chi è libero): toglie dall'attività di partenza, spunta quella nuova e salva.
-    var spostaNome = null;
-    var chiudiSposta = function () {
-      rientraPannello();
-      spostaNome = null;
-    };
-    function apriSposta(nome, da, vicino) {
-      spostaNome = nome;
-      var tutte = Array.prototype.slice.call(document.querySelectorAll('.blocco-assegna'));
-      var sue = schedeDi(nome);
-      var opzione = function (sel, b) {
-        var o = document.createElement('option');
-        o.value = String(tutte.indexOf(b));
-        o.textContent = b.dataset.titolo;
-        sel.appendChild(o);
-      };
-      $('sposta-da').textContent = '';
-      sue.forEach(function (b) { opzione($('sposta-da'), b); });
-      if (da) $('sposta-da').value = String(tutte.indexOf(da));
-      // Con più attività si sceglie da quale spostarlo; libero = solo "a".
-      $('riga-da').hidden = sue.length < 2;
-      var riempiA = function () {
-        var partenza = sue.length ? tutte[+$('sposta-da').value] : null;
-        $('sposta-a').textContent = '';
-        tutte.forEach(function (b) {
-          if (b === partenza || sue.indexOf(b) !== -1) return;
-          opzione($('sposta-a'), b);
-        });
-      };
-      $('sposta-da').onchange = riempiA;
-      riempiA();
-      $('testo-sposta').textContent = sue.length
-        ? 'Sposta ' + nome + (sue.length === 1 ? ' da ' + sue[0].dataset.titolo : '')
-        : 'Assegna ' + nome;
-      $('conferma-sposta').textContent = sue.length ? 'Sposta e salva' : 'Assegna e salva';
-      $('conferma-sposta').disabled = !$('sposta-a').options.length;
-      if (!$('sposta-a').options.length) $('testo-sposta').textContent += ': non ci sono altre attività in questa pagina.';
-      vicino.insertAdjacentElement('afterend', $('pannello-sposta'));
-      $('pannello-sposta').hidden = false;
-      $('sposta-a').focus();
-    }
-    $('annulla-sposta').addEventListener('click', chiudiSposta);
-    $('conferma-sposta').addEventListener('click', function () {
-      var nome = spostaNome;
-      if (!nome || !$('sposta-a').options.length) return;
-      var tutte = document.querySelectorAll('.blocco-assegna');
-      var sue = schedeDi(nome);
-      var partenza = sue.length ? tutte[+$('sposta-da').value] : null;
-      var arrivo = tutte[+$('sposta-a').value];
-      if (!confermaAssente(nome)) return;
-      if (partenza) casellaIn(partenza, nome).checked = false;
-      ricalcola();
-      var c = casellaIn(arrivo, nome);
-      if (c.disabled) {
-        // Non si può (altro reparto o già occupato altrove): si rimette com'era.
-        var perche = c.closest('.spunta').querySelector('.dove').textContent;
-        if (partenza) casellaIn(partenza, nome).checked = true;
-        ricalcola();
-        chiudiSposta();
-        mostraAvviso('avviso-assegna', nome + ' non si può mettere su ' + arrivo.dataset.titolo + (perche ? ' (' + perche + ')' : '') + '.');
-        return;
-      }
-      c.checked = true;
-      arrivo.open = true;
-      ricalcola();
-      chiudiSposta();
-      assegnazioniDaSalvare = true;
-      $('assegna').requestSubmit();
-    });
-    // Il tasto Sposta accanto al nome, dentro ogni attività.
-    $('attivita-assegna').addEventListener('click', function (ev) {
-      var b = ev.target.closest('.sposta-qui');
-      if (!b) return;
-      ev.preventDefault();
-      ev.stopPropagation();
-      apriSposta(b.closest('.spunta').querySelector('input').value, b.closest('.blocco-assegna'), b.closest('.spunte'));
-    });
-    ricalcola();
-    avviaPrestiti(dati, cred, ricalcola);
-    if (dati.puoGestire) avviaSchedaPersona(cred, dati.dipendenti);
-    // I capi reparto senza gestione vedono soltanto le assegnazioni.
-    var aggiornaElenco = !dati.puoGestire ? function () {} : avviaGestione(cred, dati.dipendenti, !cred.sezioneId, function () {
-      // Le spunte non ancora salvate restano come sono.
-      rientraPannello();
-      document.querySelectorAll('.blocco-assegna').forEach(function (b) {
-        var selezionati = Array.prototype.map.call(b.querySelectorAll('input:checked'), function (c) { return c.value; });
-        riempiSpunte(b.querySelector('.spunte'), selezionati);
-      });
-      ricalcola();
-    });
-    $('assegna').addEventListener('ricalcola', ricalcola);
-    $('assegna').addEventListener('change', function (ev) {
-      var t = ev.target;
-      // Le scelte dentro il riquadro Sposta non cambiano niente finché non si preme Sposta e salva.
-      if (t && t.closest && (t.closest('#pannello-sposta') || t.closest('#prestiti'))) return;
-      if (t && t.type === 'checkbox' && t.checked && !confermaAssente(t.value)) t.checked = false;
-      ricalcola();
-      assegnazioniDaSalvare = true;
-      $('avviso-assegna').hidden = true;
-    });
-
-    $('assegna').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      $('avviso-assegna').hidden = true;
-      var assegnazioni = [];
-      document.querySelectorAll('.blocco-assegna').forEach(function (b) {
-        assegnazioni.push({
-          commessa: b.dataset.commessa,
-          attivita: b.dataset.attivita,
-          operatori: Array.prototype.map.call(b.querySelectorAll('input:checked'), function (c) { return c.value; })
-        });
-      });
-      var bottone = $('salva');
-      bottone.disabled = true;
-      bottone.textContent = 'Salvo…';
-      var fine = function () {
-        bottone.disabled = false;
-        bottone.textContent = 'Salva assegnazioni';
-      };
-      google.script.run
-        .withSuccessHandler(function (risposta) {
-          fine();
-          assegnazioniDaSalvare = false;
-          aggiornaElenco(risposta.dipendenti);
-          lavoroDaRicaricare = true; lavoroPronto = null;
-          if (dopoSalva) { var f1 = dopoSalva; dopoSalva = null; f1(null); } else mostraAvviso('avviso-assegna', 'Assegnazioni salvate.', true);
-          // Se nel frattempo il capo è passato a Il mio lavoro, le attività si ricaricano subito.
-          if (schedaConLavoro) caricaLavoroCapo();
-        })
-        .withFailureHandler(function (err) {
-          fine();
-          if (dopoSalva) { var f2 = dopoSalva; dopoSalva = null; f2(err); }
-          mostraAvviso('avviso-assegna', 'Salvataggio non riuscito, riprova. Dettaglio: ' + err.message);
-          if (schedaConLavoro) {
-            messaggio('');
-            mostraAvviso('avviso', 'Assegnazioni non salvate: torna in Assegnazioni. ' + err.message);
-          }
-        })
-        .salvaAssegnazioni({ sezioneId: cred.sezioneId, pin: cred.pin, assegnazioni: assegnazioni });
-    });
-
-    /* ----- Squadra di oggi: tocchi un nome e scegli dove va; ogni scelta si salva subito (con Annulla) ----- */
-    var blocchi = Array.prototype.slice.call(document.querySelectorAll('.blocco-assegna'));
-    if (!blocchi.length) return;
-    ['riepilogo-assegna', 'attivita-assegna'].forEach(function (id) { $(id).hidden = true; });
-    $('salva').closest('.barra').hidden = true;
-    $('prestiti').hidden = true;
-    $('spiega-assegna').textContent = 'Tocca un nome per spostarlo, aggiungerlo o toglierlo: si salva subito.';
-    var nonAss = dati.nonDaAssegnare || [];
-    var squadre = dati.squadre || {};
-    var squadraDi = function (n) { return (squadre[n] || {}).r || ''; };
-    var puoSquadre = !!(dati.generale && !dati.reparto && dati.puoMom);
-    var SQ = { rep: '', cerca: '', vista: 'oggi', chiuse: {} };
-    var reparti = blocchi.map(function (b) { return b.dataset.reparto; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; });
-    // Le squadre: quelle dei reparti più "Redolone" (stabilimento di Serravalle: niente attività in Hitachi).
-    var REDOLONE = 'Redolone';
-    var squadreTutte = reparti.concat(puoSquadre || Object.keys(squadre).some(function (n) { return squadre[n].r === REDOLONE; }) ? [REDOLONE] : []);
-    var box = document.createElement('div');
-    box.id = 'squadra';
-    $('attivita-assegna').parentNode.insertBefore(box, $('riepilogo-assegna'));
-    // Due viste: la squadra di oggi (chi fa cosa) e le squadre (chi sta in Verniciatura e chi in Carpenteria).
-    var viste = nuovo('div', 'sq-seg sq-viste', null, box);
-    [['oggi', 'Chi fa cosa oggi'], ['squadre', 'Le squadre']].forEach(function (v) {
-      var b = nuovo('button', '', v[1], viste);
-      b.type = 'button';
-      b.dataset.v = v[0];
-      b.onclick = function () { SQ.vista = v[0]; disegnaSquadra(); };
-    });
-    // Il capo di un reparto apre già sul suo reparto (può sempre scegliere Tutti).
-    if (dati.reparto && reparti.indexOf(dati.reparto) !== -1) SQ.rep = dati.reparto;
-    var filtri = nuovo('div', 'sq-filtri', null, box);
-    if (reparti.length > 1) {
-      var seg = nuovo('div', 'sq-seg', null, filtri);
-      [''].concat(reparti).forEach(function (r) {
-        var b = nuovo('button', '', r || 'Tutti', seg);
-        b.type = 'button';
-        b.onclick = function () { SQ.rep = r; disegnaSquadra(); };
-        b.dataset.r = r;
-      });
-    }
-    var cerca = nuovo('input', 'sq-cerca', null, filtri);
-    cerca.type = 'search';
-    cerca.placeholder = 'Cerca un nome';
-    cerca.oninput = function () { SQ.cerca = cerca.value.trim().toUpperCase(); disegnaSquadra(); };
     var corpo = nuovo('div', '', null, box);
 
-    var nomiIn = function (b) { return Array.prototype.map.call(b.querySelectorAll('input:checked'), function (c) { return c.value; }); };
-    var foto = function () { return blocchi.map(nomiIn); };
-    var rimetti = function (f) { blocchi.forEach(function (b, i) { b.querySelectorAll('input').forEach(function (c) { c.checked = f[i].indexOf(c.value) !== -1; }); }); };
-    var aiutiOggi = function () { return (dati.prestiti || []).filter(function (x) { return x.dal <= oggi() && x.al >= oggi(); }); };
-    var trova = function (n) { return !SQ.cerca || n.indexOf(SQ.cerca) !== -1; };
+    var trova = function (n) { return !cercato || n.indexOf(cercato) !== -1; };
+    var squadraDi = function (n) { return (G.squadre[n] || {}).r || ''; };
+    var gruppoDi = function (n) { return (G.gruppoDi[n] || {}).g || ''; };
+    var nomeGruppo = function (id) { var g = G.gruppi.filter(function (x) { return x.id === id; })[0]; return g ? g.nome : ''; };
+    var aiutiDi = function (n) { return (dati.prestiti || []).filter(function (x) { return x.nome === n && x.dal <= oggi() && x.al >= oggi(); }); };
 
     var toastEl = null, toastTimer = null;
     function toast(testo, annulla) {
@@ -4395,194 +3966,118 @@ function saluto(chi) {
       }
       toastTimer = setTimeout(function () { if (toastEl) { toastEl.remove(); toastEl = null; } }, annulla ? 7000 : 4000);
     }
-    function salvaModifica(testo, primaDi) {
-      dopoSalva = function (err) {
-        if (err) { if (primaDi) { rimetti(primaDi); ricalcola(); } disegnaSquadra(); toast('Non salvato: ' + err.message); return; }
-        disegnaSquadra();
-        toast(testo, primaDi ? function () { rimetti(primaDi); ricalcola(); salvaModifica('Modifica annullata.', null); } : null);
-      };
-      assegnazioniDaSalvare = true;
-      disegnaSquadra();
+    var nonSalvato = function (err) { toast('Non salvato: ' + err.message); };
+    var lavoroCambiato = function () { lavoroDaRicaricare = true; lavoroPronto = null; };
+    function metti(nome, id, senzaAnnulla) {
+      var prima = squadraDi(nome) === REDOLONE ? REDOLONE : gruppoDi(nome);
       toast('Salvo…');
-      $('assegna').requestSubmit();
-    }
-    // Mette (o toglie) una persona: rispetta le stesse regole delle spunte (altro reparto, già occupato).
-    function cambia(nome, togliDa, mettiSu, testo) {
-      var prima = foto();
-      if (mettiSu && !confermaAssente(nome)) return;
-      if (togliDa) casellaIn(togliDa, nome).checked = false;
-      ricalcola();
-      if (mettiSu) {
-        var c = casellaIn(mettiSu, nome);
-        if (!c || c.disabled) {
-          var perche = c ? c.closest('.spunta').querySelector('.dove').textContent : '';
-          rimetti(prima); ricalcola(); disegnaSquadra();
-          toast(nome + ' non si può mettere su ' + mettiSu.dataset.titolo + (perche ? ' (' + perche + ')' : '') + '.');
-          return;
-        }
-        c.checked = true;
-        ricalcola();
-        // Chi non aveva squadra entra in quella dell'attività: si colora subito.
-        if (!squadraDi(nome) && mettiSu.dataset.reparto) squadre[nome] = { r: mettiSu.dataset.reparto };
-      }
-      salvaModifica(testo, prima);
+      google.script.run
+        .withSuccessHandler(function (r) {
+          G = r;
+          lavoroCambiato();
+          disegna();
+          toast(nome + ' ora è in ' + (id === REDOLONE ? id : nomeGruppo(id)) + '.', prima && !senzaAnnulla ? function () { metti(nome, prima, true); } : null);
+        })
+        .withFailureHandler(nonSalvato)
+        .salvaGruppo(cred, nome, id);
     }
     function aiuto(nome, a, al) {
       if (!confermaAssente(nome)) return;
-      var prima = (dati.prestiti || []).map(function (x) { return x.id; });
       toast('Salvo…');
       google.script.run
         .withSuccessHandler(function (r) {
           dati.prestiti = r.prestiti;
-          ricalcola(); disegnaSquadra();
-          lavoroDaRicaricare = true; lavoroPronto = null;
-          var nuovoAiuto = (r.prestiti || []).filter(function (x) { return prima.indexOf(x.id) === -1; })[0];
-          toast(nome + ' in aiuto su ' + a.commessa + ' – ' + a.nome + (al === oggi() ? ' solo per oggi' : ' fino al ' + dataBreve(al)) + '.',
-            nuovoAiuto ? function () { finisciAiuto(nuovoAiuto, 'Aiuto annullato.'); } : null);
+          lavoroCambiato();
+          disegna();
+          toast(nome + ' in aiuto su ' + a.commessa + ' – ' + a.nome + (al === oggi() ? ' solo per oggi' : ' fino al ' + dataBreve(al)) + '.');
         })
-        .withFailureHandler(function (err) { toast('Non salvato: ' + err.message); })
+        .withFailureHandler(nonSalvato)
         .creaPrestito(cred, { nome: nome, commessa: a.commessa, attivita: a.nome, dal: oggi(), al: al });
     }
-    function finisciAiuto(x, testo) {
+    function finisciAiuto(x) {
       toast('Salvo…');
       google.script.run
-        .withSuccessHandler(function (r) { dati.prestiti = r.prestiti; ricalcola(); disegnaSquadra(); lavoroDaRicaricare = true; lavoroPronto = null; toast(testo || ('Aiuto finito: ' + x.nome + ' torna sulle sue attività.')); })
-        .withFailureHandler(function (err) { toast('Non salvato: ' + err.message); })
+        .withSuccessHandler(function (r) { dati.prestiti = r.prestiti; lavoroCambiato(); disegna(); toast('Aiuto finito: ' + x.nome + '.'); })
+        .withFailureHandler(nonSalvato)
         .annullaPrestito(cred, x.id);
     }
 
-    // Le attività dove si può mettere una persona (stesse regole delle spunte: un dipendente sta in un solo reparto).
-    // togliDa = l'attività che lascia (Sposta): si prova senza di lei.
-    function dovePuo(nome, togliDa) {
-      var prima = foto();
-      if (togliDa) { casellaIn(togliDa, nome).checked = false; ricalcola(); }
-      var ok = blocchi.filter(function (b) { var c = casellaIn(b, nome); return c && !c.checked && !c.disabled; });
-      if (togliDa) { rimetti(prima); ricalcola(); }
-      return ok;
+    // Le ispezioni che una persona sta facendo: "Esterno cassa T12 · 5/18".
+    function ispezioniDi(nome) {
+      var I = window.LD_ISPEZIONI;
+      if (!I || !I.aperti) return [];
+      return I.aperti().map(function (r) {
+        var suoi = r.punti.filter(function (p) { return p.chi === nome; });
+        if (!suoi.length) return '';
+        var fatti = suoi.filter(function (p) { return p.fattoDa; }).length;
+        var prob = suoi.filter(function (p) { return !p.fattoDa && p.problema; }).length;
+        return '🔍 ' + (r.ispezione || 'Ispezione') + ' T' + r.treno + ' · ' + fatti + '/' + suoi.length + (prob ? ' ⚠' + prob : '');
+      }).filter(Boolean);
     }
-    function repartiDi(nome) {
-      var r = blocchi.filter(function (b) { return nomiIn(b).indexOf(nome) !== -1; }).map(function (b) { return b.dataset.reparto; });
-      ((dati.repartiFuori || {})[nome] || []).forEach(function (x) { r.push(x); });
-      return r.filter(function (x, i) { return x && r.indexOf(x) === i; });
-    }
-    function chip(padre, nome, sotto, classe, click) {
-      var b = nuovo('button', 'sq-chip' + (classe ? ' ' + classe : ''), nome, padre);
+    function chip(padre, nome, sotto) {
+      var b = nuovo('button', 'sq-chip', nome, padre);
       b.type = 'button';
-      // Il colore della squadra: blu Verniciatura, verde Carpenteria.
       if (squadraDi(nome)) b.classList.add('sq-' + squadraDi(nome).toLowerCase());
       var ass = testoAssenza(nome);
       if (ass && ass.oggi) b.classList.add('assente');
-      var due = repartiDi(nome);
-      if (due.length > 1) { b.classList.add('doppio'); sotto = '⚠ su ' + due.join(' e ') + ': lascialo in un reparto solo'; }
-      var righe = [sotto, ass ? ass.testo : ''].filter(Boolean);
+      var righe = [sotto].concat(aiutiDi(nome).map(function (x) { return 'in aiuto su ' + x.commessa + ' – ' + x.attivita; }), ispezioniDi(nome), ass ? ass.testo : '').filter(Boolean);
       if (righe.length) nuovo('small', '', righe.join(' · '), b);
-      b.onclick = click;
-      return b;
+      b.onclick = function () { menuPersona(nome); };
     }
-    // Le squadre: un riquadro per squadra con tutti i suoi dipendenti, e chi è ancora senza squadra.
-    function disegnaSquadre() {
-      var aiuti = aiutiOggi();
-      squadreTutte.filter(function (r) { return !SQ.rep || r === SQ.rep; }).concat(['']).forEach(function (r) {
-        var membri = CONFIG.operatori.filter(function (n) { return squadraDi(n) === r && trova(n); });
-        if (!r && !membri.length) return;
-        var card = nuovo('div', 'sq-card sq-squadra' + (r ? ' sq-squadra-' + r.toLowerCase() : ''), null, corpo);
-        var h = nuovo('h2', '', r ? 'Squadra ' + r : 'Senza squadra', card);
-        nuovo('span', 'n numero-titolo', String(membri.length), h).hidden = !membri.length;
-        if (r === REDOLONE) nuovo('p', 'sq-vuoto', 'Stabilimento di Serravalle (Via Redolone): per ora non indicano le attività e non vanno sulle lavorazioni in Hitachi.', card);
-        if (!r) nuovo('p', 'sq-vuoto', 'Tocca un nome e scegli "Metti nella squadra…".', card);
-        if (!membri.length) nuovo('p', 'sq-vuoto', SQ.cerca ? 'Nessuno con questo nome.' : 'Ancora nessuno.', card);
-        var cc = nuovo('div', 'sq-chips', null, card);
-        membri.forEach(function (n) {
-          var su = blocchi.filter(function (b) { return nomiIn(b).indexOf(n) !== -1; }).map(function (b) { return b.dataset.titolo; });
-          var aiuto = aiuti.filter(function (x) { return x.nome === n; }).map(function (x) { return 'in aiuto su ' + x.commessa + ' – ' + x.attivita; });
-          var tutte = su.concat(aiuto);
-          var sotto = tutte.length > 1 ? tutte.length + ' attività' : tutte[0] || (nonAss.indexOf(n) !== -1 || r === REDOLONE ? '' : 'da assegnare');
-          chip(cc, n, sotto, '', function () { menuPersona(n, null); });
-        });
-      });
+    function scheda(titolo, classe, membri, spiega) {
+      var card = nuovo('div', 'sq-card sq-squadra' + (classe ? ' ' + classe : ''), null, corpo);
+      var h = nuovo('h2', '', titolo, card);
+      nuovo('span', 'n numero-titolo', String(membri.length), h);
+      if (spiega) nuovo('p', 'sq-vuoto', spiega, card);
+      return card;
     }
-    function disegnaSquadra() {
-      Array.prototype.forEach.call(filtri.querySelectorAll('.sq-seg button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.r === SQ.rep)); });
-      Array.prototype.forEach.call(viste.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === SQ.vista)); });
+    function persone(card, membri, sotto) {
+      var visti = membri.filter(trova);
+      if (!visti.length) nuovo('p', 'sq-vuoto', cercato ? 'Nessuno con questo nome.' : 'Ancora nessuno.', card);
+      var cc = nuovo('div', 'sq-chips', null, card);
+      visti.forEach(function (n) { chip(cc, n, sotto ? sotto(n) : ''); });
+    }
+    function disegna() {
       corpo.textContent = '';
-      if (SQ.vista === 'squadre') { disegnaSquadre(); return; }
-      // Da assegnare: presenti senza attività, senza capi, report e personale.
-      var liberi = CONFIG.operatori.filter(function (n) { return libero(n) && nonAss.indexOf(n) === -1 && squadraDi(n) !== REDOLONE && trova(n); });
-      var da = nuovo('div', 'sq-card sq-da', null, corpo);
-      var h = nuovo('h2', '', 'Da assegnare', da);
-      nuovo('span', 'n numero-titolo', String(liberi.length), h).hidden = !liberi.length;
-      if (!liberi.length) nuovo('p', 'sq-vuoto', SQ.cerca ? 'Nessuno con questo nome.' : 'Tutti hanno un\'attività.', da);
-      liberi = liberi.filter(function (n) { return !SQ.rep || !squadraDi(n) || squadraDi(n) === SQ.rep; });
-      h.lastChild.textContent = String(liberi.length);
-      liberi.sort(function (x, y) { var ax = (testoAssenza(x) || {}).oggi ? 1 : 0, ay = (testoAssenza(y) || {}).oggi ? 1 : 0; return ax - ay || (x < y ? -1 : 1); });
-      reparti.concat(['']).forEach(function (r) {
-        var del = liberi.filter(function (n) { return squadraDi(n) === r; });
-        if (!del.length) return;
-        // Ogni squadra nel suo riquadro col colore del reparto, così le squadre restano ben separate.
-        var box = nuovo('div', 'sq-gruppo-box' + (r ? ' reparto-' + r.toLowerCase() : ''), null, da);
-        if (reparti.length > 1 || !r) nuovo('p', 'sq-gruppo-da', r ? 'Squadra ' + r : 'Senza squadra', box);
-        var cl = nuovo('div', 'sq-chips', null, box);
-        del.forEach(function (n) { chip(cl, n, '', '', function () { menuPersona(n, null); }); });
+      var tutti = CONFIG.operatori;
+      // Chi non ha un gruppo: ognuno vede i suoi; chi può dare i gruppi anche chi non ha ancora una squadra.
+      var da = tutti.filter(function (n) {
+        return G.gruppoDi[n] && !gruppoDi(n) && (squadraDi(n) ? G.gruppi.some(function (g) { return g.reparto === squadraDi(n); }) : G.puoGruppi);
       });
-      // Le attività raggruppate: prima il reparto (riquadro col suo colore), dentro le commesse (si chiudono con un tocco).
-      var aiuti = aiutiOggi();
-      var gruppi = [];
-      blocchi.forEach(function (b) {
-        if (SQ.rep && b.dataset.reparto !== SQ.rep) return;
-        var qui = nomiIn(b);
-        var aiutiQui = aiuti.filter(function (x) { return x.commessa === b.dataset.commessa && x.attivita === b.dataset.attivita; });
-        if (SQ.cerca && !qui.some(trova) && !aiutiQui.some(function (x) { return trova(x.nome); })) return;
-        var rep = b.dataset.reparto || '';
-        var g = gruppi.filter(function (x) { return x.rep === rep; })[0];
-        if (!g) { g = { rep: rep, com: [], nomi: {} }; gruppi.push(g); }
-        var c = g.com.filter(function (x) { return x.nome === b.dataset.commessa; })[0];
-        if (!c) { c = { nome: b.dataset.commessa, voci: [], nomi: {} }; g.com.push(c); }
-        c.voci.push({ b: b, qui: qui, aiutiQui: aiutiQui });
-        qui.concat(aiutiQui.map(function (x) { return x.nome; })).forEach(function (n) { g.nomi[n] = c.nomi[n] = 1; });
-      });
-      var ordineRep = reparti.concat(['']);
-      gruppi.sort(function (x, y) { return ordineRep.indexOf(x.rep) - ordineRep.indexOf(y.rep); });
-      gruppi.forEach(function (g) {
-        var rb = nuovo('section', 'sq-rep-box' + (g.rep ? ' reparto-' + g.rep.toLowerCase() : ''), null, corpo);
-        var rh = nuovo('div', 'sq-rep-testa', g.rep ? g.rep : 'Altre attività', rb);
-        var np = Object.keys(g.nomi).length;
-        nuovo('span', 'n', np + (np === 1 ? ' persona' : ' persone'), rh);
-        g.com.forEach(function (c) {
-          var chiave = g.rep + '|' + c.nome;
-          var aperta = !SQ.chiuse[chiave] || !!SQ.cerca;
-          var cb = nuovo('div', 'sq-com-box' + (aperta ? '' : ' chiusa'), null, rb);
-          var ch = nuovo('button', 'sq-com-testa', null, cb);
-          ch.type = 'button';
-          ch.setAttribute('aria-expanded', String(aperta));
-          nuovo('span', 'freccia', '▾', ch);
-          nuovo('span', 'nome', c.nome, ch);
-          var nc = Object.keys(c.nomi).length;
-          nuovo('span', 'n', c.voci.length + (c.voci.length === 1 ? ' attività' : ' attività') + ' · ' + nc + (nc === 1 ? ' persona' : ' persone'), ch);
-          ch.onclick = function () { SQ.chiuse[chiave] = aperta; disegnaSquadra(); };
-          if (!aperta) return;
-          var corpoCom = nuovo('div', 'sq-com-corpo', null, cb);
-          c.voci.forEach(function (v) {
-            var b = v.b;
-            var card = nuovo('div', 'sq-card', null, corpoCom);
-            card.style.borderLeftColor = b.style.backgroundColor || 'transparent';
-            var t = nuovo('h2', '', b.dataset.attivita, card);
-            nuovo('span', 'n numero-titolo', String(v.qui.length + v.aiutiQui.length), t).hidden = !(v.qui.length + v.aiutiQui.length);
-            var cc = nuovo('div', 'sq-chips', null, card);
-            v.qui.filter(trova).forEach(function (n) {
-              // Le altre attività della persona non si elencano qui: basta il numero, toccando il nome si vedono tutte.
-              var altre = blocchi.filter(function (x) { return x !== b && nomiIn(x).indexOf(n) !== -1; }).length + (dati.occupati[n] ? 1 : 0);
-              var isp = ispezioniDi(n, b);
-              chip(cc, n, [altre ? '+' + altre + (altre === 1 ? ' altra attività' : ' altre attività') : ''].concat(isp).filter(Boolean).join(' · '), '', function () { menuPersona(n, b); });
-            });
-            v.aiutiQui.filter(function (x) { return trova(x.nome); }).forEach(function (x) {
-              chip(cc, x.nome, 'in aiuto ' + (x.al === oggi() ? 'solo oggi' : 'fino al ' + dataBreve(x.al)), 'aiuto', function () { menuAiuto(x); });
-            });
-            var piu = nuovo('button', 'sq-chip piu', '+ Aggiungi', cc);
-            piu.type = 'button';
-            piu.onclick = function () { menuAggiungi(b); };
-          });
+      // Prima chi lavora già in una squadra, poi chi non ne ha ancora una.
+      da = da.filter(squadraDi).concat(da.filter(function (n) { return !squadraDi(n); }));
+      if (da.length) {
+        persone(scheda('Da scegliere', 'sq-da', da, 'Non hanno ancora un gruppo. Finché non lo scegli vedono tutti i lavori della loro squadra, come prima.'), da, function (n) {
+          var prima = G.gruppoDi[n].prima || [];
+          return [squadraDi(n), prima.length ? 'prima su: ' + prima.join(', ') : ''].filter(Boolean).join(' · ') || 'senza squadra';
+        });
+      }
+      var reparto = '';
+      G.gruppi.forEach(function (g) {
+        // La Verniciatura è divisa in gruppi: un titolo sopra, così si capisce che sono la stessa squadra.
+        if (g.reparto !== reparto) {
+          reparto = g.reparto;
+          if (G.gruppi.filter(function (x) { return x.reparto === reparto; }).length > 1) nuovo('p', 'sq-titolo-reparto', 'Squadra ' + reparto, corpo);
+        }
+        var membri = tutti.filter(function (n) { return gruppoDi(n) === g.id; });
+        var card = scheda(g.nome, 'sq-squadra-' + g.reparto.toLowerCase(), membri, '');
+        persone(card, membri);
+        var lavori = nuovo('details', 'sq-lavori', null, card);
+        lavori.open = !!aperti[g.id];
+        lavori.ontoggle = function () { aperti[g.id] = lavori.open; };
+        nuovo('summary', '', 'Che lavori fa (' + g.attivita.length + ')', lavori);
+        var perNome = {};
+        g.attivita.forEach(function (a) { (perNome[a.nome] = perNome[a.nome] || []).push(a.commessa); });
+        Object.keys(perNome).forEach(function (n) {
+          var r = nuovo('p', '', null, lavori);
+          nuovo('b', '', n, r);
+          r.appendChild(document.createTextNode(' · ' + perNome[n].join(', ')));
         });
       });
+      var red = tutti.filter(function (n) { return squadraDi(n) === REDOLONE; });
+      if (puoRedolone || red.length) {
+        persone(scheda(REDOLONE, 'sq-squadra-redolone', red, 'Stabilimento di Serravalle (Via Redolone): per ora non indicano le attività.'), red);
+      }
     }
 
     var velo = null, menu = null;
@@ -4604,134 +4099,61 @@ function saluto(chi) {
       b.onclick = fn;
       return b;
     }
-    // Elenco delle attività dove mandarlo, divise per reparto (escluse quelle dove è già).
-    function scegliAttivita(m, nome, togliDa, fn) {
-      var gruppo = null, ammesse = dovePuo(nome, togliDa), escluse = [];
-      blocchi.forEach(function (b) {
-        if (nomiIn(b).indexOf(nome) !== -1) return;
-        if (ammesse.indexOf(b) === -1) { if (b.dataset.reparto && escluse.indexOf(b.dataset.reparto) === -1) escluse.push(b.dataset.reparto); return; }
-        if (b.dataset.reparto !== gruppo) { gruppo = b.dataset.reparto; nuovo('p', 'sq-gruppo', gruppo ? 'Reparto ' + gruppo : 'Attività', m); }
-        voce(m, b.dataset.titolo, nomiIn(b).length ? nomiIn(b).length + (nomiIn(b).length === 1 ? ' persona' : ' persone') : 'nessuno', '', function () { chiudiMenu(); fn(b); });
-      });
-      if (!ammesse.length) nuovo('p', 'sq-vuoto', 'Nessuna attività disponibile.', m);
-      if (escluse.length) nuovo('p', 'sq-nota', 'Le attività di ' + escluse.map(function (r) { return 'Reparto ' + r; }).join(' e ') +
-        ' non compaiono: un dipendente lavora in un reparto solo' + (togliDa ? '' : ' (per cambiarlo usa Sposta)') + '. Per un aiuto di qualche giorno usa "In aiuto solo per oggi".', m);
-    }
-    // Il menu di una persona, in tre parti: lavoro di oggi, ispezioni da fare, squadra. La ✕ in alto chiude.
-    function menuPersona(nome, da) {
-      var sue = blocchi.filter(function (b) { return nomiIn(b).indexOf(nome) !== -1; });
-      var ass = testoAssenza(nome);
-      var sq = squadraDi(nome);
+    // Il menu di una persona: il gruppo, l'aiuto per qualche giorno, le ispezioni. La ✕ in alto chiude.
+    function menuPersona(nome) {
+      var ass = testoAssenza(nome), sq = squadraDi(nome), g = gruppoDi(nome), red = sq === REDOLONE;
       var m = apriMenu(nome, '');
       m.classList.add('menu-persona');
       var x = nuovo('button', 'sq-chiudi', '✕', m);
       x.type = 'button';
       x.setAttribute('aria-label', 'Chiudi');
       x.onclick = chiudiMenu;
-      var chips = nuovo('div', 'sq-chips', null, m);
-      nuovo('span', 'sq-chip-m squadra-' + String(sq || 'nessuna').toLowerCase(), sq ? sq : 'Senza squadra', chips);
-      nuovo('span', 'sq-chip-m', sue.length ? 'Su: ' + sue.map(function (b) { return b.dataset.titolo; }).join(', ') : 'Senza attività', chips);
-      if (ass) nuovo('span', 'sq-chip-m assente', ass.testo, chips);
-      var aRedolone = sq === REDOLONE;
+      if (ass) nuovo('span', 'sq-chip-m assente', ass.testo, nuovo('div', 'sq-chips', null, m));
 
-      // --- Lavoro di oggi ---
-      nuovo('p', 'sq-gruppo', 'Lavoro di oggi', m);
-      if (aRedolone) nuovo('p', 'sq-nota', 'Squadra Redolone (Serravalle): non si assegna alle lavorazioni in Hitachi. Per farlo, prima cambia squadra qui sotto.', m);
-      var tiles = nuovo('div', 'sq-tiles', null, m);
-      var tile = function (testo, piccolo, classe, fn) {
-        var b = nuovo('button', 'sq-tile' + (classe ? ' ' + classe : ''), testo, tiles);
-        b.type = 'button';
-        if (piccolo) nuovo('small', '', piccolo, b);
-        b.onclick = fn;
-        return b;
-      };
-      if (!aRedolone && da) {
-        tile('Sposta', 'Lascia ' + da.dataset.titolo, 'primo', function () {
-          var m2 = apriMenu('Sposta ' + nome, 'Da ' + da.dataset.titolo + ' a…');
-          scegliAttivita(m2, nome, da, function (b) { cambia(nome, da, b, nome + ' spostato su ' + b.dataset.titolo + '.'); });
-        });
-        tile('Aggiungi anche su…', 'Resta anche su ' + da.dataset.titolo, '', function () {
-          var m2 = apriMenu('Aggiungi ' + nome, 'Anche su…');
-          scegliAttivita(m2, nome, null, function (b) { cambia(nome, null, b, nome + ' aggiunto su ' + b.dataset.titolo + '.'); });
-        });
-      } else if (!aRedolone) {
-        tile('Assegna a un\'attività', 'Resta finché non lo cambi', 'primo', function () {
-          var m2 = apriMenu('Assegna ' + nome, 'Su quale attività?');
-          scegliAttivita(m2, nome, null, function (b) { cambia(nome, null, b, nome + ' assegnato su ' + b.dataset.titolo + '.'); });
-        });
+      if (G.puoGruppi) {
+        nuovo('p', 'sq-gruppo', 'Gruppo', m);
+        var scelta = function (id, testo, piccolo, attuale) {
+          var b = voce(m, (attuale ? '✓ ' : '') + testo, piccolo, attuale ? 'attuale' : '', function () { chiudiMenu(); if (!attuale) metti(nome, id); });
+          b.setAttribute('aria-pressed', attuale ? 'true' : 'false');
+        };
+        G.gruppi.forEach(function (y) { scelta(y.id, y.nome, y.nome === y.reparto ? '' : 'Squadra ' + y.reparto, !red && y.id === g); });
+        if (puoRedolone) scelta(REDOLONE, REDOLONE, 'Stabilimento di Serravalle', red);
       }
-      if (dati.tutteAttivita && !aRedolone) tile('In aiuto per oggi', 'Poi torna da solo', '', function () { menuAiutoNuovo(nome); });
-      if (da) tile('Togli da ' + da.dataset.titolo, '', 'rosso', function () { chiudiMenu(); cambia(nome, da, null, nome + ' tolto da ' + da.dataset.titolo + '.'); });
-      if (!tiles.children.length) tiles.remove();
-
-      // --- Ispezioni da fare: tutte quelle aperte che può fare (anche se non è ancora su quell'attività) ---
+      var sui = aiutiDi(nome);
+      if (!red && (dati.tutteAttivita || sui.length)) {
+        nuovo('p', 'sq-gruppo', 'Aiuto temporaneo', m);
+        sui.forEach(function (y) {
+          var testo = y.commessa + ' – ' + y.attivita + (y.al === oggi() ? ' · solo oggi' : ' · fino al ' + dataBreve(y.al));
+          if (y.puoAnnullare) voce(m, 'Finisci l\'aiuto adesso', testo, 'rosso', function () { chiudiMenu(); finisciAiuto(y); });
+          else nuovo('p', 'sq-nota', testo, m);
+        });
+        if (dati.tutteAttivita) voce(m, 'Manda in aiuto…', 'Su un lavoro di un altro gruppo, per oggi o qualche giorno. Poi torna da solo', '', function () { menuAiutoNuovo(nome); });
+      }
+      // Ispezioni aperte della sua squadra.
       var I = window.LD_ISPEZIONI;
-      if (I && I.assegna && I.aperti && !aRedolone) {
-        var possibili = sue.concat(dovePuo(nome, null));
-        var reps = I.aperti().map(function (r) {
-          var b = blocchi.filter(function (y) { return y.dataset.commessa === r.commessa && y.dataset.attivita === r.attivita; })[0];
-          return { r: r, b: b };
-        }).filter(function (x) {
-          return x.b && possibili.indexOf(x.b) !== -1 && x.r.punti.some(function (p) { return !p.fattoDa; });
+      if (I && I.assegna && I.aperti && !red) {
+        var reps = I.aperti().filter(function (r) {
+          var a = dati.attivita.filter(function (y) { return y.commessa === r.commessa && y.nome === r.attivita; })[0];
+          return a && (!sq || a.reparto === sq) && r.punti.some(function (p) { return !p.fattoDa; });
         });
         if (reps.length) {
           nuovo('p', 'sq-gruppo', 'Ispezioni da fare', m);
-          reps.forEach(function (x) {
-            var df = x.r.punti.filter(function (p) { return !p.fattoDa; });
+          reps.forEach(function (r) {
+            var df = r.punti.filter(function (p) { return !p.fattoDa; });
             var suoi = df.filter(function (p) { return p.chi === nome; }).length;
-            var giaLi = sue.indexOf(x.b) !== -1;
-            voce(m, '🔍 ' + nomeReport(x.r), df.length + ' punti da fare' + (suoi ? ' · ' + suoi + ' già suoi' : '') + (giaLi ? '' : ' · lo mette su ' + x.b.dataset.titolo), 'ispezione',
-              function () { menuIspezione(nome, x.r, giaLi ? null : x.b); });
+            voce(m, '🔍 ' + nomeReport(r), df.length + ' punti da fare' + (suoi ? ' · ' + suoi + ' già suoi' : ''), 'ispezione', function () { menuIspezione(nome, r); });
           });
         }
       }
-
-      // --- Squadra: una riga con le scelte, quella attuale evidenziata ---
-      if (puoSquadre) {
-        nuovo('p', 'sq-gruppo', 'Squadra', m);
-        var seg = nuovo('div', 'segmenti sq-seg-squadre', null, m);
-        squadreTutte.forEach(function (r) {
-          var b = nuovo('button', '', r, seg);
-          b.type = 'button';
-          b.setAttribute('aria-pressed', r === sq ? 'true' : 'false');
-          if (r === sq) return;
-          var dalle = blocchi.filter(function (y) { return y.dataset.reparto !== r && nomiIn(y).indexOf(nome) !== -1; });
-          b.onclick = function () { chiudiMenu(); cambiaSquadra(nome, r, dalle); };
-        });
-        var dalleAvviso = blocchi.filter(function (y) { return nomiIn(y).indexOf(nome) !== -1; });
-        if (dalleAvviso.length) nuovo('p', 'sq-nota', 'Cambiando squadra lo toglie dalle attività dell\'altro reparto.', m);
-      }
+      if (m.children.length < 3) nuovo('p', 'sq-nota', g ? 'Gruppo ' + nomeGruppo(g) + '.' : 'Nessun gruppo scelto.', m);
     }
-    // Le ispezioni che una persona sta facendo su un'attività, per la scheda "Chi fa cosa oggi": "Esterno cassa T12 · 5/18".
-    function ispezioniDi(nome, b) {
-      var I = window.LD_ISPEZIONI;
-      if (!I || !I.aperti) return [];
-      return I.aperti().filter(function (r) { return r.commessa === b.dataset.commessa && r.attivita === b.dataset.attivita; }).map(function (r) {
-        var suoi = r.punti.filter(function (p) { return p.chi === nome; });
-        if (!suoi.length) return '';
-        var fatti = suoi.filter(function (p) { return p.fattoDa; }).length;
-        var prob = suoi.filter(function (p) { return !p.fattoDa && p.problema; }).length;
-        return '🔍 ' + (r.ispezione || 'Ispezione') + ' T' + r.treno + ' · ' + fatti + '/' + suoi.length + (prob ? ' ⚠' + prob : '');
-      }).filter(Boolean);
-    }
-    function menuIspezione(nome, r, blocco) {
+    function menuIspezione(nome, r) {
       var df = r.punti.filter(function (p) { return !p.fattoDa; });
-      var m = apriMenu(nomeReport(r), 'Cosa fa ' + nome + '? I punti scelti diventano suoi e li trova in Il mio lavoro.' +
-        (blocco ? ' Lo metto anche su ' + blocco.dataset.titolo + '.' : ''));
+      var m = apriMenu(nomeReport(r), 'Cosa fa ' + nome + '? I punti scelti diventano suoi e li trova in Il mio lavoro.');
       var vai = function (filtro, chi) {
         chiudiMenu();
-        var dai = function () {
-          toast('Salvo…');
-          window.LD_ISPEZIONI.assegna(r.id, filtro, chi === undefined ? nome : chi, null, function (testo) { toast(testo); disegnaSquadra(); });
-        };
-        if (!blocco) { dai(); return; }
-        // Prima lo mette sull'attività dell'ispezione, poi (a salvataggio fatto) gli dà i punti.
-        var prima = dopoSalva;
-        cambia(nome, null, blocco, nome + ' assegnato su ' + blocco.dataset.titolo + '.');
-        if (dopoSalva && dopoSalva !== prima) {
-          var fine = dopoSalva;
-          dopoSalva = function (err) { fine(err); if (!err) dai(); };
-        }
+        toast('Salvo…');
+        window.LD_ISPEZIONI.assegna(r.id, filtro, chi === undefined ? nome : chi, null, function (testo) { toast(testo); disegna(); });
       };
       voce(m, 'Tutta l\'ispezione', df.length + (df.length === 1 ? ' punto da fare' : ' punti da fare'), '', function () { vai({}); });
       carrozzeDi(df).filter(function (c) { return c; }).forEach(function (c) {
@@ -4749,81 +4171,27 @@ function saluto(chi) {
       if (suoi) voce(m, 'Togli i suoi punti', suoi + (suoi === 1 ? ' torna' : ' tornano') + ' a tutta la squadra', 'rosso', function () { vai({ di: nome }, ''); });
       voce(m, 'Chiudi', '', '', chiudiMenu);
     }
-    window.LD_ISPEZIONI = window.LD_ISPEZIONI || {};
-    window.LD_ISPEZIONI.dopo = function () { if (document.getElementById('squadra')) disegnaSquadra(); };
-    // Cambio di squadra (solo il capo cantiere): prima lo toglie dalle attività dell'altro reparto, poi salva la squadra.
-    function cambiaSquadra(nome, r, dalle) {
-      var registra = function () {
-        toast('Salvo…');
-        google.script.run
-          .withSuccessHandler(function (x) {
-            squadre = x.squadre || {};
-            dati.repartiFuori = dati.repartiFuori || {};
-            dati.repartiFuori[nome] = [r];
-            ricalcola(); disegnaSquadra();
-            toast(nome + ' ora è nella squadra ' + r + '.');
-          })
-          .withFailureHandler(function (err) { disegnaSquadra(); toast('Non salvato: ' + err.message); })
-          .salvaSquadra(cred, nome, r);
-      };
-      if (!dalle.length) { registra(); return; }
-      var prima = foto();
-      dalle.forEach(function (b) { casellaIn(b, nome).checked = false; });
-      ricalcola();
-      dopoSalva = function (err) {
-        if (err) { rimetti(prima); ricalcola(); disegnaSquadra(); toast('Non salvato: ' + err.message); return; }
-        registra();
-      };
-      assegnazioniDaSalvare = true;
-      toast('Salvo…');
-      $('assegna').requestSubmit();
-    }
     function menuAiutoNuovo(nome) {
-      var m = apriMenu(nome + ' in aiuto', 'Lo trova in Il mio lavoro insieme alle sue attività; le sue assegnazioni non cambiano.');
+      var m = apriMenu(nome + ' in aiuto', 'Lo trova in Il mio lavoro insieme ai lavori del suo gruppo; il gruppo non cambia.');
       var lab = nuovo('label', 'sq-fino', 'Fino al ', m);
       var fino = nuovo('input', '', null, lab);
       fino.type = 'date'; fino.value = oggi(); fino.min = oggi();
-      var gruppo = null;
+      var gruppo = null, suo = G.gruppi.filter(function (x) { return x.id === gruppoDi(nome); })[0];
       dati.tutteAttivita.forEach(function (a) {
+        // I lavori del suo gruppo li vede già.
+        if (suo && suo.attivita.some(function (y) { return y.commessa === a.commessa && y.nome === a.nome; })) return;
         var g = a.reparto || 'Altre';
         if (g !== gruppo) { gruppo = g; nuovo('p', 'sq-gruppo', 'Reparto ' + g, m); }
         voce(m, a.commessa + ' – ' + a.nome, '', '', function () { var al = fino.value || oggi(); chiudiMenu(); aiuto(nome, a, al); });
       });
     }
-    function menuAiuto(x) {
-      var m = apriMenu(x.nome, 'In aiuto su ' + x.commessa + ' – ' + x.attivita + (x.al === oggi() ? ' solo oggi' : ' fino al ' + dataBreve(x.al)) + (x.da ? ' · deciso da ' + x.da : ''));
-      if (x.puoAnnullare) voce(m, 'Finisci l\'aiuto adesso', 'Torna sulle sue attività', 'rosso', function () { chiudiMenu(); finisciAiuto(x); });
-      voce(m, 'Chiudi', '', '', chiudiMenu);
-    }
-    function menuAggiungi(b) {
-      var m = apriMenu('Aggiungi su ' + b.dataset.titolo, 'Prima chi è da assegnare, poi gli altri' + (b.dataset.reparto ? ' del Reparto ' + b.dataset.reparto : '') + '. Chi lavora nell\'altro reparto non compare.');
-      var cerca2 = nuovo('input', 'sq-cerca', null, m);
-      cerca2.type = 'search'; cerca2.placeholder = 'Cerca un nome'; cerca2.style.width = '100%';
-      var lista = nuovo('div', '', null, m);
-      var disegna = function () {
-        lista.textContent = '';
-        var q = cerca2.value.trim().toUpperCase();
-        var qui = nomiIn(b);
-        var tutti = CONFIG.operatori.filter(function (n) { var c = casellaIn(b, n); return qui.indexOf(n) === -1 && c && !c.disabled && (!q || n.indexOf(q) !== -1); });
-        var liberiQui = tutti.filter(function (n) { return libero(n) && nonAss.indexOf(n) === -1; });
-        var altri = tutti.filter(function (n) { return liberiQui.indexOf(n) === -1; });
-        [['Da assegnare', liberiQui], ['Altri', altri]].forEach(function (g) {
-          if (!g[1].length) return;
-          nuovo('p', 'sq-gruppo', g[0], lista);
-          g[1].forEach(function (n) {
-            var dove = blocchi.filter(function (x) { return nomiIn(x).indexOf(n) !== -1; }).map(function (x) { return x.dataset.titolo; });
-            var ass = testoAssenza(n);
-            voce(lista, n, [dove.length ? 'su ' + dove.join(', ') : '', ass ? ass.testo : ''].filter(Boolean).join(' · '), '', function () {
-              chiudiMenu(); cambia(n, null, b, n + ' aggiunto su ' + b.dataset.titolo + '.');
-            });
-          });
-        });
-      };
-      cerca2.oninput = disegna;
-      disegna();
-    }
-    $('assegna').addEventListener('ricalcola', function () { disegnaSquadra(); });
-    disegnaSquadra();
+    window.LD_ISPEZIONI = window.LD_ISPEZIONI || {};
+    window.LD_ISPEZIONI.dopo = disegna;
+    // Un dipendente aggiunto, rinominato o tolto: si richiedono i gruppi.
+    if (dati.puoGestire) avviaGestione(cred, dati.dipendenti, !cred.sezioneId, function () {
+      google.script.run.withSuccessHandler(function (r) { G = r; disegna(); }).withFailureHandler(function () { disegna(); }).gruppiLavoro(cred);
+    });
+    disegna();
   }
 
   /* ----- Attrezzature e DPI dati ai dipendenti ----- */
@@ -5967,108 +5335,6 @@ function saluto(chi) {
     }).catch(function (e) { mostraAvviso('avviso-targhette', e.message); });
   }
 
-  /* ----- Prestiti: un dipendente su un'altra attività per qualche giorno ----- */
-
-  function avviaPrestiti(dati, cred, ricalcola) {
-    if (!dati.tutteAttivita) return;
-    $('prestiti').hidden = false;
-    var isoDi = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
-    var quando = function (x) {
-      return x.dal === x.al ? (x.dal === oggi() ? 'solo oggi' : 'il ' + dataBreve(x.dal)) : 'dal ' + dataBreve(x.dal) + ' al ' + dataBreve(x.al);
-    };
-    var disegna = function () {
-      var ul = $('elenco-prestiti');
-      ul.textContent = '';
-      var voci = dati.prestiti || [];
-      mettiNumeroTitolo('numero-prestiti', voci.length);
-      if (!voci.length) nuovo('li', '', 'Nessun aiuto in corso.', ul);
-      voci.forEach(function (x) {
-        var li = nuovo('li', '', null, ul);
-        var n = nuovo('span', 'persona', x.nome, li);
-        nuovo('span', 'lavori', x.commessa + ' – ' + x.attivita + (x.reparto ? ' (' + x.reparto + ')' : '') + ' · ' + quando(x) +
-          (x.da ? ' · deciso da ' + x.da : ''), n);
-        if (!x.puoAnnullare) return;
-        var b = nuovo('button', 'azione mini pericolo', x.dal <= oggi() ? 'Termina' : 'Annulla', li);
-        b.type = 'button';
-        conPrimaConferma(b, b.textContent, function () {
-          google.script.run
-            .withSuccessHandler(function (r) {
-              dati.prestiti = r.prestiti;
-              disegna();
-              ricalcola();
-              lavoroDaRicaricare = true; lavoroPronto = null;
-              mostraAvviso('avviso-prestiti', 'Aiuto tolto: ' + x.nome + ' non vede più ' + x.commessa + ' – ' + x.attivita + '.', true);
-            })
-            .withFailureHandler(function (err) { b.disabled = false; mostraAvviso('avviso-prestiti', err.message); })
-            .annullaPrestito(cred, x.id);
-        });
-      });
-    };
-    // Chi: tutti i dipendenti. Dove: tutte le attività, divise per reparto.
-    $('prestito-chi').textContent = '';
-    nuovo('option', '', 'Scegli il dipendente', $('prestito-chi')).value = '';
-    CONFIG.operatori.filter(function (n) { return (CONFIG.nonSelezionabili || []).indexOf(n) === -1; })
-      .forEach(function (n) { nuovo('option', '', n, $('prestito-chi')).value = n; });
-    $('prestito-dove').textContent = '';
-    nuovo('option', '', 'Scegli l\'attività', $('prestito-dove')).value = '';
-    var gruppi = {};
-    dati.tutteAttivita.forEach(function (a, i) {
-      var g = a.reparto || 'Altre';
-      if (!gruppi[g]) {
-        gruppi[g] = nuovo('optgroup', '', null, $('prestito-dove'));
-        gruppi[g].label = g;
-      }
-      nuovo('option', '', a.commessa + ' – ' + a.nome, gruppi[g]).value = String(i);
-    });
-    $('prestito-dal').value = oggi();
-    $('prestito-dal').min = oggi();
-    $('prestito-al').value = oggi();
-    $('prestito-al').min = oggi();
-    // 1, 2 o 3 giorni lavorativi a partire da "Dal" (sabato e domenica non contano).
-    document.querySelectorAll('.durate-prestito button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var p = ($('prestito-dal').value || oggi()).split('-');
-        var d = new Date(+p[0], +p[1] - 1, +p[2], 12);
-        var resto = +b.dataset.giorni;
-        while (true) {
-          if (d.getDay() !== 0 && d.getDay() !== 6) resto--;
-          if (resto <= 0) break;
-          d.setDate(d.getDate() + 1);
-        }
-        $('prestito-al').value = isoDi(d);
-      });
-    });
-    $('prestito-dal').addEventListener('change', function () {
-      $('prestito-al').min = $('prestito-dal').value;
-      if ($('prestito-al').value < $('prestito-dal').value) $('prestito-al').value = $('prestito-dal').value;
-    });
-    $('crea-prestito').addEventListener('click', function () {
-      $('avviso-prestiti').hidden = true;
-      var nome = $('prestito-chi').value;
-      var a = dati.tutteAttivita[+$('prestito-dove').value];
-      if (!nome || $('prestito-dove').value === '') { mostraAvviso('avviso-prestiti', 'Scegli il dipendente e l\'attività.'); return; }
-      if (!$('prestito-dal').value || !$('prestito-al').value) { mostraAvviso('avviso-prestiti', 'Scegli i giorni dell\'aiuto.'); return; }
-      if (!confermaAssente(nome)) return;
-      var b = $('crea-prestito');
-      b.disabled = true;
-      b.textContent = 'Salvo…';
-      var fine = function () { b.disabled = false; b.textContent = 'Manda in aiuto'; };
-      google.script.run
-        .withSuccessHandler(function (r) {
-          fine();
-          dati.prestiti = r.prestiti;
-          disegna();
-          ricalcola();
-          lavoroDaRicaricare = true; lavoroPronto = null;
-          $('prestito-chi').value = '';
-          mostraAvviso('avviso-prestiti', nome + ' è in aiuto su ' + a.commessa + ' – ' + a.nome + ' ' +
-            quando({ dal: $('prestito-dal').value, al: $('prestito-al').value }) + ': la trova in Il mio lavoro.', true);
-        })
-        .withFailureHandler(function (err) { fine(); mostraAvviso('avviso-prestiti', err.message); })
-        .creaPrestito(cred, { nome: nome, commessa: a.commessa, attivita: a.nome, dal: $('prestito-dal').value, al: $('prestito-al').value });
-    });
-    disegna();
-  }
 
   /* ----- Report del cliente: punti da lavorare di un treno ----- */
 
@@ -6426,11 +5692,7 @@ function saluto(chi) {
     var apriModificaReport = null;
     var aperto = {};
     var assegnatiA = function (commessa, attivita, riserva) {
-      var b = Array.prototype.filter.call(document.querySelectorAll('.blocco-assegna'), function (x) {
-        return x.dataset.commessa === commessa && x.dataset.attivita === attivita;
-      })[0];
-      if (!b) return riserva || [];
-      return Array.prototype.map.call(b.querySelectorAll('input:checked'), function (c) { return c.value; });
+      return riserva || [];
     };
     var sceltaChi = function (nomi, valore) {
       var s = document.createElement('select');
@@ -6470,14 +5732,9 @@ function saluto(chi) {
     var squadraDi = function (zona) {
       return Array.prototype.map.call(zona.querySelectorAll('input:checked'), function (c) { return c.value; });
     };
-    // Chi è stato aggiunto all'attività con la squadra: si spunta anche nelle Assegnazioni della pagina.
+    // Chi è stato aggiunto all'attività con la squadra dell'ispezione.
     var applicaAggiunti = function (aggiunti) {
       (aggiunti || []).forEach(function (x) {
-        document.querySelectorAll('.blocco-assegna').forEach(function (b) {
-          if (b.dataset.commessa !== x.commessa || b.dataset.attivita !== x.attivita) return;
-          var c = b.querySelector('input[value="' + CSS.escape(x.nome) + '"]');
-          if (c) c.checked = true;
-        });
         persone.forEach(function (p) {
           if (p.nome === x.nome && attivitaPagina.length) {
             var a = attivitaPagina.filter(function (y) { return y.commessa === x.commessa && y.nome === x.attivita; })[0];
@@ -6486,7 +5743,7 @@ function saluto(chi) {
           }
         });
       });
-      if (aggiunti && aggiunti.length && $('assegna')) $('assegna').dispatchEvent(new Event('ricalcola'));
+      if (aggiunti && aggiunti.length && window.LD_ISPEZIONI && window.LD_ISPEZIONI.dopo) window.LD_ISPEZIONI.dopo();
     };
     var testoAggiunti = function (aggiunti) {
       return aggiunti && aggiunti.length ? ' Assegnati all\'attività con la squadra: ' + aggiunti.map(function (x) { return x.nome; }).join(', ') + '.' : '';
@@ -7683,8 +6940,9 @@ function saluto(chi) {
 
       // Dove lavora
       var dove = riquadro('Assegnato a', box);
-      if (!d.assegnato.length && !d.aiuti.length) nuovo('p', 'spiega', 'Nessuna attività assegnata.', dove);
-      d.assegnato.forEach(function (x) { riga(dove, x.commessa + ' – ' + x.attivita, x.reparto || ''); });
+      if (d.gruppo) riga(dove, 'Gruppo ' + d.gruppo, 'Vede tutti i lavori del gruppo');
+      else if (!d.assegnato.length && !d.aiuti.length) nuovo('p', 'spiega', 'Nessun gruppo scelto.', dove);
+      else d.assegnato.forEach(function (x) { riga(dove, x.commessa + ' – ' + x.attivita, x.reparto || ''); });
       d.aiuti.forEach(function (x) { riga(dove, x.commessa + ' – ' + x.attivita, 'In aiuto ' + (x.dal === x.al ? 'il ' + dataIt(x.dal) : 'dal ' + dataIt(x.dal) + ' al ' + dataIt(x.al)), 'Aiuto', 'attesa'); });
 
       // Lavori fatti
@@ -13555,7 +12813,6 @@ function saluto(chi) {
   var pinOperatore = null;
   // Sulla pagina del capo reparto: il suo modulo si ricarica dopo ogni salvataggio delle assegnazioni.
   var capoPin = null;
-  var assegnazioniDaSalvare = false;
   var lavoroDaRicaricare = true;
   // Il lavoro del capo preparato in anticipo, e se ha già toccato i campi dell'elenco a schermo.
   var lavoroPronto = null, lavoroToccato = false;
@@ -13664,7 +12921,7 @@ function saluto(chi) {
   }
   function passoFatto(S, p) {
     return p === 'lavoro' ? !!S.lavoro : p === 'commessa' ? !!S.att : p === 'variante' ? !!S.variante : p === 'seriale' ? !!S.seriale
-      : p === 'ore' ? numeroOre(S.ore) > 0 : !!S.cosa.trim();
+      : p === 'ore' ? numeroOre(S.ore) > 0 : !S.extra || !!S.cosa.trim(); // la descrizione serve solo per il lavoro extra
   }
   function vaiAvanti() {
     var S = giornata.S;
@@ -13830,11 +13087,11 @@ function saluto(chi) {
     },
     cosa: function (box, S) {
       var a = attivitaDi(S.att), t = document.createElement('textarea');
-      nuovo('h2', 'passo-titolo', S.extra ? 'Che cosa hai fatto in più?' : 'Che cosa hai fatto?', box);
+      nuovo('h2', 'passo-titolo', S.extra ? 'Che cosa hai fatto in più?' : 'Vuoi aggiungere qualcosa?', box);
       t.className = 'passo-campo';
       t.rows = 2;
       t.maxLength = 300 - (S.extra ? PRE_EXTRA.length : 0) - (S.nota ? SEP_NOTA_RIGA.length + S.nota.length : 0);
-      t.placeholder = S.extra ? 'Es.: ritocco chiesto dal cliente' : 'Es.: fondo e stucco';
+      t.placeholder = S.extra ? 'Es.: ritocco chiesto dal cliente' : 'Facoltativo. Es.: fondo e stucco';
       t.setAttribute('aria-label', 'Che cosa hai fatto');
       t.value = S.cosa;
       box.appendChild(t);
@@ -13848,7 +13105,7 @@ function saluto(chi) {
       if (S.indice === -1) {
         ancora = tastoPasso(box, a.treni ? 'Fatto, e aggiungo un altro treno' : 'Fatto, e aggiungo un\'altra cassa', null, function () { salvaVoce(true); }, 'passo-largo');
       }
-      var controlla = function () { S.cosa = t.value; ok.disabled = !t.value.trim(); if (ancora) ancora.disabled = ok.disabled; };
+      var controlla = function () { S.cosa = t.value; ok.disabled = S.extra && !t.value.trim(); if (ancora) ancora.disabled = ok.disabled; };
       t.addEventListener('input', controlla);
       controlla();
     }
@@ -13923,7 +13180,7 @@ function saluto(chi) {
       var a = attivitaDi(v.att), x = nuovo('button', 'giornata-voce' + (v.extra ? ' extra' : ''), null, box);
       x.type = 'button';
       nuovo('strong', '', (v.extra ? '⭐ ' : '') + testoLavoro(v) + ' · ' + a.commessa, x);
-      nuovo('span', '', testoSeriale(v) + (v.ore ? ' · ' + v.ore + ' h' : '') + (v.finita ? ' · cassa finita' : '') + ' · ' + v.cosa, x);
+      nuovo('span', '', testoSeriale(v) + (v.ore ? ' · ' + v.ore + ' h' : '') + (v.finita ? ' · cassa finita' : '') + (v.cosa ? ' · ' + v.cosa : ''), x);
       x.addEventListener('click', function () { apriPassi(v.extra, v); });
     });
     if (voci.length) nuovo('p', 'spiega piccola', 'Tocca un lavoro per correggerlo o toglierlo.', box);
@@ -13973,7 +13230,7 @@ function saluto(chi) {
     messaggio(elenco.length ? '' : window.squadraMia === 'Redolone'
       ? 'Sei nella squadra Redolone (stabilimento di Serravalle): per ora non devi indicare le attività.'
       : capoPin && CONFIG.vista === 'assegna'
-      ? 'Non hai attività assegnate. In Assegnazioni spunta il tuo nome sull\'attività che svolgi, premi Salva assegnazioni e torna qui.'
+      ? 'Non ci sono attività nella tua squadra.'
       : 'Nessuna attività assegnata: chiedi al tuo capo reparto.');
     if (!elenco.length) return;
     var zona = $('attivita');
@@ -14220,7 +13477,8 @@ function saluto(chi) {
     var righe = ((giornata && giornata.voci) || []).map(function (v) {
       var a = attivitaDi(v.att);
       return { commessa: a.commessa, attivita: v.variante || a.nome, seriale: v.seriale, ore: a.ore ? numeroOre(v.ore) : null,
-        lavorazione: (v.extra ? PRE_EXTRA : '') + v.cosa + (v.nota ? SEP_NOTA_RIGA + v.nota : ''), finita: v.finita };
+        lavorazione: (v.extra ? PRE_EXTRA : '') + (v.cosa || testoLavoro(v)) + // senza descrizione resta il nome del lavoro
+           (v.nota ? SEP_NOTA_RIGA + v.nota : ''), finita: v.finita };
     });
     if (!righe.length) {
       mostraAvviso('avviso', 'Aggiungi almeno un lavoro.');
@@ -14425,6 +13683,16 @@ function saluto(chi) {
   }
   // Rimette nel modulo un invio dei giorni scorsi.
   function caricaCompilazione(c) {
+    // Un lavoro che ora è di un altro gruppo non si può rimandare: correggendo, quelle ore andrebbero perse.
+    var altrui = giornata ? c.righe.filter(function (r) {
+      return !giornata.att.some(function (x) { return x.commessa === r.commessa && (x.nome === r.attivita || !!varianteDi(x, r.attivita)); });
+    }) : [];
+    if (altrui.length) {
+      mostraAvviso('avviso', 'In questo invio c\'è un lavoro che ora è di un altro gruppo (' + nomeLavoro(altrui[0].commessa, altrui[0].attivita) +
+        '): le ore restano registrate come sono. Per correggerle chiedi al capo reparto.');
+      window.scrollTo(0, 0);
+      return;
+    }
     $('data').value = c.data;
     var premi = function (sel, attr, val) {
       // Senza valore (invii vecchi senza turno) non resta scelto niente: si sceglie di nuovo.
@@ -14443,10 +13711,8 @@ function saluto(chi) {
       giornata.voci.push({ extra: lavoroExtra(r.lavorazione), lavoro: chiaveLavoro(a), att: chiaveAttivita(a), variante: conVarianti(a) ? r.attivita : '',
         seriale: String(r.seriale || ''), ore: a.ore && r.ore ? formatta(r.ore) : '', cosa: togliExtra(parti.lav), nota: parti.nota, finita: !!r.finita });
     });
-    var usate = giornata.voci.length;
     disegnaLavoro(false);
     apriCorrezione(c.id, c.data);
-    if (usate < c.righe.length) mostraAvviso('avviso', 'Alcune righe di questo invio sono di attività che non hai più assegnate: se le rimandi così, si cancellano. Se servono, chiedi al capo reparto.');
     window.scrollTo(0, 0);
   }
 
@@ -14549,11 +13815,7 @@ function saluto(chi) {
   ];
   var SCHEDE = [
     { id: 'messaggi', testo: 'Messaggi', sezioni: ['messaggi-sezione'] },
-    { id: 'assegna', testo: 'Assegnazioni', sezioni: ['assegna'], sotto: [
-      { id: 'chi', testo: 'Chi fa cosa', el: ['riepilogo-assegna'] },
-      { id: 'attivita', testo: 'Attività', el: ['attivita-assegna'] },
-      { id: 'prestiti', testo: 'Aiuti temporanei', el: ['prestiti'] }
-    ] },
+    { id: 'assegna', testo: 'Assegnazioni', sezioni: ['assegna'] },
     { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste', 'in-arrivo', 'assenze', 'presenze-dip', 'giorni-chiusi'], sotto: [
       { id: 'promemoria', testo: 'Promemoria', el: ['in-arrivo'] },
       { id: 'richieste', testo: 'Richieste', el: ['richieste'] },
@@ -14792,11 +14054,7 @@ function saluto(chi) {
         var lavoro = !!x.lavoro;
         $('modulo').hidden = !lavoro || mostraEsitoLavoro;
         $('esito').hidden = !lavoro || !mostraEsitoLavoro;
-        // Spunte non ancora salvate: si salvano da sole, poi Il mio lavoro si aggiorna.
-        if (lavoro && x.id === 'lavoro' && assegnazioniDaSalvare && !mostraEsitoLavoro) {
-          messaggio('Salvo le assegnazioni e carico le tue attività…');
-          $('assegna').requestSubmit();
-        } else if (lavoro && lavoroDaRicaricare && !mostraEsitoLavoro) {
+        if (lavoro && lavoroDaRicaricare && !mostraEsitoLavoro) {
           caricaLavoroCapo();
         }
       }
@@ -15131,12 +14389,12 @@ function saluto(chi) {
       "Invia la richiesta: la firmi con il PIN e il modulo PDF si crea subito.",
       "Chi te li consegna firma alla consegna; in fondo vedi le tue richieste."] },
     "assegna": { t: "Assegnazioni", p: [
-      "<b>Chi fa cosa</b>: le attività di oggi con chi ci lavora, e in alto <b>Da assegnare</b> chi è ancora libero, diviso per squadra.",
-      "<b>Tocca un nome</b> per spostarlo su un'altra attività, aggiungerlo anche altrove, mandarlo <b>in aiuto solo per oggi</b> o toglierlo.",
+      "Ogni dipendente sta in <b>un gruppo</b>: Carpenteria, oppure Verniciatura, Smascheratura, Targhette e attrezzi di corredo. Vede da solo tutti i lavori del suo gruppo.",
+      "<b>Tocca un nome</b> per cambiargli gruppo. In alto, in <b>Da scegliere</b>, c'è chi non ne ha ancora uno.",
       "Nello stesso menu, in <b>Ispezioni da fare</b>, dai al dipendente un'ispezione: tutta, <b>solo una carrozza</b> o <b>solo un lato</b>.",
       "Sotto il nome vedi a che punto è, per esempio «🔍 Esterno cassa T112 · 5/18».",
       "Le modifiche si salvano subito; se sbagli premi <b>Annulla</b> nel messaggio in basso.",
-      "Per uno scambio di qualche giorno con l'altra squadra usa <b>In aiuto</b>. In grigio, con il bordo tratteggiato, chi è in ferie, in permesso o assente."] },
+      "Per qualche giorno su un lavoro di un altro gruppo usa <b>Manda in aiuto</b>. In grigio, con il bordo tratteggiato, chi è in ferie, in permesso o assente."] },
     "ferie": { t: "Ferie e permessi dei dipendenti", p: [
       "<b>Richieste</b>: quelle da approvare hanno il numerino rosso. Aprile e premi <b>Approva</b> o <b>Rifiuta</b>.",
       "<b>Promemoria</b>: chi è assente nei prossimi giorni.",
@@ -15195,7 +14453,7 @@ function saluto(chi) {
     ],
     capo: [
       ["👋 Benvenuto", "Questa è la tua pagina: le schede in alto sono gli argomenti, il numerino rosso indica cosa c'è da fare."],
-      ["👥 Assegnazioni", "<b>Tocca un nome</b> per spostarlo, mandarlo in aiuto o dargli un'ispezione (tutta, una carrozza o un lato)."],
+      ["👥 Assegnazioni", "<b>Tocca un nome</b> per cambiargli gruppo, mandarlo in aiuto o dargli un'ispezione (tutta, una carrozza o un lato)."],
       ["🔍 Ispezioni", "Carichi il PDF del cliente, mandi le note ai dipendenti e vedi a che punto è ogni treno. I punti arancioni hanno un problema."],
       ["📋 Lavori", "Le ore di oggi e dei giorni passati. Quando un treno è finito premi <b>Treno finito</b>."],
       ["📲 Mettila nella Home", "Così la apri con un tocco come un'app. <b>iPhone</b> (Safari): tasto <b>Condividi</b> (quadrato con la freccia) → <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. <b>Android</b> (Chrome): menu <b>⋮</b> in alto a destra → <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)."],
