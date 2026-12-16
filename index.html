@@ -90,6 +90,11 @@
   .sigle-cassa button { min-width: 48px; min-height: 36px; padding: 0 10px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; color: #3d4a57; cursor: pointer; }
   .sigle-cassa button[aria-pressed="true"] { background: var(--primario); border-color: var(--primario); color: #fff; }
   .sigle-cassa { margin: 6px 0 0; }
+  /* Le casse del treno in due righe ordinate: quattro e quattro, tutte larghe uguali. */
+  .sigle-cassa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 420px; }
+  html body .riga:has(.sigle-cassa) > .col-seriale { grid-column: 1 / -1; }
+  html body .riga:has(.sigle-cassa) > .rimuovi { grid-column: 3; }
+  .sigle-cassa button { min-width: 0; width: 100%; min-height: 40px; padding: 0 2px; margin: 0; }
   .riga input[hidden] { display: none !important; }
   .sigle-cassa.invalido { outline: 2px solid #d93025; outline-offset: 4px; border-radius: 12px; }
   .numero-cassa { margin-top: 8px !important; font-size: 20px !important; font-weight: 700; letter-spacing: 3px; }
@@ -2904,7 +2909,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'e8be9ddd4a';
+var VERSIONE_PAGINA = 'a6ef6b73ad';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
