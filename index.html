@@ -2924,7 +2924,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'ce9ab41f64';
+var VERSIONE_PAGINA = '72c295792f';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8870,7 +8870,9 @@ function saluto(chi) {
     var disegna = function (r) {
       graficoDipendenti(r.riepilogo);
       var gestisco = r.gestisco || r.dipendenti;
-      elencoAssenze($('elenco-assenze'), r.assenze, true, function (a) { return tipiGestiti.indexOf(a.tipo) !== -1 && gestisco.indexOf(a.nome) !== -1; }, function (a, fine) {
+      // Solo qui le più recenti in alto (stessa data: per nome); si ordina una copia, gli altri usi dei dati non cambiano.
+      var recenti = (r.assenze || []).slice().sort(function (a, b) { return a.dal === b.dal ? a.nome.localeCompare(b.nome, 'it') : a.dal < b.dal ? 1 : -1; });
+      elencoAssenze($('elenco-assenze'), recenti, true, function (a) { return tipiGestiti.indexOf(a.tipo) !== -1 && gestisco.indexOf(a.nome) !== -1; }, function (a, fine) {
         google.script.run
           .withSuccessHandler(function (n) { avviso('Assenza eliminata.', true); disegna(n); })
           .withFailureHandler(function (err) { fine(); avviso(err.message); })
