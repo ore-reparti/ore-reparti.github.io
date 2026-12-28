@@ -2931,7 +2931,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '5858d4b2af';
+var VERSIONE_PAGINA = '66ee5acc10';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -12001,7 +12001,7 @@ function saluto(chi) {
       });
     });
     // Chi ha un lavoro assegnato e non ha inviato niente (giorni feriali fino a oggi, esclusi gli assenti per l'intera giornata).
-    if (giorno !== 0 && giorno !== 6 && iso <= oggi()) {
+    if (giorno !== 0 && giorno !== 6 && !chiuso && iso <= oggi()) {
       var fuori = {};
       assenti.forEach(function (a) { if (a.tipo !== 'Permesso') fuori[a.nome] = true; });
       var mancano = dipendenti.filter(function (n) {
