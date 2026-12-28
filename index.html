@@ -323,6 +323,10 @@
   .box-foto { background: #fff; border-radius: 12px; padding: 12px; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; gap: 8px; }
   .box-foto img { max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 8px; }
   .titolo-foto { margin: 0; font-weight: 700; }
+  .cornice-foto { position: relative; display: flex; align-items: center; justify-content: center; min-height: 200px; min-width: min(80vw, 320px); }
+  .cornice-foto img:not([src]) { display: none; }
+  .attesa-foto { position: absolute; margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.9); font-weight: 600; color: #2c7a7b; }
+  .cornice-foto img { transition: opacity .15s; }
   #report-cliente.pagina-sola > summary { pointer-events: none; }
   /* Schede della pagina dei responsabili: un argomento alla volta */
   .fuori-scheda { display: none !important; }
@@ -2925,7 +2929,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'b98e46a348';
+var VERSIONE_PAGINA = 'a36957c45b';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5520,46 +5524,96 @@ function saluto(chi) {
       .fileReport(cred, id);
   }
 
-  // La foto di un punto, a tutto schermo.
+  // La foto di un punto, a tutto schermo. Il riquadro si apre subito; le foto già viste restano in memoria
+  // e quelle accanto si chiedono in anticipo, così passare dall'una all'altra è immediato.
+  var memoriaFoto = {}, ordineMemoriaFoto = [];
+  function chiaveFoto(id, n, i) { return id + '|' + n + '|' + i; }
+  function prendiFoto(cred, id, n, i) {
+    var k = chiaveFoto(id, n, i);
+    if (!memoriaFoto[k]) {
+      memoriaFoto[k] = new Promise(function (ok, ko) {
+        google.script.run.withSuccessHandler(ok).withFailureHandler(ko).fotoPunto(cred, id, n, i);
+      });
+      memoriaFoto[k].catch(function () { delete memoriaFoto[k]; });
+      ordineMemoriaFoto.push(k);
+      // Al massimo 16 foto in memoria: le più vecchie si lasciano.
+      while (ordineMemoriaFoto.length > 16) delete memoriaFoto[ordineMemoriaFoto.shift()];
+    }
+    return memoriaFoto[k];
+  }
+  /** Dopo aver tolto una foto, quelle del punto si rileggono dal server. */
+  function scordaFotoPunto(id, n) {
+    Object.keys(memoriaFoto).forEach(function (k) { if (k.indexOf(id + '|' + n + '|') === 0) delete memoriaFoto[k]; });
+  }
   function vediFoto(cred, id, n, b, titolo, i, elimina) {
-    var testo = b.textContent;
-    b.disabled = true;
-    b.textContent = 'Apro…';
-    google.script.run
-      .withSuccessHandler(function (f) {
-        b.disabled = false;
-        b.textContent = testo;
-        var velo = nuovo('div', 'velo-foto', null, document.body);
-        velo.setAttribute('role', 'dialog');
-        velo.setAttribute('aria-label', titolo);
-        var box = nuovo('div', 'box-foto', null, velo);
-        nuovo('p', 'titolo-foto', titolo, box);
-        var img = nuovo('img', '', null, box);
-        img.src = 'data:' + f.tipo + ';base64,' + f.dati;
-        img.alt = titolo;
-        // Chi l'ha caricata e quando: se è nel posto sbagliato si sa a chi chiedere.
-        if (f.da) nuovo('p', 'autore-foto', 'Caricata da ' + f.da + (f.il ? ' · ' + quandoBreve(f.il) : ''), box);
-        // Più foto sullo stesso punto: ‹ › per passare dall'una all'altra.
-        if (f.totale > 1) {
-          var sc = nuovo('div', 'foto-scorri', null, box);
-          var vai = function (j) { velo.remove(); vediFoto(cred, id, n, b, titolo, (j + f.totale) % f.totale, elimina); };
-          bottone(sc, '‹', 'mini', function () { vai(f.i - 1); });
-          nuovo('span', '', 'Foto ' + (f.i + 1) + ' di ' + f.totale, sc);
-          bottone(sc, '›', 'mini', function () { vai(f.i + 1); });
-        }
-        var az = nuovo('div', 'azioni-sposta', null, box);
-        bottone(az, 'Scarica', '', function () { scaricaBase64(f.nome, f.tipo, f.dati); });
-        if (elimina) bottone(az, 'Elimina foto', '', function () {
-          if (!confirm('Elimino questa foto dal punto ' + n + '?')) return;
-          velo.remove();
-          elimina(f.i);
-        });
-        var chiudi = bottone(az, 'Chiudi', '', function () { velo.remove(); });
-        velo.addEventListener('click', function (ev) { if (ev.target === velo) velo.remove(); });
-        chiudi.focus();
-      })
-      .withFailureHandler(function (err) { b.disabled = false; b.textContent = testo; alert(err.message); })
-      .fotoPunto(cred, id, n, i || 0);
+    // Ogni volta che si apre si rileggono: intanto qualcuno può aver aggiunto o tolto una foto.
+    scordaFotoPunto(id, n);
+    var velo = nuovo('div', 'velo-foto', null, document.body);
+    velo.setAttribute('role', 'dialog');
+    velo.setAttribute('aria-label', titolo);
+    var box = nuovo('div', 'box-foto', null, velo);
+    nuovo('p', 'titolo-foto', titolo, box);
+    var cornice = nuovo('div', 'cornice-foto', null, box);
+    var img = nuovo('img', '', null, cornice);
+    img.alt = titolo;
+    var attesa = nuovo('p', 'attesa-foto', 'Apro la foto…', cornice);
+    var autore = nuovo('p', 'autore-foto', '', box);
+    var sc = nuovo('div', 'foto-scorri', null, box);
+    sc.hidden = true;
+    var az = nuovo('div', 'azioni-sposta', null, box);
+    var f = null, ora = Math.floor(Number(i) || 0), chiuso = false;
+    var chiudi = function () { chiuso = true; velo.remove(); document.removeEventListener('keydown', tasti); };
+    var mostra = function (j) {
+      ora = j;
+      attesa.hidden = false;
+      img.style.opacity = '.35';
+      prendiFoto(cred, id, n, j).then(function (x) {
+        if (chiuso || ora !== j) return;
+        f = x;
+        img.src = 'data:' + x.tipo + ';base64,' + x.dati;
+        img.style.opacity = '';
+        attesa.hidden = true;
+        autore.textContent = x.da ? 'Caricata da ' + x.da + (x.il ? ' · ' + quandoBreve(x.il) : '') : '';
+        autore.hidden = !x.da;
+        sc.hidden = !(x.totale > 1);
+        conta.textContent = 'Foto ' + (x.i + 1) + ' di ' + x.totale;
+        // Le foto accanto si chiedono subito, mentre si guarda questa.
+        if (x.totale > 1) { prendiFoto(cred, id, n, (x.i + 1) % x.totale); prendiFoto(cred, id, n, (x.i - 1 + x.totale) % x.totale); }
+      }, function (err) {
+        if (chiuso) return;
+        if (!f) { chiudi(); alert(err.message); return; }
+        attesa.textContent = 'Foto non caricata: ' + err.message;
+      });
+    };
+    var vai = function (passo) { if (f && f.totale > 1) mostra((ora + passo + f.totale) % f.totale); };
+    bottone(sc, '‹', 'mini', function () { vai(-1); });
+    var conta = nuovo('span', '', '', sc);
+    bottone(sc, '›', 'mini', function () { vai(1); });
+    bottone(az, 'Scarica', '', function () { if (f) scaricaBase64(f.nome, f.tipo, f.dati); });
+    if (elimina) bottone(az, 'Elimina foto', '', function () {
+      if (!f || !confirm('Elimino questa foto dal punto ' + n + '?')) return;
+      var quale = f.i;
+      chiudi();
+      scordaFotoPunto(id, n);
+      elimina(quale);
+    });
+    var tc = bottone(az, 'Chiudi', '', chiudi);
+    // Sul computer: frecce per scorrere, Esc per chiudere. Sul telefono: scorrere col dito.
+    var tasti = function (ev) {
+      if (ev.key === 'ArrowRight') vai(1); else if (ev.key === 'ArrowLeft') vai(-1); else if (ev.key === 'Escape') chiudi();
+    };
+    document.addEventListener('keydown', tasti);
+    var x0 = null;
+    cornice.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+    cornice.addEventListener('touchend', function (ev) {
+      if (x0 === null) return;
+      var dx = ev.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 50) vai(dx < 0 ? 1 : -1);
+    });
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) chiudi(); });
+    tc.focus();
+    mostra(ora);
   }
 
   // pdf.js si carica solo quando serve (il responsabile sceglie un PDF), con il lettore nella pagina stessa.
