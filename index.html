@@ -297,6 +297,7 @@
   .zona-report .report-operatore { margin: 8px 0 12px; }
   .tasto-ispezioni { display: block; width: 100%; margin: 8px 0 4px; text-align: left; }
   .tasto-ispezioni[hidden] { display: none; }
+  .autore-foto { margin: 8px 0 0; font-weight: 700; font-size: 15px; text-align: center; }
   .isp-blocco h3 { margin: 10px 0 0; font-size: 15px; }
   html body .isp-blocco .tasto-ispezioni:not(#_):not(#__) { white-space: normal; height: auto; max-height: none; line-height: 1.3; padding: 10px 16px; }
   .scelta-tutte { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; background: #fff4e5; border-radius: 10px; }
@@ -2924,7 +2925,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '72c295792f';
+var VERSIONE_PAGINA = 'b98e46a348';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -5536,6 +5537,8 @@ function saluto(chi) {
         var img = nuovo('img', '', null, box);
         img.src = 'data:' + f.tipo + ';base64,' + f.dati;
         img.alt = titolo;
+        // Chi l'ha caricata e quando: se è nel posto sbagliato si sa a chi chiedere.
+        if (f.da) nuovo('p', 'autore-foto', 'Caricata da ' + f.da + (f.il ? ' · ' + quandoBreve(f.il) : ''), box);
         // Più foto sullo stesso punto: ‹ › per passare dall'una all'altra.
         if (f.totale > 1) {
           var sc = nuovo('div', 'foto-scorri', null, box);
