@@ -297,6 +297,8 @@
   .zona-report .report-operatore { margin: 8px 0 12px; }
   .tasto-ispezioni { display: block; width: 100%; margin: 8px 0 4px; text-align: left; }
   .tasto-ispezioni[hidden] { display: none; }
+  .op-modulo.op-correggo { border: 2px solid #2c7a7b; border-radius: 14px; padding: 10px; background: rgba(44, 122, 123, .07); }
+  .op-correggo-t { margin: 0 0 8px; font-weight: 700; color: #1e5257; }
   .autore-foto { margin: 8px 0 0; font-weight: 700; font-size: 15px; text-align: center; }
   .isp-blocco h3 { margin: 10px 0 0; font-size: 15px; }
   html body .isp-blocco .tasto-ispezioni:not(#_):not(#__) { white-space: normal; height: auto; max-height: none; line-height: 1.3; padding: 10px 16px; }
@@ -2929,7 +2931,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'a36957c45b';
+var VERSIONE_PAGINA = '5858d4b2af';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -8220,8 +8222,12 @@ function saluto(chi) {
         : { data: data, dalle: '08:00', alle: '17:00', pausa: 60, nota: '', gia: false };
     };
     var ricevi = function (r) { D = r; mese = r.mese; };
+    var correggo = false;
     var modulo = function () {
-      var m = nuovo('div', '', null, box), c = nuovo('div', 'op-campi', null, m);
+      var m = nuovo('div', 'op-modulo', null, box);
+      // Da «Correggi»: si vede subito quale giorno si sta cambiando.
+      if (correggo) { m.classList.add('op-correggo'); nuovo('p', 'op-correggo-t', '✎ Correggi ' + giornoIt(S.data) + ': cambia gli orari e premi il tasto verde.', m); }
+      var c = nuovo('div', 'op-campi', null, m);
       var campo = function (testo, tipo, chiave, largo) {
         var l = nuovo('label', largo ? 'largo' : '', testo, c), i = nuovo('input', '', null, l);
         i.type = tipo;
@@ -8303,7 +8309,12 @@ function saluto(chi) {
         nuovo('small', '', sotto.join(' · '), s);
         if (g.ore) nuovo('b', '', ore(g.ore), l);
         if (D.scrive && g.data >= D.primo && (g.ore || g.vuoto)) {
-          bottone(l, g.ore ? 'Correggi' : 'Segna', 'mini', function () { msg = ''; scegli(g.data); disegna(); box.scrollIntoView({ block: 'start' }); });
+          bottone(l, g.ore ? 'Correggi' : 'Segna', 'mini', function () {
+            msg = ''; correggo = true; scegli(g.data); disegna(); correggo = false;
+            var m = box.querySelector('.op-modulo'), e = m && m.querySelector('input[type=time]');
+            if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (e) setTimeout(function () { try { e.focus({ preventScroll: true }); } catch (x) {} }, 350);
+          });
         }
       });
     };
