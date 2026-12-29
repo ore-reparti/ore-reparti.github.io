@@ -2932,7 +2932,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = 'a0a704064d';
+var VERSIONE_PAGINA = '4142e61cf7';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -2965,11 +2965,14 @@ var VERSIONE_PAGINA = 'a0a704064d';
   setInterval(controlla, 15 * 60000);
   setTimeout(controlla, 20000);
 })();
+// Le decorazioni di Natale (neve, lucine, albero, trenino, scritta) si accendono solo se qui c'è true.
+// Spente il 29/12/2026 su richiesta: per riaccenderle a dicembre basta mettere true, solo se viene chiesto.
+var NATALE_ACCESO = false;
 // Neve di Natale (dal 1° dicembre al 6 gennaio): fiocchi leggeri che scendono sopra lo sfondo, non si toccano
 // (i tocchi passano sotto). Spenta con "riduci movimento", con la guida aperta e quando l'app non si vede.
 (function () {
   var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
-  if (!(m === 11 || (m === 0 && g <= 6))) return;
+  if (!NATALE_ACCESO || !(m === 11 || (m === 0 && g <= 6))) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.addEventListener('DOMContentLoaded', function () {
     var c = document.createElement('canvas');
@@ -3046,7 +3049,7 @@ var VERSIONE_PAGINA = 'a0a704064d';
 // Natale: lucine colorate sotto la testata e il conto alla rovescia accanto al nome (fino al 6 gennaio).
 (function () {
   var oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
-  if (!(m === 11 || (m === 0 && g <= 6))) return;
+  if (!NATALE_ACCESO || !(m === 11 || (m === 0 && g <= 6))) return;
   // Per tutto il periodo di Natale (dal 7 gennaio la classe non c'è più e tutto torna com'era).
   document.documentElement.classList.add('natale');
   document.addEventListener('DOMContentLoaded', function () {
