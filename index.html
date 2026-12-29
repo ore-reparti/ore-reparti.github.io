@@ -750,6 +750,7 @@
   .durate-prestito button { flex: 1; }
   .nota-prestito { margin: -4px 0 10px; font-weight: 600; color: #8a4b00; }
   .spiega { margin: 0 0 4px; color: var(--tenue); font-size: 14px; }
+  .versione-server { width: fit-content; margin: 24px auto 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: #17242d; text-align: center; font-size: 13px; }
   .titolo-sezione { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
   #gestione summary { font-weight: 700; font-size: 17px; cursor: pointer; min-height: 28px; }
   #gestione[open] summary { margin-bottom: 12px; }
@@ -2931,7 +2932,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '66ee5acc10';
+var VERSIONE_PAGINA = 'a0a704064d';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -6979,6 +6980,8 @@ function saluto(chi) {
           avviaResoconti(cred);
           avviaRegistro(cred, dati.registro);
           avviaAttestati(cred, true);
+          // Quale server sta rispondendo: la riga arriva dal server, in fondo a ogni scheda.
+          if (dati.versioneServer) nuovo('p', 'versione-server', dati.versioneServer, document.querySelector('main'));
           if (dati.archivioModuli) {
             $('apri-archivio').href = dati.archivioModuli;
             $('apri-archivio').hidden = false;
