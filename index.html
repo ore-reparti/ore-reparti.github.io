@@ -489,7 +489,7 @@
   .att-scelta input[type=number] { width: 70px; font: inherit; padding: 4px 6px; border: 1px solid var(--bordo); border-radius: 8px; }
   .att-scelta .att-testo { flex: 1; }
   .att-scelta .att-testo small { display: block; color: var(--tenue); font-size: 13px; }
-  #9dbabf-mie, #msg-mie, #inviato-mie { display: none; }
+  #abb-mie, #msg-mie, #inviato-mie { display: none; }
   #modulo.in-inviato #inviato-mie { display: block; }
   #modulo.in-inviato #attivita, #modulo.in-inviato #scheda-note, #modulo.in-inviato #barra-modulo,
   #modulo.in-inviato #campo-data { display: none !important; }
@@ -505,7 +505,7 @@
   #modulo.in-msg #msg-mie { display: block; }
   #modulo.in-msg #attivita, #modulo.in-msg #scheda-note, #modulo.in-msg #barra-modulo,
   #modulo.in-msg #campo-data { display: none !important; }
-  #modulo.in-abb #9dbabf-mie { display: block; }
+  #modulo.in-abb #abb-mie { display: block; }
   #modulo.in-abb #attivita, #modulo.in-abb #scheda-note, #modulo.in-abb #barra-modulo,
   #modulo.in-abb #campo-data { display: none !important; }
   /* Primo accesso: finché non sceglie il suo PIN, il dipendente vede solo il cambio del PIN */
@@ -1788,7 +1788,7 @@ html.nav-nuova #nav-sezioni { display: grid; grid-auto-flow: column; grid-auto-c
   html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button[aria-pressed=true]:not(#_) {
     color: #004e62 !important; background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .5) 100%) !important;
     box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(0, 78, 98, .12), 0 3px 10px rgba(0, 34, 48, .16) !important; }
-  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button[aria-pressed=true] * { color: #004e62 !important; }
+  html.pagina-dipendente body #modulo:not(.pin-obbligato) #viste-operatore button[aria-pressed=true] * { color: #fff !important; }
   html.pagina-dipendente #viste-operatore button .icona-scheda { display: block !important; line-height: 0; margin: 0 !important; }
   html.pagina-dipendente #viste-operatore::before, html.pagina-dipendente #viste-operatore::after { display: none !important; }
   html.pagina-dipendente #viste-operatore { overflow: visible !important; }
@@ -2959,7 +2959,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '77c0e89c89';
+var VERSIONE_PAGINA = '0e142dff4c';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
