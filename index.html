@@ -2959,7 +2959,7 @@ function nomeVisibile(t) {
 // Versione nuova della pagina: quando si torna sull'app (o ogni 15 minuti) si guarda se è uscita;
 // se sì, in basso compare l'avviso con "Aggiorna". Non ricarica mai da sola (niente lavoro perso).
 // La versione la scrive costruisci_github.py; altrove (anteprima, Google) il controllo è spento.
-var VERSIONE_PAGINA = '5a4d7de5fd';
+var VERSIONE_PAGINA = '77c0e89c89';
 (function () {
   if (/^__/.test(VERSIONE_PAGINA) || !window.fetch) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') + '.versione.txt';
@@ -6882,6 +6882,7 @@ function saluto(chi) {
   function schedeAvApp() { return [
     { id: 'avanzamenti', testo: 'Avanzamenti', sezioni: ['avanzamenti-carp'], apri: true },
     { id: 'messaggi', testo: 'Messaggi', sezioni: ['messaggi-sezione'] },
+    { id: 'ferie', testo: 'Ferie e permessi', sezioni: ['richieste'], sotto: [{ id: 'richieste', testo: 'Richieste', el: ['richieste'] }] },
     { id: 'report', testo: 'Ispezioni', sezioni: ['report-cliente'], sotto: SOTTO_REPORT.filter(function (x) { return x.id === 'treni'; }) },
     { id: 'ore', testo: 'Lavori', sezioni: ['lavori-oggi', 'promemoria-concludere', 'calendario-lavoro', 'lavori-treni'], sotto: [
       { id: 'oggi', testo: 'Oggi', el: ['lavori-oggi', 'promemoria-concludere'] },
@@ -6945,6 +6946,8 @@ function saluto(chi) {
           avviaAttrezzature(cred);
           avviaAbbMagazzino(pin);
           avviaMessaggi(cred);
+          // Le richieste arrivano solo a chi può approvarle (lo decide il server).
+          if (r.richieste) avviaRichieste(cred, r.richieste);
           // La loro parte di dipendente: ferie, permessi, malattia; lì c'è anche «Cambia PIN».
           avviaLavoroCapo(pin);
           $('apri-cambio-pin').hidden = false;
@@ -12107,7 +12110,7 @@ function saluto(chi) {
 
   // Per il capo cantiere e i capi reparto: avviso delle nuove richieste e gestione.
   function avviaRichieste(cred, iniziali, soloLettura) {
-    var credServer = cred.sezioneId || cred.personale ? cred : { pin: cred.pin };
+    var credServer = cred.sezioneId || cred.personale || cred.avanzamenti ? cred : { pin: cred.pin };
     if (CONFIG.firmaApprovazione) {
       $('spiega-richieste').firstChild.textContent = $('spiega-richieste').firstChild.textContent.replace('Premi Approva e poi Conferma', 'Premi Approva e firma col dito');
     }
